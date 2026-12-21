@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>《算法之美（Algorithms to Live By）》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chapter-body.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 140px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回 BookNote 图文笔记书架</a>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HYPBP4PWIAAuQ1p.jpg" alt="Algorithms to Live By 书籍封面：The Computer Science of Human Decisions">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>《算法之美：指导工作与生活的算法》</h1>
+        <p class="hero-subtitle">
+          <em>Algorithms to Live By: The Computer Science of Human Decisions</em><br>
+          用计算机科学的经典算法，重新审视日常决策、时间管理、信息整理与人际互动
+        </p>
+        <div class="hero-meta">
+          <span>原著作者：Brian Christian（布莱恩·克里斯汀） &amp; Tom Griffiths（汤姆·格里菲斯）</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2127394718837534852" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-11-30</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#ch-01"><span class="num">01</span> 37% 法则</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 探索与利用</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 搜索胜过整理</a></li>
+        <li><a href="#ch-04"><span class="num">04</span> 最近使用优先</a></li>
+        <li><a href="#ch-05"><span class="num">05</span> 克制响应速度</a></li>
+        <li><a href="#ch-06"><span class="num">06</span> 远离新闻保先验</a></li>
+        <li><a href="#ch-07"><span class="num">07</span> 避免决策过拟合</a></li>
+        <li><a href="#ch-08"><span class="num">08</span> 指数退避</a></li>
+        <li><a href="#ch-09"><span class="num">09</span> 计算善意</a></li>
+        <li><a href="#summary"><span class="num">★</span> 9 条算法法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">搜索的前三分之一时间只看不选</h2>
+        <span class="chapter-en">Spend the First Third of a Search Only Looking</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>当你必须从依次出现的选项中做出选择时，应当把搜索过程的前 <strong>37%</strong> 用来单纯观察，不要对任何选项做出承诺。过了这个节点之后，一旦遇到比此前见过的所有选项都更好的那一个，就立刻出手。布莱恩·克里斯汀和汤姆·格里菲斯称之为<strong>“37% 法则”（37% Rule）</strong>。</p>
+          <p>这条法则之所以成立，是因为这类序贯搜索存在两种失败方式：停得太早，会把真正最好的选项留在后面未被发现；停得太晚，又会为了等待一个根本不存在的更优解而白白错过。数学证明，这两种风险的最佳平衡点恰好落在 37%——而在实验中，大多数人往往比这更早就草草停手了。</p>
+          <p>作者举的例子是在竞争激烈的城市里租房：如果你有一个月的时间找房，前 11 天应该只看房、不签约，之后只要遇到一套比前 11 天看过的都好的房子，就直接定下来。即便如此，这条法则也只有 37% 的概率帮你找到绝对最好的那一套——但世界上不存在比它成功率更高的方法了。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 核心算法</span>
+        <p class="rule-text">面对依次出现、不可回头的选项时，先用前 37% 的时间建立基准、只看不选，之后遇到第一个打破纪录的选项就果断锁定。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">早期多尝鲜，后期守旧爱</h2>
+        <span class="chapter-en">Try New Things Early and Favourites Late</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>每一次在“新事物”和“已经喜欢的事物”之间做选择，本质上都是同一个问题。布莱恩·克里斯汀和汤姆·格里菲斯称之为<strong>“探索与利用的权衡”（explore/exploit tradeoff）</strong>。</p>
+          <p><strong>探索（Explore）</strong>是为了收集信息：去一家从未吃过的餐厅、读一位陌生作家的书，或者和一位素未谋面的人交谈。大多数尝试可能会令人失望，但其中某一次也许会变成你的新晋心头好。</p>
+          <p><strong>利用（Exploit）</strong>则是享用已知的成果：回到你挚爱的老餐厅，给相熟的老朋友打电话。结果稳妥可靠，但你不会学到任何新东西。</p>
+          <p>至于两者孰优孰劣，作者的答案是：取决于你<strong>还剩下多少时间</strong>。一个新的心头好能带来的价值，与你未来还能享用它的时间成正比。刚搬到一座新城市的人应该把一切都试一遍；而即将离开这座城市的人，则该去重温那些自己已经爱上的地方。正如作者所写：<strong>“当你还有时间享用新获得的认知时，去探索；当你准备兑现收获时，去利用。”</strong></p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 核心算法</span>
+        <p class="rule-text">时间充裕、处于阶段初期时多探索新可能；时间所剩无几、准备收尾兑现时，尽情利用已经验证过的最爱。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">别去整理那些能直接搜索的东西</h2>
+        <span class="chapter-en">Stop Sorting What You Can Search</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>“整理一件你永远不会再去搜的东西，是彻头彻尾的浪费；去搜一件你从未整理过的东西，顶多只是效率低一点。”这句话出自布莱恩·克里斯汀和汤姆·格里菲斯，精辟地概括了计算机科学给“整洁”带来的启示。</p>
+          <p>人们整理物品的目的只有一个：为了以后找起来更快。作者把整理定义为“现在付出精力，以节省未来搜索的精力”。然而，这份节省只有在你真的回头去寻找时才会兑现。</p>
+          <p>他们引用了 IBM 研究员史蒂夫·惠特克（Steve Whittaker）2011 年主导的一项研究，题为《我在浪费时间整理邮件吗？》（<em>Am I Wasting My Time Organizing Email?</em>），结论是斩钉截铁的“是的”。给一封电子邮件手动归档所花的时间，和归档一张纸质文件一样长，但电子收件箱几秒钟就能完成全文搜索。</p>
+          <p>作者的结论是<strong>“宁可稍微乱一点”（err on the side of messiness）</strong>。在整理任何东西之前，最该估算的是你未来会搜索它的频率——如果答案是“极少”，那就干脆别整理。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 核心算法</span>
+        <p class="rule-text">整理之前先估算搜索频率：如果一件东西很少会被翻找，或者工具本身就能秒搜，就宁可保持零散，省下归档的精力。</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="ch-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">把最近用过的东西放在最顺手处</h2>
+        <span class="chapter-en">Keep the Things You Used Last Closest to Hand</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>桌上堆成一摞的文件看起来像是“整理失败”的证据。但布莱恩·克里斯汀和汤姆·格里菲斯却称它是效率最高的结构之一，并用日本经济学家野口悠纪雄（Yukio Noguchi）的方法来解释原因。</p>
+          <p>野口把所有文件放进一个盒子里，却完全不按主题分类。新文件一律插在最左侧；每次取出某份文件用完后，也一律放回最左侧。久而久之，他最常用的文件自然都留在最左边，而从未碰过的文件则被一步步挤向最右侧。</p>
+          <p>计算机科学家把这套规则称为<strong>“最近最少使用原则”（Least Recently Used，简称 LRU）</strong>。你最近刚刚需要过的东西，正是你下一次最有可能再需要的东西，因此它理应占据最顺手的位置。桌上那一摞文件也是同理——因为你最后用完的那一份，自然又回到了最顶端。</p>
+          <p>作者还将这一原则推广到了衣柜和橱柜的收纳中。在评判什么物品配得上“触手可及”的位置时，他们最信赖的检验标准只有一个：<strong>你上一次用它是什么时候</strong>。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 核心算法</span>
+        <p class="rule-text">别执着于复杂的主题分类——按“最近一次使用时间”排列文件和日常物品，用完直接放回最顺手处（LRU 缓存思维）。</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" id="ch-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">只保持必要的响应速度</h2>
+        <span class="chapter-en">Be Only as Responsive as You Need to Be</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>计算机大师唐纳德·克努斯（Donald Knuth，高德纳）自 1990 年起就不再使用电子邮箱，他每三个月才集中处理一次纸质信件。“我一次只做一件事，”他说，“这就是计算机科学家所说的<strong>批处理（batch processing）</strong>；与之相对的是来回切入切出。我从不来回切换。”</p>
+          <p>布莱恩·克里斯汀和汤姆·格里菲斯借用他的例子，说明了计算机每次切换任务时的损耗：它必须先把当前工作暂存起来，再加载另一项任务，而这期间消耗的所有时间都没有产生任何实际产出。计算机科学把这种代价称为<strong>上下文切换（context switch）</strong>。一台被频繁打断的机器会全速空转、一事无成；人类的大脑也一样。</p>
+          <p>当然，没几个人能做到一年只回四次信，作者的建议也充分考虑到了现实：先想清楚你的工作和生活到底需要多快的响应速度，然后<strong>绝不要比这个底线更及时</strong>。他们还建议把零碎的小任务攒起来一次性批量处理，就像克努斯处理信件那样。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 核心算法</span>
+        <p class="rule-text">界定你真正需要的最低响应频率，守住这条底线不越界；把零碎事务攒起来批量处理，减少昂贵的上下文切换损耗。</p>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="chapter" id="ch-06">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">看新闻会让你的预测变得更糟</h2>
+        <span class="chapter-en">Watching the News Makes Your Predictions Worse</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>大多数人以为持续关注新闻能让自己见多识广、信息灵通。但布莱恩·克里斯汀和汤姆·格里菲斯指出，看新闻反而可能让你的判断力变差。</p>
+          <p>他们的推论源于人类做预测的机制：要猜测一件事会持续多久、或者发生的概率有多大，你依赖的是自己对“常态”的直觉。统计学家把这种直觉称为<strong>先验（prior）</strong>。在格里菲斯的实验中，普通人仅凭一条线索就能相当准确地预测一部电影的票房或一个人的寿命——因为他们在日常生活中不知不觉就吸收了准确的先验分布。</p>
+          <p>而新闻恰恰会破坏这种先验：新闻只报道“引人注目”的事，而引人注目的事往往极其罕见。作者一针见血地指出，你这辈子见过的飞机失事画面，大概和见过的车祸差不多多——但车祸就发生在你身边的马路上，飞机失事却是在另一块大陆上、通过屏幕推送到你眼前的。</p>
+          <p><strong>“好的预测需要好的先验，”</strong>作者写道。他们的建议是保护好你的先验直觉——而这很可能意味着关掉新闻。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 核心算法</span>
+        <p class="rule-text">好的预测依赖贴近现实的“先验分布”；新闻天然放大极小概率事件，保护判断力的最好方式之一就是关掉新闻。</p>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="chapter" id="ch-07">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2 class="chapter-title">想得越久，决定可能反而越差</h2>
+        <span class="chapter-en">Thinking Longer Can Lead to a Worse Decision</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>统计学家用一个词来形容“把过去解释得天衣无缝、预测未来却一塌糊涂”的模型，叫做<strong>过拟合（overfitting）</strong>。布莱恩·克里斯汀和汤姆·格里菲斯认为，当人们在一个决定上纠结太久时，就会陷入过拟合。思考的时间越长，你势必会纳入越多考量因素，结果那些微不足道、极不可能发生的细枝末节，开始获得和核心因素一样大的权重。</p>
+          <p>他们举了查尔斯·达尔文（Charles Darwin）决定是否向表妹艾玛·韦奇伍德（Emma Wedgwood）求婚的例子。达尔文在纸上分两栏列出了“赞成”和“反对”的理由，从孩子与陪伴一直写到“买书的钱会变少”。当笔记写到那张纸的底部时，他立刻拍了板：“由此证明，必须结婚。”（“It being proved necessary to Marry.”）</p>
+          <p>作者非常赞赏达尔文懂得适可而止。他们写道：<strong>“写不进这一页纸的理由，就不该影响最终决定。”</strong>你最先想到的因素往往就是最重要的因素；因此，面对充满未知数的决策，他们建议主动给自己设定时间或纸面空间的上限。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 核心算法</span>
+        <p class="rule-text">面对不确定性高的决策，主动限制思考时间或记录篇幅——最先浮现的因素最核心，想得太久反而会因细枝末节而过拟合。</p>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="chapter" id="ch-08">
+      <div class="chapter-header">
+        <span class="chapter-num">08</span>
+        <h2 class="chapter-title">每次碰壁后，把等待时间翻倍再试</h2>
+        <span class="chapter-en">Wait Twice as Long Before You Try Again</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>假设有个朋友总是临时放你鸽子。大多数人眼里只有两种应对方式：要么不断重新约时间，结果换来更多失望和时间浪费；要么干脆放弃这段友谊，但这种做法太决绝，而且覆水难收。</p>
+          <p>布莱恩·克里斯汀和汤姆·格里菲斯从计算机共享网络的机制中借来了第三种选择：当一条消息发送失败时，机器会等一会儿再重试；而此后每失败一次，它都会把下一次重试前的最长等待时间<strong>翻倍</strong>。这种方法叫做<strong>指数退避（Exponential Backoff）</strong>。机器既不会反复轰炸堵死线路，也永远不会彻底放弃尝试。</p>
+          <p>作者把这套算法直接用在了爽约的朋友身上：对方每放一次鸽子，就把你下一次发出邀请的间隔时间翻一倍。这样一来，你付出的心力会迅速趋近于零，同时又永远不必向对方宣布“我放弃你了”。正如作者所写，它提供了一种<strong>“有限耐心，无限宽容”（finite patience and infinite mercy）</strong>的处世之道。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 核心算法</span>
+        <p class="rule-text">面对屡次爽约或无回应的关系，采用“指数退避”：每次碰壁就把下次联系的间隔翻倍，做到有限耐心、无限宽容。</p>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="chapter" id="ch-09">
+      <div class="chapter-header">
+        <span class="chapter-num">09</span>
+        <h2 class="chapter-title">给出具体方案，而不是开放式选择</h2>
+        <span class="chapter-en">Offer a Specific Plan Instead of an Open Choice</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>当一群人商量要去做什么时，说一句“哦，我都可以、很随意”听起来似乎很客气。但布莱恩·克里斯汀和汤姆·格里菲斯指出，这其实远没有听起来那么体贴。</p>
+          <p>原因在于<strong>做选择本身就是一项消耗脑力的工作</strong>。总得有人去构思备选方案、权衡比较，还要猜测每个人能接受什么。隐瞒自己偏好的人并没有消除这项工作——用作者的话说，这种姿态潜台词其实是“问题甩给你了，你来处理吧”，而且其他人现在还得顺带猜一猜你心里到底想要什么。</p>
+          <p>作者在为这本书预约采访时也亲眼见证了这一点：当他们提议“下周二下午 1 点到 2 点见”时，受访者答应的频率远高于问“下周您什么时候方便”。接受或拒绝一个具体提议，远比凭空想出一个方案轻松得多。作者把替他人省去这种脑力负担的习惯称为<strong>计算善意（computational kindness）</strong>。落到实处，就是坦诚说出你的偏好，或者直接给出一个具体方案，让对方只需回答“好”或“不好”。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 核心算法</span>
+        <p class="rule-text">践行“计算善意”：与其说“我随便”，不如直接表达偏好或抛出具体时间地点方案，把对方的决策成本降到最低。</p>
+      </div>
+    </section>
+
+    <!-- 9 Rules Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 9 条核心算法法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">37% 法则</span><span class="r-desc">面对序贯选项，前 37% 只看不选建立基准，之后遇首个刷新纪录的选项立即出手。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">探索与利用</span><span class="r-desc">剩余时间越长越该“探索”新事物；时间临近尾声时，专注“利用”已知的心头好。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">搜索胜过整理</span><span class="r-desc">整理很少会查或能秒搜的东西纯属浪费，宁可保持适度零散。</span></li>
+        <li><span class="r-num">04</span><span class="r-topic">最近使用优先</span><span class="r-desc">遵循 LRU 原则，把最近用过的文件和物品放回最顺手处，无需按主题死板归档。</span></li>
+        <li><span class="r-num">05</span><span class="r-topic">克制响应速度</span><span class="r-desc">只保持必要的最低响应频率，将零碎任务批量处理，避免上下文切换空转。</span></li>
+        <li><span class="r-num">06</span><span class="r-topic">保护先验直觉</span><span class="r-desc">新闻偏爱罕见事件，会扭曲你对常态的“先验”判断，不妨关掉新闻。</span></li>
+        <li><span class="r-num">07</span><span class="r-topic">避免决策过拟合</span><span class="r-desc">为复杂决策设定时间或篇幅上限，写不进这一页纸的细枝末节就不该左右决定。</span></li>
+        <li><span class="r-num">08</span><span class="r-topic">指数退避</span><span class="r-desc">朋友屡次爽约时，每次将下次邀约的等待间隔翻倍，做到有限耐心、无限宽容。</span></li>
+        <li><span class="r-num">09</span><span class="r-topic">计算善意</span><span class="r-desc">少说“我都可以”，主动说出偏好或给出具体方案，帮他人省去做选择的脑力负担。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（10 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HYPBP4PWIAAuQ1p.jpg" alt="Algorithms to Live By 书籍封面" loading="lazy">
+          <figcaption>图 1：Algorithms to Live By 书籍封面</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HYPBQcRW0AAucVv.jpg" alt="01 Spend the First Third of a Search Only Looking" loading="lazy">
+          <figcaption>图 2：01 Spend the First Third of a Search Only Looking</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HYPBQ-ZXQAA5RUx.jpg" alt="02 Try New Things Early and Favourites Late" loading="lazy">
+          <figcaption>图 3：02 Try New Things Early and Favourites Late</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HYPBRgXXMAA9pmj.jpg" alt="03 Stop Sorting What You Can Search" loading="lazy">
+          <figcaption>图 4：03 Stop Sorting What You Can Search</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/05_HYPBR-_WYAAeJ_b.jpg" alt="04 Keep the Things You Used Last Closest to Hand" loading="lazy">
+          <figcaption>图 5：04 Keep the Things You Used Last Closest to Hand</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/06_HYPBSgVW0AAcQZo.jpg" alt="05 Be Only as Responsive as You Need to Be" loading="lazy">
+          <figcaption>图 6：05 Be Only as Responsive as You Need to Be</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/07_HYPBS8cWcAABhsz.jpg" alt="06 Watching the News Makes Your Predictions Worse" loading="lazy">
+          <figcaption>图 7：06 Watching the News Makes Your Predictions Worse</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/08_HYPBTc2WwAAGnQh.jpg" alt="07 Thinking Longer Can Lead to a Worse Decision" loading="lazy">
+          <figcaption>图 8：07 Thinking Longer Can Lead to a Worse Decision</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/09_HYPBUAlXAAA--2r.jpg" alt="08 Wait Twice as Long Before You Try Again" loading="lazy">
+          <figcaption>图 9：08 Wait Twice as Long Before You Try Again</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/10_HYPBUhvXsAAE436.jpg" alt="09 Offer a Specific Plan Instead of an Open Choice" loading="lazy">
+          <figcaption>图 10：09 Offer a Specific Plan Instead of an Open Choice</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）对《Algorithms to Live By: The Computer Science of Human Decisions》的图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>查理·芒格的 3 条人生法则：《穷查理宝典》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .prose .closing-line {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      color: var(--text);
+      padding-left: 14px;
+      border-left: 3px solid var(--accent-red);
+      margin-top: 16px;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 148px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回 BookNote 图文笔记书架</a>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HXGJMBrWQAA-nL0.jpg" alt="Poor Charlie's Almanack 书籍封面">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>查理·芒格的 3 条人生法则：《穷查理宝典》</h1>
+        <p class="hero-subtitle">
+          <em>Poor Charlie's Almanack</em><br>
+          洞悉激励机制、搭建多元思维模型格栅，并用“铁律处方”赢得表达观点的资格
+        </p>
+        <div class="hero-meta">
+          <span>原著作者：Charles T. Munger（查理·芒格）</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2121627745922818545" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-11-14</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#ch-01"><span class="num">01</span> 责怪别人前，先看激励机制</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 只有锤子的人只看得到钉子</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 赢得拥有观点的资格</a></li>
+        <li><a href="#summary"><span class="num">★</span> 3 条人生法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">责怪别人之前，先看他们的激励机制</h2>
+        <span class="chapter-en">Before You Blame People, Check Their Pay</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>联邦快递（Federal Express）曾面临一个久治不愈的难题：每天深夜，公司的货机都会汇集到同一个中转枢纽，包裹必须在飞机之间迅速分拣转运，但夜班团队总是延误。管理者试过动员演讲、施压，甚至威胁，全都无济于事。后来有人把薪酬方式从“按小时计薪”改为“按班次计薪”，并规定只要活干完，所有人就能立刻下班回家。几乎在一夜之间，延误问题彻底消失了。</p>
+          <p>这是芒格最钟爱的关于<strong>激励机制（incentives）</strong>的案例。他说，自己一生中对激励机制威力的理解超过了绝大多数人，却依然在一生中持续低估了它的力量。人们总是去做那些能带来回报的事，然后再给自己编一个冠冕堂皇的理由来解释为什么这么做。</p>
+          <p>这意味着，面对糟糕行为时，第一个问题不该指向人品。当一位同事反复偷工减料时，在急着判断他是什么样的人之前，先看看他所处的环境到底在奖励他做什么。然后，用同样的方式审视一下你自己这一周的行为。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">面对糟糕行为，先别急着归咎于人品——先检查激励机制到底在奖励什么，再用同样的方式审视自己这一周的选择。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">手里只有锤子的人，看什么都像钉子</h2>
+        <span class="chapter-en">A Man With Only a Hammer Sees Only Nails</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>芒格最著名的一场演讲——1994 年面向商学院学生发表的演说——开篇就是一个警示：在手里只有一把锤子的人眼里，每个问题看起来都像一颗钉子。经济学家看哪里都是经济学问题，心理学家看哪里都是心理学问题，他们每个人都满怀自信地把世界的很大一部分看错了。</p>
+          <p>芒格给出的答案是建立<strong>多元思维模型格栅（a latticework of mental models）</strong>：把来自各个重要学科的核心大概念同时装在脑子里，让你能够透过不止一个视角去审视同一个问题。他说，大约 80 到 90 个重要模型就足以承载约 90% 的分量，让你成为一个通达世事的智者。<strong>复利（compound interest）</strong>、<strong>激励机制（incentives）</strong>、<strong>进化论（evolution）</strong>以及<strong>人类误判的标准错误（the standard errors of human judgment）</strong>，都是极好的起点。</p>
+          <p>这听起来像是一辈子的功课——确实如此，但它可以从小处起步。每个月从一个你一无所知的领域挑出一个重要概念，把它学透到能清楚讲给朋友听的程度，然后在一个真实问题上亲手用它一次。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">每个月从一个你完全陌生的学科挑出一个核心概念，学到能清楚讲给朋友听的程度，并在一个真实问题上亲手用它一次。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">赢得拥有观点的资格</h2>
+        <span class="chapter-en">Earn the Right to Your Opinions</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>芒格有一条保持清醒理智的<strong>铁律处方（iron prescription）</strong>：在任何议题上，如果他不能比持相反立场的人把反对自己的论据阐述得更好，他就不允许自己对此拥有观点。他说，只有做到这一点，自己才有资格开口。</p>
+          <p>他在现实中随处可见的恰恰是相反的情形。用他的话说，强烈的意识形态（intense ideology）会把你的大脑变成一团卷心菜（cabbages up your mind）。一旦你在公开场合站了队，你就会停止思考问题本身，转而拼命捍卫自己已经给出的答案，每一个新出现的事实都会被自动分拣成攻击或辩护的弹药。</p>
+          <p>这条法则见效很慢，大多数人永远不会遵守它——而这正是你应该遵守它的原因。挑出你目前坚持得最强烈的一个观点，用一段话写出反对它的最强有力论证，就像你自己真心相信它一样。如果这段话写得很无力，说明你其实还没有真正理解这个问题。</p>
+          <p class="closing-line">强烈的观点，大多属于那些只听过一面之词的人。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">挑出你坚持得最强烈的一个观点，像真心相信反方一样写下反驳它的最强一段话；如果写得无力，说明你还没真正理解这个问题。</p>
+      </div>
+    </section>
+
+    <!-- 3 Rules Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 3 条核心人生法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">激励机制先于人品</span><span class="r-desc">面对糟糕行为先别归咎于人品，先检查环境与报酬在奖励什么，再用同样标准检视自己。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">搭建思维模型格栅</span><span class="r-desc">每月从陌生学科精学一个核心概念，讲给朋友听并在真实问题中应用，打破单一学科的“锤子效应”。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">反方论证赢得资格</span><span class="r-desc">在能比对手更透彻地阐述反方论据之前，克制表态；用反方视角检验你最笃定的观点。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（4 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HXGJMBrWQAA-nL0.jpg" alt="Poor Charlie's Almanack 书籍封面" loading="lazy">
+          <figcaption>图 1：《Poor Charlie's Almanack》书籍封面</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HXGJMB1W8AATmE2.jpg" alt="Before You Blame People, Check Their Pay" loading="lazy">
+          <figcaption>图 2：Before You Blame People, Check Their Pay</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HXGJMB8WUAAEw2I.jpg" alt="A Man With Only a Hammer Sees Only Nails" loading="lazy">
+          <figcaption>图 3：A Man With Only a Hammer Sees Only Nails</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HXGJMB7XcAAeDsH.jpg" alt="Earn the Right to Your Opinions" loading="lazy">
+          <figcaption>图 4：Earn the Right to Your Opinions</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）对《Poor Charlie's Almanack》的图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>人性法则：《The Laws of Human Nature》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chapter-body.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Editorial Concept Tag / Note */
+    .law-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent-red);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 10px;
+      margin-bottom: 14px;
+    }
+
+    .signal-list {
+      margin: 14px 0;
+      padding: 14px 18px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+    }
+
+    .signal-list-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent-red);
+      margin: 0 0 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .signal-list ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 15px;
+    }
+
+    .signal-list li {
+      margin-bottom: 4px;
+    }
+
+    .signal-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 132px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回 BookNote 图文笔记书架</a>
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HW70aVXXAAAESGd.jpg" alt="The Laws of Human Nature 书籍封面">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>人性法则：《The Laws of Human Nature》</h1>
+        <p class="hero-subtitle">
+          <em>The Laws of Human Nature</em><br>
+          三条直击人性的核心法则：防御心理、态度透镜与阴暗面的驾驭
+        </p>
+        <div class="hero-meta">
+          <span>原著作者：Robert Greene（罗伯特·格林，《权力的48条法则》作者）</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2120901217656180925" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-11-12</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#ch-01"><span class="num">01</span> 辩论赢了也无法说服人</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 态度是万物穿过的透镜</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 驾驭你的阴暗面</a></li>
+        <li><a href="#summary"><span class="num">★</span> 3 条核心法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">没有人会因为你辩论得精彩而改变想法</h2>
+        <span class="chapter-en">Nobody Changes Their Mind Because You Argued Well</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <span class="law-tag">防御法则 · Law of Defensiveness</span>
+          <p><strong>林登·约翰逊（Lyndon Johnson）</strong>初到华盛顿时，只是个来自得克萨斯的无名小卒，但不到十年就执掌了整个参议院。他的秘诀在于摸清每一位参议员内心最没有安全感的地方，并让每个人都觉得自己是房间里最聪明的人。</p>
+          <p>这就是格林所说的<strong>防御法则（Law of Defensiveness）</strong>：只有当一个想法让人觉得像是“自己想出来的”，人们才会接受它。你越是步步紧逼，对方就越是固执己见；你一旦证明对方错了，他就会把剩下整场会议的时间都用来证明你也错了。</p>
+          <p>这意味着，<strong>谈话的顺序比你论点的说服力更重要</strong>。在触及自己的立场之前，先从对方的立场切入。先问他们想要什么，耐心倾听直到他们说出自己引以为傲的事，然后把那些话复述给他们听。去确认他们是通情达理、独立自主且心地善良的——因为每个人内心深处都这样看待自己。只有做到这一步之后，再把你的想法摆上桌面，而且要把它包装成“他们自己刚刚其实已经说到一半的观点”。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">先肯定对方的立场、独立性与善意，再把你的观点包装成他们自己已经说到一半的想法。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">你的态度，是万物穿过的透镜</h2>
+        <span class="chapter-en">Your Attitude Is the Lens Everything Passes Through</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <span class="law-tag">自我破坏法则 · Law of Self-Sabotage</span>
+          <p><strong>安东·契诃夫（Anton Chekhov）</strong>的成长环境极其糟糕：父亲经常毒打他，家里债台高筑，所处的小镇毫无前途。19 岁那年，他做出了一个决定——格林专门围绕这个决定写下了一条完整的人性法则：他不再把自己当成这一切不幸的受害者，而是把它们当成创作的素材。他靠写作还清了家里的债务，并最终成为了契诃夫。</p>
+          <p><strong>自我破坏法则（Law of Self-Sabotage）</strong>指出，境遇本身远没有你面对境遇时的态度重要，因为态度决定了你会注意到什么、敢于尝试什么，以及如何解读每一次挫折。心怀敌意的态度处处都能发现敌人；焦虑的态度处处都能看到威胁；充满怨恨的态度处处都能找到佐证自己怨恨的证据。</p>
+          <p>这绝非廉价的“积极思考（positive thinking）”，而更像是一种日常维护：每当事情出错时，抓住你对自己说的那一句话，问问自己——这是<strong>事实</strong>，还是<strong>习惯</strong>？然后试着用相反的假设生活一周：这个障碍是有用的、对方并不是针对你、这件事是可以学会的。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">出错时先辨别脑中的念头是“事实”还是“习惯”，再试着用相反的假设运转一周：障碍有用、他人无恶意、难题可学会。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">你有阴暗面：在它支配你之前，先驾驭它</h2>
+        <span class="chapter-en">You Have a Dark Side. Use It Before It Uses You</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <span class="law-tag">压抑法则 · Law of Repression</span>
+          <p><strong>理查德·尼克松（Richard Nixon）</strong>在整个政治生涯中反复标榜自己谦逊、诚实、超脱于政治权谋之上。然而白宫录音带记录下的却截然相反：偏执、暴怒，以及一个亲手列着“政敌名单”的男人。格林的解读是，这两个尼克松本就是同一个人——他在公开场合极力否认的一切，都在私底下主宰着全局。</p>
+          <p><strong>压抑法则（Law of Repression）</strong>揭示了这样一个真相：你拒绝承认的那些自身特质并不会凭空消失，它们只会潜入地下，然后以侧漏的方式冒出来——变成突然的情绪爆发、变成你用来指责别人的罪名，或是变成你事后连自己都无法解释的抉择。</p>
+          <div class="signal-list">
+            <p class="signal-list-title">一旦知晓，压抑的信号其实极易辨认：</p>
+            <ul>
+              <li>对某项特质表现出异常激烈的否认；</li>
+              <li>实际行为与自己宣称的价值观背道而驰；</li>
+              <li>先是将某人极度理想化，随后又突然反目成仇；</li>
+              <li>突如其来的冷酷残忍，连自己都觉得仿佛来自另一个人。</li>
+            </ul>
+          </div>
+          <p>格林给出的解法是：主动给你内心的这一面一个<strong>可控的出口</strong>，而不是坐等它自己夺权发声。每周说一次不讨喜的真话；坦然承认自己的野心；让别人看到你的锋芒。一个坦承自己有阴暗面的人，远比一个宣称自己毫无阴暗面的人更值得信赖。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">给阴暗面一个可控的出口：说一次不讨喜的真话、承认野心、亮出锋芒——坦承阴暗面的人，比伪装完美的人更受信任。</p>
+      </div>
+    </section>
+
+    <!-- Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 3 条核心法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">防御法则</span><span class="r-desc">谈话顺序胜过论点强度：先肯定对方的立场、独立性与善意，再把你的想法包装成他们自己已经说到一半的观点。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">自我破坏法则</span><span class="r-desc">态度是万物穿过的透镜：把困境当成素材而非受害者身份，出错时拷问内心独白是事实还是习惯，并用相反假设试行一周。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">压抑法则</span><span class="r-desc">拒绝承认的阴暗面不会消失，只会侧漏失控；主动给它可控的出口，坦然展现野心与锋芒，反而更能赢得信任。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（4 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HW70aVXXAAAESGd.jpg" alt="The Laws of Human Nature 书籍封面" loading="lazy">
+          <figcaption>图 1：The Laws of Human Nature 书籍封面</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HW70aVdXcAACHm-.jpg" alt="BookNote 原图 01: Nobody Changes Their Mind Because You Argued Well" loading="lazy">
+          <figcaption>图 2：Nobody Changes Their Mind Because You Argued Well</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HW70aVYW8AEvXyA.jpg" alt="BookNote 原图 02: Your Attitude Is the Lens Everything Passes Through" loading="lazy">
+          <figcaption>图 3：Your Attitude Is the Lens Everything Passes Through</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HW70aVWWQAAxt0u.jpg" alt="BookNote 原图 03: You Have a Dark Side. Use It Before It Uses You" loading="lazy">
+          <figcaption>图 4：You Have a Dark Side. Use It Before It Uses You</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）对《The Laws of Human Nature》的图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>富兰克林的人生法则：《富兰克林自传》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chapter-body.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 140px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回 BookNote 图文笔记书架</a>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HYO9ye6XkAAvhGA.jpg" alt="The Autobiography of Benjamin Franklin 书籍封面">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>富兰克林的人生法则：《富兰克林自传》</h1>
+        <p class="hero-subtitle">
+          <em>The Autobiography of Benjamin Franklin</em> · Benjamin Franklin's Rules for a Better Life<br>
+          关于习惯养成、谦逊沟通、日常微改善、建立信誉与风险抉择的 5 条经典人生智慧
+        </p>
+        <div class="hero-meta">
+          <span>原著作者：Benjamin Franklin（本杰明·富兰克林）</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2127032331521450054" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-11-29</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#ch-01"><span class="num">01</span> 一次只改一个缺点</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 别把观点说得太满</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 日常微改善胜过好运</a></li>
+        <li><a href="#ch-04"><span class="num">04</span> 苦干且让别人看见</a></li>
+        <li><a href="#ch-05"><span class="num">05</span> 不作为也无法免于后悔</a></li>
+        <li><a href="#summary"><span class="num">★</span> 5 条人生法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">一次只改掉一个缺点</h2>
+        <span class="chapter-en">Work on One Fault at a Time</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>大多数想要自我提升的人，都试图一次性把所有毛病全部改掉。本杰明·富兰克林二十多岁时也尝试过这样做：他下定决心每次都做正确的事，而且自以为既然已经明白是非对错，做到应该轻而易举。</p>
+          <p>结果行不通。每当他全神贯注防备着一个缺点时，不知不觉就会滑进另一个缺点里。他由此得出结论：光有“变好”的决心远远不够——必须真正打破旧的坏习惯，并用新的好习惯取而代之。</p>
+          <p>于是，他列出了一张包含<strong>十三项美德（thirteen virtues）</strong>的清单，并在一本<strong>小册子（little book）</strong>里为它们画了表格。他每次只专注于其中一项美德，其余的顺其自然。每天晚上，只要当天在这项美德上犯了错，就在表上点一个黑点。直到某一项美德能保持整周干干净净、不留黑点，他才开始把下一项也纳入日常检视。</p>
+          <p>这张表格让他惊觉，自己的毛病远比想象中多得多。富兰克林的方法非常朴素：<strong>一次只打磨一个习惯，并且把每一次失手都如实记下来</strong>。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 人生法则</span>
+        <p class="rule-text">别指望靠一时决心同时改掉所有毛病——每次只专注打磨一个习惯，并把每一次失手都白纸黑字地记录下来。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">别再把观点说得斩钉截铁</h2>
+        <span class="chapter-en">Stop Stating Your Opinions as Certain</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>本杰明·富兰克林戒掉了“肯定地（certainly）”“毫无疑问（undoubtedly）”这类武断的词。每当发表看法时，他改口说“我设想（I imagine）”或“在我看来（it appears to me）”。他还给自己定下规矩：绝不当面直接告诉别人“你错了”。</p>
+          <p>他开始这样做，源于一位朋友向他直言的一番逆耳忠言。朋友告诉他，大家普遍觉得富兰克林很傲慢；在争论中，他从不满足于只是占理，而是咄咄逼人、颇为无礼。富兰克林虚心接受了批评，并把<strong>谦逊（Humility）</strong>加进了自己的美德清单。</p>
+          <p>措辞上的这一改变带来了三个立竿见影的效果：他的交谈变得愉快得多；别人更容易接纳他的观点、更少与他针锋相对；而当他自己偶尔判断失误时，也不至于那么下不来台。</p>
+          <p>富兰克林表达不同意见的方法分为两步：先承认对方的观点在<strong>某些情况下是对的</strong>，然后再说明，在<strong>眼前这个具体情境里，事情在自己看来似乎有所不同</strong>。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 人生法则</span>
+        <p class="rule-text">戒掉武断的措辞，用“在我看来”代替“毫无疑问”；表达异议时先肯定对方在特定情境下的合理性，再温和陈述自己的看法。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">每天微小的改善，胜过偶尔的好运</h2>
+        <span class="chapter-en">Small Daily Improvements Matter More Than Luck</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>本杰明·富兰克林写道：教一个穷困的年轻人学会自己刮胡子、并把剃刀磨锋利，对提升他一生幸福感的帮助，或许胜过直接送他一千几尼（guineas）金币。</p>
+          <p>那笔钱很可能很快就会花光，事后年轻人只会懊悔自己挥霍无度。但手艺会伴随他一生：他再也不用苦等理发师，也不必忍受理发师发钝的剃刀和沾满污垢的手指；在余生里，他随时都能用一把称手的好剃刀体面地刮胡子。</p>
+          <p>富兰克林的普遍法则是：幸福与其说取决于罕见的重大好运，不如说取决于你每天都能享受到的<strong>微小优势（little advantages）</strong>。他用这条原则为自己大费笔墨论述“保持城市街道清洁与照明”辩护——灰尘吹进一个人的眼睛固然是件小事，但放到整座城市、放到每一个起风的日子里，就是一件天大的事。</p>
+          <p>富兰克林的建议是：<strong>找出那个每天都会反复冒出来的小烦恼，然后一劳永逸地解决它</strong>。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 人生法则</span>
+        <p class="rule-text">与其指望罕见的横财或好运，不如盯住那些每天反复出现的小麻烦，彻底消除它们，积累天天可见的微小优势。</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="ch-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">踏实苦干，并且让别人看得到</h2>
+        <span class="chapter-en">Work Hard and Let People See It</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>一家新开张的生意需要赢得人们的信任。当年富兰克林为了在费城开印刷店背上了债务，他迫切需要城里的商人们相信自己是个靠谱的人。</p>
+          <p>他埋头苦干，同时也确保人们能亲眼看到他的勤勉。他衣着朴素，远离人们寻欢作乐的场所。有时他会亲自推着独轮车，把刚买来的纸张从街上运回店里，向大家表明自己从不嫌弃任何体力活。有位先生在商人俱乐部里提起，自己晚上回家时看见富兰克林还在灯下干活，次日清晨邻居们还没起床，他又已经开工了。很快，商人们纷纷主动提出为他供货。</p>
+          <p>另一位年轻的印刷工大卫·哈里（David Harry）则恰恰相反：他打扮得像位阔绰绅士，花钱大手大脚，频频外出应酬，荒废了本职工作。结果他债台高筑，顾客也一个个离他而去。</p>
+          <p>富兰克林写道，他不仅在事实上做到勤奋踏实，还格外注意<strong>避免一切与之相反的表象（avoid all appearances to the contrary）</strong>。他既真正在干活，也把干活的样子做在了商人们看得见的地方。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 人生法则</span>
+        <p class="rule-text">建立信誉需要内外一致：既要真真切切地踏实苦干，也要注意外在观感，避免任何显得懈怠或轻浮的反面表象。</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" id="ch-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">什么都不做，并不能让你免于后悔</h2>
+        <span class="chapter-en">Doing Nothing Does Not Protect You From Regret</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>1736 年，天花夺走了本杰明·富兰克林一个儿子的生命，男孩当时只有四岁。</p>
+          <p>那时的父母可以选择让孩子接种人痘（inoculated）——也就是故意让孩子感染一次轻微的天花，以换取对重症天花的免疫力。这种方法通常有效，但仍有少数孩子因此丧命。富兰克林当时没有给儿子接种，结果孩子通过自然途径染上了天花。</p>
+          <p>五十多年后，富兰克林在自传中写道，自己依然为此痛悔不已。他解释了为什么要把这件伤心事写出来：有些父母拒绝接种，是因为觉得万一孩子死于接种，自己一辈子都无法原谅自己。富兰克林想用自己的亲身经历告诉他们，<strong>无论选哪一边，事后的悔恨可能都是一样的（the regret may be the same either way）</strong>，因此他们理应选择更安全的那条路。</p>
+          <p>这个道理适用于一切充满风险的抉择。<strong>什么都不做本身也是一种选择</strong>，你同样会为它带来的后果感到自责。富兰克林的忠告是：冷静权衡两种风险，然后选择风险更小的那一个。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 人生法则</span>
+        <p class="rule-text">别把“不作为”当成逃避责任的避风港——不行动本身也是选择；面对风险，理性比较两害并选择风险更小的那一边。</p>
+      </div>
+    </section>
+
+    <!-- 5 Rules Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 5 条核心人生法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">一次只改一个缺点</span><span class="r-desc">用表格追踪习惯，每次只专注攻克一项美德，并如实记录每一次失手。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">别把观点说得太满</span><span class="r-desc">戒掉“肯定”“毫无疑问”，表达分歧时先肯定对方在部分情境下的正确性。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">日常微改善胜过好运</span><span class="r-desc">幸福源于每天可见的微小优势，找出每天反复出现的小烦恼并彻底解决。</span></li>
+        <li><span class="r-num">04</span><span class="r-topic">苦干且让别人看见</span><span class="r-desc">既要真实勤勉，也要管理好外在信誉信号，避免一切显得懈怠的反面表象。</span></li>
+        <li><span class="r-num">05</span><span class="r-topic">不作为也无法免于后悔</span><span class="r-desc">什么都不做同样是一种选择，面对风险应冷静比较两害、取其轻者。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（6 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HYO9ye6XkAAvhGA.jpg" alt="The Autobiography of Benjamin Franklin 书籍封面" loading="lazy">
+          <figcaption>图 1：The Autobiography of Benjamin Franklin 书籍封面</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HYPAf7nXMAEjmJQ.jpg" alt="01 Work on One Fault at a Time" loading="lazy">
+          <figcaption>图 2：01 Work on One Fault at a Time</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HYPAgnFW0AAFQj0.jpg" alt="02 Stop Stating Your Opinions as Certain" loading="lazy">
+          <figcaption>图 3：02 Stop Stating Your Opinions as Certain</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HYPAhInW0AA7a7-.jpg" alt="03 Small Daily Improvements Matter More Than Luck" loading="lazy">
+          <figcaption>图 4：03 Small Daily Improvements Matter More Than Luck</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/05_HYPAhouX0AAb5vw.jpg" alt="04 Work Hard and Let People See It" loading="lazy">
+          <figcaption>图 5：04 Work Hard and Let People See It</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/06_HYPAiE-XUAA1TF4.jpg" alt="05 Doing Nothing Does Not Protect You From Regret" loading="lazy">
+          <figcaption>图 6：05 Doing Nothing Does Not Protect You From Regret</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）对《The Autobiography of Benjamin Franklin》的图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

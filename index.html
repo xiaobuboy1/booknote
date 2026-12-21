@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>BookNote 图文读书笔记书架（36 篇中文精译全集）</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --accent-red: var(--accent-red-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --accent-red: var(--accent-red-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 40px 24px 80px;
+    }
+
+    header.masthead {
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 22px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 32px;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .stats strong {
+      color: var(--text);
+      font-family: var(--font-serif);
+      font-size: 19px;
+      margin-right: 4px;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .nav-pills a {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-pills a:hover {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .group-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      margin: 38px 0 16px;
+      padding-left: 12px;
+      border-left: 3.5px solid var(--accent-red);
+      scroll-margin-top: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    a.card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    a.card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-red);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.08);
+    }
+
+    .thumb-wrap {
+      aspect-ratio: 16 / 10;
+      background: var(--surface-muted);
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--accent-red);
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 18.5px;
+      line-height: 1.35;
+    }
+
+    .card .en-title {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+      margin: 0 0 10px;
+    }
+
+    .card .desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .card-footer {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .card-footer .cta {
+      color: var(--accent-red);
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="masthead">
+      <div>
+        <div class="kicker">@BookNoteApp · 中文精译图文合集</div>
+        <h1>BookNote 图文读书笔记书架</h1>
+        <p class="subtitle">收录 @BookNoteApp 2026 年 11 月 10 日起至今全部 36 篇深度图文笔记（全集无遗漏），含完整中文精译、重绘矢量图解、行动法则与本地原图对照。</p>
+      </div>
+      <div class="stats">
+        <span><strong>36</strong> 篇笔记</span>
+        <span><strong>206</strong> 张高清原图</span>
+      </div>
+    </header>
+
+    <nav class="nav-pills" aria-label="分类导航">
+      <a href="#g-thinking">一、思维模型与科学决策（12 篇）</a>
+      <a href="#g-philosophy">二、哲学与古典智慧（8 篇）</a>
+      <a href="#g-business">三、商业、工作与财富（7 篇）</a>
+      <a href="#g-mind">四、心理、大脑与个人成长（9 篇）</a>
+    </nav>
+
+    <!-- Group 1 -->
+    <h2 class="group-title" id="g-thinking">一、思维模型与科学决策（12 篇）</h2>
+    <section class="grid">
+      <a class="card" href="./02_二阶思维_SecondOrderThinking/二阶思维_读书笔记.html">
+        <div class="thumb-wrap"><img src="./02_二阶思维_SecondOrderThinking/images/01_HZf6RibWcAA_BCI.jpg" alt="二阶思维" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">思维模型</span><span>2026-12-17</span></div>
+          <h2>如何用二阶思维领先 99% 的人</h2>
+          <p class="en-title">Second-Order Thinking</p>
+          <p class="desc">不止看眼前的第一步结果，更要追问“然后呢？”——15 节深度拆解、2 个实战案例与 13 条法则。</p>
+          <div class="card-footer"><span>15 节 · 8 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./03_第一性原理_FirstPrinciples/第一性原理思维_读书笔记.html">
+        <div class="thumb-wrap"><img src="./03_第一性原理_FirstPrinciples/images/01_HZcP5zUW4AAtb7u.jpg" alt="第一性原理思维" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">思维模型</span><span>2026-12-15</span></div>
+          <h2>如何用第一性原理解决任何问题</h2>
+          <p class="en-title">First Principles Thinking</p>
+          <p class="desc">剥离类比与惯性假设，拆解到最底层的物理与逻辑事实——17 节完整指南、一页纸 5 步拆解法。</p>
+          <div class="card-footer"><span>17 节 · 8 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./05_系统思维_SystemsThinking/系统思维_读书笔记.html">
+        <div class="thumb-wrap"><img src="./05_系统思维_SystemsThinking/images/01_HZbDr1xWAAAZAHb.jpg" alt="系统思维" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">思维模型</span><span>2026-12-13</span></div>
+          <h2>如何用系统思维赢在人生</h2>
+          <p class="en-title">Systems Thinking</p>
+          <p class="desc">看见存量、流量、反馈回路与杠杆点，不再头痛医头脚痛医脚——17 节图解与一页纸画系统方法。</p>
+          <div class="card-footer"><span>17 节 · 8 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./08_博弈论核心概念_GameTheory/博弈论核心概念_读书笔记.html">
+        <div class="thumb-wrap"><img src="./08_博弈论核心概念_GameTheory/images/01_HZLt4fsXkAE2kg6.jpg" alt="博弈论核心概念" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">博弈论</span><span>2026-12-10</span></div>
+          <h2>每个人都该懂的 11 个博弈论核心概念</h2>
+          <p class="en-title">Game Theory Concepts</p>
+          <p class="desc">信号传递、搭便车、赢家诅咒、猎鹿博弈、纳什均衡、破釜沉舟、一报还一报、公地悲剧与选美博弈。</p>
+          <div class="card-footer"><span>11 节 · 11 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./07_费曼思考法则_RichardFeynman/费曼的思考法则_读书笔记.html">
+        <div class="thumb-wrap"><img src="./07_费曼思考法则_RichardFeynman/images/01_HZQwpSfWkAAkV0-.jpg" alt="费曼思考法则" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">科学思考</span><span>2026-12-11</span></div>
+          <h2>理查德·费曼的 9 条思考法则</h2>
+          <p class="en-title">Richard Feynman's Rules for Thinking</p>
+          <p class="desc">不要欺骗自己、区分知道名字与真正理解、费曼学习法与保持科学诚实的 9 个经典故事与原则。</p>
+          <div class="card-footer"><span>9 节 · 3 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./11_像达尔文和芒格一样思考_SeekingWisdom/像达尔文和芒格一样思考_读书笔记.html">
+        <div class="thumb-wrap"><img src="./11_像达尔文和芒格一样思考_SeekingWisdom/images/01_HY8I6poXQAAO-NN.jpg" alt="探索智慧" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">智慧与决策</span><span>2026-12-07</span></div>
+          <h2>《探索智慧》：像达尔文和芒格一样思考</h2>
+          <p class="en-title">Seeking Wisdom: From Darwin to Munger</p>
+          <p class="desc">反证笔记、逆向思考、跨学科思维格栅、均值回归、安全边际与串联概率衰减的 9 条核心法则。</p>
+          <div class="card-footer"><span>9 节 · 4 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./16_算法之美_AlgorithmsToLiveBy/算法之美_读书笔记.html">
+        <div class="thumb-wrap"><img src="./16_算法之美_AlgorithmsToLiveBy/images/01_HYPBP4PWIAAuQ1p.jpg" alt="算法之美" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">计算机科学</span><span>2026-11-30</span></div>
+          <h2>《算法之美》：指导工作与生活的 9 个算法</h2>
+          <p class="en-title">Algorithms to Live By</p>
+          <p class="desc">37% 最优停止法则、探索与利用、搜索胜过整理、LRU 缓存、批处理、防止过拟合与计算善意。</p>
+          <div class="card-footer"><span>9 节 · 10 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./06_塔勒布人生法则_NassimTaleb/塔勒布的人生法则_读书笔记.html">
+        <div class="thumb-wrap"><img src="./06_塔勒布人生法则_NassimTaleb/images/01_HZV5xvZX0AAwzSV.jpg" alt="塔勒布人生法则" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">风险与反脆弱</span><span>2026-12-12</span></div>
+          <h2>纳西姆·塔勒布的 15 条人生法则</h2>
+          <p class="en-title">Nassim Taleb's Rules for Life</p>
+          <p class="desc">绝不冒毁灭性风险、风险共担、杠铃策略、林迪效应、减法智慧与少数派法则的精炼图解。</p>
+          <div class="card-footer"><span>15 节 · 3 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./27_反脆弱_Antifragile/反脆弱_读书笔记.html">
+        <div class="thumb-wrap"><img src="./27_反脆弱_Antifragile/images/01_HXJlHdTXIAAHaA9.jpg" alt="反脆弱" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">反脆弱</span><span>2026-11-18</span></div>
+          <h2>《反脆弱》：从不确定性中获益</h2>
+          <p class="en-title">Antifragile — Nassim Nicholas Taleb</p>
+          <p class="desc">越受伤越强大、在失去前主动清零心理执念、用减法改善生活、极度稳健与极度大胆的杠铃法则。</p>
+          <div class="card-footer"><span>4 节 · 5 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./28_万物理论_TheoryOfEverything/万物理论_读书笔记.html">
+        <div class="thumb-wrap"><img src="./28_万物理论_TheoryOfEverything/images/01_HXVluOxXsAAuA7O.jpg" alt="万物理论" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">整合思维</span><span>2026-11-17</span></div>
+          <h2>《万物理论》：肯·威尔伯的四象限整合视野</h2>
+          <p class="en-title">A Theory of Everything — Ken Wilber</p>
+          <p class="desc">每种世界观都觉得自己唯一清醒、一个问题有四个侧面（AQAL）、身体心智灵性与阴影同步修炼。</p>
+          <div class="card-footer"><span>3 节 · 4 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./30_为什么伟大不能被计划_WhyGreatnessCannotBePlanned/为什么伟大不能被计划_读书笔记.html">
+        <div class="thumb-wrap"><img src="./30_为什么伟大不能被计划_WhyGreatnessCannotBePlanned/images/01_HXLSxcwXMAAhHAk.jpg" alt="为什么伟大不能被计划" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">探索与创新</span><span>2026-11-15</span></div>
+          <h2>《为什么伟大不能被计划》：破除目标迷思</h2>
+          <p class="en-title">Why Greatness Cannot Be Planned</p>
+          <p class="desc">宏大目标很少靠直接瞄准达成、陷入停滞时去追逐新奇垫脚石、毫无理由地追随真正感兴趣的事。</p>
+          <div class="card-footer"><span>3 节 · 4 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./31_查理芒格的3条人生法则_CharlieMunger/查理芒格的人生法则_读书笔记.html">
+        <div class="thumb-wrap"><img src="./31_查理芒格的3条人生法则_CharlieMunger/images/01_HXGJMBrWQAA-nL0.jpg" alt="穷查理宝典" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">多元思维</span><span>2026-11-14</span></div>
+          <h2>《穷查理宝典》：查理·芒格的 3 条人生法则</h2>
+          <p class="en-title">Poor Charlie's Almanack — Charlie Munger</p>
+          <p class="desc">责怪别人前先看激励机制、警惕“手里只有锤子”的单一视角、能替反方辩护得更好才配拥有观点。</p>
+          <div class="card-footer"><span>3 节 · 4 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+    </section>
+
+    <!-- Group 2 -->
+    <h2 class="group-title" id="g-philosophy">二、哲学与古典智慧（8 篇）</h2>
+    <section class="grid">
+      <a class="card" href="./04_五轮书_BookOfFiveRings/五轮书_读书笔记.html">
+        <div class="thumb-wrap"><img src="./04_五轮书_BookOfFiveRings/images/01_HZgNa18XkAAcc_O.jpg" alt="五轮书" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">经典战略</span><span>2026-12-14</span></div>
+          <h2>《五轮书》：日本剑圣宫本武藏的人生法则</h2>
+          <p class="en-title">The Book of Five Rings</p>
+          <p class="desc">平常构、观见之目、斩杀之意、按枕之法、山海之法与化身为敌——从剑道提炼出的 9 条行动心法。</p>
+          <div class="card-footer"><span>9 节 · 4 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./10_古罗马人生法则_Plutarch/古罗马人生法则_读书笔记.html">
+        <div class="thumb-wrap"><img src="./10_古罗马人生法则_Plutarch/images/01_HZBUGneWkAAOhgO.jpg" alt="古罗马人生法则" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">古典智慧</span><span>2026-12-08</span></div>
+          <h2>《希腊罗马名人传》：来自古罗马的 9 条人生法则</h2>
+          <p class="en-title">Plutarch's Lives</p>
+          <p class="desc">从西塞罗、凯撒、庞培到老加图，提炼出关于声誉、克制、实干与公共品格的 9 条古典法则。</p>
+          <div class="card-footer"><span>9 节 · 4 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./23_罗马统治者的人生课_MarcusAurelius/罗马统治者的人生课_读书笔记.html">
+        <div class="thumb-wrap"><img src="./23_罗马统治者的人生课_MarcusAurelius/images/01_HXKDq7oWsAA_p7S.jpg" alt="沉思录" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">斯多葛哲学</span><span>2026-11-22</span></div>
+          <h2>《沉思录》：罗马统治者马可·奥勒留的人生课</h2>
+          <p class="en-title">Meditations — Marcus Aurelius</p>
+          <p class="desc">用平实语言拆解欲望、提前预判难缠之人、随时向内休憩、剥离自己附加的痛苦。</p>
+          <div class="card-footer"><span>5 节 · 6 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./13_叔本华的人生法则_Schopenhauer/叔本华的人生法则_读书笔记.html">
+        <div class="thumb-wrap"><img src="./13_叔本华的人生法则_Schopenhauer/images/01_HYPQSwGXwAIAdXz.jpg" alt="叔本华人生的智慧" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">哲学智慧</span><span>2026-12-05</span></div>
+          <h2>《人生的智慧》：叔本华的 7 条人生法则</h2>
+          <p class="en-title">The Wisdom of Life — Schopenhauer</p>
+          <p class="desc">“你是谁”胜过“你拥有什么”、永不拿健康换任何东西、储蓄作为厄运之盾、骄傲与虚荣的区别。</p>
+          <div class="card-footer"><span>7 节 · 8 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./14_尼采论思考行走与欲望_Nietzsche/尼采论思考行走与欲望_读书笔记.html">
+        <div class="thumb-wrap"><img src="./14_尼采论思考行走与欲望_Nietzsche/images/01_HYPIDnFXYAI9c4p.jpg" alt="偶像的黄昏" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">尼采哲学</span><span>2026-12-03</span></div>
+          <h2>《偶像的黄昏》：尼采论思考、行走与欲望</h2>
+          <p class="en-title">Twilight of the Idols — Nietzsche</p>
+          <p class="desc">边走边想、延迟即时反应、警惕最先冒出的舒适解释、主动屏蔽无用信息、升华而非切除欲望。</p>
+          <div class="card-footer"><span>7 节 · 8 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./25_尼采最残酷的真相_NietzscheTruths/尼采最残酷的真相_读书笔记.html">
+        <div class="thumb-wrap"><img src="./25_尼采最残酷的真相_NietzscheTruths/images/01_HXJ_NB-WcAAITnX.jpg" alt="善恶的彼岸" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">尼采哲学</span><span>2026-11-20</span></div>
+          <h2>《善恶的彼岸》：5 页读懂尼采最残酷的真相</h2>
+          <p class="en-title">Beyond Good and Evil — Nietzsche</p>
+          <p class="desc">信念是自我坦白、骄傲会篡改记忆、你无法离开的东西拥有你、某些美德只是换了名字的软弱。</p>
+          <div class="card-footer"><span>5 节 · 6 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./15_诺奖哲学家的人生课_NobelPhilosopher/诺奖哲学家的人生课_读书笔记.html">
+        <div class="thumb-wrap"><img src="./15_诺奖哲学家的人生课_NobelPhilosopher/images/01_HYPB5SdWkAMbHPU.jpg" alt="幸福之路" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">幸福哲学</span><span>2026-12-01</span></div>
+          <h2>《幸福之路》：诺奖哲学家罗素的人生课</h2>
+          <p class="en-title">The Conquest of Happiness — Bertrand Russell</p>
+          <p class="desc">成功消不了嫉妒、少围着自己打转、学会忍受无聊、把最坏情况想透、广泛兴趣带来更多幸福。</p>
+          <div class="card-footer"><span>6 节 · 7 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./34_智慧需要苦功_WisdomTakesWork/智慧需要苦功_读书笔记.html">
+        <div class="thumb-wrap"><img src="./34_智慧需要苦功_WisdomTakesWork/images/01_HW2rRdcWEAAg0Aq.jpg" alt="智慧需要苦功" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">斯多葛智慧</span><span>2026-11-11</span></div>
+          <h2>《智慧需要苦功》：瑞安·霍利迪的精进课</h2>
+          <p class="en-title">Wisdom Takes Work — Ryan Holiday</p>
+          <p class="desc">要么像达芬奇一样深挖到底、与塞涅卡式的逝者对话、像林肯一样在足够优秀后依然坚持学习。</p>
+          <div class="card-footer"><span>3 节 · 4 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+    </section>
+
+    <!-- Group 3 -->
+    <h2 class="group-title" id="g-business">三、商业、工作与财富（7 篇）</h2>
+    <section class="grid">
+      <a class="card" href="./36_杠杆思维_Leverage/杠杆思维_读书笔记.html">
+        <div class="thumb-wrap"><img src="./36_杠杆思维_Leverage/images/01_HZgJx32WAAEuWBF.jpg" alt="杠杆思维" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">财富与杠杆</span><span>2026-12-19</span></div>
+          <h2>如何运用杠杆思维打造世代财富</h2>
+          <p class="en-title">How to Use Leverage to Build Generational Wealth</p>
+          <p class="desc">人力、资本、代码与媒体四大杠杆，从无需许可的杠杆起步，叠加专长、责任、所有权与判断力——15 节完整图解与理疗师安娜 7 年实操案例。</p>
+          <div class="card-footer"><span>15 节 · 8 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+      <a class="card" href="./09_沃尔玛创始人商业课_SamWalton/沃尔玛创始人商业课_读书笔记.html">
+        <div class="thumb-wrap"><img src="./09_沃尔玛创始人商业课_SamWalton/images/01_HZGb3RuXIAAtymr.jpg" alt="山姆沃尔顿自传" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">商业经营</span><span>2026-12-09</span></div>
+          <h2>《美国制造》：沃尔玛创始人山姆·沃尔顿的商业课</h2>
+          <p class="en-title">Sam Walton: Made in America</p>
+          <p class="desc">多逛对手的店、极度节俭、利润分享、深入一线听真正在干活的人说话——9 条朴素而犀利的经营法则。</p>
+          <div class="card-footer"><span>9 节 · 4 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./19_十亿美元公司的商业课_BillionDollarCompanies/十亿美元公司的商业课_读书笔记.html">
+        <div class="thumb-wrap"><img src="./19_十亿美元公司的商业课_BillionDollarCompanies/images/01_HX5MkZaWQAEcLbl.jpg" alt="商界局外人" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">资本配置</span><span>2026-11-27</span></div>
+          <h2>《商界局外人》：十亿美元公司的商业课</h2>
+          <p class="en-title">The Outsiders — William N. Thorndike, Jr.</p>
+          <p class="desc">用价值而非规模评判公司、资本配置决定长期回报、不盲从对手、雇佣顶尖人才后充分放权。</p>
+          <div class="card-footer"><span>5 节 · 6 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./22_洛克菲勒如何成为洛克菲勒_Rockefeller/洛克菲勒如何成为洛克菲勒_读书笔记.html">
+        <div class="thumb-wrap"><img src="./22_洛克菲勒如何成为洛克菲勒_Rockefeller/images/01_HXvV5m_XsAEYs1v.jpg" alt="泰坦 洛克菲勒传" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">商业传记</span><span>2026-11-22</span></div>
+          <h2>《泰坦》：洛克菲勒如何成为洛克菲勒</h2>
+          <p class="en-title">Titan: The Life of John D. Rockefeller, Sr.</p>
+          <p class="desc">让钱为你工作、在顺风赢局时最要保持警惕、以能持续几十年的稳健节奏工作。</p>
+          <div class="card-footer"><span>3 节 · 4 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./24_霍莫齐的销售法则_AlexHormozi/霍莫齐的销售法则_读书笔记.html">
+        <div class="thumb-wrap"><img src="./24_霍莫齐的销售法则_AlexHormozi/images/01_HXqMURwWkAAXL5A.jpg" alt="100M Offers" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">产品与销售</span><span>2026-11-21</span></div>
+          <h2>《$100M Offers》：霍莫齐的销售法则</h2>
+          <p class="en-title">$100M Offers — Alex Hormozi</p>
+          <p class="desc">打造让人觉得拒绝就太傻的报价、价值方程（缩短等待与降低费力程度）、主动替买家承担风险。</p>
+          <div class="card-footer"><span>3 节 · 4 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./26_纳瓦尔的人生法则_NavalRavikant/纳瓦尔的人生法则_读书笔记.html">
+        <div class="thumb-wrap"><img src="./26_纳瓦尔的人生法则_NavalRavikant/images/01_HXJ9fdvXwAA-U-B.jpg" alt="纳瓦尔宝典" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">财富与幸福</span><span>2026-11-19</span></div>
+          <h2>《纳瓦尔宝典》：纳瓦尔的 6 条人生法则</h2>
+          <p class="en-title">The Almanack of Naval Ravikant</p>
+          <p class="desc">靠出租时间无法致富、给每小时明码标价、四种运气、拿不定主意就说不、欲望是不快乐的契约。</p>
+          <div class="card-footer"><span>6 节 · 7 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./18_如何做出伟大的工作_DoGreatWork/如何做出伟大的工作_读书笔记.html">
+        <div class="thumb-wrap"><img src="./18_如何做出伟大的工作_DoGreatWork/images/01_HX5Nmg6XcAA58OW.jpg" alt="做科学与工程的艺术" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">卓越工作</span><span>2026-11-28</span></div>
+          <h2>《做科学与工程的艺术》：汉明谈如何做出伟大工作</h2>
+          <p class="en-title">The Art of Doing Science and Engineering</p>
+          <p class="desc">笃信与怀疑并存、明确方向、努力的复利、敞开办公室的门、警惕局部优化毁掉整体。</p>
+          <div class="card-footer"><span>6 节 · 7 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./34_智慧需要苦功_WisdomTakesWork/智慧需要苦功_读书笔记.html">
+        <div class="thumb-wrap"><img src="./34_智慧需要苦功_WisdomTakesWork/images/01_HW2rRdcWEAAg0Aq.jpg" alt="智慧需要苦功" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">斯多葛智慧</span><span>2026-11-11</span></div>
+          <h2>《智慧需要苦功》：瑞安·霍利迪的精进课</h2>
+          <p class="en-title">Wisdom Takes Work — Ryan Holiday</p>
+          <p class="desc">要么像达芬奇一样深挖到底、与塞涅卡式的逝者对话、像林肯一样在足够优秀后依然坚持学习。</p>
+          <div class="card-footer"><span>3 节 · 4 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+    </section>
+
+    <!-- Group 4 -->
+    <h2 class="group-title" id="g-mind">四、心理、大脑与个人成长（9 篇）</h2>
+    <section class="grid">
+      <a class="card" href="./01_运动改造大脑_Spark/运动对大脑的作用_SPARK读书笔记.html">
+        <div class="thumb-wrap"><img src="./01_运动改造大脑_Spark/images/01_HZqe_eIW8AEw5wr.jpg" alt="运动改造大脑 SPARK" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">脑科学</span><span>2026-12-16</span></div>
+          <h2>《运动改造大脑（SPARK）》：运动对大脑的作用</h2>
+          <p class="en-title">SPARK: Exercise and the Brain</p>
+          <p class="desc">海鞘的启示、大脑生长素 BDNF、逆转脑萎缩、打破焦虑敏感循环、缓解压力与重建自我掌控感。</p>
+          <div class="card-footer"><span>9 节 · 4 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./12_如何阅读一本书_HowToReadABook/如何阅读一本书_读书笔记.html">
+        <div class="thumb-wrap"><img src="./12_如何阅读一本书_HowToReadABook/images/01_HYPTOvLXEAIhwaU.jpg" alt="如何阅读一本书" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">高效阅读</span><span>2026-12-06</span></div>
+          <h2>《如何阅读一本书》：主动阅读的 9 条核心法则</h2>
+          <p class="en-title">How to Read a Book — Mortimer J. Adler</p>
+          <p class="desc">遇难不停、系统略读、找准关键术语与核心命题、提出四个问题、主题阅读与在页边写笔记。</p>
+          <div class="card-footer"><span>9 节 · 10 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./17_富兰克林的人生法则_BenjaminFranklin/富兰克林的人生法则_读书笔记.html">
+        <div class="thumb-wrap"><img src="./17_富兰克林的人生法则_BenjaminFranklin/images/01_HYO9ye6XkAAvhGA.jpg" alt="富兰克林自传" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">自我修养</span><span>2026-11-29</span></div>
+          <h2>《富兰克林自传》：富兰克林的 5 条人生法则</h2>
+          <p class="en-title">The Autobiography of Benjamin Franklin</p>
+          <p class="desc">一次只改掉一个缺点、戒除斩钉截铁的武断表达、每日微小改进、踏实苦干且让人看见。</p>
+          <div class="card-footer"><span>5 节 · 6 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./20_人间游戏_GamesPeoplePlay/人间游戏_读书笔记.html">
+        <div class="thumb-wrap"><img src="./20_人间游戏_GamesPeoplePlay/images/01_HX5LF-BWAAALWWa.jpg" alt="人间游戏" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">人际心理</span><span>2026-11-26</span></div>
+          <h2>《人间游戏》：看穿人际互动的隐秘脚本</h2>
+          <p class="en-title">Games People Play — Eric Berne, M.D.</p>
+          <p class="desc">人类对关注的刚需、回应潜台词而非字面问题、别把自己的恐惧怪罪别人、识别“是啊，可是……”游戏。</p>
+          <div class="card-footer"><span>4 节 · 5 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./21_你为什么渴望你所渴望的_Wanting/你为什么渴望你所渴望的_读书笔记.html">
+        <div class="thumb-wrap"><img src="./21_你为什么渴望你所渴望的_Wanting/images/01_HX5DsicXwAA2WXe.jpg" alt="模仿的欲望" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">欲望心理</span><span>2026-11-25</span></div>
+          <h2>《模仿的欲望》：你为什么渴望你所渴望的</h2>
+          <p class="en-title">Wanting — Luke Burgis</p>
+          <p class="desc">欲望是从他人处模仿而来、人嫉妒身边人而非名人、为价值观排序、在静默中听见真正渴望。</p>
+          <div class="card-footer"><span>5 节 · 6 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./29_给过度思考者的建议_Overthinker/给过度思考者的建议_读书笔记.html">
+        <div class="thumb-wrap"><img src="./29_给过度思考者的建议_Overthinker/images/01_HXQaw3wXQAAbTUU.jpg" alt="清醒地活" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">正念与内观</span><span>2026-11-16</span></div>
+          <h2>《清醒地活》：给过度思考者的 3 条建议</h2>
+          <p class="en-title">The Untethered Soul — Michael A. Singer</p>
+          <p class="desc">先无条件决定保持快乐、看清大脑喋喋不休源于缺乏安全感、觉察心门悄然关闭的那一瞬间。</p>
+          <div class="card-footer"><span>3 节 · 4 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./32_史上最有用的心理学书_MostUsefulPsychologyBook/史上最有用的心理学书_读书笔记.html">
+        <div class="thumb-wrap"><img src="./32_史上最有用的心理学书_MostUsefulPsychologyBook/images/01_HXA_1HVWgAANxn6.jpg" alt="被讨厌的勇气" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">阿德勒心理学</span><span>2026-11-13</span></div>
+          <h2>《被讨厌的勇气》：史上最有用的心理学书</h2>
+          <p class="en-title">The Courage to Be Disliked</p>
+          <p class="desc">愤怒是你主动拿起的工具、一切烦恼皆源于人际关系、像跳舞一样认真活在每一个当下。</p>
+          <div class="card-footer"><span>3 节 · 4 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./33_人性法则_LawsOfHumanNature/人性法则_读书笔记.html">
+        <div class="thumb-wrap"><img src="./33_人性法则_LawsOfHumanNature/images/01_HW70aVXXAAAESGd.jpg" alt="人性法则" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">人性洞察</span><span>2026-11-12</span></div>
+          <h2>《人性法则》：罗伯特·格林的人性洞察</h2>
+          <p class="en-title">The Laws of Human Nature — Robert Greene</p>
+          <p class="desc">没人会因精彩辩论改变想法、态度是万物穿过的透镜、在阴暗面支配你之前先认识并驾驭它。</p>
+          <div class="card-footer"><span>3 节 · 4 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+
+      <a class="card" href="./35_荣格的人生洞见_CarlJung/荣格的人生洞见_读书笔记.html">
+        <div class="thumb-wrap"><img src="./35_荣格的人生洞见_CarlJung/images/01_HWximpyXgAAUiSH.jpg" alt="寻找灵魂的现代人" loading="lazy"></div>
+        <div class="card-body">
+          <div class="card-meta"><span class="badge">深度心理学</span><span>2026-11-10</span></div>
+          <h2>《寻找灵魂的现代人》：荣格最改变人生的洞见</h2>
+          <p class="en-title">Modern Man in Search of a Soul — C. G. Jung</p>
+          <p class="desc">人生没有万能配方、认清自己的心理类型别再与之对抗、秘密是令人孤立的心灵毒药。</p>
+          <div class="card-footer"><span>3 节 · 4 张原图</span><span class="cta">阅读笔记 →</span></div>
+        </div>
+      </a>
+    </section>
+
+    <footer>
+      BookNote（@BookNoteApp）中文图文读书笔记离线全集（共 36 篇 / 206 张原图） · 存储于 Obsidian 个人收藏学习库
+    </footer>
+  </main>
+</body>
+</html>

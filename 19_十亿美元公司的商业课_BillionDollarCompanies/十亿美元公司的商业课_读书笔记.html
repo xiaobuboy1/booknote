@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>十亿美元公司的商业课：《商界局外人（The Outsiders）》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chapter-body.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .quote-callout {
+      margin: 16px 0;
+      padding: 12px 18px;
+      border-left: 3px solid var(--accent-red);
+      background: var(--surface-muted);
+      border-radius: 0 8px 8px 0;
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      color: var(--text);
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 140px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回 BookNote 图文笔记书架</a>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HX5MkZaWQAEcLbl.jpg" alt="The Outsiders 书籍封面">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>十亿美元公司的商业课：《商界局外人》</h1>
+        <p class="hero-subtitle">
+          <em>The Outsiders: Eight Unconventional CEOs and Their Radically Rational Blueprint for Success</em><br>
+          8 位打破常规的杰出 CEO 及其极致理性的资本配置与经营蓝图
+        </p>
+        <div class="hero-meta">
+          <span>原著作者：William N. Thorndike, Jr.（小威廉·N·桑代克）</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2126307553302974468" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-11-27</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#ch-01"><span class="num">01</span> 用价值而非规模评判公司</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 利润处置决定最终结果</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 不要盲目效仿竞争对手</a></li>
+        <li><a href="#ch-04"><span class="num">04</span> 雇佣最优秀的人并放手</a></li>
+        <li><a href="#ch-05"><span class="num">05</span> 耐心等待数年，果断出击</a></li>
+        <li><a href="#summary"><span class="num">★</span> 5 条商业法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">用价值而非规模评判一家公司</h2>
+        <span class="chapter-en">Judge a Company by Value, Not Size</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>威廉·桑代克指出，评判一位 CEO 只需要三个数字：<strong>第一</strong>，在他掌舵期间股东获得的年化回报率；<strong>第二</strong>，同一时期竞争对手的回报率；<strong>第三</strong>，同期股票市场整体的回报率。</p>
+          <p>销售额、利润总额或员工数量的增长都不在这份清单上。桑代克的衡量标准是<strong>每股价值（per share value）</strong>——按这一标准，小公司往往能战胜大公司。1966 年，哥伦比亚广播公司（CBS）的市值是一家名为大都会广播公司（Capital Cities）的 16 倍；三十年后，大都会广播公司的市值反而是 CBS 的 3 倍。</p>
+          <p>执掌大都会广播公司长达三十年的汤姆·墨菲（Tom Murphy）从未一味追求把公司做大。他曾对桑代克说：</p>
+          <blockquote class="quote-callout">“目标不是拥有最长的列车，而是用最少的燃料第一个到达车站。”</blockquote>
+          <p>同样的检验标准，适用于你投资、供职或经营的任何一家公司。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 核心法则</span>
+        <p class="rule-text">别被营收和员工规模迷惑——用“每股价值与长期股东回报”来检验任何你投资、加入或经营的公司。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">你如何处置利润，决定了最终结果</h2>
+        <span class="chapter-en">What You Do With the Profit Decides the Result</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>一家盈利的公司有五种处置利润的方式：<strong>投资现有业务、收购其他公司、派发股息、偿还债务，或回购自家股票</strong>。威廉·桑代克把在这五者之间做出的抉择称为<strong>资本配置（capital allocation）</strong>，而他在书中论证，这件事与“把业务经营好”同等重要。</p>
+          <blockquote class="quote-callout">“CEO 要想成功，必须做好两件事：高效运营现有业务，以及合理配置这些业务所产生的现金。”</blockquote>
+          <p>大多数 CEO 以及大多数管理书籍，都只关注第一件事。然而，两家运营状况完全相同的公司，只要对现金的处置选择不同，最终创造的价值就会天差地别。</p>
+          <p>桑代克在书末附上了一份决策清单：用谨慎保守的假设，估算出每一个选项的预期回报，然后按回报高低对这些选项排序。他补充说，这些数字不需要多么精确。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 核心法则</span>
+        <p class="rule-text">把资本配置当成与日常运营同等核心的工作：用保守假设估算所有选项的预期回报，并按回报高低排序执行。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">不要盲目效仿竞争对手</h2>
+        <span class="chapter-en">Don't Copy What Your Competitors Are Doing</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>CEO 们往往喜欢互相模仿：如果竞争对手在收购公司，他们也跟着去收购。沃伦·巴菲特（Warren Buffett）把这种现象命名为<strong>机构惯性（institutional imperative）</strong>，而威廉·桑代克把它形容为企业界的“青少年同辈压力”。</p>
+          <p>桑代克举出的抗衡典范是执掌华盛顿邮报公司（Washington Post Company）的凯瑟琳·格雷厄姆（Katharine Graham）。当其他媒体公司纷纷花高价大举并购时，她的公司坚持一套固定门槛：任何收购都必须在<strong>不借债的前提下，在十年内实现至少 11% 的现金回报率</strong>。极少有交易能通过这项测试，于是公司很少出手，只是耐心等待。</p>
+          <p>桑代克指出，他书中这些 CEO 的真正优势在于<strong>性情（temperament）</strong>，而非智力。他们每个人都在任何交易出现之前就定好了自己的检验标准，并且当标准给出不同结论时，有足够的底气与同行背道而驰。他告诉读者：你需要的正是这两样东西。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 核心法则</span>
+        <p class="rule-text">在机会出现前先立好自己的硬性回报门槛，并培养在标准说“不”时敢于与同行背道而驰的定力。</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="ch-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">雇佣最优秀的人，然后放手不管</h2>
+        <span class="chapter-en">Hire the Best People and Leave Them Alone</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <blockquote class="quote-callout">“雇佣你能找到的最优秀的人，然后别去管他们。”——大都会广播公司 CEO 汤姆·墨菲（Tom Murphy）</blockquote>
+          <p>汤姆·墨菲在执掌大都会广播公司的三十年里，把这句话反复挂在嘴边。威廉·桑代克发现，书中全部八家公司都奉行同样的政策，他称之为<strong>去中心化／分权管理（decentralisation）</strong>。</p>
+          <p>在大都会广播公司，每一家电视台或报社的经理都全权决定各自业务的方方面面。公司总部规模极小，存在的唯一目的就是支持这些一线经理。墨菲的搭档丹·伯克（Dan Burke）说，这种安排同时压低了成本和内部怨气；他还打趣说，墨菲放权已经放到了“近乎无政府状态”的程度。</p>
+          <p>但有一类决策绝对不会下放：<strong>公司的钱该投向哪里</strong>。桑代克的清单延续了同样的分工——把资金配置权牢牢留在最高层，把其余决策全部下放。他还给出了检验任何组织的一招：<strong>对比总部人数与全公司总人数的比例</strong>。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 核心法则</span>
+        <p class="rule-text">资本配置高度集中于最高层，日常运营彻底放权给一线；精简总部，把精力留给真正的业务前线。</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" id="ch-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">耐心等待数年，然后果断出击</h2>
+        <span class="chapter-en">Be Patient for Years, Then Act Boldly</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>威廉·桑代克说，他书中的 CEO 们都有一种<strong>鳄鱼般的性情（crocodile-like temperament）</strong>：漫长的耐心，加上偶尔的果断重击。</p>
+          <p>这种耐心堪称极致。如果找不到回报可观的项目，这些 CEO 就什么都不做。通用影院（General Cinema）的迪克·史密斯（Dick Smith）曾整整十年没有做过一笔大型收购。巴菲特的搭档查理·芒格（Charlie Munger）也用同样的话概括了这种做法：</p>
+          <blockquote class="quote-callout">“我们不刻意寻求收购，我们等待显而易见的好机会（no-brainers）。”</blockquote>
+          <p>而当机会真正来临时，他们的果断也同样极致。当史密斯终于找到合适的标的——出版商哈考特·布雷斯·约万诺维奇（Harcourt Brace Jovanovich）时，他斥资 <strong>15 亿美元</strong>将其收入囊中，这笔金额超过了通用影院当时自身市值的一半。</p>
+          <p>桑代克把这两者视为同一种习惯的一体两面。他的建议是：坦然接受漫长的按兵不动，然后在回报显而易见且极具吸引力的寥寥数次机会里，毫不犹豫地下重注。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 核心法则</span>
+        <p class="rule-text">坦然接受长期“什么都不做”，把弹药留到回报清晰且极具吸引力的少数时刻，届时果断重仓出击。</p>
+      </div>
+    </section>
+
+    <!-- Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 5 条商业法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">价值高于规模</span><span class="r-desc">评判公司看每股价值与相对同行、大盘的股东回报，而不是盲目追求营收或人数膨胀。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">重视资本配置</span><span class="r-desc">用保守假设评估利润五种去向的预期回报并排序，现金配置与业务运营同等重要。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">抵制机构惯性</span><span class="r-desc">在交易出现前设定清晰回报门槛，依靠性情与定力拒绝盲目跟风同行。</span></li>
+        <li><span class="r-num">04</span><span class="r-topic">运营极度分权</span><span class="r-desc">把资金决策留在高层、把日常运营彻底下放给最优秀的一线负责人，保持总部极度精简。</span></li>
+        <li><span class="r-num">05</span><span class="r-topic">鳄鱼般的性情</span><span class="r-desc">能忍受数年按兵不动，也能在显而易见的绝佳机会出现时果断下重注。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（6 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HX5MkZaWQAEcLbl.jpg" alt="The Outsiders 书籍封面" loading="lazy">
+          <figcaption>图 1：书籍封面（The Outsiders）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HX5NGOVWYAAqOyV.jpg" alt="01 Judge a Company by Value, Not Size" loading="lazy">
+          <figcaption>图 2：01 Judge a Company by Value, Not Size</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HX5NGwKW0AEG6P8.jpg" alt="02 What You Do With the Profit Decides the Result" loading="lazy">
+          <figcaption>图 3：02 What You Do With the Profit Decides the Result</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HX5NHRJWMAEwSt6.jpg" alt="03 Don't Copy What Your Competitors Are Doing" loading="lazy">
+          <figcaption>图 4：03 Don't Copy What Your Competitors Are Doing</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/05_HX5NHy_WMAArsi4.jpg" alt="04 Hire the Best People and Leave Them Alone" loading="lazy">
+          <figcaption>图 5：04 Hire the Best People and Leave Them Alone</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/06_HX5NIYvXYAAfzWt.jpg" alt="05 Be Patient for Years, Then Act Boldly" loading="lazy">
+          <figcaption>图 6：05 Be Patient for Years, Then Act Boldly</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）对《The Outsiders: Eight Unconventional CEOs and Their Radically Rational Blueprint for Success》的图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

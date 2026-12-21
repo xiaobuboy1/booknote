@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>如何用系统思维赢在人生：系统思维（Systems Thinking）图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      margin-bottom: 16px;
+    }
+
+    .breadcrumb a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--accent-red);
+      border-color: var(--accent-red);
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Intro Box */
+    .intro-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-red);
+      border-radius: 12px;
+      padding: 20px 26px;
+      margin-bottom: 24px;
+    }
+
+    .intro-card p {
+      margin: 0 0 12px;
+      text-align: justify;
+    }
+
+    .intro-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chapter-body.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .steps-list {
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .steps-list li {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 8px;
+      align-items: baseline;
+    }
+
+    .steps-list .step-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+      font-size: 16px;
+    }
+
+    .levels-list {
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .levels-list li {
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      text-align: justify;
+    }
+
+    .levels-list li strong {
+      color: var(--accent-red);
+    }
+
+    /* Diagram Figure */
+    .diagram-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 14px 12px;
+      text-align: center;
+      margin: 0;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 130px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .breadcrumb, .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Shared SVG markers and patterns -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink)"/>
+      </marker>
+      <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-red)"/>
+      </marker>
+      <marker id="arrow-red-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 10 1 L 0 5 L 10 9 z" fill="var(--accent-red)"/>
+      </marker>
+      <pattern id="hatch-red" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="0" x2="0" y2="7" stroke="var(--accent-red)" stroke-width="1.2" opacity="0.45"/>
+      </pattern>
+      <pattern id="crosshatch-red" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="0" x2="0" y2="7" stroke="var(--accent-red)" stroke-width="1.2" opacity="0.5"/>
+        <line x1="0" y1="0" x2="7" y2="0" stroke="var(--accent-red)" stroke-width="1.2" opacity="0.5"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="返回目录">
+      <a href="../index.html">← 返回 BookNote 图文笔记书架</a>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HZbDr1xWAAAZAHb.jpg" alt="How to Use Systems Thinking to Win at Life 封面页">
+      <div>
+        <div class="hero-kicker">BookNote 图文长文 · 中文整理版</div>
+        <h1>如何用系统思维赢在人生</h1>
+        <p class="hero-subtitle">
+          <em>How to Use Systems Thinking to Win at Life</em><br>
+          停止反复修补老问题：看穿冰山之下的结构、回路、延迟、瓶颈与杠杆点，用系统而不是意志力赢得长期结果
+        </p>
+        <div class="hero-meta">
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2132106701067411949" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-12-13</span>
+          <span>篇幅：导言 + 17 个核心章节（含 14 条行动法则与 2 个实战案例）</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Intro -->
+    <section class="intro-card" aria-label="导言">
+      <p>人生中的大多数问题，都不是新问题，而是<strong>一再卷土重来的老问题</strong>。你修好了一件事，它消停了一阵子，然后又以一模一样的形式重新出现。人的本能反应是下一次更拼命地努力，而每一次的结果依然相同。</p>
+      <p>当一个问题反复出现时，背后一定有什么东西在持续制造它。<strong>系统思维（Systems Thinking）</strong>就是寻找那个根源并改变它的习惯——而不是一遍又一遍地去应付同一个问题。</p>
+    </section>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航（17 节）</p>
+      <ul class="toc-list">
+        <li><a href="#ch-01"><span class="num">01</span> 看到事件之下</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 什么是系统</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 存量与流量</a></li>
+        <li><a href="#ch-04"><span class="num">04</span> 增强回路</a></li>
+        <li><a href="#ch-05"><span class="num">05</span> 调节回路</a></li>
+        <li><a href="#ch-06"><span class="num">06</span> 延迟</a></li>
+        <li><a href="#ch-07"><span class="num">07</span> 增长的极限</a></li>
+        <li><a href="#ch-08"><span class="num">08</span> 瓶颈</a></li>
+        <li><a href="#ch-09"><span class="num">09</span> 杠杆点</a></li>
+        <li><a href="#ch-10"><span class="num">10</span> 系统胜过目标</a></li>
+        <li><a href="#ch-11"><span class="num">11</span> 环境设计塑造行为</a></li>
+        <li><a href="#ch-12"><span class="num">12</span> 舍本逐末的修补</a></li>
+        <li><a href="#ch-13"><span class="num">13</span> 冗余缓冲</a></li>
+        <li><a href="#ch-14"><span class="num">14</span> 案例：毫无改变的加薪</a></li>
+        <li><a href="#ch-15"><span class="num">15</span> 案例：忙碌却一事无成</a></li>
+        <li><a href="#ch-16"><span class="num">16</span> 一页纸画出系统</a></li>
+        <li><a href="#ch-17"><span class="num">17</span> 四个发力层级</a></li>
+        <li><a href="#summary"><span class="num">★</span> 14 条行动法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">看到事件之下</h2>
+        <span class="chapter-en">Look Below the Event</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>遇到任何问题时，你最先注意到的都是“出事的那一刻”。那一刻被称为<strong>事件（event）</strong>。因为事件看起来像是一次偶发事故，大多数人处理完就继续往前走了。</p>
+          <p>想象一个每次发薪日前几天就花光钱的人。某一次花光钱是一个<strong>事件</strong>；每个月都花光钱，就是一种<strong>模式（pattern）</strong>。而在模式之下，隐藏着一种<strong>结构（structure）</strong>——也就是不断催生这种模式的习惯与安排。在这里，结构可能是“所有的钱都放在同一个账户里，随进随花”。</p>
+          <p>大多数人把精力花在事件层，而那里是努力最难带来改变的地方。把同样的精力花在结构层，就能阻止事件再次发生。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 215" role="img" aria-label="冰山模型：水面之上是事件，水面之下依次是模式与结构">
+            <!-- Waterline -->
+            <line x1="24" y1="74" x2="316" y2="74" stroke="var(--ink)" stroke-width="1.5"/>
+            <line x1="36" y1="82" x2="72" y2="82" stroke="var(--ink)" stroke-width="1.2"/>
+            <line x1="56" y1="89" x2="78" y2="89" stroke="var(--ink)" stroke-width="1.2"/>
+            <line x1="264" y1="82" x2="300" y2="82" stroke="var(--ink)" stroke-width="1.2"/>
+            <line x1="274" y1="89" x2="296" y2="89" stroke="var(--ink)" stroke-width="1.2"/>
+            <!-- Top peak: Event -->
+            <polygon points="170,18 134,74 206,74" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+            <!-- Middle: Pattern -->
+            <polygon points="134,74 206,74 246,108 256,134 84,134 94,108" fill="url(#hatch-red)" stroke="var(--ink)" stroke-width="1.8"/>
+            <!-- Bottom: Structure -->
+            <polygon points="84,134 256,134 264,158 228,194 170,202 112,194 76,158" fill="url(#crosshatch-red)" stroke="var(--ink)" stroke-width="1.8"/>
+            <!-- Label boxes -->
+            <line x1="188" y1="42" x2="230" y2="34" stroke="var(--ink)" stroke-width="1.3"/>
+            <text x="236" y="39" font-size="13.5" font-weight="700" fill="var(--ink)">事件（Event）</text>
+            <rect x="122" y="95" width="96" height="24" rx="4" fill="var(--surface)"/>
+            <text x="170" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">模式（Pattern）</text>
+            <rect x="118" y="156" width="104" height="24" rx="4" fill="var(--highlight-yellow)"/>
+            <text x="170" y="173" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">结构（Structure）</text>
+          </svg>
+          <figcaption class="diagram-caption">冰山模型：改变底层结构，才能阻止事件重演</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">当同一个问题发生两次时，别再只是去修补它。看看这两次出事之前紧接着发生了什么——真正的原因通常就在那里。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">什么是系统</h2>
+        <span class="chapter-en">What a System Is</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p><strong>系统（system）</strong>是一组相互影响、并为了同一个目标协同运作的组成部分。一堆沙子也有很多组成部分，但沙粒之间互不影响，所以它只是一堆（a heap）。而在系统里，每一个部分都会改变其他部分的行为。</p>
+          <p>部分之间的<strong>连接关系</strong>，以及整体的<strong>目的（purpose）</strong>，比组成部分本身更重要。这就是为什么仅仅替换掉其中一个部分，带来的改变往往远小于人们的预期。如果连接方式和整体目的保持不变，新换上的部分很快就会表现得和旧的一样，老结果也会卷土重来。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 185" role="img" aria-label="一堆沙子与一个系统的对比：系统具有内部连接与整体目标">
+            <!-- Left: A heap -->
+            <line x1="36" y1="146" x2="146" y2="146" stroke="var(--ink)" stroke-width="1.5"/>
+            <g fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5">
+              <circle cx="52" cy="138" r="8"/><circle cx="68" cy="138" r="8"/><circle cx="84" cy="138" r="8"/><circle cx="100" cy="138" r="8"/><circle cx="116" cy="138" r="8"/><circle cx="132" cy="138" r="8"/>
+              <circle cx="60" cy="124" r="8"/><circle cx="76" cy="124" r="8"/><circle cx="92" cy="124" r="8"/><circle cx="108" cy="124" r="8"/><circle cx="124" cy="124" r="8"/>
+              <circle cx="68" cy="110" r="8"/><circle cx="84" cy="110" r="8"/><circle cx="100" cy="110" r="8"/><circle cx="116" cy="110" r="8"/>
+              <circle cx="76" cy="96" r="8"/><circle cx="92" cy="96" r="8"/><circle cx="108" cy="96" r="8"/>
+              <circle cx="84" cy="82" r="8"/><circle cx="100" cy="82" r="8"/>
+              <circle cx="92" cy="68" r="8"/>
+            </g>
+            <text x="92" y="168" text-anchor="middle" font-size="13" fill="var(--text-muted)">一堆（A heap）</text>
+
+            <!-- Right: A system -->
+            <text x="252" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">目标（Purpose）</text>
+            <line x1="252" y1="62" x2="252" y2="34" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+            <!-- Connections -->
+            <g stroke="var(--accent-red)" stroke-width="1.6">
+              <line x1="252" y1="72" x2="206" y2="98"/>
+              <line x1="252" y1="72" x2="298" y2="98"/>
+              <line x1="206" y1="98" x2="224" y2="140"/>
+              <line x1="298" y1="98" x2="280" y2="140"/>
+              <line x1="224" y1="140" x2="280" y2="140"/>
+              <line x1="252" y1="72" x2="252" y2="108"/>
+              <line x1="206" y1="98" x2="252" y2="108"/>
+              <line x1="298" y1="98" x2="252" y2="108"/>
+              <line x1="224" y1="140" x2="252" y2="108"/>
+              <line x1="280" y1="140" x2="252" y2="108"/>
+            </g>
+            <!-- Nodes -->
+            <g fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8">
+              <circle cx="252" cy="72" r="8"/>
+              <circle cx="206" cy="98" r="8"/>
+              <circle cx="298" cy="98" r="8"/>
+              <circle cx="224" cy="140" r="8"/>
+              <circle cx="280" cy="140" r="8"/>
+              <circle cx="252" cy="108" r="8" fill="var(--highlight-yellow)"/>
+            </g>
+            <text x="252" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">系统（A system）</text>
+          </svg>
+          <figcaption class="diagram-caption">连接关系与整体目的，决定了系统的真实行为</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在你改变生活中的某一样东西之前，先看看它周围所有不会改变的东西。如果周围的一切都照旧，老问题大概率会卷土重来。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">存量与流量</h2>
+        <span class="chapter-en">Stocks and Flows</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p><strong>存量（stock）</strong>是随时间推移不断累积的量，就像浴缸里的水。<strong>流量（flow）</strong>则是这个量增加或减少的速率，就像往浴缸里注水的水龙头和排水的下水口。只有当水龙头流进的水多于下水口流出的水时，水位才会上升。</p>
+          <p>你在意的许多事物都是存量，<strong>储蓄</strong>就是最直观的例子。你无法直接改变存量本身，你只能改变流入量和流出量，然后水位才会慢慢随之变化。这就是为什么仅仅好好存一个月钱，账面上几乎看不出什么变化。人们常常半途而废，是因为他们每天紧盯着几乎纹丝不动的总额，却忘了自己真正能控制的其实是<strong>流量</strong>。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 205" role="img" aria-label="浴缸模型：流入量通过水龙头注入，中间是存量，底部通过下水口流出">
+            <!-- Tap -->
+            <path d="M 96 68 L 96 34 C 96 20, 126 20, 126 34 L 126 42" fill="none" stroke="var(--ink)" stroke-width="2.2"/>
+            <line x1="80" y1="48" x2="96" y2="48" stroke="var(--ink)" stroke-width="2"/>
+            <circle cx="80" cy="48" r="4" fill="var(--ink)"/>
+            <!-- Inflow arrow -->
+            <line x1="126" y1="46" x2="126" y2="92" stroke="var(--accent-red)" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arrow-red)"/>
+            <text x="138" y="62" font-size="13" font-weight="700" fill="var(--accent-red)">流入（Inflow）</text>
+            <!-- Tub rim -->
+            <rect x="64" y="70" width="212" height="9" rx="4.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+            <!-- Water inside tub -->
+            <path d="M 76 102 Q 112 96, 148 102 T 220 102 T 264 102 L 256 138 Q 252 150, 236 150 L 104 150 Q 88 150, 84 138 Z" fill="var(--highlight-fill)"/>
+            <path d="M 76 102 Q 112 96, 148 102 T 220 102 T 264 102" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Tub body -->
+            <path d="M 74 79 L 84 138 Q 88 150, 104 150 L 236 150 Q 252 150, 256 138 L 266 79" fill="none" stroke="var(--ink)" stroke-width="2.2"/>
+            <!-- Tub feet -->
+            <path d="M 106 150 Q 98 164, 90 162" fill="none" stroke="var(--ink)" stroke-width="2"/>
+            <circle cx="88" cy="162" r="3" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <path d="M 234 150 Q 242 164, 250 162" fill="none" stroke="var(--ink)" stroke-width="2"/>
+            <circle cx="252" cy="162" r="3" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Stock label -->
+            <rect x="134" y="114" width="76" height="24" rx="4" fill="var(--surface)"/>
+            <text x="172" y="131" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">存量（Stock）</text>
+            <!-- Drain & Outflow -->
+            <line x1="164" y1="150" x2="164" y2="160" stroke="var(--ink)" stroke-width="2"/>
+            <line x1="180" y1="150" x2="180" y2="160" stroke="var(--ink)" stroke-width="2"/>
+            <line x1="172" y1="154" x2="172" y2="188" stroke="var(--accent-red)" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arrow-red)"/>
+            <text x="184" y="186" font-size="13" font-weight="700" fill="var(--accent-red)">流出（Outflow）</text>
+          </svg>
+          <figcaption class="diagram-caption">浴缸模型：你无法直接改变存量，只能调节流入与流出</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">先想清楚你想增加什么（比如储蓄），然后写下所有让它增加的因素和让它减少的因素。专注改进这两项，别再每天盯着总额看了。</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="ch-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">增强回路</h2>
+        <span class="chapter-en">Reinforcing Loops</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>有些事物会因为自身的体量而不断增长。储蓄赚取利息，利息又加入储蓄，下一年更大的本金就会赚取更多的利息。这就是<strong>增强回路（reinforcing loop）</strong>：某样东西越多，它增长得就越快。</p>
+          <p>同样的回路也可能反过来伤害你。债务正是以完全相同的方式膨胀的：未偿还的利息会被计入本金，接着产生新的利息。增强回路在起步阶段很缓慢，随后不断加速——因此等它变得显而易见时，往往已经很难停下来了。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 320 200" role="img" aria-label="增强回路：储蓄产生利息，利息带来更大本金，循环往复">
+            <circle cx="160" cy="105" r="28" fill="var(--highlight-yellow)"/>
+            <text x="160" y="109" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">循环往复</text>
+            <text x="160" y="28" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">储蓄（Savings）</text>
+            <text x="258" y="156" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">利息（Interest）</text>
+            <text x="64" y="156" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">更大总额</text>
+            <path d="M 206 40 A 70 70 0 0 1 246 128" fill="none" stroke="var(--accent-red)" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+            <path d="M 206 168 A 70 70 0 0 1 114 168" fill="none" stroke="var(--accent-red)" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+            <path d="M 74 128 A 70 70 0 0 1 114 40" fill="none" stroke="var(--accent-red)" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+          </svg>
+          <figcaption class="diagram-caption">增强回路：复利与债务遵循完全相同的自我加速机制</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">审视生活中那些不断自我喂养、越变越糟的事物（比如不断滚大的债务）。趁它还小的时候，尽早斩断它。</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" id="ch-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">调节回路</h2>
+        <span class="chapter-en">Balancing Loops</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>恒温器能让房间始终保持在设定温度。当房间比设定温度冷时，暖气开启；当房间比设定温度热时，暖气关闭。这就是<strong>调节回路（balancing loop）</strong>：一种不断把事物拉回到设定水平的回路。</p>
+          <p>人身上也有类似的设定水平，运作方式一模一样。体重就是最常见的例子：节食结束后，身体往往会慢慢漂移回它习惯的体重。当你仅靠意志力去对抗一个调节回路时，它会把你弹回来——这就是为什么一阵突击努力只管用一小会儿，随后就失效了。只有当<strong>设定水平本身发生移动</strong>时，改变才能持久。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="恒温器调节回路：温度围绕20度设定线上下波动">
+            <!-- Axes -->
+            <line x1="46" y1="24" x2="46" y2="154" stroke="var(--ink)" stroke-width="1.6"/>
+            <line x1="46" y1="154" x2="314" y2="154" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- 20 deg set line -->
+            <line x1="46" y1="90" x2="306" y2="90" stroke="var(--accent-red)" stroke-width="1.6" stroke-dasharray="5 4"/>
+            <text x="38" y="94" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--accent-red)">20°</text>
+            <!-- Wave -->
+            <path d="M 46 90 Q 66 136, 86 90 T 126 90 T 166 90 T 206 90 T 246 90 T 286 90" fill="none" stroke="var(--ink)" stroke-width="2.2"/>
+            <!-- Labels -->
+            <text x="126" y="42" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">高于设定：关闭暖气</text>
+            <text x="166" y="138" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">低于设定：开启暖气</text>
+            <text x="300" y="174" text-anchor="end" font-size="11.5" fill="var(--text-muted)">时间</text>
+          </svg>
+          <figcaption class="diagram-caption">恒温器模型：不改变设定值，系统总会把你拉回原点</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">如果你总是反复回到原点，光靠更多意志力是没用的。找出那个不断把你往回拉的机制，先改变它。</p>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="chapter" id="ch-06">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">延迟</h2>
+        <span class="chapter-en">Delays</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>大多数行动都需要时间才能显现结果。从你采取行动到看见结果之间的这段时间差，叫做<strong>延迟（delay）</strong>——延迟所导致的糟糕决策，几乎比其他任何因素都多。</p>
+          <p>洗澡就是最好的例子：你把水龙头往热水方向拧了一下，看起来毫无变化，于是你又拧大了一点。几秒钟后，水烫得要命——其实第一次拧的幅度已经够了，只是热水需要时间流过管道。人生中充满了更慢版本的淋浴延迟，只不过时间差不是几秒，而是几个月。起初看似毫无动静时，人们要么用力过猛，要么就在结果即将到来前夕放弃了。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="延迟曲线：拧开水龙头后，水温经过一段延迟才开始上升">
+            <!-- Delay highlight band -->
+            <rect x="92" y="34" width="96" height="118" fill="var(--highlight-fill)"/>
+            <!-- Axes -->
+            <line x1="44" y1="22" x2="44" y2="152" stroke="var(--ink)" stroke-width="1.6"/>
+            <line x1="44" y1="152" x2="314" y2="152" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Tap turned step function -->
+            <polyline points="44,124 92,124 92,48 302,48" fill="none" stroke="var(--ink)" stroke-width="2.2"/>
+            <text x="150" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">拧开水龙头</text>
+            <!-- Water warms delayed curve -->
+            <path d="M 44 132 L 188 132 C 216 132, 232 62, 296 58" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 4"/>
+            <text x="272" y="142" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">水温变热</text>
+            <!-- Delay double arrow -->
+            <line x1="98" y1="104" x2="182" y2="104" stroke="var(--accent-red)" stroke-width="2" marker-start="url(#arrow-red-start)" marker-end="url(#arrow-red)"/>
+            <text x="140" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">延迟（Delay）</text>
+            <line x1="188" y1="90" x2="188" y2="132" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <text x="304" y="172" text-anchor="end" font-size="11.5" fill="var(--text-muted)">时间</text>
+          </svg>
+          <figcaption class="diagram-caption">行动与反馈之间的延迟，常让人用力过猛或过早放弃</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">做出改变后，给它留出起效的时间。在初期，只用“自己是否坚持在做”来评判自己，而不是看结果。</p>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="chapter" id="ch-07">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2 class="chapter-title">增长的极限</h2>
+        <span class="chapter-en">Limits to Growth</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>没有任何事物能永远增长。增长总是依赖于某种供应有限的资源；一旦这种资源出现短缺，无论你多么拼命推进，增长都会放缓并最终停滞。</p>
+          <p>一个人单打独斗经营的小生意就是最清晰的例子。起初，老板有多拼，生意就涨多快；接着老板耗尽了一天里所有可用的小时数，增长便戛然而止。最令人沮丧的是：<strong>当初带来增长的方法，无法消除这个极限</strong>。延长工作时间把生意带到了今天，但继续加班无法把它带向更远，因为“时间”本身现在成了稀缺资源。当你的进步趋于停滞时，通常意味着你撞上了这样的极限。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="增长的极限S曲线：增长触及上限红虚线后趋于停滞">
+            <!-- Axes -->
+            <line x1="46" y1="22" x2="46" y2="152" stroke="var(--ink)" stroke-width="1.6"/>
+            <line x1="46" y1="152" x2="314" y2="152" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Limit line -->
+            <line x1="46" y1="48" x2="306" y2="48" stroke="var(--accent-red)" stroke-width="1.8" stroke-dasharray="5 4"/>
+            <text x="54" y="40" font-size="12.5" font-weight="700" fill="var(--accent-red)">极限（Limit）</text>
+            <!-- S-curve -->
+            <path d="M 46 146 C 110 144, 134 62, 206 54 L 304 54" fill="none" stroke="var(--ink)" stroke-width="2.4"/>
+            <text x="168" y="122" font-size="12.5" font-weight="600" fill="var(--ink)">增长（Growth）</text>
+            <text x="268" y="74" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--text-muted)">停滞（Stops）</text>
+            <text x="304" y="172" text-anchor="end" font-size="11.5" fill="var(--text-muted)">时间</text>
+          </svg>
+          <figcaption class="diagram-caption">触及资源上限后，沿用旧方法只会原地踏步</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">当你的进步停滞不前时，把原来的事做得更多并不会有帮助。找出你究竟耗尽了什么资源，然后去解决它。</p>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="chapter" id="ch-08">
+      <div class="chapter-header">
+        <span class="chapter-num">08</span>
+        <h2 class="chapter-title">瓶颈</h2>
+        <span class="chapter-en">Bottlenecks</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>在任何由多个步骤组成的流程里，<strong>最慢的那一步决定了整个流程能跑多快</strong>。这最慢的一步就叫做<strong>瓶颈（bottleneck）</strong>。</p>
+          <p>想象一家餐厅的后厨，每道菜都要经过五个步骤。其中四个步骤每小时都能处理 40 份餐点，但烤架每小时只能烤 15 份。于是，不管其他步骤多快，整个厨房每小时就只能出 15 份餐。雇佣动作更快的服务员毫无意义，因为每道菜依然要排队等烤架。优化瓶颈之外的任何环节，感觉上很充实，实际上都是白费力气。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="餐厅后厨五步产能柱状图：四步为40，烤架瓶颈为15">
+            <!-- Baseline -->
+            <line x1="34" y1="146" x2="306" y2="146" stroke="var(--ink)" stroke-width="1.8"/>
+            <!-- 5 bars: 40, 40, 15, 40, 40 -->
+            <rect x="46" y="42" width="38" height="104" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="65" y="34" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">40</text>
+
+            <rect x="98" y="42" width="38" height="104" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="117" y="34" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">40</text>
+
+            <rect x="150" y="107" width="38" height="39" fill="url(#hatch-red)" stroke="var(--accent-red)" stroke-width="2"/>
+            <text x="169" y="99" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">15</text>
+            <text x="169" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">烤架（瓶颈）</text>
+
+            <rect x="202" y="42" width="38" height="104" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="221" y="34" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">40</text>
+
+            <rect x="254" y="42" width="38" height="104" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="273" y="34" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">40</text>
+
+            <!-- Bottleneck throughput line -->
+            <line x1="34" y1="107" x2="306" y2="107" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="5 4"/>
+          </svg>
+          <figcaption class="diagram-caption">整个系统的产出上限，完全被最慢的“烤架”锁死在 15</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">写下你与目标之间的每一个步骤。找出事情卡住的那一步，只修复它。修好之后，另一个步骤会成为新的最慢环节，所以要再次检查。</p>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="chapter" id="ch-09">
+      <div class="chapter-header">
+        <span class="chapter-num">09</span>
+        <h2 class="chapter-title">杠杆点</h2>
+        <span class="chapter-en">Leverage Points</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>在每一个系统里，都有少数几个地方，微小的改动就能撬动巨大的结果。这些位置被称为<strong>杠杆点（leverage points）</strong>，而它们很少出现在人们投入最多精力的地方。人们的努力通常流向问题显而易见的表面，而真正的杠杆点位于更上游——在制造问题的源头。</p>
+          <p>存钱是个好例子：每天晚上都下定决心少花钱，意味着你每天都要消耗精力，而且经常失败。反过来，在发薪日设置一笔<strong>自动转账到储蓄账户</strong>，只需要花几分钟，之后每个月它都会在不需要你费任何力气的情况下自动运转。这就是一个好杠杆点的样子：<strong>只做一次改变，它就能脱离你的意志持续发挥作用</strong>。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="杠杆原理图：左侧轻轻一按，撬动右侧沉重的巨大结果">
+            <!-- Ground -->
+            <line x1="28" y1="138" x2="312" y2="138" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Fulcrum -->
+            <polygon points="236,105 220,138 252,138" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+            <!-- Lever beam -->
+            <line x1="44" y1="118" x2="294" y2="96" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+            <!-- Small push arrow -->
+            <line x1="56" y1="54" x2="56" y2="104" stroke="var(--accent-red)" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+            <text x="68" y="72" font-size="13" font-weight="700" fill="var(--accent-red)">微小发力</text>
+            <text x="68" y="88" font-size="11.5" fill="var(--text-muted)">（Small push）</text>
+            <!-- Large result box -->
+            <rect x="252" y="54" width="40" height="40" transform="rotate(-5 272 74)" fill="url(#hatch-red)" stroke="var(--ink)" stroke-width="1.8"/>
+            <text x="272" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">巨大结果</text>
+          </svg>
+          <figcaption class="diagram-caption">好的杠杆点：一次性设计，持续自动运转</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在决定每天投入心力去坚持之前，先找一找有没有“只需做一次、就能自己持续运转”的改变。</p>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="chapter" id="ch-10">
+      <div class="chapter-header">
+        <span class="chapter-num">10</span>
+        <h2 class="chapter-title">系统胜过目标</h2>
+        <span class="chapter-en">Systems Over Goals</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p><strong>目标（goal）</strong>是你想要的结果；<strong>系统（system）</strong>是你在普通一天里真正在做的事。这两者很容易混淆，但只有系统才能产出结果。</p>
+          <p>想想所有开始减肥的人：他们都有完全相同的目标——减重。结果少数人成功了，大多数人失败了，可见目标本身并不是决定成败的原因。真正的区别在于，每个人在寻常日子里究竟吃了什么、做了什么。你当下的结果，正是你当下日常惯例（routine）的诚实读数；在日常惯例改变之前，把目标定得再大也毫无意义。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="目标相同但日常系统不同带来的结果差异">
+            <!-- Axes -->
+            <line x1="44" y1="22" x2="44" y2="156" stroke="var(--ink)" stroke-width="1.6"/>
+            <line x1="44" y1="156" x2="314" y2="156" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Same goal line -->
+            <line x1="44" y1="44" x2="306" y2="44" stroke="var(--accent-red)" stroke-width="1.8" stroke-dasharray="5 4"/>
+            <text x="52" y="36" font-size="12.5" font-weight="700" fill="var(--accent-red)">相同的目标（The same goal）</text>
+            <!-- Routine changed -->
+            <line x1="44" y1="130" x2="302" y2="46" stroke="var(--ink)" stroke-width="2.4"/>
+            <text x="148" y="80" font-size="12.5" font-weight="700" fill="var(--ink)">日常惯例改变</text>
+            <!-- Routine unchanged -->
+            <line x1="44" y1="130" x2="302" y2="124" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="6 4"/>
+            <text x="298" y="144" text-anchor="end" font-size="12" fill="var(--text-muted)">日常惯例未变</text>
+          </svg>
+          <figcaption class="diagram-caption">目标相同，唯有改变日常系统才能走向目标</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">为每一个目标定好你每天要做什么、以及在什么时间做。然后把注意力放在执行日常上，而不是盯着目标。</p>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="chapter" id="ch-11">
+      <div class="chapter-header">
+        <span class="chapter-num">11</span>
+        <h2 class="chapter-title">环境设计塑造行为</h2>
+        <span class="chapter-en">The Setup Produces the Behaviour</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>当一个人表现糟糕时，旁人通常会指责他的品格，说他懒惰或粗心。但更常见的情况是，这种行为源于他所处的境遇。如果你把另一个人放进完全相同的岗位和处境，他最终往往会做出和前任非常相似的行为。</p>
+          <p>你自己也是如此。你总是倾向于做<strong>最容易启动</strong>的事，跳过那些需要很多步骤的事。<strong>意志力</strong>是你手里最脆弱的工具之一，而你身处的<strong>环境</strong>则是最强大的工具之一——因为它在你毫无察觉的情况下，一整天都在塑造你的行为。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 160" role="img" aria-label="启动阻力对比：一步就能做到，六步就会跳过">
+            <!-- Row 1: One step: done -->
+            <circle cx="44" cy="52" r="6" fill="var(--ink)"/>
+            <line x1="54" y1="52" x2="108" y2="52" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow-ink)"/>
+            <rect x="118" y="38" width="28" height="28" fill="url(#hatch-red)" stroke="var(--accent-red)" stroke-width="2"/>
+            <text x="160" y="57" font-size="13.5" font-weight="700" fill="var(--accent-red)">一步到位：轻松完成</text>
+
+            <!-- Row 2: Six steps: skipped -->
+            <circle cx="44" cy="112" r="6" fill="var(--ink)"/>
+            <line x1="54" y1="112" x2="82" y2="112" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+            <line x1="90" y1="112" x2="118" y2="112" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+            <line x1="126" y1="112" x2="154" y2="112" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+            <line x1="162" y1="112" x2="190" y2="112" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+            <line x1="198" y1="112" x2="226" y2="112" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+            <line x1="234" y1="112" x2="262" y2="112" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+            <rect x="272" y="98" width="28" height="28" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <text x="170" y="146" text-anchor="middle" font-size="13" fill="var(--text-muted)">六个步骤：直接放弃（Six steps: skipped）</text>
+          </svg>
+          <figcaption class="diagram-caption">减少好习惯的启动步骤，增加坏习惯的获取阻力</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">让想做的事极易启动，让想避免的事难以触及。</p>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="chapter" id="ch-12">
+      <div class="chapter-header">
+        <span class="chapter-num">12</span>
+        <h2 class="chapter-title">舍本逐末的修补</h2>
+        <span class="chapter-en">Fixes That Fail</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>有些修补方式能让问题暂时消失，却在之后让问题变得更糟。</p>
+          <p>想象一个月底缺钱、于是刷信用卡填补缺口的人。下个月一开始，除了日常账单，他还得背上信用卡还款和利息，于是缺口变得更大，他又不得不再次掏出信用卡。这类权宜之计之所以感觉“很对”，是因为<strong>缓解来得很快，而代价来得很晚</strong>——晚到你很难把代价和当初那次修补联系起来。预警信号其实很简单：你发现自己比以前更频繁、或更大剂量地依赖同一种修补方式。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="饮鸩止渴锯齿图：每个月缺口越来越大">
+            <!-- Axes -->
+            <line x1="42" y1="22" x2="42" y2="152" stroke="var(--ink)" stroke-width="1.6"/>
+            <line x1="42" y1="152" x2="314" y2="152" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Growing sawtooth triangles -->
+            <polygon points="42,152 88,126 88,152" fill="url(#hatch-red)" stroke="var(--ink)" stroke-width="1.6"/>
+            <polygon points="88,152 138,110 138,152" fill="url(#hatch-red)" stroke="var(--ink)" stroke-width="1.6"/>
+            <polygon points="138,152 190,92 190,152" fill="url(#hatch-red)" stroke="var(--ink)" stroke-width="1.6"/>
+            <polygon points="190,152 244,72 244,152" fill="url(#hatch-red)" stroke="var(--ink)" stroke-width="1.6"/>
+            <polygon points="244,152 300,50 300,152" fill="url(#hatch-red)" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Rising trend dashed line -->
+            <line x1="80" y1="130" x2="310" y2="46" stroke="var(--accent-red)" stroke-width="1.8" stroke-dasharray="5 4"/>
+            <text x="112" y="54" font-size="13" font-weight="700" fill="var(--accent-red)">缺口不断扩大</text>
+            <text x="304" y="172" text-anchor="end" font-size="11.5" fill="var(--text-muted)">月份（Months）</text>
+          </svg>
+          <figcaption class="diagram-caption">短期止痛、长期恶化：锯齿状扩大的窟窿</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在使用权宜之计前，先问自己它日后会不会让问题更糟。如果你越来越频繁地需要同一种修补办法，那么这个修补办法本身就已经成了问题。</p>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="chapter" id="ch-13">
+      <div class="chapter-header">
+        <span class="chapter-num">13</span>
+        <h2 class="chapter-title">冗余缓冲</h2>
+        <span class="chapter-en">Slack</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>满负荷运转的系统没有任何空间去吸收意外。你特意保留下来的富余容量，叫做<strong>冗余缓冲（slack）</strong>。</p>
+          <p>一张把每个小时都排得满满当当的日程表，最能说明这个问题。在一切顺利的日子里，它运转良好；可只要有一趟火车晚点，后面所有的安排就会全线崩盘。在风平浪静的日子里，冗余缓冲看起来像是浪费；但在糟糕的日子里，正是它支撑着整个系统不致倒塌。<strong>储蓄和空闲时间都是冗余缓冲</strong>——而人们往往最先砍掉它们，因为砍掉的当下并不会立刻出事。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 320 195" role="img" aria-label="无冗余与有冗余对比：无冗余遇到意外会溢出崩盘，有冗余能吸收意外">
+            <!-- Left: No slack -->
+            <rect x="64" y="52" width="70" height="104" fill="url(#hatch-red)" stroke="var(--ink)" stroke-width="1.8"/>
+            <rect x="64" y="24" width="70" height="28" fill="url(#crosshatch-red)" stroke="var(--accent-red)" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <rect x="73" y="28" width="52" height="20" rx="3" fill="var(--surface)"/>
+            <text x="99" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">意外溢出</text>
+            <text x="99" y="176" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">无冗余（No slack）</text>
+
+            <!-- Right: Slack -->
+            <rect x="186" y="52" width="70" height="104" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+            <rect x="186" y="80" width="70" height="76" fill="url(#hatch-red)" stroke="var(--ink)" stroke-width="1.5"/>
+            <rect x="186" y="52" width="70" height="28" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="221" y="70" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">吸收意外</text>
+            <text x="221" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">有冗余（Slack）</text>
+          </svg>
+          <figcaption class="diagram-caption">留白不是浪费，而是系统抵御意外的减震器</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">刻意留出一部分不作安排的钱和时间，这样一次意外就不会把整盘生活撞翻。</p>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="chapter" id="ch-14">
+      <div class="chapter-header">
+        <span class="chapter-num">14</span>
+        <h2 class="chapter-title">实战案例：毫无改变的加薪</h2>
+        <span class="chapter-en">Worked Case: The Pay Rise That Changes Nothing</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>汤姆（Tom）月薪 3,000 美元，分文未存。后来他涨薪到了 3,600 美元，满心以为每个月可以存下多出来的 600 美元。结果一年过去，他依然一分钱也没存下来。</p>
+          <p>把它当成一个系统来看，原因就一目了然了：<strong>事件</strong>是月底银行账户空空如也；<strong>模式</strong>是不管他赚多少钱，每个月账户都会见底；隐藏在底下的<strong>结构</strong>则是一个调节回路——他的消费会慢慢爬升，直到重新与收入持平。每次新增一笔开销时，在当下看来都完全负担得起，于是多出来的 600 美元在他察觉之前就已经花光了。</p>
+          <p>赚更多钱根本触及不到这个回路。真正的<strong>杠杆点</strong>在于<strong>资金流动的顺序</strong>：如果那 600 美元在发薪日当天、在他有机会花掉之前就自动转入储蓄账户，他的消费自然会稳定在剩下的余额之内。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 195" role="img" aria-label="收入从3000涨到3600后，支出曲线在一年内逐渐追平收入">
+            <!-- Axes -->
+            <line x1="60" y1="22" x2="60" y2="152" stroke="var(--ink)" stroke-width="1.6"/>
+            <line x1="60" y1="152" x2="314" y2="152" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Y labels -->
+            <text x="54" y="56" text-anchor="end" font-size="12" font-weight="600" fill="var(--ink)">$3,600</text>
+            <text x="54" y="122" text-anchor="end" font-size="12" font-weight="600" fill="var(--ink)">$3,000</text>
+            <!-- Income step -->
+            <polyline points="60,118 128,118 128,52 304,52" fill="none" stroke="var(--ink)" stroke-width="2.4"/>
+            <text x="172" y="42" font-size="12.5" font-weight="700" fill="var(--ink)">收入（Income）</text>
+            <!-- Spending curve -->
+            <path d="M 60 124 L 134 124 C 176 124, 200 62, 260 58 L 304 58" fill="none" stroke="var(--accent-red)" stroke-width="2.2" stroke-dasharray="6 4"/>
+            <text x="272" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">支出（Spending）</text>
+            <!-- X ticks -->
+            <line x1="128" y1="152" x2="128" y2="158" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="128" y="174" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">加薪</text>
+            <line x1="296" y1="152" x2="296" y2="158" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="296" y="174" text-anchor="end" font-size="11.5" fill="var(--text-muted)">一年后</text>
+          </svg>
+          <figcaption class="diagram-caption">改变资金流向的顺序，而非指望靠涨薪或克制来存钱</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="chapter" id="ch-15">
+      <div class="chapter-header">
+        <span class="chapter-num">15</span>
+        <h2 class="chapter-title">实战案例：忙了一整天却一事无成</h2>
+        <span class="chapter-en">Worked Case: Busy All Day and Nothing Finished</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>安娜（Anna）是一名设计师，每天工作九个小时，但每到周末，手里依然攒着一大串半成品项目。她觉得自己需要加班工作更长时间。</p>
+          <p>她的每个项目都要走四个步骤：<strong>对接需求（Brief）、设计（Design）、等待客户审批（Approval）、交付终稿（Final files）</strong>。属于她自己的每一步大约只需要一天，但等客户审批却需要大约一周。在等待审批的空隙里，她又会开启下一个新项目——结果进行中的项目越堆越多，全都卡在了同一个环节。</p>
+          <p><strong>审批才是瓶颈</strong>，多加班做设计只会让瓶颈前的积压越堆越高。真正有效的改动发生在审批环节本身：在项目启动当天就提前预约好审批沟通会，并且只要手头有三个项目在排队等待审批，就绝不再接新项目。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 175" role="img" aria-label="设计师四步耗时条形图：需求1天，设计1天，客户审批1周，终稿1天">
+            <!-- Vertical axis -->
+            <line x1="94" y1="18" x2="94" y2="158" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Row 1: Brief -->
+            <text x="84" y="40" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--ink)">对接需求</text>
+            <rect x="94" y="24" width="26" height="22" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="128" y="40" font-size="12" fill="var(--text-muted)">1 天</text>
+            <!-- Row 2: Design -->
+            <text x="84" y="74" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--ink)">设计制作</text>
+            <rect x="94" y="58" width="26" height="22" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="128" y="74" font-size="12" fill="var(--text-muted)">1 天</text>
+            <!-- Row 3: Approval (bottleneck) -->
+            <text x="84" y="108" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--accent-red)">客户审批</text>
+            <rect x="94" y="92" width="196" height="22" fill="url(#hatch-red)" stroke="var(--accent-red)" stroke-width="2"/>
+            <rect x="166" y="95" width="52" height="16" rx="3" fill="var(--surface)"/>
+            <text x="192" y="107" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">约 1 周</text>
+            <!-- Row 4: Final files -->
+            <text x="84" y="142" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--ink)">交付终稿</text>
+            <rect x="94" y="126" width="26" height="22" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="128" y="142" font-size="12" fill="var(--text-muted)">1 天</text>
+          </svg>
+          <figcaption class="diagram-caption">识别瓶颈（审批）并限制在制品数量，而非盲目加班</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 16 -->
+    <section class="chapter" id="ch-16">
+      <div class="chapter-header">
+        <span class="chapter-num">16</span>
+        <h2 class="chapter-title">如何在一页纸上画出一个系统</h2>
+        <span class="chapter-en">How to Draw a System on One Page</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>大多数系统的连接关系都过于繁杂，光靠脑子很难一次装下。把它画在一张白纸上，所有连接就会一目了然：</p>
+          <ol class="steps-list">
+            <li><span class="step-num">1</span><span>在纸的正中央，写下你想改变的那个<strong>存量</strong>，比如你的“储蓄”。</span></li>
+            <li><span class="step-num">2</span><span>在左侧写下所有让它<strong>增加</strong>的项目；在右侧写下所有让它<strong>减少</strong>的项目。</span></li>
+            <li><span class="step-num">3</span><span>从每一项出发，画箭头指向所有受它影响的项目（包括纸上的其他项目）。</span></li>
+            <li><span class="step-num">4</span><span>顺着箭头追踪，标记出任何能够<strong>绕回起点</strong>的路径——那些就是你的<strong>回路（loops）</strong>。</span></li>
+            <li><span class="step-num">5</span><span>圈出<strong>发出箭头最多</strong>的那一项——那就是你最应该着手干预的起点。</span></li>
+          </ol>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 205" role="img" aria-label="一页纸系统图示例：工资与副业流入储蓄，储蓄流向房租、外食与信用卡债，信用卡债形成反向回路">
+            <!-- Center stock -->
+            <circle cx="164" cy="96" r="34" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="2"/>
+            <text x="164" y="101" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">储蓄</text>
+
+            <!-- Left inflows -->
+            <text x="48" y="54" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">工资</text>
+            <line x1="72" y1="56" x2="126" y2="80" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+
+            <text x="48" y="146" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">副业</text>
+            <line x1="72" y1="138" x2="126" y2="112" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+
+            <!-- Right outflows -->
+            <text x="282" y="48" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">房租</text>
+            <line x1="196" y1="78" x2="250" y2="52" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+
+            <text x="282" y="100" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">外出就餐</text>
+            <line x1="200" y1="96" x2="242" y2="96" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+
+            <text x="282" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">信用卡债</text>
+            <line x1="196" y1="114" x2="246" y2="138" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+
+            <!-- Feedback loop from Card debt back to Savings -->
+            <path d="M 272 162 Q 214 196, 174 138" fill="none" stroke="var(--accent-red)" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow-red)"/>
+            <text x="256" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">形成回路（a loop）</text>
+          </svg>
+          <figcaption class="diagram-caption">个人财务系统一页纸草图示例</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 17 -->
+    <section class="chapter" id="ch-17">
+      <div class="chapter-header">
+        <span class="chapter-num">17</span>
+        <h2 class="chapter-title">四个发力层级，由弱到强</h2>
+        <span class="chapter-en">Four Places to Push, From Weakest to Strongest</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>并非对系统的每一次改动都具有同等价值。以下四种改变按威力<strong>由弱到强</strong>依次排列：</p>
+          <ul class="levels-list">
+            <li><strong>1. 数量（Amounts）：</strong>多做一点或少做一点。这是人们投入最多精力的层级，而系统通常会轻松把它吸收掉。</li>
+            <li><strong>2. 习惯（Habits）：</strong>你每天无需做决定就会自然去做的事。习惯能永久性地改变流量，所以即便你不再刻意关注，存量水位依然会持续移动。</li>
+            <li><strong>3. 规则（Rules）：</strong>你提前一次性做好的决定，从此再也不必反复纠结。像“手机绝不进卧室”这样的规则，能彻底消除每天的决策消耗。</li>
+            <li><strong>4. 目标/宗旨（The aim）：</strong>整个系统真正试图达成的东西。一个“为了看起来很忙而工作”的人，和一个“为了把事情做成而工作”的人，会以截然不同的方式安排自己的一整天。</li>
+          </ul>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="四个发力层级阶梯图：由弱到强依次为数量、习惯、规则、目标宗旨">
+            <!-- Stepped polygon filled with hatch -->
+            <polygon points="34,158 34,132 102,132 102,102 170,102 170,72 238,72 238,42 306,42 306,158" fill="url(#hatch-red)" stroke="var(--ink)" stroke-width="1.8"/>
+            <!-- Highlight top step -->
+            <rect x="238" y="42" width="68" height="30" fill="var(--highlight-fill)"/>
+            <polyline points="238,72 238,42 306,42 306,158" fill="none" stroke="var(--accent-red)" stroke-width="2.2"/>
+            <!-- Labels above steps -->
+            <text x="68" y="122" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">数量</text>
+            <text x="136" y="92" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">习惯</text>
+            <text x="204" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">规则</text>
+            <text x="272" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">目标宗旨</text>
+            <!-- Direction arrow -->
+            <line x1="48" y1="174" x2="292" y2="174" stroke="var(--text-muted)" stroke-width="1.4" marker-end="url(#arrow-ink)"/>
+            <text x="170" y="170" text-anchor="middle" font-size="11" fill="var(--text-muted)">杠杆威力由弱到强</text>
+          </svg>
+          <figcaption class="diagram-caption">越往高层级移动，撬动整个系统的威力越大</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">如果一项改变已经失败了两次，就别再在同一个层级上更拼命地尝试了。直接上升到清单里的下一个更强层级。</p>
+      </div>
+    </section>
+
+    <!-- Summary Rules -->
+    <section class="summary-card" id="summary">
+      <h2>★ 14 条系统思维核心行动法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">看到事件之下</span><span class="r-desc">当同一个问题发生两次时，别再只顾修补；回看两次出事之前紧接着发生了什么，原因就在那里。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">什么是系统</span><span class="r-desc">在改变生活中某一样东西前，先看周围所有不会变的东西；如果它们照旧，老问题大概率会回来。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">存量与流量</span><span class="r-desc">决定你想增加什么，写下增加它和减少它的因素；专注改流量，别再每天盯着总额看。</span></li>
+        <li><span class="r-num">04</span><span class="r-topic">增强回路</span><span class="r-desc">找出生活中自我喂养、越变越糟的事物（如滚动的债务），趁它还小时尽早斩断。</span></li>
+        <li><span class="r-num">05</span><span class="r-topic">调节回路</span><span class="r-desc">如果总是回到原点，更多意志力无济于事；找出不断把你拉回去的设定值并先改变它。</span></li>
+        <li><span class="r-num">06</span><span class="r-topic">延迟</span><span class="r-desc">做出改变后给它时间起效；初期只以“是否坚持在做”评判自己，而不是看结果。</span></li>
+        <li><span class="r-num">07</span><span class="r-topic">增长的极限</span><span class="r-desc">进步停滞时，多做同样的事没有用；找出究竟耗尽了什么稀缺资源并解决它。</span></li>
+        <li><span class="r-num">08</span><span class="r-topic">瓶颈</span><span class="r-desc">写下通往目标的每一步，只修复最慢卡住的那一步；修好后再重新寻找新的最慢环节。</span></li>
+        <li><span class="r-num">09</span><span class="r-topic">杠杆点</span><span class="r-desc">在投入每日努力前，先寻找“只需做一次、就能自己持续运转”的改变。</span></li>
+        <li><span class="r-num">10</span><span class="r-topic">系统胜过目标</span><span class="r-desc">为每个目标定好每天做什么、几点做，然后专注执行日常，而非盯着目标。</span></li>
+        <li><span class="r-num">11</span><span class="r-topic">环境塑造行为</span><span class="r-desc">让想做的事极易启动，让想避免的事难以触及。</span></li>
+        <li><span class="r-num">12</span><span class="r-topic">舍本逐末的修补</span><span class="r-desc">用权宜之计前先问会不会让以后更糟；越频繁依赖同一种修补，修补本身就成了问题。</span></li>
+        <li><span class="r-num">13</span><span class="r-topic">冗余缓冲</span><span class="r-desc">刻意留出一部分不作安排的钱和时间，让一次意外不至于把一切撞翻。</span></li>
+        <li><span class="r-num">17</span><span class="r-topic">四个发力层级</span><span class="r-desc">若改变已失败两次，停止在同层级硬拼，直接升级到下一个更强层级（数量 → 习惯 → 规则 → 目标）。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（8 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HZbDr1xWAAAZAHb.jpg" alt="Systems Thinking 原图第 1 页" loading="lazy">
+          <figcaption>图 1：导言 &amp; 01 Look Below the Event</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HZbDsQaWUAA3mUG.jpg" alt="Systems Thinking 原图第 2 页" loading="lazy">
+          <figcaption>图 2：02 What a System Is &amp; 03 Stocks and Flows</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HZbDstGWoAAEwM2.jpg" alt="Systems Thinking 原图第 3 页" loading="lazy">
+          <figcaption>图 3：04 Reinforcing Loops / 05 Balancing Loops / 06 Delays</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HZbDtMFXAAAOo2X.jpg" alt="Systems Thinking 原图第 4 页" loading="lazy">
+          <figcaption>图 4：06 Delays / 07 Limits to Growth / 08 Bottlenecks</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/05_HZbDtp5XYAA3hyV.jpg" alt="Systems Thinking 原图第 5 页" loading="lazy">
+          <figcaption>图 5：09 Leverage Points / 10 Systems Over Goals / 11 The Setup</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/06_HZbDuGjWwAAyn27.jpg" alt="Systems Thinking 原图第 6 页" loading="lazy">
+          <figcaption>图 6：11 The Setup / 12 Fixes That Fail / 13 Slack</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/07_HZbDumQWEAAm8bd.jpg" alt="Systems Thinking 原图第 7 页" loading="lazy">
+          <figcaption>图 7：14 Pay Rise Case / 15 Busy All Day Case</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/08_HZbDvDCXUAAbZsm.jpg" alt="Systems Thinking 原图第 8 页" loading="lazy">
+          <figcaption>图 8：16 How to Draw a System / 17 Four Places to Push</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）图文长文《How to Use Systems Thinking to Win at Life》· 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

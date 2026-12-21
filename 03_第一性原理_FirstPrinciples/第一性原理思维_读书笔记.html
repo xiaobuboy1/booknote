@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>如何用第一性原理思维解决任何问题：BookNote 图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      margin-bottom: 16px;
+      font-size: 13.5px;
+    }
+
+    .breadcrumb a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--accent-red);
+      border-color: var(--accent-red);
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Intro Banner */
+    .intro-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-red);
+      border-radius: 12px;
+      padding: 22px 26px;
+      margin-bottom: 24px;
+    }
+
+    .intro-card p {
+      margin: 0 0 12px;
+      text-align: justify;
+    }
+
+    .intro-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chapter-body.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .step-list {
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+
+    .step-list li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 8px;
+      align-items: baseline;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 15px;
+    }
+
+    .step-list .step-idx {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-style: italic;
+      color: var(--accent-red);
+      font-size: 16px;
+    }
+
+    .question-list {
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .question-list li {
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      border-left: 3px solid var(--accent-red);
+      font-size: 15px;
+    }
+
+    .question-list .q-title {
+      display: block;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .question-list .q-en {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-left: 6px;
+    }
+
+    /* Diagram Figure */
+    .diagram-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 14px 12px;
+      text-align: center;
+      margin: 0;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 140px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .breadcrumb, .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Top Breadcrumb -->
+    <nav class="breadcrumb" aria-label="返回书架">
+      <a href="../index.html">← 返回 BookNote 图文笔记书架</a>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HZcP5zUW4AAtb7u.jpg" alt="How to Use First Principles Thinking to Solve Any Problem 首页">
+      <div>
+        <div class="hero-kicker">BookNote 思维专题 · 中文整理版</div>
+        <h1>如何用第一性原理思维解决任何问题</h1>
+        <p class="hero-subtitle">
+          <em>How to Use First Principles Thinking to Solve Any Problem</em><br>
+          停止盲目模仿：把问题拆解到不可再分的基本事实，从底层重构真正有效的答案
+        </p>
+        <div class="hero-meta">
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2132830542512943392" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-12-15</span>
+          <span>共 17 个章节 · 8 页图文</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Intro -->
+    <section class="intro-card" aria-label="导言">
+      <p>大多数人靠<strong>模仿（copying）</strong>来解决问题。他们观察别人是如何处理同一问题的，然后照着做差不多的事。对大多数日常问题而言，这种方法很管用，还能省下大量时间。</p>
+      <p>但当问题变得困难、全新，或者陷入僵局时，模仿就会失灵。当你照搬别人的答案时，你也把背后所有的假设一并照搬了过来——包括其中错误的假设。<strong>第一性原理思维（First Principles Thinking）</strong>是一种思维习惯：把问题拆解到你确信为真的少数基本事实，然后从那里重新搭建出自己的答案。</p>
+    </section>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航（17 节完整目录）</p>
+      <ul class="toc-list">
+        <li><a href="#ch-01"><span class="num">01</span> 模仿 vs 推理</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 什么是第一性原理</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 事实 vs 假设</a></li>
+        <li><a href="#ch-04"><span class="num">04</span> 追问为什么直到触底</a></li>
+        <li><a href="#ch-05"><span class="num">05</span> 把问题拆成零件</a></li>
+        <li><a href="#ch-06"><span class="num">06</span> 找到真正的目标</a></li>
+        <li><a href="#ch-07"><span class="num">07</span> 真实限制 vs 沿袭限制</a></li>
+        <li><a href="#ch-08"><span class="num">08</span> 与最小版本对比</a></li>
+        <li><a href="#ch-09"><span class="num">09</span> 从底层重新搭建</a></li>
+        <li><a href="#ch-10"><span class="num">10</span> 用简单的话讲清楚</a></li>
+        <li><a href="#ch-11"><span class="num">11</span> 先测试再信赖</a></li>
+        <li><a href="#ch-12"><span class="num">12</span> 什么时候不要用</a></li>
+        <li><a href="#ch-13"><span class="num">13</span> 案例：没时间健身</a></li>
+        <li><a href="#ch-14"><span class="num">14</span> 案例：不需要的课程</a></li>
+        <li><a href="#ch-15"><span class="num">15</span> 为何会感到不自在</a></li>
+        <li><a href="#ch-16"><span class="num">16</span> 一页纸拆解问题法</a></li>
+        <li><a href="#ch-17"><span class="num">17</span> 打破假设的五个问题</a></li>
+        <li><a href="#summary"><span class="num">★</span> 核心法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">模仿 vs 推理</h2>
+        <span class="chapter-en">Copying vs. Reasoning</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>做出决定有两种方式。第一种是<strong>模仿</strong>：别人怎么做，你就怎么做，因为那套做法在他们身上似乎奏效了。这被称为<strong>类比推理（reasoning by analogy）</strong>。第二种是从你自己处境中的事实出发，一步步推导出答案——这就是从<strong>第一性原理（first principles）</strong>出发的推理。</p>
+          <p>想象一个人选择大学专业，仅仅因为父母和哥哥都成了会计师。这个选择听起来很稳妥，因为家里人走这条路都很成功。但从来没有人检查过：这是否适合他本人、他擅长什么、或者他喜欢什么。这个决定是抄来的，而不是推理出来的。模仿很快，而且大多数时候没什么问题；麻烦在于，它隐藏了背后的原因，导致你根本无从察觉那些理由何时已经不再适用于你。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="模仿与推理路径对比：模仿直接从问题跳到答案，推理则下沉至事实层再推导答案">
+            <defs>
+              <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink)"/>
+              </marker>
+              <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-red)"/>
+              </marker>
+            </defs>
+            <!-- Labels -->
+            <text x="54" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">问题</text>
+            <text x="286" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">答案</text>
+            <!-- Nodes -->
+            <circle cx="54" cy="52" r="6" fill="none" stroke="var(--ink)" stroke-width="2"/>
+            <circle cx="286" cy="52" r="6" fill="none" stroke="var(--ink)" stroke-width="2"/>
+            <!-- Copying dashed line -->
+            <line x1="64" y1="52" x2="274" y2="52" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrow-ink)"/>
+            <text x="170" y="42" text-anchor="middle" font-size="12" fill="var(--text-muted)">模仿（类比）</text>
+            <!-- Reasoning curved path -->
+            <path d="M 54 62 C 58 144, 120 144, 170 144 C 220 144, 282 144, 286 64" fill="none" stroke="var(--accent-red)" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+            <text x="170" y="132" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">第一性原理推理</text>
+            <!-- Facts foundation bar -->
+            <rect x="34" y="150" width="272" height="26" rx="6" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="170" y="167" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">基本事实（Facts）</text>
+          </svg>
+          <figcaption class="diagram-caption">模仿走捷径，推理必须下沉到基本事实</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">当你发现自己在做某件事只是因为别人都在做时，停下来检查一下：他们的理由对你是否同样成立。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">什么是第一性原理</h2>
+        <span class="chapter-en">What a First Principle Is</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p><strong>第一性原理（first principle）</strong>是指无法再进一步拆解的基本事实。它不依赖于任何人的观点，也不依赖于事情“通常是怎么做的”。两千多年前，亚里士多德就将其描述为“认识事物的最初依据（the first basis from which something can be known）”。</p>
+          <p>你所持有的每一条信念，都建立在更底层的其他信念之上。如果你不断追问每一条信念的根基是什么，最终会触及一些你无法再质疑的东西——因为它们本身就是客观事实。这些就是你的<strong>第一性原理</strong>。在这之上的一切都是可以改变的，哪怕人们已经沿袭了很长时间。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="信念金字塔：最底层为第一性原理，上层为可质疑的信念">
+            <!-- Row 4 (bottom - First principles) -->
+            <g fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.6">
+              <rect x="40" y="128" width="44" height="24" rx="4"/>
+              <rect x="86" y="128" width="44" height="24" rx="4"/>
+              <rect x="132" y="128" width="44" height="24" rx="4"/>
+              <rect x="178" y="128" width="44" height="24" rx="4"/>
+              <rect x="224" y="128" width="44" height="24" rx="4"/>
+            </g>
+            <!-- Row 3 -->
+            <g fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5">
+              <rect x="63" y="102" width="44" height="24" rx="4"/>
+              <rect x="109" y="102" width="44" height="24" rx="4"/>
+              <rect x="155" y="102" width="44" height="24" rx="4"/>
+              <rect x="201" y="102" width="44" height="24" rx="4"/>
+            </g>
+            <!-- Row 2 -->
+            <g fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5">
+              <rect x="86" y="76" width="44" height="24" rx="4"/>
+              <rect x="132" y="76" width="44" height="24" rx="4"/>
+              <rect x="178" y="76" width="44" height="24" rx="4"/>
+            </g>
+            <!-- Row 1 -->
+            <g fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5">
+              <rect x="109" y="50" width="44" height="24" rx="4"/>
+              <rect x="155" y="50" width="44" height="24" rx="4"/>
+            </g>
+            <!-- Top -->
+            <rect x="132" y="24" width="44" height="24" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+            <!-- Bracket for Beliefs -->
+            <path d="M 278 26 L 286 26 L 286 124 L 278 124" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+            <text x="294" y="79" font-size="12.5" font-weight="600" fill="var(--text-muted)">信念</text>
+            <!-- Bottom label -->
+            <text x="154" y="174" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">第一性原理（不可再分的底层事实）</text>
+          </svg>
+          <figcaption class="diagram-caption">底层基石之上的一切信念都可被重新审视</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">把你对一个问题所持的一切信念都视为可以质疑的，唯独最底层的事实除外。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">事实 vs 假设</h2>
+        <span class="chapter-en">Facts vs. Assumptions</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>人们对一个问题所“知道”的大多数东西，其实都不是事实，而是<strong>假设（assumption）</strong>——未经检验就信以为真的东西。从内部视角看，假设的感觉和事实一模一样，这也是为什么它们如此难以察觉。</p>
+          <p>想象一个人总说自己“数学不好”。当他去追查这个信念的来源时，发现它只源于 12 岁时考砸的一次测验，以及当时老师对他叹的一口气。从那以后，再也没有任何事真正检验过这个判断。<strong>事实</strong>只是“他小时候考砸过一次试”；“我数学不好”则是架在这个事实之上的<strong>假设</strong>——而它却在不知不觉中替他做了无数决定，从他选修的科目，到他从未敢申请的工作。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 320 175" role="img" aria-label="事实与假设对照表：真正的事实极少，未经核实的假设居多">
+            <!-- Header line & divider -->
+            <line x1="28" y1="42" x2="292" y2="42" stroke="var(--ink)" stroke-width="1.8"/>
+            <line x1="150" y1="16" x2="150" y2="158" stroke="var(--ink)" stroke-width="1.8"/>
+            <!-- Headers -->
+            <text x="89" y="32" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">事实（Facts）</text>
+            <text x="221" y="32" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent-red)">假设（Assumptions）</text>
+            <!-- Facts bars (few) -->
+            <rect x="44" y="60" width="88" height="10" rx="3" fill="var(--ink)"/>
+            <text x="88" y="92" text-anchor="middle" font-size="11" fill="var(--text-muted)">亲自核实过的少数条目</text>
+            <!-- Assumptions bars (many) -->
+            <rect x="168" y="60" width="106" height="10" rx="3" fill="var(--accent-red)"/>
+            <rect x="168" y="84" width="86" height="10" rx="3" fill="var(--accent-red)" opacity="0.82"/>
+            <rect x="168" y="108" width="112" height="10" rx="3" fill="var(--accent-red)" opacity="0.68"/>
+            <rect x="168" y="132" width="76" height="10" rx="3" fill="var(--accent-red)" opacity="0.52"/>
+          </svg>
+          <figcaption class="diagram-caption">我们以为的“常识”里，绝大多数其实是未经验证的假设</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">把你对这个问题所相信的一切写下来。在每条信念旁边标注“事实”或“假设”。只有你亲自核实过的，才算事实。</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="ch-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">一直追问“为什么”，直到触底</h2>
+        <span class="chapter-en">Ask Why Until You Hit the Bottom</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>深挖一个问题最快的方法，就是先问它为什么会发生，再对你的答案继续追问“为什么”，如此一路追问下去。丰田（Toyota）在工厂里把这做成了一套标准方法，称为<strong>五问法（the Five Whys）</strong>，因为大约追问五轮，通常就足以触及真正的根因。</p>
+          <p>想象一个人几乎每天早上上班都迟到。<strong>为什么迟到？</strong>因为出门比计划晚了十分钟。<strong>为什么出门晚？</strong>因为那十分钟都花在到处找钥匙、钱包和工牌上了。<strong>为什么要找？</strong>因为每天晚上回家，这些东西都随手放在不同的地方。真正的原因既不是“起晚了”，也不是“天生没有条理”，而是<strong>钥匙没有固定存放的位置</strong>——在玄关放一个托盘，问题就彻底解决了。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 320 235" role="img" aria-label="五问法示例：上班迟到到钥匙无固定位置">
+            <!-- Box 1 -->
+            <rect x="52" y="10" width="216" height="32" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="160" y="31" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">上班迟到</text>
+            <line x1="160" y1="42" x2="160" y2="64" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+            <text x="172" y="57" font-size="11.5" fill="var(--text-muted)">为什么？</text>
+            <!-- Box 2 -->
+            <rect x="52" y="68" width="216" height="32" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="160" y="89" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">出门晚了十分钟</text>
+            <line x1="160" y1="100" x2="160" y2="122" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+            <text x="172" y="115" font-size="11.5" fill="var(--text-muted)">为什么？</text>
+            <!-- Box 3 -->
+            <rect x="52" y="126" width="216" height="32" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="160" y="147" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">到处找钥匙、钱包、工牌</text>
+            <line x1="160" y1="158" x2="160" y2="180" stroke="var(--accent-red)" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+            <text x="172" y="173" font-size="11.5" font-weight="600" fill="var(--accent-red)">为什么？</text>
+            <!-- Box 4 (Root cause) -->
+            <rect x="52" y="184" width="216" height="36" rx="6" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="2"/>
+            <text x="160" y="207" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent-red)">钥匙没有固定存放位置</text>
+          </svg>
+          <figcaption class="diagram-caption">逐层追问，直到找到可直接改变的根因</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">当一个问题反复发生时，追问它为什么会发生，再对你的答案继续追问“为什么”。直到触及一个你可以直接改变的环节为止。</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" id="ch-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">把问题拆成零件</h2>
+        <span class="chapter-en">Break It Into Parts</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>把一个大问题当成铁板一块来看，往往无从下手。一旦把它拆成若干零件，它通常会显露出几个更小的问题，而且其中有些部分比整体看起来容易得多。</p>
+          <p>2000 年代初，埃隆·马斯克（Elon Musk）想把火箭送上火星，却发现买一枚火箭要花掉数千万美元。他没有接受这个报价，而是问了一个问题：<strong>火箭到底是由什么构成的？</strong>答案是铝、钛、铜、碳纤维和燃料。接着他又问：这些原材料在公开市场上要多少钱？答案是大约只占成品火箭售价的 <strong>2%</strong>。剩下的绝大部分价格，都来自火箭长久以来被制造和销售的方式，而不是它所用的材料。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 205" role="img" aria-label="火箭成分拆解：钛、铝、碳纤维、铜、燃料，原材料仅占售价的约 2%">
+            <!-- Rocket nose -->
+            <path d="M 150 56 L 170 18 L 190 56 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+            <!-- Rocket body -->
+            <rect x="150" y="56" width="40" height="92" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.8"/>
+            <!-- Fins -->
+            <path d="M 150 118 L 128 156 L 150 148 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <path d="M 190 118 L 212 156 L 190 148 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Callouts -->
+            <line x1="184" y1="38" x2="226" y2="38" stroke="var(--ink)" stroke-width="1.3"/>
+            <text x="232" y="42" font-size="12.5" font-weight="600" fill="var(--ink)">钛（Titanium）</text>
+
+            <line x1="150" y1="76" x2="108" y2="76" stroke="var(--ink)" stroke-width="1.3"/>
+            <text x="102" y="80" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--ink)">铝（Aluminium）</text>
+
+            <line x1="190" y1="96" x2="226" y2="96" stroke="var(--ink)" stroke-width="1.3"/>
+            <text x="232" y="100" font-size="12.5" font-weight="600" fill="var(--ink)">碳纤维</text>
+
+            <line x1="142" y1="126" x2="108" y2="126" stroke="var(--ink)" stroke-width="1.3"/>
+            <text x="102" y="130" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--ink)">铜（Copper）</text>
+
+            <line x1="202" y1="140" x2="226" y2="140" stroke="var(--ink)" stroke-width="1.3"/>
+            <text x="232" y="144" font-size="12.5" font-weight="600" fill="var(--ink)">燃料（Fuel）</text>
+
+            <!-- Summary text -->
+            <text x="170" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">原材料成本：约占成品售价的 2%</text>
+          </svg>
+          <figcaption class="diagram-caption">拆解火箭成本：真正昂贵的不是材料，而是旧的制造模式</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">把问题拆分成若干部分，逐一审视。成本最高的那一部分，往往不是你原本以为的那一部分。</p>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="chapter" id="ch-06">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">找到真正的目标</h2>
+        <span class="chapter-en">Find the Real Goal</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>人们常常把“自己真正想要的东西”和“自以为获取它的方式”混为一谈。一旦这两者混在一起，你就只会去寻找和自己第一个念头长得差不多的方案。</p>
+          <p>营销学里有一句老话：<strong>人们想要的不是电钻，而是墙上的一个洞。</strong>电钻只是得到那个洞的方法之一。以为自己想要电钻的人，会花一整下午去对比各种电钻参数；而清楚自己想要的是“墙上的洞”的人，可能会改用免钉粘钩，或者向邻居借一把电钻。追问自己真正想达成的目标，会打开被你第一个念头遮蔽的许多新答案。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 330 185" role="img" aria-label="多种方案通向同一个真正目标：买电钻、用粘钩、向邻居借，目标都是墙上的洞">
+            <!-- Wall -->
+            <rect x="236" y="20" width="44" height="128" rx="4" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.8"/>
+            <!-- Hole -->
+            <circle cx="258" cy="84" r="10" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="2.2"/>
+            <text x="258" y="168" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">墙上的洞（真目标）</text>
+
+            <!-- Options -->
+            <text x="116" y="42" text-anchor="end" font-size="13" font-weight="600" fill="var(--ink)">买一把电钻</text>
+            <line x1="126" y1="38" x2="230" y2="76" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+
+            <text x="116" y="88" text-anchor="end" font-size="13" font-weight="600" fill="var(--ink)">用免钉粘钩</text>
+            <line x1="126" y1="84" x2="230" y2="84" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+            <text x="116" y="134" text-anchor="end" font-size="13" font-weight="600" fill="var(--ink)">向邻居借电钻</text>
+            <line x1="126" y1="130" x2="230" y2="92" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+          </svg>
+          <figcaption class="diagram-caption">把目标与工具剥离，新方案自然浮现</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在寻找解决方案之前，先把你真正想要实现的目标写下来——而且表述中不要提及任何具体方案。</p>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="chapter" id="ch-07">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2 class="chapter-title">真实限制 vs 沿袭的限制</h2>
+        <span class="chapter-en">Real Limits vs. Inherited Limits</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>有些限制来自客观事实，你必须绕开或适应它们。另一些限制则来自习惯：很久以前有人因为某个理由定下了规矩，如今那个理由早已消失，后来的人却不假思索地一直照做。</p>
+          <p>有一个流传已久的故事：一位女士每次把火腿放进烤箱前，总会先把两头切掉。女儿问为什么，她说自己母亲一直都是这么做的。于是母女俩去问外婆，外婆听完大笑起来——原来当年她的烤盘太小，放不下一整块火腿，所以只好把两头切掉。就这样，三代人一直遵守着一个只为“一只小烤盘”定下的规矩。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 180" role="img" aria-label="奶奶的小烤盘与切掉两头的火腿示意图">
+            <!-- Ham center -->
+            <path d="M 96 106 L 96 66 Q 170 40, 244 66 L 244 106 Z" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.8"/>
+            <!-- Cut ends (dashed) -->
+            <path d="M 96 66 Q 60 80, 62 94 Q 64 106, 96 106" fill="none" stroke="var(--accent-red)" stroke-width="1.8" stroke-dasharray="5 4"/>
+            <path d="M 244 66 Q 280 80, 278 94 Q 276 106, 244 106" fill="none" stroke="var(--accent-red)" stroke-width="1.8" stroke-dasharray="5 4"/>
+            <!-- Cut lines -->
+            <line x1="96" y1="44" x2="96" y2="112" stroke="var(--accent-red)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="244" y1="44" x2="244" y2="112" stroke="var(--accent-red)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="72" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">切掉</text>
+            <text x="268" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">切掉</text>
+            <!-- Ham label -->
+            <text x="170" y="88" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">火腿（Ham）</text>
+            <!-- Small pan -->
+            <polygon points="88,106 252,106 238,140 102,140" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+            <text x="170" y="164" text-anchor="middle" font-size="12.5" fill="var(--text-muted)">外婆当年那只太小的烤盘</text>
+          </svg>
+          <figcaption class="diagram-caption">三代人沿袭的规矩，最初只是因为一只小烤盘</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">当有人告诉你“历来都是这么做的”时，问清楚最初是谁定的规矩、为什么要这么定。如果当初的理由已不复存在，这条规矩也同样失效。</p>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="chapter" id="ch-08">
+      <div class="chapter-header">
+        <span class="chapter-num">08</span>
+        <h2 class="chapter-title">与最小版本对比</h2>
+        <span class="chapter-en">Compare It to the Minimum</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>一个非常实用的检验方法是问自己：如果从零开始，做成这件事最简单、最省钱或最快的版本会是什么样？这个<strong>最小版本（minimum）</strong>与你现在的做法之间的差距，正好暴露出你当前所做的事情里，有多少只是惯性习惯，而非真正需要。</p>
+          <p>想象一个人每周五下午都要写一份长达十页的周报。当他去了解这份周报的用途时，才发现经理其实只看里面的<strong>三个数字</strong>来安排下周计划。最小版本就是那三个数字，整理起来只需二十分钟；剩下的三个小时，全都耗费在了没人看的页面上。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="现状与最小版本对比：现在耗费3个多小时写没人看的页面，最小版本只需20分钟">
+            <!-- Vertical alignment dashed line -->
+            <line x1="126" y1="22" x2="126" y2="144" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <!-- Now bar -->
+            <text x="92" y="56" text-anchor="end" font-size="13" font-weight="600" fill="var(--ink)">现状</text>
+            <rect x="102" y="34" width="24" height="34" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+            <rect x="126" y="34" width="184" height="34" rx="4" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="218" y="56" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">没人看的页面（约 3 小时）</text>
+            <!-- Minimum bar -->
+            <text x="92" y="118" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">最小版本</text>
+            <rect x="102" y="96" width="24" height="34" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+            <text x="138" y="118" font-size="12.5" font-weight="700" fill="var(--ink)">20 分钟（3 个核心数字）</text>
+          </svg>
+          <figcaption class="diagram-caption">现状与最小版本的落差，就是惯性造成的浪费</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">对于任何耗费你大量时间或金钱的事，先算出仍能完成任务的最小版本；然后追问自己，为什么要做超出最小版本的部分。</p>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="chapter" id="ch-09">
+      <div class="chapter-header">
+        <span class="chapter-num">09</span>
+        <h2 class="chapter-title">从底层重新搭建</h2>
+        <span class="chapter-en">Rebuild From the Ground Up</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>拆解问题只完成了一半工作。另一半工作，是把拆出来的事实用全新的方式重新组合起来，而不是照抄过去的老做法。</p>
+          <p>在发现火箭原材料其实非常便宜之后，马斯克并没有试图去砍价买更便宜的现成火箭。他创办了 <strong>SpaceX</strong>，直接采购原材料，自己制造绝大部分零件。随后的几年里，SpaceX 还学会了让火箭着陆回收并再次飞行——这是老牌火箭制造商从未做过的事，发射成本因此降到了同行的零头。原材料一直都很便宜；真正改变一切的，是有人<strong>从事实本身出发</strong>重新搭建，而不是沿用造火箭的老路子。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="从零散的事实砖块重新搭建出全新的结构方案">
+            <!-- Ground line -->
+            <line x1="22" y1="126" x2="318" y2="126" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Scattered facts -->
+            <g fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6">
+              <rect x="44" y="42" width="28" height="24" rx="4" transform="rotate(10 58 54)"/>
+              <rect x="86" y="34" width="28" height="24" rx="4" transform="rotate(-12 100 46)"/>
+              <rect x="30" y="76" width="28" height="24" rx="4" transform="rotate(-8 44 88)"/>
+              <rect x="66" y="96" width="28" height="24" rx="4" transform="rotate(6 80 108)"/>
+              <rect x="104" y="72" width="28" height="24" rx="4" transform="rotate(-6 118 84)"/>
+              <rect x="118" y="100" width="28" height="24" rx="4" transform="rotate(4 132 112)"/>
+            </g>
+            <!-- Arrow -->
+            <line x1="158" y1="84" x2="196" y2="84" stroke="var(--accent-red)" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+            <!-- Rebuilt arch -->
+            <g fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.8">
+              <rect x="214" y="100" width="28" height="26" rx="4"/>
+              <rect x="214" y="72" width="28" height="26" rx="4"/>
+              <rect x="214" y="44" width="28" height="26" rx="4"/>
+              <rect x="244" y="44" width="28" height="26" rx="4"/>
+              <rect x="274" y="44" width="28" height="26" rx="4"/>
+              <rect x="274" y="72" width="28" height="26" rx="4"/>
+              <rect x="274" y="100" width="28" height="26" rx="4"/>
+            </g>
+            <!-- Labels -->
+            <text x="86" y="148" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">拆解出的事实</text>
+            <text x="258" y="148" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">重构的新方案</text>
+          </svg>
+          <figcaption class="diagram-caption">先拆成事实，再按新结构自由重组</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">一旦掌握了事实，就完全从这些事实出发来设计你的答案。等方案成型之后，再去和别人的做法对比。</p>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="chapter" id="ch-10">
+      <div class="chapter-header">
+        <span class="chapter-num">10</span>
+        <h2 class="chapter-title">用简单的话讲清楚</h2>
+        <span class="chapter-en">Explain It Simply</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>如果你无法用大白话把一件事讲清楚，很可能意味着你拆解得还不够彻底。晦涩的词汇和行业黑话，往往恰好掩盖了你理解止步的地方。</p>
+          <p>物理学家理查德·费曼（Richard Feynman）曾受邀为大学一年级新生准备一堂关于某个高难物理概念的讲座。几天后他回来表示自己做不到——他没法把这个概念讲到让大一学生听懂的程度，而他说，这意味着<strong>人类其实还没有真正理解它</strong>。对费曼来说，能否用简单的话讲明白，就是检验是否真正理解的试金石。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 135" role="img" aria-label="晦涩术语令人迷失，朴素语言直达理解">
+            <!-- Hard words -->
+            <text x="84" y="46" text-anchor="end" font-size="13" font-weight="600" fill="var(--ink)">晦涩术语</text>
+            <circle cx="104" cy="42" r="5.5" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+            <path d="M 114 42 Q 130 22, 146 42 T 178 42 T 210 42 T 242 42" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="5 4"/>
+            <text x="260" y="46" font-size="13" font-weight="600" fill="var(--text-muted)">迷失</text>
+
+            <!-- Plain words -->
+            <text x="84" y="98" text-anchor="end" font-size="13" font-weight="700" fill="var(--accent-red)">朴素语言</text>
+            <circle cx="104" cy="94" r="5.5" fill="none" stroke="var(--accent-red)" stroke-width="2"/>
+            <line x1="114" y1="94" x2="246" y2="94" stroke="var(--accent-red)" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+            <text x="260" y="98" font-size="13" font-weight="700" fill="var(--accent-red)">真正懂了</text>
+          </svg>
+          <figcaption class="diagram-caption">黑话掩盖盲区，大白话直指本质</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">大声把这个问题讲给一个对此一无所知的人听。凡是你卡壳、或者不得不搬出高深术语的地方，正是你尚未真正理解之处。</p>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="chapter" id="ch-11">
+      <div class="chapter-header">
+        <span class="chapter-num">11</span>
+        <h2 class="chapter-title">先测试，再信赖</h2>
+        <span class="chapter-en">Test Before You Trust It</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>基于第一性原理推导出的答案，其可靠程度完全取决于底层事实的可靠程度。只要其中有一条所谓的“事实”其实是未经验证的假设，无论你的推理多么严谨，搭建在它上面的一切都可能出错。</p>
+          <p>想象一个人算了一笔细账，认为自己可以在家做蛋糕卖来谋生。他的数字算得很仔细，但整套计划全压在一条核心信念上：<strong>附近的人愿意花 30 美元买一个蛋糕</strong>。在辞去工作之前，他完全可以先去周末市集摆几次摊，直接测试这一条。如果没人买，他损失的只是几个周末，而不是整份收入。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 180" role="img" aria-label="小规模测试流程：计划经过小测试，有效则投入推进，失败则及时止损">
+            <!-- Plan -->
+            <rect x="18" y="72" width="70" height="36" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+            <text x="53" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">计划</text>
+            <!-- Arrow -->
+            <line x1="88" y1="90" x2="118" y2="90" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+            <!-- Small test -->
+            <rect x="122" y="72" width="94" height="36" rx="6" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.8"/>
+            <text x="169" y="95" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">小规模测试</text>
+            <!-- Branch Up: works -> Commit -->
+            <line x1="216" y1="80" x2="252" y2="46" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arrow-red)"/>
+            <text x="220" y="54" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--accent-red)">奏效</text>
+            <rect x="256" y="22" width="70" height="36" rx="6" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="2"/>
+            <text x="291" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">正式投入</text>
+            <!-- Branch Down: fails -> Stop -->
+            <line x1="216" y1="100" x2="252" y2="134" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+            <text x="220" y="132" text-anchor="end" font-size="11.5" fill="var(--text-muted)">失败</text>
+            <rect x="256" y="122" width="70" height="36" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+            <text x="291" y="145" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">及时止损</text>
+          </svg>
+          <figcaption class="diagram-caption">用低成本小测试验证最关键的核心假设</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">找到你的新计划最依赖的那一条核心信念，在全面投入之前，用一种小规模、低成本的方式先去验证它。</p>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="chapter" id="ch-12">
+      <div class="chapter-header">
+        <span class="chapter-num">12</span>
+        <h2 class="chapter-title">什么时候不要用它</h2>
+        <span class="chapter-en">When Not to Use It</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>第一性原理思维既慢又费神。如果事事都用第一性原理，你根本没时间做别的事。对绝大多数日常琐事来说，模仿行之有效的做法反而是正确的选择——你完全没必要从底层重新推导“如何煮一颗鸡蛋”。</p>
+          <p>这项投入在三种情况下最值得：<strong>当你陷入僵局、常规答案全部失灵时</strong>；<strong>当一个决定体量巨大且难以撤销时</strong>；以及<strong>当你发现身边所有人都在做同一件事，却没人说得清为什么时</strong>。在这些场景里，花时间深挖所带来的回报会放大许多倍。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 320 170" role="img" aria-label="天平对比：小事直接模仿，大事才值得深挖">
+            <!-- Base & fulcrum -->
+            <line x1="78" y1="142" x2="242" y2="142" stroke="var(--ink)" stroke-width="1.8"/>
+            <polygon points="160,54 142,142 178,142" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+            <!-- Tilted beam -->
+            <line x1="74" y1="36" x2="246" y2="74" stroke="var(--ink)" stroke-width="2.2"/>
+            <!-- Left pan (Small: copy) -->
+            <line x1="74" y1="36" x2="56" y2="62" stroke="var(--ink)" stroke-width="1.4"/>
+            <line x1="74" y1="36" x2="92" y2="62" stroke="var(--ink)" stroke-width="1.4"/>
+            <path d="M 46 62 Q 74 78, 102 62 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <circle cx="74" cy="54" r="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="74" y="96" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--text-muted)">小事：模仿</text>
+            <!-- Right pan (Big: dig) -->
+            <line x1="246" y1="74" x2="226" y2="104" stroke="var(--ink)" stroke-width="1.4"/>
+            <line x1="246" y1="74" x2="266" y2="104" stroke="var(--ink)" stroke-width="1.4"/>
+            <path d="M 214 104 Q 246 122, 278 104 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <rect x="232" y="76" width="28" height="28" rx="4" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="2"/>
+            <text x="246" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">大事：深挖</text>
+          </svg>
+          <figcaption class="diagram-caption">把宝贵的认知精力留给真正重要的决策</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">日常小事直接模仿即可；把第一性原理思维留给陷入僵局、或利害重大的问题。</p>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="chapter" id="ch-13">
+      <div class="chapter-header">
+        <span class="chapter-num">13</span>
+        <h2 class="chapter-title">实战案例：没时间健身</h2>
+        <span class="chapter-en">Worked Case: No Time to Get Fit</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>马克（Mark）想把身材练好，但他工作时间很长，总说自己没时间。在他的脑海里，“健身”意味着办一张健身房会员卡、开车去健身房、每周练四次、每次一小时。他挤不出这么多时间，结果干脆一点都不动。</p>
+          <p>把他的计划拆开来看，它建立在<strong>三条假设</strong>之上：必须去健身房、每次必须练一小时、每周必须练四次。而底层的<strong>事实</strong>其实简单得多：肌肉在对抗逐渐增加的阻力时会变强，心脏在持续发力一段时间后会更健壮——<strong>这两条事实里，根本没有提到“健身房”。</strong></p>
+          <p>从这两条事实出发重建方案：马克改为每周三次在家训练，每次二十分钟，利用自身体重，并让每次训练比上一次稍微加大一点难度。这样每周只需一小时，完全能塞进他现有的日程里。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 155" role="img" aria-label="健身时间对比：健身房计划每周约6小时，重建方案每周仅1小时">
+            <!-- Gym plan -->
+            <text x="92" y="48" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--ink)">健身房计划</text>
+            <g fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6">
+              <rect x="104" y="26" width="52" height="32" rx="4"/>
+              <rect x="156" y="26" width="52" height="32" rx="4"/>
+              <rect x="208" y="26" width="52" height="32" rx="4"/>
+              <rect x="260" y="26" width="52" height="32" rx="4"/>
+            </g>
+            <text x="208" y="76" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">每周约 6 小时（含通勤）</text>
+
+            <!-- Rebuilt plan -->
+            <text x="92" y="122" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--accent-red)">重建方案</text>
+            <g fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8">
+              <rect x="104" y="100" width="14" height="32" rx="3"/>
+              <rect x="118" y="100" width="14" height="32" rx="3"/>
+              <rect x="132" y="100" width="14" height="32" rx="3"/>
+            </g>
+            <text x="158" y="121" font-size="13" font-weight="700" fill="var(--accent-red)">每周仅 1 小时（3 × 20 分钟）</text>
+          </svg>
+          <figcaption class="diagram-caption">剥离“必须去健身房”的假设，行动立刻可行</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="chapter" id="ch-14">
+      <div class="chapter-header">
+        <span class="chapter-num">14</span>
+        <h2 class="chapter-title">实战案例：她并不需要的课程</h2>
+        <span class="chapter-en">Worked Case: The Course She Did Not Need</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>萨拉（Sara）目前在做客户服务，想转行做市场营销。她理所当然地认为，自己必须先拿一个市场营销资格证书——这需要花掉 <strong>4 万美元和两年时间</strong>，她已经为此攒了很久的钱。</p>
+          <p>为了核实这个假设，她读了三十份市场营销岗位招聘启事，又找了两位负责招聘的经理聊了聊。虽然大多数招聘启事都提到了学历或证书，但两位招聘负责人都告诉了她他们真正看重的东西：<strong>证明候选人能带来客户的实绩。</strong>证书只是间接佐证这一点的方式之一，它本身并不是证明。</p>
+          <p>重建后的方案完全不同：她免费为一家本地小商家策划并执行一场小型营销活动，量化记录效果，然后带着这份真实战绩去面试。这只花掉她几个月的业余晚上，而不是两年时间和 4 万美元。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="转行路径对比：传统路径需4万美元和两年拿证书，重建路径只需免费做一个实战项目">
+            <!-- Nodes -->
+            <circle cx="48" cy="96" r="6" fill="none" stroke="var(--ink)" stroke-width="2"/>
+            <text x="34" y="100" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--ink)">现在</text>
+
+            <circle cx="292" cy="96" r="6" fill="none" stroke="var(--ink)" stroke-width="2"/>
+            <text x="304" y="100" font-size="12.5" font-weight="700" fill="var(--ink)">目标岗位</text>
+
+            <!-- Upper dashed path: Qualification -->
+            <path d="M 52 88 Q 70 36, 114 36" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="5 4"/>
+            <path d="M 226 36 Q 270 36, 288 84" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow-ink)"/>
+            <rect x="114" y="18" width="112" height="34" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="170" y="40" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">资格证书</text>
+            <text x="170" y="70" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">4 万美元 + 两年时间</text>
+
+            <!-- Lower solid path: One project -->
+            <path d="M 52 104 Q 70 148, 114 148" fill="none" stroke="var(--accent-red)" stroke-width="2.2"/>
+            <path d="M 226 148 Q 270 148, 288 108" fill="none" stroke="var(--accent-red)" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+            <rect x="114" y="130" width="112" height="34" rx="6" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="2"/>
+            <text x="170" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">一个实战项目</text>
+            <text x="170" y="182" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--accent-red)">免费 · 几个月业余时间</text>
+          </svg>
+          <figcaption class="diagram-caption">用真实成果直接满足招聘方需求，绕过昂贵的默认路径</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="chapter" id="ch-15">
+      <div class="chapter-header">
+        <span class="chapter-num">15</span>
+        <h2 class="chapter-title">为什么这样做会让人不自在</h2>
+        <span class="chapter-en">Why It Feels Uncomfortable</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>对所有人都习以为常的事提出最基本的问题，一开始往往会让你显得反应慢。在会议上问一句“我们为什么要这么做？”，听起来可能有点天真，好像你漏掉了什么大家都懂的显而易见的常识。</p>
+          <p>大多数人恰恰在这里止步了——他们停下来不是因为问题问错了，而是因为怕这个问题显得自己很笨。但事实上，你身边的人往往同样不知道答案。他们只是沿袭了前人的做法，就像那个切火腿的家庭一样。<strong>那种尴尬的感觉，通常正是一个信号：你问到了一个很久都没人核查过的问题。</strong></p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 320 155" role="img" aria-label="气泡框：我们为什么要这么做？下方注释：往往没人知道答案">
+            <!-- Speech bubble -->
+            <path d="M 48 24 H 272 A 12 12 0 0 1 284 36 V 84 A 12 12 0 0 1 272 96 H 116 L 86 122 L 94 96 H 48 A 12 12 0 0 1 36 84 V 36 A 12 12 0 0 1 48 24 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+            <text x="160" y="66" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">“我们为什么要这么做？”</text>
+            <text x="196" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">往往没人知道答案</text>
+          </svg>
+          <figcaption class="diagram-caption">越是让人觉得“显而易见”的惯例，越可能没人能答出理由</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">做好心理准备：提出最基本的问题时会感到尴尬。尽管去问，然后留意一下，有多少次根本没人答得上来。</p>
+      </div>
+    </section>
+
+    <!-- 16 -->
+    <section class="chapter" id="ch-16">
+      <div class="chapter-header">
+        <span class="chapter-num">16</span>
+        <h2 class="chapter-title">如何在一页纸上拆解任何问题</h2>
+        <span class="chapter-en">How to Break Down Any Problem on One Page</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>在纸上拆解问题比在脑子里容易得多，因为在纸上你可以一眼看清自己的每一条信念。</p>
+          <ol class="step-list">
+            <li><span class="step-idx">1</span><span>在纸的最上方，用<strong>一句话</strong>写下你要解决的问题。</span></li>
+            <li><span class="step-idx">2</span><span>在下面逐行写下你对这个问题所持的<strong>所有信念</strong>，每行一条。</span></li>
+            <li><span class="step-idx">3</span><span><strong>划掉</strong>每一条你没有亲自核实过的信念。</span></li>
+            <li><span class="step-idx">4</span><span><strong>圈出</strong>剩下的内容——这些就是你的事实。</span></li>
+            <li><span class="step-idx">5</span><span><strong>只用被圈出来的事实</strong>，写出三种不同的解决方案。</span></li>
+          </ol>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 260 225" role="img" aria-label="一页纸拆解示意图：划掉未经核实的假设，圈出真实事实">
+            <!-- Paper with folded corner -->
+            <path d="M 48 16 H 190 L 212 38 V 206 H 48 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+            <path d="M 190 16 V 38 H 212" fill="var(--surface-muted)" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Problem title bar -->
+            <rect x="66" y="34" width="102" height="6" rx="2" fill="var(--ink)"/>
+            <!-- Circled fact 1 -->
+            <ellipse cx="130" cy="68" rx="64" ry="12" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <line x1="80" y1="68" x2="180" y2="68" stroke="var(--ink)" stroke-width="2"/>
+            <!-- Crossed out assumption 1 -->
+            <line x1="70" y1="98" x2="176" y2="98" stroke="var(--text-muted)" stroke-width="2"/>
+            <line x1="66" y1="101" x2="180" y2="95" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <!-- Crossed out assumption 2 -->
+            <line x1="70" y1="120" x2="192" y2="120" stroke="var(--text-muted)" stroke-width="2"/>
+            <line x1="66" y1="123" x2="196" y2="117" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <!-- Circled fact 2 -->
+            <ellipse cx="116" cy="146" rx="50" ry="11" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <line x1="78" y1="146" x2="154" y2="146" stroke="var(--ink)" stroke-width="2"/>
+            <!-- Crossed out assumption 3 -->
+            <line x1="70" y1="172" x2="178" y2="172" stroke="var(--text-muted)" stroke-width="2"/>
+            <line x1="66" y1="175" x2="182" y2="169" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <!-- Circled fact 3 -->
+            <ellipse cx="122" cy="192" rx="56" ry="10" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <line x1="78" y1="192" x2="166" y2="192" stroke="var(--ink)" stroke-width="2"/>
+          </svg>
+          <figcaption class="diagram-caption">写出来、划掉假设、圈出事实、重构方案</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 17 -->
+    <section class="chapter" id="ch-17">
+      <div class="chapter-header">
+        <span class="chapter-num">17</span>
+        <h2 class="chapter-title">打破假设的五个问题</h2>
+        <span class="chapter-en">Five Questions That Break an Assumption</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>当你不确定某件事究竟是事实还是假设时，下面这五个问题通常就能给你答案：</p>
+          <ul class="question-list">
+            <li>
+              <span class="q-title">1. 我怎么知道这是真的？<span class="q-en">How do I know this is true?</span></span>
+              如果答案是“大家都这么说”，那它就是假设。
+            </li>
+            <li>
+              <span class="q-title">2. 这个信念从何而来？<span class="q-en">Where did this belief come from?</span></span>
+              许多信念最初只是源于很久以前的某个人或某件事。
+            </li>
+            <li>
+              <span class="q-title">3. 如果我相信它，谁会受益？<span class="q-en">Who gains if I believe it?</span></span>
+              能让别人从中赚钱的信念，尤其值得仔细审视。
+            </li>
+            <li>
+              <span class="q-title">4. 什么能证明它是错的？<span class="q-en">What would prove it wrong?</span></span>
+              如果你想不出任何能证伪它的条件，说明你从未真正检验过它。
+            </li>
+            <li>
+              <span class="q-title">5. 如果它不是真的，我会怎么做？<span class="q-en">What would I do if it were not true?</span></span>
+              答案往往会揭示你一直忽略的那个选项。
+            </li>
+          </ul>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 280 215" role="img" aria-label="用五个问号从各个角度审视一条信念">
+            <!-- Magnifying glass handle -->
+            <line x1="176" y1="138" x2="216" y2="178" stroke="var(--ink)" stroke-width="9" stroke-linecap="round"/>
+            <!-- Magnifying glass lens -->
+            <circle cx="140" cy="102" r="48" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="2.6"/>
+            <text x="140" y="108" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">信念</text>
+            <!-- Five question marks around lens -->
+            <text x="140" y="34" text-anchor="middle" font-size="20" font-weight="700" fill="var(--accent-red)">?</text>
+            <text x="72" y="66" text-anchor="middle" font-size="20" font-weight="700" fill="var(--accent-red)">?</text>
+            <text x="208" y="66" text-anchor="middle" font-size="20" font-weight="700" fill="var(--accent-red)">?</text>
+            <text x="74" y="146" text-anchor="middle" font-size="20" font-weight="700" fill="var(--accent-red)">?</text>
+            <text x="210" y="146" text-anchor="middle" font-size="20" font-weight="700" fill="var(--accent-red)">?</text>
+          </svg>
+          <figcaption class="diagram-caption">用五个追问检验任何一条看似理所当然的信念</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在做重大决定之前，把该决定最依赖的那条信念，用这五个问题逐一过一遍。</p>
+      </div>
+    </section>
+
+    <!-- Summary Card -->
+    <section class="summary-card" id="summary">
+      <h2>★ 14 条第一性原理核心行动法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">模仿 vs 推理</span><span class="r-desc">发现自己在做某件事只是因为别人都在做时，停下来检查他们的理由对你是否同样成立。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">第一性原理</span><span class="r-desc">把你对一个问题所持的一切信念都视为可以质疑的，唯独最底层的事实除外。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">事实 vs 假设</span><span class="r-desc">写下所有信念并逐条标注“事实”或“假设”；只有亲自核实过的才算事实。</span></li>
+        <li><span class="r-num">04</span><span class="r-topic">追问为什么</span><span class="r-desc">问题反复发生时不断追问“为什么”，直到触及一个你可以直接改变的环节。</span></li>
+        <li><span class="r-num">05</span><span class="r-topic">拆成零件</span><span class="r-desc">把问题拆成若干部分逐一审视；成本最高的那一部分往往不是你原本以为的那个。</span></li>
+        <li><span class="r-num">06</span><span class="r-topic">找到真目标</span><span class="r-desc">在寻找方案前，先把真正想达成的目标写下来，且表述中不要提及任何具体方案。</span></li>
+        <li><span class="r-num">07</span><span class="r-topic">沿袭的限制</span><span class="r-desc">听到“历来都是这么做的”，问清最初是谁定的、为何而定；理由不在，规矩亦废。</span></li>
+        <li><span class="r-num">08</span><span class="r-topic">对比最小版本</span><span class="r-desc">对耗费大量时间或金钱的事，算出仍能完成任务的最小版本，再追问为何做更多。</span></li>
+        <li><span class="r-num">09</span><span class="r-topic">从底层重建</span><span class="r-desc">掌握事实后，完全从事实出发设计答案；等方案成型后再与别人的做法对比。</span></li>
+        <li><span class="r-num">10</span><span class="r-topic">简单讲清楚</span><span class="r-desc">大声讲给门外汉听；凡是你卡壳或搬出高深术语之处，正是尚未真正理解之处。</span></li>
+        <li><span class="r-num">11</span><span class="r-topic">先测试再信赖</span><span class="r-desc">找到新计划最依赖的一条核心信念，在全面投入前用小规模、低成本方式先验证它。</span></li>
+        <li><span class="r-num">12</span><span class="r-topic">何时不用</span><span class="r-desc">日常小事直接模仿即可；把第一性原理留给陷入僵局或利害重大的问题。</span></li>
+        <li><span class="r-num">15</span><span class="r-topic">直面不自在</span><span class="r-desc">做好心理准备：问基本问题时会感到尴尬；尽管去问，留意有多少次没人答得上来。</span></li>
+        <li><span class="r-num">17</span><span class="r-topic">五问破假设</span><span class="r-desc">做重大决定前，把最依赖的那条信念用打破假设的五个问题逐一过一遍。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（8 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HZcP5zUW4AAtb7u.jpg" alt="First Principles 原图第 1 页" loading="lazy">
+          <figcaption>图 1：导言 / 01 Copying vs. Reasoning</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HZcP6PtWgAAuztM.jpg" alt="First Principles 原图第 2 页" loading="lazy">
+          <figcaption>图 2：02 What a First Principle Is / 03 Facts vs. Assumptions / 04 Ask Why</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HZcP6qTWQAA2Lzx.jpg" alt="First Principles 原图第 3 页" loading="lazy">
+          <figcaption>图 3：04 五问法图示 / 05 Break It Into Parts / 06 Find the Real Goal</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HZcP7F7XkAA4g0c.jpg" alt="First Principles 原图第 4 页" loading="lazy">
+          <figcaption>图 4：06 墙上的洞 / 07 Real Limits vs. Inherited Limits / 08 Compare It to the Minimum</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/05_HZcP7hsWYAA2XOM.jpg" alt="First Principles 原图第 5 页" loading="lazy">
+          <figcaption>图 5：08 规则 / 09 Rebuild From the Ground Up / 10 Explain It Simply</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/06_HZcP8CEWQAET3nz.jpg" alt="First Principles 原图第 6 页" loading="lazy">
+          <figcaption>图 6：11 Test Before You Trust It / 12 When Not to Use It / 13 Worked Case: No Time to Get Fit</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/07_HZcP8fPWgAAtXLS.jpg" alt="First Principles 原图第 7 页" loading="lazy">
+          <figcaption>图 7：13 健身对比 / 14 Worked Case: The Course She Did Not Need / 15 Why It Feels Uncomfortable</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/08_HZcP873W0AAEHSp.jpg" alt="First Principles 原图第 8 页" loading="lazy">
+          <figcaption>图 8：16 How to Break Down Any Problem on One Page / 17 Five Questions That Break an Assumption</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 @BookNoteApp 图文笔记 · 支持浅色/深色主题自适应与打印排版
+    </footer>
+  </main>
+</body>
+</html>

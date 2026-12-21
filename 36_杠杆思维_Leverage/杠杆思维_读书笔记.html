@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>如何运用杠杆思维积累世代财富：BookNote 图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chapter-body.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Diagram Figure */
+    .diagram-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 14px 12px;
+      text-align: center;
+      margin: 0;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 40px 142px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 36px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回 BookNote 图文笔记书架</a>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HZgJx32WAAEuWBF.jpg" alt="How to Use Leverage to Build Generational Wealth 首页封面">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>杠杆思维：如何运用杠杆积累世代财富</h1>
+        <p class="hero-subtitle">
+          <em>How to Use Leverage to Build Generational Wealth</em><br>
+          打破“出卖时间”的收入天花板：全面拆解人力、资本、代码与媒体四大杠杆，以及让杠杆放大财富而非放大错误的核心品格与实践法则
+        </p>
+        <div class="hero-meta">
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2134280092654133323" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-12-19</span>
+          <span>篇幅：8 页长图 · 15 个主题章节</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#intro"><span class="num">导言</span> 什么是杠杆</a></li>
+        <li><a href="#ch-01"><span class="num">I</span> 投入与产出</a></li>
+        <li><a href="#ch-02"><span class="num">II</span> 人力杠杆</a></li>
+        <li><a href="#ch-03"><span class="num">III</span> 资本杠杆</a></li>
+        <li><a href="#ch-04"><span class="num">IV</span> 代码与媒体</a></li>
+        <li><a href="#ch-05"><span class="num">V</span> 无需许可起步</a></li>
+        <li><a href="#ch-06"><span class="num">VI</span> 立足稀缺专长</a></li>
+        <li><a href="#ch-07"><span class="num">VII</span> 承担责任</a></li>
+        <li><a href="#ch-08"><span class="num">VIII</span> 所有权</a></li>
+        <li><a href="#ch-09"><span class="num">IX</span> 判断力</a></li>
+        <li><a href="#ch-10"><span class="num">X</span> 一次写就</a></li>
+        <li><a href="#ch-11"><span class="num">XI</span> 服务转产品</a></li>
+        <li><a href="#ch-12"><span class="num">XII</span> 借力他人渠道</a></li>
+        <li><a href="#ch-13"><span class="num">XIII</span> 致命杠杆</a></li>
+        <li><a href="#ch-14"><span class="num">XIV</span> 声誉的复利</a></li>
+        <li><a href="#ch-15"><span class="num">XV</span> 综合案例：安娜</a></li>
+        <li><a href="#summary"><span class="num">★</span> 14 条核心法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- Shared SVG Defs -->
+    <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+      <defs>
+        <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink)"/>
+        </marker>
+        <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-red)"/>
+        </marker>
+        <marker id="arrow-open-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+        </marker>
+        <marker id="arrow-open-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.4"/>
+        </marker>
+      </defs>
+    </svg>
+
+    <!-- Intro -->
+    <section class="chapter" id="intro">
+      <div class="chapter-header">
+        <span class="chapter-num">导言</span>
+        <h2 class="chapter-title">打破时间换钱的天花板</h2>
+        <span class="chapter-en">Introduction</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>大多数人的报酬与他们的投入直接挂钩：保洁员按小时计酬，护士按班次拿薪，自由职业者按项目收费。干得越多，赚得越多；一旦停手，收入也就戛然而止。这种模式本身并无不妥，但它有一道天然的<strong>天花板</strong>——因为你一天能出售的时间终究有限。</p>
+          <p>突破这道天花板的唯一路径就是<strong>杠杆（leverage）</strong>：任何能让你的工作成果不断增长，而无需你同步增加个人投入的事物。本指南系统拆解了杠杆的主要类型、决定杠杆究竟是让你致富还是仅仅放大你错误的底层品格，以及如何逐一驾驭每一种杠杆。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- I -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">I</span>
+        <h2 class="chapter-title">投入与产出</h2>
+        <span class="chapter-en">Inputs and Outputs</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>在大多数工作中，投入与产出是同步移动的：工作时长翻倍，收入大致翻倍；休息一天，便颗粒无收。而在<strong>杠杆化的工作（leveraged work）</strong>中，这两者彻底脱钩——一次决策、一篇文章或一件产品，可以在接下来的数年里持续带来回报，而背后的投入保持不变。</p>
+          <p>想象两位才华相当的婚礼摄影师。第一位按拍摄场次收费，因此她一年最多能赚多少钱，完全被一年里的周六天数锁死了。第二位则花了一个月，将自己的修图风格打包成一套<strong>调色预设（presets）</strong>——一种能让其他摄影师一键获得同款质感的小文件。她在网上以每套 <strong>40 美元</strong>的价格出售：第一套之后的每一份复制成本都为零，无论她正在工作、睡觉还是度假，预设都在持续售出。两人都是出色的摄影师，但只有第二位的收入能够跑赢她的工时。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 195" role="img" aria-label="投入与产出曲线：按场次收费遇到天花板，出售预设随投入呈非线性爆发增长">
+            <!-- Highlight fill under presets curve beyond crossing -->
+            <path d="M 244 96 C 266 78, 284 54, 300 26 L 300 96 Z" fill="var(--highlight-fill)"/>
+            <!-- Axes -->
+            <line x1="46" y1="22" x2="46" y2="156" stroke="var(--ink)" stroke-width="1.6"/>
+            <line x1="46" y1="156" x2="316" y2="156" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Ceiling dashed line -->
+            <line x1="46" y1="96" x2="312" y2="96" stroke="var(--border)" stroke-width="1.3" stroke-dasharray="4 4"/>
+            <!-- Paid per wedding line -->
+            <path d="M 46 156 L 166 96 L 308 96" fill="none" stroke="var(--ink)" stroke-width="2.2"/>
+            <text x="148" y="82" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">按场次收费</text>
+            <!-- Selling presets curve -->
+            <path d="M 48 153 C 145 151, 224 140, 300 26" fill="none" stroke="var(--accent-red)" stroke-width="2.6"/>
+            <text x="206" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">出售滤镜预设</text>
+            <!-- Axis labels -->
+            <text x="24" y="90" text-anchor="middle" font-size="11.5" fill="var(--text-muted)" transform="rotate(-90 24 90)">收入</text>
+            <text x="182" y="178" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">工作时长</text>
+          </svg>
+          <figcaption class="diagram-caption">线性时间换钱（遇上限）vs 杠杆化产品（突破上限）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">审视你赚钱的方式：如果收入翻倍意味着工时也必须翻倍，那你还没有拥有杠杆。</p>
+      </div>
+    </section>
+
+    <!-- II -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">II</span>
+        <h2 class="chapter-title">人力杠杆</h2>
+        <span class="chapter-en">Labour</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>最古老的杠杆是让别人为你工作。有了团队，你一天的产出不再局限于自己双手能做的事。但人力也是<strong>最难用好</strong>的一种杠杆：别人必须愿意追随你，管理团队需要投入时间与技巧，而且许多人扩张团队只是为了满足身份地位的虚荣，而非为了提升实际产出。</p>
+          <p>想象一位预约排到一年后的园林设计师。她真正的专长是设计花园和赢得客户，但每周大部分时间却耗费在挖土和栽种上。于是她雇佣了两名经验丰富的园丁负责种植，自己则专注于设计。现在，她在过去完成一座花园的时间里能完成<strong>四座花园</strong>，而她的个人工时全部花在了只有她能胜任的环节上。同时她刻意保持团队精简，因为每多招一个人就会增加一份管理成本，而一次糟糕的招聘带来的损失，往往大于对方创造的价值。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 350 205" role="img" aria-label="人力杠杆对比：独自一人完成一座花园，雇佣两名园丁后同样时间完成四座花园">
+            <!-- Divider -->
+            <line x1="120" y1="18" x2="120" y2="190" stroke="var(--border)" stroke-width="1.3" stroke-dasharray="3 3"/>
+            <!-- Left: Alone -->
+            <text x="60" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">独自一人</text>
+            <circle cx="60" cy="52" r="8" fill="var(--accent-red)" stroke="var(--ink)" stroke-width="1.4"/>
+            <path d="M 46 78 C 46 65, 74 65, 74 78 Z" fill="var(--accent-red)" stroke="var(--ink)" stroke-width="1.4"/>
+            <line x1="60" y1="86" x2="60" y2="118" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-open-ink)"/>
+            <rect x="44" y="128" width="32" height="32" rx="2" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.4"/>
+            <circle cx="55" cy="139" r="3" fill="var(--accent-red)"/>
+            <circle cx="66" cy="149" r="3" fill="var(--ink)"/>
+            <text x="60" y="182" text-anchor="middle" font-size="12" fill="var(--text-muted)">一座花园</text>
+
+            <!-- Right: With two gardeners -->
+            <text x="234" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">雇佣两名园丁</text>
+            <!-- Designer -->
+            <circle cx="234" cy="48" r="8" fill="var(--accent-red)" stroke="var(--ink)" stroke-width="1.4"/>
+            <path d="M 220 74 C 220 61, 248 61, 248 74 Z" fill="var(--accent-red)" stroke="var(--ink)" stroke-width="1.4"/>
+            <text x="284" y="54" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--accent-red)">负责设计</text>
+            <!-- Branches -->
+            <line x1="224" y1="76" x2="188" y2="96" stroke="var(--ink)" stroke-width="1.4"/>
+            <line x1="244" y1="76" x2="280" y2="96" stroke="var(--ink)" stroke-width="1.4"/>
+            <!-- Gardener 1 -->
+            <circle cx="184" cy="104" r="7.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+            <path d="M 171 128 C 171 116, 197 116, 197 128 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+            <!-- Gardener 2 -->
+            <circle cx="284" cy="104" r="7.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+            <path d="M 271 128 C 271 116, 297 116, 297 128 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+            <!-- Four gardens -->
+            <g transform="translate(154,140)">
+              <rect x="0" y="0" width="28" height="28" rx="2" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.3"/>
+              <circle cx="10" cy="10" r="2.6" fill="var(--accent-red)"/><circle cx="19" cy="19" r="2.6" fill="var(--ink)"/>
+            </g>
+            <g transform="translate(192,140)">
+              <rect x="0" y="0" width="28" height="28" rx="2" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.3"/>
+              <circle cx="10" cy="10" r="2.6" fill="var(--accent-red)"/><circle cx="19" cy="19" r="2.6" fill="var(--ink)"/>
+            </g>
+            <g transform="translate(230,140)">
+              <rect x="0" y="0" width="28" height="28" rx="2" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.3"/>
+              <circle cx="10" cy="10" r="2.6" fill="var(--accent-red)"/><circle cx="19" cy="19" r="2.6" fill="var(--ink)"/>
+            </g>
+            <g transform="translate(268,140)">
+              <rect x="0" y="0" width="28" height="28" rx="2" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.3"/>
+              <circle cx="10" cy="10" r="2.6" fill="var(--accent-red)"/><circle cx="19" cy="19" r="2.6" fill="var(--ink)"/>
+            </g>
+            <text x="234" y="188" text-anchor="middle" font-size="12" font-weight="600" fill="var(--accent-red)">四座花园</text>
+          </svg>
+          <figcaption class="diagram-caption">用精简团队接管非核心环节，把时间聚焦在核心专长上</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">雇人接手你不擅长的工作，从而把更多时间投入到你真正擅长的事上。少数精锐胜过一大群平庸之辈。</p>
+      </div>
+    </section>
+
+    <!-- III -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">III</span>
+        <h2 class="chapter-title">资本杠杆</h2>
+        <span class="chapter-en">Capital</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>第二种杠杆是金钱：动用<strong>资本（capital）</strong>去购买、建造或资助那些收益高于成本的资产。资本的扩展性远胜人力——管理一只 10 亿美元的基金，并不比管理 1,000 万美元多费多少工夫，但结果却放大了 100 倍。难点在于，<strong>资本需要许可</strong>：除非你原本就拥有这笔钱，否则必须有人足够信任你、愿意把钱交给你，而这种信任只能靠自己赢得。</p>
+          <p>想象一个人用自己的积蓄买下一套破旧公寓，翻新后出租。她详细记录了每一个数字：买入价、装修成本、耗时以及租金回报。做完<strong>三套公寓</strong>后，她手里有了一份白纸黑字的书面记录，清晰展示出资金如何一步步增值。当她向投资人募资去买接下来的<strong>五套公寓</strong>时，她不是在请求对方相信一个空口承诺，而是在向对方展示已经跑通的真实结果。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 360 150" role="img" aria-label="资本杠杆流程：用自有积蓄完成 3 套公寓，形成书面业绩记录，借此撬动投资人资金购入 5 套公寓">
+            <!-- Left: 3 flats -->
+            <text x="62" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">3 套公寓</text>
+            <g fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4">
+              <path d="M 18 76 L 31 62 L 44 76 L 44 98 L 18 98 Z"/>
+              <path d="M 49 76 L 62 62 L 75 76 L 75 98 L 49 98 Z"/>
+              <path d="M 80 76 L 93 62 L 106 76 L 106 98 L 80 98 Z"/>
+            </g>
+            <text x="62" y="122" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">自有积蓄</text>
+
+            <!-- Arrow 1 -->
+            <line x1="112" y1="80" x2="132" y2="80" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-open-ink)"/>
+
+            <!-- Middle: Record -->
+            <rect x="138" y="54" width="44" height="52" rx="2" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.5"/>
+            <line x1="146" y1="68" x2="174" y2="68" stroke="var(--ink)" stroke-width="1.3"/>
+            <line x1="146" y1="79" x2="174" y2="79" stroke="var(--ink)" stroke-width="1.3"/>
+            <line x1="146" y1="90" x2="168" y2="90" stroke="var(--ink)" stroke-width="1.3"/>
+            <text x="160" y="122" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">业绩记录</text>
+
+            <!-- Arrow 2 -->
+            <line x1="188" y1="80" x2="208" y2="80" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-open-ink)"/>
+
+            <!-- Right: 5 flats -->
+            <text x="280" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">5 套公寓</text>
+            <g fill="var(--accent-red)" stroke="var(--ink)" stroke-width="1.3">
+              <path d="M 216 76 L 228 62 L 240 76 L 240 98 L 216 98 Z"/>
+              <path d="M 242 76 L 254 62 L 266 76 L 266 98 L 242 98 Z"/>
+              <path d="M 268 76 L 280 62 L 292 76 L 292 98 L 268 98 Z"/>
+              <path d="M 294 76 L 306 62 L 318 76 L 318 98 L 294 98 Z"/>
+              <path d="M 320 76 L 332 62 L 344 76 L 344 98 L 320 98 Z"/>
+            </g>
+            <text x="280" y="122" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--accent-red)">投资人资金</text>
+          </svg>
+          <figcaption class="diagram-caption">用可验证的小规模战绩，换取更大规模的外部资本</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在向别人募资之前，先用自己的钱做出一份小规模的实绩，并完整留存数据以资证明。</p>
+      </div>
+    </section>
+
+    <!-- IV -->
+    <section class="chapter" id="ch-04">
+      <div class="chapter-header">
+        <span class="chapter-num">IV</span>
+        <h2 class="chapter-title">代码与媒体</h2>
+        <span class="chapter-en">Code and Media</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>最新型的杠杆，是<strong>零复制边际成本（costs nothing to copy）</strong>的作品。软件、书籍、视频、播客和文章都只需投入一次心力创作完成，之后无论是服务 1 个人还是 1,000 万人，成本几乎完全一样。一段软件代码能够日夜不休地同时为每一位用户工作，既不需要你管理，也不需要你发薪水。</p>
+          <p>想象一位每月都要花数小时手动整理客户收据的记账员。她学了一点编程，写了个小工具：拍一张收据照片就能自动识别并归入对应分类。其他自由职业者听说后纷纷想要使用，于是她把它做成了一款应用程序，收费<strong>每月 8 美元</strong>。最终有 <strong>2,000 名用户</strong>订阅。这个工具为每个人都执行同样的工作，而服务第 2,000 名用户的成本，与服务第 1 名用户相比几乎没有增加。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 360 185" role="img" aria-label="代码与媒体杠杆：收据输入应用程序，每月8美元，同时服务2000名用户且几乎无额外成本">
+            <!-- Receipt -->
+            <rect x="16" y="48" width="60" height="72" rx="2" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="46" y="68" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">收据</text>
+            <line x1="26" y1="80" x2="66" y2="80" stroke="var(--ink)" stroke-width="1.2"/>
+            <line x1="26" y1="92" x2="66" y2="92" stroke="var(--ink)" stroke-width="1.2"/>
+            <line x1="26" y1="104" x2="58" y2="104" stroke="var(--ink)" stroke-width="1.2"/>
+
+            <!-- Arrow 1 -->
+            <line x1="80" y1="84" x2="102" y2="84" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-open-ink)"/>
+
+            <!-- App -->
+            <rect x="108" y="50" width="68" height="68" rx="3" fill="var(--accent-red)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="142" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">应用程序</text>
+            <text x="142" y="138" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">每人每月 $8</text>
+
+            <!-- Arrow 2 -->
+            <line x1="180" y1="84" x2="202" y2="84" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-open-ink)"/>
+
+            <!-- 2,000 users dot grid -->
+            <text x="278" y="28" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">2,000 名用户</text>
+            <g fill="var(--ink)">
+              <circle cx="222" cy="44" r="2.8"/><circle cx="234" cy="44" r="2.8"/><circle cx="246" cy="44" r="2.8"/><circle cx="258" cy="44" r="2.8"/><circle cx="270" cy="44" r="2.8"/><circle cx="282" cy="44" r="2.8"/><circle cx="294" cy="44" r="2.8"/><circle cx="306" cy="44" r="2.8"/><circle cx="318" cy="44" r="2.8"/><circle cx="330" cy="44" r="2.8"/>
+              <circle cx="222" cy="56" r="2.8"/><circle cx="234" cy="56" r="2.8"/><circle cx="246" cy="56" r="2.8"/><circle cx="258" cy="56" r="2.8"/><circle cx="270" cy="56" r="2.8"/><circle cx="282" cy="56" r="2.8"/><circle cx="294" cy="56" r="2.8"/><circle cx="306" cy="56" r="2.8"/><circle cx="318" cy="56" r="2.8"/><circle cx="330" cy="56" r="2.8"/>
+              <circle cx="222" cy="68" r="2.8"/><circle cx="234" cy="68" r="2.8"/><circle cx="246" cy="68" r="2.8"/><circle cx="258" cy="68" r="2.8"/><circle cx="270" cy="68" r="2.8"/><circle cx="282" cy="68" r="2.8"/><circle cx="294" cy="68" r="2.8"/><circle cx="306" cy="68" r="2.8"/><circle cx="318" cy="68" r="2.8"/><circle cx="330" cy="68" r="2.8"/>
+              <circle cx="222" cy="80" r="2.8"/><circle cx="234" cy="80" r="2.8"/><circle cx="246" cy="80" r="2.8"/><circle cx="258" cy="80" r="2.8"/><circle cx="270" cy="80" r="2.8"/><circle cx="282" cy="80" r="2.8"/><circle cx="294" cy="80" r="2.8"/><circle cx="306" cy="80" r="2.8"/><circle cx="318" cy="80" r="2.8"/><circle cx="330" cy="80" r="2.8"/>
+              <circle cx="222" cy="92" r="2.8"/><circle cx="234" cy="92" r="2.8"/><circle cx="246" cy="92" r="2.8"/><circle cx="258" cy="92" r="2.8"/><circle cx="270" cy="92" r="2.8"/><circle cx="282" cy="92" r="2.8"/><circle cx="294" cy="92" r="2.8"/><circle cx="306" cy="92" r="2.8"/><circle cx="318" cy="92" r="2.8"/><circle cx="330" cy="92" r="2.8"/>
+              <circle cx="222" cy="104" r="2.8"/><circle cx="234" cy="104" r="2.8"/><circle cx="246" cy="104" r="2.8"/><circle cx="258" cy="104" r="2.8"/><circle cx="270" cy="104" r="2.8"/><circle cx="282" cy="104" r="2.8"/><circle cx="294" cy="104" r="2.8"/><circle cx="306" cy="104" r="2.8"/><circle cx="318" cy="104" r="2.8"/><circle cx="330" cy="104" r="2.8"/>
+              <circle cx="222" cy="116" r="2.8"/><circle cx="234" cy="116" r="2.8"/><circle cx="246" cy="116" r="2.8"/><circle cx="258" cy="116" r="2.8"/><circle cx="270" cy="116" r="2.8"/><circle cx="282" cy="116" r="2.8"/><circle cx="294" cy="116" r="2.8"/><circle cx="306" cy="116" r="2.8"/><circle cx="318" cy="116" r="2.8"/><circle cx="330" cy="116" r="2.8"/>
+              <circle cx="222" cy="128" r="2.8"/><circle cx="234" cy="128" r="2.8"/><circle cx="246" cy="128" r="2.8"/><circle cx="258" cy="128" r="2.8"/><circle cx="270" cy="128" r="2.8"/><circle cx="282" cy="128" r="2.8"/><circle cx="294" cy="128" r="2.8"/><circle cx="306" cy="128" r="2.8"/><circle cx="318" cy="128" r="2.8"/><circle cx="330" cy="128" r="2.8"/>
+            </g>
+            <text x="278" y="156" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">几乎无额外边际成本</text>
+          </svg>
+          <figcaption class="diagram-caption">一次开发、无限复制，让软件全天候替你工作</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">把你擅长做的事情，封装成不需要你亲自在场也能运转的形态——比如软件、书籍或视频。</p>
+      </div>
+    </section>
+
+    <!-- V -->
+    <section class="chapter" id="ch-05">
+      <div class="chapter-header">
+        <span class="chapter-num">V</span>
+        <h2 class="chapter-title">从无需许可的杠杆起步</h2>
+        <span class="chapter-en">Start Where No One Has to Say Yes</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>人力与资本都需要别人的许可：得有人同意为你工作，也得有人同意给你投资。如果你年轻、籍籍无名或者囊中羞涩，这两扇门通常是紧闭的。而代码与媒体<strong>不需要任何人的批准</strong>。投资人纳瓦尔·拉维坎特（Naval Ravikant）将其称为<strong>无需许可的杠杆（permissionless leverage）</strong>，也是绝大多数人最好的起点。</p>
+          <p>想象一位 20 岁、没钱也没人脉、但非常擅长国际象棋的年轻人。她开始每周写一篇通俗清晰的文章，拆解一种国际象棋开局，并配上一条短视频。没人需要批准她，也没人需要投资她。两年后，她的作品吸引了 <strong>50,000 名关注者</strong>。当她推出定价 <strong>60 美元</strong>的完整课程时，有 <strong>1,500 人</strong>购买——单靠自己白手起家的项目，她就赚到了 <strong>90,000 美元</strong>。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 350 185" role="img" aria-label="三扇门对比：人力与资本之门紧闭需要他人点头许可，代码与媒体之门向所有人敞开">
+            <!-- Ground line -->
+            <line x1="22" y1="120" x2="328" y2="120" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Door 1: Labour (closed) -->
+            <path d="M 42 120 L 42 74 A 30 30 0 0 1 102 74 L 102 120 Z" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.5"/>
+            <line x1="57" y1="62" x2="57" y2="120" stroke="var(--ink)" stroke-width="1" opacity="0.55"/>
+            <line x1="72" y1="54" x2="72" y2="120" stroke="var(--ink)" stroke-width="1" opacity="0.55"/>
+            <line x1="87" y1="62" x2="87" y2="120" stroke="var(--ink)" stroke-width="1" opacity="0.55"/>
+            <text x="72" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">人力</text>
+
+            <!-- Door 2: Capital (closed) -->
+            <path d="M 142 120 L 142 74 A 30 30 0 0 1 202 74 L 202 120 Z" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.5"/>
+            <line x1="157" y1="62" x2="157" y2="120" stroke="var(--ink)" stroke-width="1" opacity="0.55"/>
+            <line x1="172" y1="54" x2="172" y2="120" stroke="var(--ink)" stroke-width="1" opacity="0.55"/>
+            <line x1="187" y1="62" x2="187" y2="120" stroke="var(--ink)" stroke-width="1" opacity="0.55"/>
+            <text x="172" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">资本</text>
+
+            <!-- Door 3: Code, media (open) -->
+            <path d="M 242 120 L 242 74 A 30 30 0 0 1 302 74 L 302 120 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+            <line x1="272" y1="24" x2="272" y2="104" stroke="var(--accent-red)" stroke-width="2.2" marker-end="url(#arrow-open-red)"/>
+            <text x="272" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">代码、媒体</text>
+
+            <!-- Bottom captions -->
+            <text x="122" y="168" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">需要他人点头许可</text>
+            <text x="272" y="168" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--accent-red)">向所有人敞开</text>
+          </svg>
+          <figcaption class="diagram-caption">人力与资本需获许可，唯有代码与媒体随时可启动</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">如果你既没有钱、也没有人可雇，就从代码或媒体开始——它们是今晚就能启动的唯一杠杆。</p>
+      </div>
+    </section>
+
+    <!-- VI -->
+    <section class="chapter" id="ch-06">
+      <div class="chapter-header">
+        <span class="chapter-num">VI</span>
+        <h2 class="chapter-title">立足稀缺专长</h2>
+        <span class="chapter-en">Build on What Is Rare</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>杠杆会放大你投入其中的一切。如果你投入的是大众化的普通知识，成千上万的人都能做同样的事，激烈竞争很快就会把价格压低。你真正需要的，是<strong>无法通过一门课程学到的知识</strong>——它源于你经年累月的好奇心与亲身实践。如果学校能把你培训出来，那学校也能培训出别人来替代你。这种稀缺知识，往往生长于“就算没人付钱你也乐在其中，而别人却觉得枯燥繁琐”的领域。</p>
+          <p>想象一位花了 15 年时间出于纯粹兴趣研读古董表的爱好者。他能凭借大多数表商都忽略的细节，一眼分辨出 1960 年代的真表和高仿表。没有任何课程教过他这些。当他为线上买家提供腕表真伪鉴定服务时，他几乎<strong>没有竞争对手</strong>——因为没人能在短时间内学会他靠 15 年痴迷积累下来的本领。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 195" role="img" aria-label="韦恩图：不给钱你也愿意做的事与别人觉得枯燥繁琐的事的交集，就是稀缺知识">
+            <!-- Left circle -->
+            <circle cx="132" cy="100" r="60" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Right circle -->
+            <circle cx="208" cy="100" r="60" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Intersection lens -->
+            <path d="M 170 53.6 A 60 60 0 0 1 170 146.4 A 60 60 0 0 1 170 53.6 Z" fill="var(--accent-red)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="170" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">稀缺</text>
+            <text x="170" y="114" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">知识</text>
+            <!-- Labels -->
+            <text x="116" y="28" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">不给钱你也愿意做</text>
+            <text x="232" y="180" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">别人觉得枯燥繁琐</text>
+          </svg>
+          <figcaption class="diagram-caption">稀缺专长（Rare Knowledge）的诞生交集</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">把事业建立在你做起来自然顺手、而别人却觉得枯燥乏味的事情上——那是你最难被替代的地方。</p>
+      </div>
+    </section>
+
+    <!-- VII -->
+    <section class="chapter" id="ch-07">
+      <div class="chapter-header">
+        <span class="chapter-num">VII</span>
+        <h2 class="chapter-title">承担责任</h2>
+        <span class="chapter-en">Accountability</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>要想凭借杠杆获得丰厚回报，你必须<strong>对结果承担责任（accountability）</strong>。当你把自己的名字署在作品或事业之上，失败由你承担，但荣誉与回报同样归你；随着时间推移，人们会愿意把更大的重任托付给你，因为他们清楚到底由谁来负责。</p>
+          <p>想象两位厨艺旗鼓相当的厨师。第一位在别人的餐厅掌勺：如果餐厅倒闭，她大不了另找一份工作；如果餐厅红火，大部分利润却被老板拿走。第二位则以自己的名字开了一家小馆：如果失败了，所有人都知道是她的失败；但如果成功了，口碑、顾客和利润就<strong>全部属于她</strong>，而这份声誉会让她开出第二家分店变得轻松得多。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 350 172" role="img" aria-label="2x2 责任与回报对比矩阵：在别人厨房里失败可换工作但成功归老板，以自己名字经营则成败与声誉皆归自己">
+            <!-- Highlight cell: row 3 col 3 -->
+            <rect x="215" y="108" width="121" height="48" fill="var(--highlight-fill)"/>
+            <!-- Outer border & grid -->
+            <rect x="14" y="14" width="322" height="142" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+            <line x1="94" y1="14" x2="94" y2="156" stroke="var(--ink)" stroke-width="1.2"/>
+            <line x1="215" y1="14" x2="215" y2="156" stroke="var(--ink)" stroke-width="1.2"/>
+            <line x1="14" y1="60" x2="336" y2="60" stroke="var(--ink)" stroke-width="1.2"/>
+            <line x1="14" y1="108" x2="336" y2="108" stroke="var(--ink)" stroke-width="1.2"/>
+            <!-- Headers -->
+            <text x="154" y="42" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">别人的厨房</text>
+            <text x="275" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">自己的名字</text>
+            <!-- Row 2: If it fails -->
+            <text x="54" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">如果失败</text>
+            <text x="154" y="88" text-anchor="middle" font-size="12" fill="var(--text-muted)">另找一份工作</text>
+            <text x="275" y="88" text-anchor="middle" font-size="12" fill="var(--ink)">由她承担失败</text>
+            <!-- Row 3: If it works -->
+            <text x="54" y="136" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">如果成功</text>
+            <text x="154" y="136" text-anchor="middle" font-size="12" fill="var(--text-muted)">老板拿走回报</text>
+            <text x="275" y="129" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">她的回报，</text>
+            <text x="275" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">她的声誉</text>
+          </svg>
+          <figcaption class="diagram-caption">以个人名义背书，换取长期复利的声誉与回报</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">把你的名字署在作品之上，失败时坦然担责——这是成功时收获全部回报的代价。</p>
+      </div>
+    </section>
+
+    <!-- VIII -->
+    <section class="chapter" id="ch-08">
+      <div class="chapter-header">
+        <span class="chapter-num">VIII</span>
+        <h2 class="chapter-title">所有权</h2>
+        <span class="chapter-en">Ownership</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p><strong>没有所有权（ownership）的杠杆，只会替别人创造财富。</strong>薪水购买的是你的工时，而不是这些工时所建造的资产。无论你的工作成果增长到多么庞大的规模，薪水的数字依然停留在原地。想要真正从杠杆中受益，你必须拥有其产出的一部分。</p>
+          <p>想象一位在初创公司工作的软件工程师。一款后来增长到 <strong>1,000 万用户</strong>的应用程序，其核心代码大部分出自她手，她也拿着一份体面的薪水。当公司被高价收购时，持有大部分股权的创始人和投资人分走了绝大部分财富。她的工作创造了其中很大一部分价值，但因为她没有拥有任何股权，她得到的回报就仅仅停留在她的薪水而已。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">只要有机会，就要拥有你所创造事物的一部分——无论是公司股份、属于自己的产品，还是房产资产。</p>
+      </div>
+    </section>
+
+    <!-- IX -->
+    <section class="chapter" id="ch-09">
+      <div class="chapter-header">
+        <span class="chapter-num">IX</span>
+        <h2 class="chapter-title">判断力</h2>
+        <span class="chapter-en">Judgement</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>杠杆本身并不在乎你的决定是对是错，它只是机械地把结果放大。没有杠杆时，一个糟糕的决定顶多浪费你一天；有了杠杆之后，同一个错误决定可能会让你付出<strong>数年的代价</strong>，因为整个团队、巨额资金或成千上万的客户都在跟着它走。正因如此，一旦你的工作加上了杠杆，<strong>做对选择远比拼命努力更重要</strong>。</p>
+          <p>想象一家 10 人小型软件公司的创始人。公司目前的资源只够开发一款新产品，面前有两个备选方案。她没有草率拍板，而是花了<strong>两周时间</strong>逐一给客户打电话，询问他们究竟愿意为什么付费。反馈明确指向了方案二。这一个决定为公司带来的价值，胜过全员加班一整年——因为整个团队的努力从此都投入到了正确的产品方向上。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 350 175" role="img" aria-label="判断力分叉图：两周客户调研后放弃方案一、选定方案二，让10人的工作投入到正确方向">
+            <!-- Decision node -->
+            <circle cx="52" cy="78" r="11" fill="var(--accent-red)" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="52" y="108" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">两周客户</text>
+            <text x="52" y="123" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">电话调研</text>
+
+            <!-- Option one (dashed, unchosen) -->
+            <path d="M 63 75 C 115 72, 136 36, 188 36 L 312 36" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="5 4"/>
+            <text x="244" y="24" text-anchor="middle" font-size="12" fill="var(--text-muted)">方案一（放弃）</text>
+
+            <!-- Option two (solid red, chosen) -->
+            <path d="M 63 81 C 115 84, 136 122, 188 122 L 304 122" fill="none" stroke="var(--accent-red)" stroke-width="2.6" marker-end="url(#arrow-open-red)"/>
+            <!-- 10 people's work dots -->
+            <text x="242" y="92" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">10 人的工作投入</text>
+            <g fill="var(--ink)">
+              <circle cx="192" cy="108" r="3"/><circle cx="203" cy="108" r="3"/><circle cx="214" cy="108" r="3"/><circle cx="225" cy="108" r="3"/><circle cx="236" cy="108" r="3"/>
+              <circle cx="247" cy="108" r="3"/><circle cx="258" cy="108" r="3"/><circle cx="269" cy="108" r="3"/><circle cx="280" cy="108" r="3"/><circle cx="291" cy="108" r="3"/>
+            </g>
+            <text x="242" y="148" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">方案二（选定）</text>
+          </svg>
+          <figcaption class="diagram-caption">先用调研验证方向，再让整个团队的杠杆朝正确方向发力</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">把绝大部分思考精力放在少数会被放大的关键决策上，并且只在你的判断力得到验证之后，才去叠加更大的杠杆。</p>
+      </div>
+    </section>
+
+    <!-- X -->
+    <section class="chapter" id="ch-10">
+      <div class="chapter-header">
+        <span class="chapter-num">X</span>
+        <h2 class="chapter-title">一次写就</h2>
+        <span class="chapter-en">Write It Down Once</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>一个人之所以擅长本职工作，许多诀窍往往只停留在他自己的脑海里。只要这些经验还锁在脑子里，工作就只有在他亲自在场时才能做好。<strong>把它写下来，就能将其转化为杠杆</strong>：一份清晰的配方、检查清单（checklist）或分步手册，能让其他人无需你在旁盯梢，也能按照你的标准稳定复现成果。</p>
+          <p>想象一位面包师，她烤的面包美味到每天清晨门前大排长龙。多年来只有她一个人能烤出这个味道，因为所有手法都留在她的双手和记忆里。于是她花了一个月，把一切事无巨细地写了下来：精确的克重、温度与时间、面团在每个阶段的手感，以及开店和打烊的检查清单。新招的员工照着书面方法学习，烤出了<strong>一模一样的面包</strong>。两年后她开了第二家面包店，两家店都不再需要她每天守在后厨。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 350 185" role="img" aria-label="一次写就流程图：将方法写成手册，传授给三名员工，产出同样品质的面包">
+            <!-- Method doc -->
+            <rect x="20" y="48" width="70" height="76" rx="2" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="55" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">方法手册</text>
+            <line x1="30" y1="80" x2="80" y2="80" stroke="var(--ink)" stroke-width="1.2"/>
+            <line x1="30" y1="92" x2="80" y2="92" stroke="var(--ink)" stroke-width="1.2"/>
+            <line x1="30" y1="104" x2="72" y2="104" stroke="var(--ink)" stroke-width="1.2"/>
+            <text x="55" y="144" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">一次写就</text>
+
+            <!-- Branching arrows to 3 staff -->
+            <line x1="94" y1="86" x2="144" y2="42" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#arrow-open-ink)"/>
+            <line x1="94" y1="86" x2="144" y2="86" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#arrow-open-ink)"/>
+            <line x1="94" y1="86" x2="144" y2="130" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#arrow-open-ink)"/>
+
+            <!-- 3 Staff icons -->
+            <g fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4">
+              <circle cx="166" cy="34" r="7"/><path d="M 154 54 C 154 43, 178 43, 178 54 Z"/>
+              <circle cx="166" cy="78" r="7"/><path d="M 154 98 C 154 87, 178 87, 178 98 Z"/>
+              <circle cx="166" cy="122" r="7"/><path d="M 154 142 C 154 131, 178 131, 178 142 Z"/>
+            </g>
+            <text x="166" y="168" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">她的员工</text>
+
+            <!-- Arrows to bread -->
+            <line x1="186" y1="42" x2="222" y2="42" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#arrow-open-ink)"/>
+            <line x1="186" y1="86" x2="222" y2="86" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#arrow-open-ink)"/>
+            <line x1="186" y1="130" x2="222" y2="130" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#arrow-open-ink)"/>
+
+            <!-- 3 Bread loaves -->
+            <g transform="translate(232,28)">
+              <path d="M 4 24 C 4 8, 12 4, 28 4 C 44 4, 52 8, 52 24 Z" fill="var(--accent-red)" stroke="var(--ink)" stroke-width="1.4"/>
+              <line x1="18" y1="10" x2="22" y2="18" stroke="#ffffff" stroke-width="1.2"/>
+              <line x1="27" y1="10" x2="31" y2="18" stroke="#ffffff" stroke-width="1.2"/>
+              <line x1="36" y1="10" x2="40" y2="18" stroke="#ffffff" stroke-width="1.2"/>
+            </g>
+            <g transform="translate(232,72)">
+              <path d="M 4 24 C 4 8, 12 4, 28 4 C 44 4, 52 8, 52 24 Z" fill="var(--accent-red)" stroke="var(--ink)" stroke-width="1.4"/>
+              <line x1="18" y1="10" x2="22" y2="18" stroke="#ffffff" stroke-width="1.2"/>
+              <line x1="27" y1="10" x2="31" y2="18" stroke="#ffffff" stroke-width="1.2"/>
+              <line x1="36" y1="10" x2="40" y2="18" stroke="#ffffff" stroke-width="1.2"/>
+            </g>
+            <g transform="translate(232,116)">
+              <path d="M 4 24 C 4 8, 12 4, 28 4 C 44 4, 52 8, 52 24 Z" fill="var(--accent-red)" stroke="var(--ink)" stroke-width="1.4"/>
+              <line x1="18" y1="10" x2="22" y2="18" stroke="#ffffff" stroke-width="1.2"/>
+              <line x1="27" y1="10" x2="31" y2="18" stroke="#ffffff" stroke-width="1.2"/>
+              <line x1="36" y1="10" x2="40" y2="18" stroke="#ffffff" stroke-width="1.2"/>
+            </g>
+            <text x="260" y="168" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--accent-red)">同样品质的面包</text>
+          </svg>
+          <figcaption class="diagram-caption">把脑中的隐性经验沉淀为文档，才能让标准脱离个人实现复制</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">每当你第三次重复做同一件事时，就把具体步骤一字不落地写下来，让别人也能做得和你一样好。</p>
+      </div>
+    </section>
+
+    <!-- XI -->
+    <section class="chapter" id="ch-11">
+      <div class="chapter-header">
+        <span class="chapter-num">XI</span>
+        <h2 class="chapter-title">把服务转化为产品</h2>
+        <span class="chapter-en">Turn a Service into a Product</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>大多数专业人士都在以<strong>服务（service）</strong>的形式出售知识：一位客户、一小时咨询、一张账单。但同样的知识，往往可以被封装成<strong>产品（product）</strong>——一种无需你亲自在场交付、却可以一遍又一遍反复售卖的资产。这正是“稀缺知识 + 代码或媒体 + 个人署名”三大要素汇合之处。</p>
+          <p>想象一位专服务自由职业者的税务顾问。每周，客户们都会在付费电话里问她关于抵扣费用和报税截止日期的相同问题，她只能逐一解答。后来，她把这些高频答案做成了一款在线计算器和一本精简指南，署上自己的名字出售。那些原本付不起她一小时咨询费的自由职业者，乐意花一小笔钱买下指南，最终数千人下单购买。她的一对一咨询依然保留，但如今她的大部分知识无需亲自在场就能触达海量人群。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 360 135" role="img" aria-label="产品化公式：稀缺知识加代码或媒体加你的名字，等于一款可反复售卖的产品">
+            <!-- Box 1 -->
+            <rect x="10" y="30" width="74" height="56" rx="3" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.4"/>
+            <text x="47" y="54" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">稀缺</text>
+            <text x="47" y="72" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">知识</text>
+            <!-- Plus -->
+            <text x="95" y="64" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink)">+</text>
+            <!-- Box 2 -->
+            <rect x="106" y="30" width="74" height="56" rx="3" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.4"/>
+            <text x="143" y="54" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">代码</text>
+            <text x="143" y="72" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">或媒体</text>
+            <!-- Plus -->
+            <text x="191" y="64" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink)">+</text>
+            <!-- Box 3 -->
+            <rect x="202" y="30" width="66" height="56" rx="3" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.4"/>
+            <text x="235" y="54" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">你的</text>
+            <text x="235" y="72" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">名字</text>
+            <!-- Equals -->
+            <text x="279" y="64" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink)">=</text>
+            <!-- Product book -->
+            <rect x="292" y="22" width="52" height="72" rx="2" fill="var(--accent-red)" stroke="var(--ink)" stroke-width="1.5"/>
+            <line x1="303" y1="22" x2="303" y2="94" stroke="#ffffff" stroke-width="1.5" opacity="0.8"/>
+            <text x="318" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">一款产品</text>
+          </svg>
+          <figcaption class="diagram-caption">稀缺专长 × 零边际成本载体 × 个人信誉 = 可复利的产品</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">找出人们已经在为你付费的事情，然后为它设计一种无需你亲自交付、就能反复售卖的产品形态。</p>
+      </div>
+    </section>
+
+    <!-- XII -->
+    <section class="chapter" id="ch-12">
+      <div class="chapter-header">
+        <span class="chapter-num">XII</span>
+        <h2 class="chapter-title">借力他人渠道</h2>
+        <span class="chapter-en">Use Other People's Reach</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>从零开始积累受众或客流往往需要数年时间。而大型平台、电商市场和商超早已聚集了数以百万计的顾客——只要你愿意从每笔交易中分出一定比例的抽成，它们就会把你的作品推到海量客户面前。这也是一种杠杆：同样的投入和产品，却能触达远多于以往的人群。它的风险在于：<strong>客户归平台所有</strong>，平台随时可以修改规则或提高抽成。</p>
+          <p>想象一位原本只在小工作室里把马克杯卖给几百名本地顾客的陶艺师。她开始入驻大型线上集市，不到一年，来自 <strong>30 个国家</strong>的买家都在订购她的作品。她为每笔订单向平台支付佣金，换取庞大客流非常划算。但与此同时，她在每一个包裹里都放了一张卡片，邀请买家订阅<strong>她自己的邮件列表（mailing list）</strong>。两年后，当平台提高手续费时，她手里已经沉淀了 <strong>8,000 名</strong>可以直接触达的忠实客户。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 360 185" role="img" aria-label="渠道借力闭环：陶艺师通过大型平台触达30个国家的买家，再通过邮件列表将客户沉淀回自己手中">
+            <!-- Potter -->
+            <text x="44" y="34" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">陶艺师</text>
+            <circle cx="44" cy="58" r="8" fill="var(--accent-red)" stroke="var(--ink)" stroke-width="1.4"/>
+            <path d="M 30 84 C 30 71, 58 71, 58 84 Z" fill="var(--accent-red)" stroke="var(--ink)" stroke-width="1.4"/>
+
+            <!-- Arrow 1 -->
+            <line x1="64" y1="68" x2="90" y2="68" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-open-ink)"/>
+
+            <!-- Large marketplace -->
+            <rect x="96" y="38" width="84" height="60" rx="3" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="138" y="64" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">大型</text>
+            <text x="138" y="82" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">电商平台</text>
+
+            <!-- Arrow 2 -->
+            <line x1="184" y1="68" x2="210" y2="68" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-open-ink)"/>
+
+            <!-- 30 countries dot grid -->
+            <text x="278" y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">30 个国家</text>
+            <g fill="var(--ink)">
+              <circle cx="224" cy="40" r="2.7"/><circle cx="236" cy="40" r="2.7"/><circle cx="248" cy="40" r="2.7"/><circle cx="260" cy="40" r="2.7"/><circle cx="272" cy="40" r="2.7"/><circle cx="284" cy="40" r="2.7"/><circle cx="296" cy="40" r="2.7"/><circle cx="308" cy="40" r="2.7"/><circle cx="320" cy="40" r="2.7"/><circle cx="332" cy="40" r="2.7"/>
+              <circle cx="224" cy="52" r="2.7"/><circle cx="236" cy="52" r="2.7"/><circle cx="248" cy="52" r="2.7"/><circle cx="260" cy="52" r="2.7"/><circle cx="272" cy="52" r="2.7"/><circle cx="284" cy="52" r="2.7"/><circle cx="296" cy="52" r="2.7"/><circle cx="308" cy="52" r="2.7"/><circle cx="320" cy="52" r="2.7"/><circle cx="332" cy="52" r="2.7"/>
+              <circle cx="224" cy="64" r="2.7"/><circle cx="236" cy="64" r="2.7"/><circle cx="248" cy="64" r="2.7"/><circle cx="260" cy="64" r="2.7"/><circle cx="272" cy="64" r="2.7"/><circle cx="284" cy="64" r="2.7"/><circle cx="296" cy="64" r="2.7"/><circle cx="308" cy="64" r="2.7"/><circle cx="320" cy="64" r="2.7"/><circle cx="332" cy="64" r="2.7"/>
+              <circle cx="224" cy="76" r="2.7"/><circle cx="236" cy="76" r="2.7"/><circle cx="248" cy="76" r="2.7"/><circle cx="260" cy="76" r="2.7"/><circle cx="272" cy="76" r="2.7"/><circle cx="284" cy="76" r="2.7"/><circle cx="296" cy="76" r="2.7"/><circle cx="308" cy="76" r="2.7"/><circle cx="320" cy="76" r="2.7"/><circle cx="332" cy="76" r="2.7"/>
+              <circle cx="224" cy="88" r="2.7"/><circle cx="236" cy="88" r="2.7"/><circle cx="248" cy="88" r="2.7"/><circle cx="260" cy="88" r="2.7"/><circle cx="272" cy="88" r="2.7"/><circle cx="284" cy="88" r="2.7"/><circle cx="296" cy="88" r="2.7"/><circle cx="308" cy="88" r="2.7"/><circle cx="320" cy="88" r="2.7"/><circle cx="332" cy="88" r="2.7"/>
+              <circle cx="224" cy="100" r="2.7"/><circle cx="236" cy="100" r="2.7"/><circle cx="248" cy="100" r="2.7"/><circle cx="260" cy="100" r="2.7"/><circle cx="272" cy="100" r="2.7"/><circle cx="284" cy="100" r="2.7"/><circle cx="296" cy="100" r="2.7"/><circle cx="308" cy="100" r="2.7"/><circle cx="320" cy="100" r="2.7"/><circle cx="332" cy="100" r="2.7"/>
+            </g>
+
+            <!-- Curved dashed return arrow -->
+            <path d="M 278 112 C 272 152, 92 156, 48 96" fill="none" stroke="var(--accent-red)" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow-open-red)"/>
+            <text x="172" y="168" text-anchor="middle" font-size="12" font-weight="600" fill="var(--accent-red)">自己的邮件列表（私域直连）</text>
+          </svg>
+          <figcaption class="diagram-caption">借大平台放大曝光，用私域渠道守住客户关系</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">借助大型平台和渠道触达更多人，但永远要保留一条能直接联系到自己客户的通道。</p>
+      </div>
+    </section>
+
+    <!-- XIII -->
+    <section class="chapter" id="ch-13">
+      <div class="chapter-header">
+        <span class="chapter-num">XIII</span>
+        <h2 class="chapter-title">可能毁掉你的杠杆</h2>
+        <span class="chapter-en">Leverage That Can Ruin You</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>并非所有杠杆都背负着同等的风险。如果一条视频或一款软件失败了，你损失的主要是时间；但如果<strong>借来的钱</strong>亏掉了，你不仅会失去自己拥有的一切，还可能背上一身债务。<strong>债务（debt）</strong>是见效最快的杠杆，也是唯一一种能在一个糟糕的月份里就让你彻底出局的杠杆。</p>
+          <p>想象有人拿出 <strong>10,000 美元</strong>自有资金买入股票，又借来 <strong>90,000 美元</strong>加仓。如果股价上涨 10%，他赚到 10,000 美元，本金翻倍；但如果股价下跌 10%，他就会亏掉 10,000 美元——也就是他投入的<strong>全部本金</strong>，债权人会强制平仓卖出他的股票以收回借款。若不借钱，这 10% 的跌幅不过是一次小小的账面浮亏；加上债务杠杆后，却直接让他彻底清零。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 205" role="img" aria-label="10倍债务杠杆风险对比：初始本金1万美元，上涨10%翻倍至2万美元，下跌10%本金直接归零">
+            <!-- Legend -->
+            <rect x="78" y="14" width="12" height="12" fill="var(--accent-red)" stroke="var(--ink)" stroke-width="1.2"/>
+            <text x="96" y="25" font-size="11.5" fill="var(--ink)">自有资金</text>
+            <rect x="176" y="14" width="12" height="12" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.2"/>
+            <text x="194" y="25" font-size="11.5" fill="var(--ink)">借入资金（$90k）</text>
+
+            <!-- Baseline -->
+            <line x1="34" y1="164" x2="306" y2="164" stroke="var(--ink)" stroke-width="1.6"/>
+
+            <!-- Bar 1: Start -->
+            <rect x="56" y="84" width="54" height="80" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.3"/>
+            <rect x="56" y="70" width="54" height="14" fill="var(--accent-red)" stroke="var(--ink)" stroke-width="1.3"/>
+            <text x="83" y="61" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">$10k</text>
+            <text x="83" y="184" text-anchor="middle" font-size="12" fill="var(--ink)">初始</text>
+
+            <!-- Bar 2: Up 10% -->
+            <rect x="143" y="84" width="54" height="80" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.3"/>
+            <rect x="143" y="56" width="54" height="28" fill="var(--accent-red)" stroke="var(--ink)" stroke-width="1.3"/>
+            <text x="170" y="47" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">$20k</text>
+            <text x="170" y="184" text-anchor="middle" font-size="12" fill="var(--ink)">上涨 10%</text>
+
+            <!-- Bar 3: Down 10% -->
+            <rect x="230" y="84" width="54" height="80" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.3"/>
+            <text x="257" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">$0</text>
+            <text x="257" y="184" text-anchor="middle" font-size="12" fill="var(--ink)">下跌 10%</text>
+          </svg>
+          <figcaption class="diagram-caption">债务杠杆下，一次 10% 的普通回调就能抹去 100% 的本金</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">永远不要使用最坏结果会让你无法翻身的杠杆；优先选择那些最坏情况不过是浪费时间的杠杆。</p>
+      </div>
+    </section>
+
+    <!-- XIV -->
+    <section class="chapter" id="ch-14">
+      <div class="chapter-header">
+        <span class="chapter-num">XIV</span>
+        <h2 class="chapter-title">声誉的复利</h2>
+        <span class="chapter-en">Reputation Compounds</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>人力与资本都建立在信任之上：只有当人们相信你会善待他们时，他们才愿意为你工作或给你投资。信任的积累与金钱的复利如出一辙——缓慢却力量惊人。<strong>每一次诚实的交易</strong>都会让下一次合作变得更顺利，而<strong>一次不诚实的交易</strong>就足以毁掉多年的心血。正因如此，最擅长运用杠杆的人，总是选择那些能够合作数十年的伙伴。</p>
+          <p>想象一位在同一行业深耕了 <strong>12 年</strong>的顾问。她总是兑现承诺，出了问题第一时间向客户坦白，从不为了抄近路而损害客户利益。当她自己出来创办公司时，三位老客户立刻签约聘请了她，其中一位还直接投资了她的公司。她根本不需要费口舌说服任何人，因为她过去 12 年的所作所为早已替她完成了证明。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 185" role="img" aria-label="声誉复利曲线：12年间每一次诚实交易推动信任指数级上升，但在第8年一次不诚实交易会瞬间跌回谷底">
+            <!-- Baseline -->
+            <line x1="34" y1="144" x2="308" y2="144" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Compounding curve -->
+            <path d="M 46 142 C 118 139, 178 124, 212 104 C 248 82, 272 56, 294 26" fill="none" stroke="var(--accent-red)" stroke-width="2.5"/>
+            <!-- Honest deal dots -->
+            <g fill="var(--accent-red)" stroke="var(--ink)" stroke-width="1.1">
+              <circle cx="68" cy="141" r="3"/>
+              <circle cx="96" cy="138" r="3"/>
+              <circle cx="126" cy="134" r="3"/>
+              <circle cx="154" cy="127" r="3"/>
+              <circle cx="182" cy="117" r="3"/>
+              <circle cx="210" cy="105" r="3.4"/>
+              <circle cx="238" cy="87" r="3"/>
+              <circle cx="266" cy="61" r="3"/>
+              <circle cx="294" cy="26" r="3.4"/>
+            </g>
+            <text x="116" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">每一次诚实交易</text>
+            <!-- Dishonest deal drop -->
+            <line x1="210" y1="109" x2="222" y2="138" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="3 2" marker-end="url(#arrow-open-ink)"/>
+            <text x="272" y="120" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">一次不诚实交易</text>
+            <text x="272" y="135" text-anchor="middle" font-size="11" fill="var(--text-muted)">（多年积累清零）</text>
+            <!-- X axis labels -->
+            <text x="46" y="164" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">第 0 年</text>
+            <text x="126" y="164" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">第 4 年</text>
+            <text x="210" y="164" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">第 8 年</text>
+            <text x="294" y="164" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">第 12 年</text>
+          </svg>
+          <figcaption class="diagram-caption">信任按复利缓慢生长，却可能因一次失信瞬间崩塌</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">选择那些你愿意合作数十年的伙伴，永远不要为了眼前的快钱而出卖自己的声誉。</p>
+      </div>
+    </section>
+
+    <!-- XV -->
+    <section class="chapter" id="ch-15">
+      <div class="chapter-header">
+        <span class="chapter-num">XV</span>
+        <h2 class="chapter-title">综合案例：理疗师安娜</h2>
+        <span class="chapter-en">Worked Case: Anna the Physiotherapist</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>安娜是一名物理治疗师，每次诊疗收费 <strong>70 美元</strong>。她本人是一位狂热的跑者，多年来在治疗跑者膝伤方面积累了非同寻常的造诣——这正是她知识体系中<strong>最稀缺的部分</strong>。但她的收入有着明显的天花板：她每天能接诊的患者数量终究有限。</p>
+          <p>她从<strong>无需许可的杠杆</strong>起步：每周发布一条短视频，为膝盖酸痛的跑者讲解一个康复动作。两年后，她收获了 <strong>40,000 名关注者</strong>。接着，她与一名开发者合伙打造了一款康复应用程序，以<strong>每月 9 美元</strong>的价格为跑者提供分步恢复计划。她持有这款 App 的大部分股权，因此大部分收益归她所有，而且在她接诊的同时，App 也在持续产生收入。</p>
+          <p>短视频很快让她的诊所预约排起了长队，于是她雇佣了<strong>两名理疗师</strong>。她把自己的治疗方法一步步写进操作手册，让两位同事能按照她的标准诊治患者。诊所、短视频和 App 上都署着她的名字，每一条业务线都在反哺并壮大她的个人声誉。直到诊所连续盈利<strong>三年</strong>后，她才向银行贷款开出<strong>第二家诊所</strong>——而且借款额度控制得足够克制，即便遇上糟糕的年份也能轻松偿还。她的每一天并不比从前更忙碌，但她的收入，再也不只取决于她工作了多少小时。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 350 205" role="img" aria-label="理疗师安娜7年收入结构叠加图：从单一门诊诊疗，依次叠加康复App、两名理疗师与第二家诊所">
+            <!-- Baseline -->
+            <line x1="24" y1="162" x2="246" y2="162" stroke="var(--ink)" stroke-width="1.6"/>
+
+            <!-- Start -->
+            <rect x="34" y="130" width="38" height="32" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+            <text x="53" y="182" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">初期</text>
+
+            <!-- Yr 2 -->
+            <rect x="84" y="130" width="38" height="32" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+            <rect x="84" y="106" width="38" height="24" fill="var(--accent-red)" stroke="var(--ink)" stroke-width="1.3"/>
+            <text x="103" y="182" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">第 2 年</text>
+
+            <!-- Yr 4 -->
+            <rect x="134" y="134" width="38" height="28" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+            <rect x="134" y="96" width="38" height="38" fill="var(--accent-red)" stroke="var(--ink)" stroke-width="1.3"/>
+            <rect x="134" y="64" width="38" height="32" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.3"/>
+            <text x="153" y="182" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">第 4 年</text>
+
+            <!-- Yr 7 -->
+            <rect x="184" y="134" width="38" height="28" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+            <rect x="184" y="88" width="38" height="46" fill="var(--accent-red)" stroke="var(--ink)" stroke-width="1.3"/>
+            <rect x="184" y="54" width="38" height="34" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.3"/>
+            <rect x="184" y="24" width="38" height="30" fill="var(--ink)" stroke="var(--ink)" stroke-width="1.3"/>
+            <text x="203" y="182" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">第 7 年</text>
+
+            <!-- Right callout lines & labels -->
+            <line x1="226" y1="39" x2="256" y2="39" stroke="var(--text-muted)" stroke-width="1.1" stroke-dasharray="2 2"/>
+            <text x="262" y="43" font-size="12" font-weight="600" fill="var(--ink)">第二家诊所</text>
+
+            <line x1="226" y1="71" x2="256" y2="71" stroke="var(--text-muted)" stroke-width="1.1" stroke-dasharray="2 2"/>
+            <text x="262" y="75" font-size="12" fill="var(--ink)">两名理疗师</text>
+
+            <line x1="226" y1="111" x2="256" y2="111" stroke="var(--text-muted)" stroke-width="1.1" stroke-dasharray="2 2"/>
+            <text x="262" y="115" font-size="12" font-weight="600" fill="var(--accent-red)">康复 App</text>
+
+            <line x1="226" y1="148" x2="256" y2="148" stroke="var(--text-muted)" stroke-width="1.1" stroke-dasharray="2 2"/>
+            <text x="262" y="152" font-size="12" fill="var(--text-muted)">门诊诊疗</text>
+          </svg>
+          <figcaption class="diagram-caption">安娜的杠杆叠加路径：媒体引流 → 软件产品 → 文档化人力 → 稳健资本</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 14 Rules Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 14 条核心行动法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">I</span><span class="r-topic">投入与产出</span><span class="r-desc">审视你赚钱的方式：如果收入翻倍意味着工时也必须翻倍，那你还没有拥有杠杆。</span></li>
+        <li><span class="r-num">II</span><span class="r-topic">人力杠杆</span><span class="r-desc">雇人接手你不擅长的工作，把时间留给核心专长；少数精锐胜过一大群平庸之辈。</span></li>
+        <li><span class="r-num">III</span><span class="r-topic">资本杠杆</span><span class="r-desc">向别人募资前，先用自己的钱做出小规模实绩，并留存数据作为证明。</span></li>
+        <li><span class="r-num">IV</span><span class="r-topic">代码与媒体</span><span class="r-desc">把你擅长做的事情封装成无需你在场也能运转的形态，例如软件、书籍或视频。</span></li>
+        <li><span class="r-num">V</span><span class="r-topic">无需许可起步</span><span class="r-desc">没钱也没人可雇时，从代码或媒体开始——它们是今晚就能启动的唯一杠杆。</span></li>
+        <li><span class="r-num">VI</span><span class="r-topic">立足稀缺专长</span><span class="r-desc">立足于你自然擅长而别人觉得枯燥繁琐的事，那是你最难被替代的护城河。</span></li>
+        <li><span class="r-num">VII</span><span class="r-topic">承担责任</span><span class="r-desc">把名字署在作品上并坦然承担失败的责任，这是成功时收获全部回报的代价。</span></li>
+        <li><span class="r-num">VIII</span><span class="r-topic">所有权</span><span class="r-desc">只要有机会，就要拥有你所创造事物的一部分——公司股份、自有产品或房产资产。</span></li>
+        <li><span class="r-num">IX</span><span class="r-topic">判断力</span><span class="r-desc">把绝大部分思考投入到少数会被放大的决策中，判断力经验证后再加杠杆。</span></li>
+        <li><span class="r-num">X</span><span class="r-topic">一次写就</span><span class="r-desc">每当你第三次重复做同一件事，就把具体做法写下来，让别人也能做到同样水准。</span></li>
+        <li><span class="r-num">XI</span><span class="r-topic">服务转产品</span><span class="r-desc">找出人们已在付费的事情，转化为无需你亲自交付就能反复售卖的产品形态。</span></li>
+        <li><span class="r-num">XII</span><span class="r-topic">借力他人渠道</span><span class="r-desc">借助大平台触达海量人群，但永远要保留一条能直接联系到自己客户的通道。</span></li>
+        <li><span class="r-num">XIII</span><span class="r-topic">致命杠杆</span><span class="r-desc">绝不使用最坏结果会让你出局的杠杆，优先选择最坏情况不过是浪费时间的杠杆。</span></li>
+        <li><span class="r-num">XIV</span><span class="r-topic">声誉的复利</span><span class="r-desc">选择愿意合作数十年的伙伴，永远不要为了短期快钱而出卖自己的声誉。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（8 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HZgJx32WAAEuWBF.jpg" alt="BookNote 原图第 1 页：导言与 I. Inputs and Outputs" loading="lazy">
+          <figcaption>图 1：导言 / I. Inputs and Outputs</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HZgJyTpW8AA5Pdc.jpg" alt="BookNote 原图第 2 页：II. Labour 与 III. Capital" loading="lazy">
+          <figcaption>图 2：II. Labour / III. Capital</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HZgJy43WkAA4f1N.jpg" alt="BookNote 原图第 3 页：IV. Code and Media 与 V. Start Where No One Has to Say Yes" loading="lazy">
+          <figcaption>图 3：IV. Code and Media / V. Start Where No One Has to Say Yes</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HZgJzb5WoAAjtc6.jpg" alt="BookNote 原图第 4 页：VI. Build on What Is Rare 与 VII. Accountability" loading="lazy">
+          <figcaption>图 4：VI. Build on What Is Rare / VII. Accountability</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/05_HZgJ0BpXkAAwxdZ.jpg" alt="BookNote 原图第 5 页：VIII. Ownership、IX. Judgement 与 X. Write It Down Once" loading="lazy">
+          <figcaption>图 5：VIII. Ownership / IX. Judgement / X. Write It Down Once</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/06_HZgJ0iFXIAAhDpI.jpg" alt="BookNote 原图第 6 页：X. Write It Down Once、XI. Turn a Service into a Product 与 XII. Use Other People's Reach" loading="lazy">
+          <figcaption>图 6：X. Write It Down Once / XI. Turn a Service into a Product / XII. Use Other People's Reach</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/07_HZgJ1CzWUAADUz7.jpg" alt="BookNote 原图第 7 页：XII. Use Other People's Reach、XIII. Leverage That Can Ruin You 与 XIV. Reputation Compounds" loading="lazy">
+          <figcaption>图 7：XII. Use Other People's Reach / XIII. Leverage That Can Ruin You / XIV. Reputation Compounds</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/08_HZgJ1gWXYAEkQ0T.jpg" alt="BookNote 原图第 8 页：XIV. Reputation Compounds 与 XV. Worked Case: Anna the Physiotherapist" loading="lazy">
+          <figcaption>图 8：XIV. Reputation Compounds / XV. Worked Case: Anna the Physiotherapist</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）《How to Use Leverage to Build Generational Wealth》8 页图文指南 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

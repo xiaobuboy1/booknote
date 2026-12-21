@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>叔本华的 7 条人生法则：《人生的智慧（The Wisdom of Life）》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chapter-body.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .term-badge {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--highlight-fill);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .term-badge em {
+      font-style: italic;
+      color: var(--accent-red);
+      font-weight: 700;
+    }
+
+    /* Diagram Figure */
+    .diagram-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 14px 12px;
+      text-align: center;
+      margin: 0;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 140px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回 BookNote 图文笔记书架</a>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HYPQSwGXwAIAdXz.jpg" alt="The Wisdom of Life 书籍封面：Arthur Schopenhauer">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>叔本华的 7 条人生法则：《人生的智慧》</h1>
+        <p class="hero-subtitle">
+          <em>The Wisdom of Life</em>（中译《人生的智慧》）<br>
+          关于幸福本质、天赋与工作、愉悦心态、健康底线、期待管理、储蓄独立以及骄傲与虚荣的清醒忠告
+        </p>
+        <div class="hero-meta">
+          <span>原著作者：Arthur Schopenhauer（亚瑟·叔本华）</span>
+          <span>英译者：T. Bailey Saunders</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2129199118597915066" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-12-05</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#ch-01"><span class="num">01</span> 你是谁胜于拥有什么</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 选发挥长处的工作</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 愉悦不需要理由</a></li>
+        <li><a href="#ch-04"><span class="num">04</span> 绝不拿健康做交易</a></li>
+        <li><a href="#ch-05"><span class="num">05</span> 满足感取决于期待</a></li>
+        <li><a href="#ch-06"><span class="num">06</span> 储蓄是抵御厄运的墙</a></li>
+        <li><a href="#ch-07"><span class="num">07</span> 虚荣要观众，骄傲不要</a></li>
+        <li><a href="#summary"><span class="num">★</span> 7 条人生法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">你是什么样的人，比你拥有什么更重要</h2>
+        <span class="chapter-en">What You Are Matters More Than What You Have</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <span class="term-badge">核心概念：<em>what a man is</em>（人自身所是）</span>
+          <p>亚瑟·叔本华把决定一个人幸福与否的所有因素归为三类：第一类是<strong>“你是什么样的人”</strong>，包括你的健康、性情、品格与才智；第二类是<strong>“你拥有什么”</strong>，即金钱与财产；第三类是<strong>“别人如何看你”</strong>，也就是你的名声与地位。</p>
+          <p>他的核心论点是：第一类的分量远远超过后两类之和。他称之为<strong>人自身所是（what a man is）</strong>，原因在于它如影随形，为你经历的每一件事染上底色；而金钱与名声只能从外部触及你。他说，一个善良、性情平和的人，哪怕身无长物也能感到幸福；而一个贪婪、善妒的人，纵然富可敌国，依然痛苦不堪。</p>
+          <p>然而他注意到，世人花在发财致富上的心思，比提升自身多出一千倍。叔本华的建议是：一旦基本生活需求得到满足，就把照料健康与发展自身能力，放在继续积累财富之前。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 195" role="img" aria-label="叔本华幸福三要素：人自身所是居于核心，金钱财富与名声地位在外围">
+            <rect x="26" y="16" width="288" height="66" rx="8" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.6"/>
+            <text x="42" y="42" font-size="13.5" font-weight="700" fill="var(--accent-red)">① 你是什么样的人（内在核心）</text>
+            <text x="42" y="65" font-size="12" fill="var(--ink)">健康 · 性情 · 品格 · 才智 — 决定一切体验的底色</text>
+
+            <rect x="26" y="96" width="288" height="38" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="42" y="120" font-size="12.5" font-weight="600" fill="var(--ink)">② 你拥有什么（外部）· 金钱与财产</text>
+
+            <rect x="26" y="144" width="288" height="38" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="42" y="168" font-size="12.5" font-weight="600" fill="var(--ink)">③ 别人怎么看你（外部）· 名声与地位</text>
+          </svg>
+          <figcaption class="diagram-caption">决定幸福的三类因素：内在所是远胜外在所有</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 人生法则</span>
+        <p class="rule-text">一旦衣食无忧，就把维护健康与打磨自身能力，排在继续追逐财富之前。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">选择能发挥你最强能力的工作</h2>
+        <span class="chapter-en">Choose Work That Uses Your Strongest Ability</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <span class="term-badge">核心概念：<em>personal qualities</em>（个人禀赋）</span>
+          <p>亚瑟·叔本华给出的择业铁律是：选择那种能动用你最强能力的工作。他的理由是，一个人的基本天性从出生起就已大致定型，很难发生根本改变；你无法凭空增添与生俱来所没有的天赋。他说，唯一掌握在你自己手中的事，就是把你原本拥有的<strong>个人禀赋（personal qualities）</strong>发挥到极致。</p>
+          <p>他举了一个例子：一个天生力大无穷的壮汉，若因环境所迫整天坐着做细碎灵巧的手工活，叔本华断言，这个人永远不会快乐。而他认为更糟糕的是，一个头脑极其出色的人，却不得不把才智闲置在一份毫无智识要求的工作里。</p>
+          <p>他的建议包含两部分：第一，只追随那些能让你的真正强项派上用场的事业，并据此选择与之匹配的工作与生活方式；第二，对自己的强项保持诚实，因为尤其是年轻人，往往容易高估自己实际拥有的能力。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 人生法则</span>
+        <p class="rule-text">诚实评估自己的真实天赋，只选择能让最强禀赋充分运转的工作与生活方式，别让才华在错位中闲置。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">愉悦不需要理由</h2>
+        <span class="chapter-en">Cheerfulness Does Not Need a Reason</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <span class="term-badge">核心概念：<em>cheerfulness</em>（愉悦 / 好心情）</span>
+          <p>当好心情降临时，大多数人总要先审视一番才肯接纳它。他们想确认自己是否真的有充足理由感到满足，或者担心心情太好会耽误正经事。亚瑟·叔本华认为这大错特错。他写道，当愉悦敲门时，我们应该<strong>把门大大敞开</strong>，因为它绝不会来得不是时候。</p>
+          <p>他的理由是，<strong>愉悦（cheerfulness）</strong>是唯一能让你立刻感到幸福的善物。他把它比作现金：金钱、成功与好名声就像一张还需兑付的支票，而好心情就是硬币本身。他说，一个心情愉悦的人永远有充分的理由保持愉悦——这个理由就是他此刻正感到愉悦。</p>
+          <p>他还提出了一个检验标准：如果你想知道某个年轻、英俊、富有且受人尊敬的人到底幸不幸福，只需问一句——<strong>他是否常常感到愉悦？</strong>叔本华的建议是：每当好心情来敲门，就立刻放它进来，不必先盘问自己是否配得上它。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 人生法则</span>
+        <p class="rule-text">好心情是幸福的“现金”，无需任何前提审批；每当愉悦来敲门，立刻敞开大门接纳它。</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="ch-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">永远不要拿健康去换任何东西</h2>
+        <span class="chapter-en">Never Trade Your Health for Anything Else</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <span class="term-badge">核心概念：<em>sacrifice health</em>（牺牲健康）</span>
+          <p>亚瑟·叔本华写道：<strong>“我们十分之九的幸福，纯粹取决于健康。”</strong></p>
+          <p>他的论证简短而锋利：只要拥有健康，几乎一切事物都能成为快乐的源泉；一旦失去健康，再好的东西都索然无味，就连卓越的头脑或愉悦的性情，其价值也会大打折扣。他甚至直言，<strong>一个健康的乞丐比一个生病的国王更幸福</strong>。</p>
+          <p>由此他得出了全书最坚定的一条铁律：人世间最大的愚蠢，莫过于为了任何其他种类的幸福而<strong>牺牲健康（sacrifice health）</strong>——无论是为了金钱、晋升、学问、名声，尤其是为了转瞬即逝的享乐。其他一切都必须排在健康之后。</p>
+          <p>在具体的养生之道上，他对“运动”尤为坚持。他说，人体内部的一切都在永不停歇地运转，整天静坐不动是与身体天性背道而驰的；就连树木也需要经受风的摇曳才能茁壮成长。叔本华保持健康的忠告是：<strong>避免一切过度，远离剧烈的情绪波动与过度用脑，并坚持在户外规律运动。</strong></p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 人生法则</span>
+        <p class="rule-text">绝不为金钱、晋升、名声或享乐透支身体；节制一切过度，远离情绪剧震与脑力过劳，坚持户外规律运动。</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" id="ch-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">满足感取决于你的期待</h2>
+        <span class="chapter-en">Contentment Depends on What You Expect</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <span class="term-badge">核心概念：<em>claims</em>（索求 / 期待值）</span>
+          <p>一个失去大部分财产的人，在最初的悲痛过去之后，心境往往会恢复到和从前相差无几。亚瑟·叔本华解释了背后的原因：当命运削减了一个人所拥有的东西，他也会随之调低自己的期待，两者于是重新匹配。</p>
+          <p>他把满足感看作一个分数：<strong>你实际得到的，除以你期待得到的</strong>。没有人会因为自己从未想过要索取的东西而感到失落；而另一个拥有百倍财富的人，却可能因为唯独得不到某一件渴望之物而痛不欲生。叔本华把一个人内心的期待称为他的<strong>索求（claims）</strong>。</p>
+          <p>同一个分数也解释了为什么好运带来的喜悦总会消退：每当有所收获，你的“索求”就会水涨船高，追上新的拥有量；一旦追平，快感便宣告结束。他写道：<strong>“财富就像海水，喝得越多，就越感到口渴。”</strong></p>
+          <p>在他看来，一切不满都源于你不断抬高自己的索求，而实际拥有却跟不上它的涨幅。由此推论，只要稳住你的期待不再盲目膨胀，你就能变得更加知足。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="叔本华满足感公式：满足感等于实际所得除以期待索求">
+            <text x="170" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-muted)">叔本华的满足感分数</text>
+
+            <rect x="64" y="54" width="212" height="36" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="170" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">你实际得到的（所得）</text>
+
+            <line x1="56" y1="104" x2="284" y2="104" stroke="var(--accent-red)" stroke-width="2.4"/>
+
+            <rect x="64" y="116" width="212" height="36" rx="6" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.5"/>
+            <text x="170" y="139" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-red)">你期待得到的（索求 Claims）</text>
+
+            <text x="170" y="175" text-anchor="middle" font-size="12" fill="var(--text-muted)">稳住分母不膨胀，比盲目追逐分子更易获得满足</text>
+          </svg>
+          <figcaption class="diagram-caption">财富如海水，越饮越渴；节制期待即增进满足</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 人生法则</span>
+        <p class="rule-text">满足感 = 所得 ÷ 期待。既然财富越饮越渴，与其疲于追逐增长，不如有意识地稳住自己的期待值。</p>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="chapter" id="ch-06">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">把储蓄当作抵御厄运的盾牌</h2>
+        <span class="chapter-en">Treat Your Savings as Protection</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <span class="term-badge">核心概念：<em>a wall against misfortune</em>（抵御厄运的城墙）</span>
+          <p>世人常批评人们爱钱胜过爱一切，但亚瑟·叔本华认为这种喜爱合乎自然。他指出：食物只在你饥饿时有用，药物只在你生病时有用，皮大衣只在冬天有用——每样东西只能满足一种特定需求；唯有金钱，可以随时化作你下一步需要的任何东西。</p>
+          <p>他真正反对的是人们花钱的方式。在他眼里，攒下来的钱是<strong>抵御厄运的城墙（a wall against misfortune）</strong>，而不是让你把市面上每一种享乐都买回家的通行证。他观察到，许多凭一技之长赚得盆满钵满的人，往往钱一进账就飞快花光；等到这项才能过时，或当初让他们赚钱的外部条件不复存在，他们便在贫穷中收场。</p>
+          <p>储蓄真正的奖赏是<strong>独立与自由</strong>。他写道，一个有足够积蓄维持生计的人，才是自己时间的主人，每天清晨醒来都可以坦然说出：<strong>“今天这一天，完完全全属于我自己。”</strong>叔本华给所有靠技能挣钱的人的忠告是：从收入中积累起一笔本金，然后守住它，不要轻易动用。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 人生法则</span>
+        <p class="rule-text">别把高收入当成挥霍的许可；靠技能赚钱时务必攒下本金并守住不动，用储蓄买下属于自己的时间与独立。</p>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="chapter" id="ch-07">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2 class="chapter-title">虚荣需要观众，骄傲不需要</h2>
+        <span class="chapter-en">Vanity Needs an Audience, Pride Does Not</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <span class="term-badge">核心概念：<em>Vanity</em>（虚荣）vs. Pride（骄傲）</span>
+          <p>虚荣的人总是喋喋不休，骄傲的人却往往寡言少语。亚瑟·叔本华用两者的本质差异解释了这一现象。</p>
+          <p><strong>骄傲（Pride）</strong>是一种笃定的内在信念——确信自己在某些特定方面极具价值。它发自内心，不需要任何人的附和。而<strong>虚荣（Vanity）</strong>，则是渴望在别人心里制造出这种认同，背后往往暗藏着一个念头：希望借由别人的夸赞，最终说服自己。它依赖外部评价、借他人的口舌运作，因此虚荣的人不得不一直说个不停。</p>
+          <p>不过，叔本华对其中一种骄傲毫不留情：他称<strong>民族自豪感（national pride）是最廉价的骄傲</strong>，因为一个只拿国家来炫耀的人，恰恰暴露了自己身上没有值得骄傲的个人品质——否则他绝不会退而求其次，去炫耀某种与千百万人共有的东西。</p>
+          <p>他也给了虚荣者一条忠告：他们苦苦追寻的他人好评，靠<strong>保持沉默</strong>反而比滔滔不绝来得更轻松、更稳妥——哪怕他们肚子里确实有很多精彩的话想说。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 195" role="img" aria-label="骄傲与虚荣对比：骄傲由内而外、寡言笃定；虚荣由外而内、依赖观众">
+            <rect x="18" y="20" width="144" height="152" rx="8" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.5"/>
+            <text x="90" y="48" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--accent-red)">骄傲 · Pride</text>
+            <line x1="38" y1="60" x2="142" y2="60" stroke="var(--border)" stroke-width="1.2"/>
+            <text x="90" y="86" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">发自内心（由内而外）</text>
+            <text x="90" y="114" text-anchor="middle" font-size="12" fill="var(--text-muted)">不需要他人附和</text>
+            <text x="90" y="142" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">寡言少语、笃定自足</text>
+
+            <rect x="178" y="20" width="144" height="152" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="250" y="48" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--ink)">虚荣 · Vanity</text>
+            <line x1="198" y1="60" x2="302" y2="60" stroke="var(--border)" stroke-width="1.2"/>
+            <text x="250" y="86" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">依赖评价（由外而内）</text>
+            <text x="250" y="114" text-anchor="middle" font-size="12" fill="var(--text-muted)">靠他人认同说服自己</text>
+            <text x="250" y="142" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">喋喋不休、渴求观众</text>
+          </svg>
+          <figcaption class="diagram-caption">真正的笃定无需观众，克制表达反赢尊重</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 人生法则</span>
+        <p class="rule-text">打磨属于自己的真实品质，而非依赖群体标签或他人掌声；哪怕腹有良言，保持沉默往往比急于表现更能赢得尊重。</p>
+      </div>
+    </section>
+
+    <!-- 7 Rules Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 叔本华 7 条人生法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">你是谁胜于拥有</span><span class="r-desc">一旦基本需求满足，把健康与自我修养排在继续积累财富之前。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">发挥最强禀赋</span><span class="r-desc">诚实认清自身强项，选择能让核心天赋充分运转的工作与生活方式。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">接纳当下愉悦</span><span class="r-desc">好心情是幸福的“现金”，无需理由与审批，来敲门时便敞开迎接。</span></li>
+        <li><span class="r-num">04</span><span class="r-topic">绝不牺牲健康</span><span class="r-desc">十分之九的幸福取决于健康；拒绝过度与过劳，坚持在户外规律运动。</span></li>
+        <li><span class="r-num">05</span><span class="r-topic">稳住内心期待</span><span class="r-desc">满足感等于所得除以索求；与其无休止追逐，不如有意识地节制期待。</span></li>
+        <li><span class="r-num">06</span><span class="r-topic">储蓄换取独立</span><span class="r-desc">把积蓄当成抵御厄运的城墙，从技能收入中攒下并守住本金，做时间的主人。</span></li>
+        <li><span class="r-num">07</span><span class="r-topic">远离廉价虚荣</span><span class="r-desc">骄傲发自内心而寡言，虚荣依赖观众而多话；克制表达比炫耀更易赢得好评。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（8 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HYPQSwGXwAIAdXz.jpg" alt="The Wisdom of Life 书籍封面" loading="lazy">
+          <figcaption>图 1：The Wisdom of Life 书籍封面</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HYPSOX7XkAAJlur.jpg" alt="01 What You Are Matters More Than What You Have" loading="lazy">
+          <figcaption>图 2：01 What You Are Matters More Than What You Have</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HYPSO-JWkAAAM8v.jpg" alt="02 Choose Work That Uses Your Strongest Ability" loading="lazy">
+          <figcaption>图 3：02 Choose Work That Uses Your Strongest Ability</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HYPSPbkXoAA9trt.jpg" alt="03 Cheerfulness Does Not Need a Reason" loading="lazy">
+          <figcaption>图 4：03 Cheerfulness Does Not Need a Reason</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/05_HYPSP4SW8AAm80v.jpg" alt="04 Never Trade Your Health for Anything Else" loading="lazy">
+          <figcaption>图 5：04 Never Trade Your Health for Anything Else</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/06_HYPSQUTXYAAwESF.jpg" alt="05 Contentment Depends on What You Expect" loading="lazy">
+          <figcaption>图 6：05 Contentment Depends on What You Expect</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/07_HYPSQwTWIAA3xsR.jpg" alt="06 Treat Your Savings as Protection" loading="lazy">
+          <figcaption>图 7：06 Treat Your Savings as Protection</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/08_HYPSRPOWsAAZoHx.jpg" alt="07 Vanity Needs an Audience, Pride Does Not" loading="lazy">
+          <figcaption>图 8：07 Vanity Needs an Audience, Pride Does Not</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）对亚瑟·叔本华《The Wisdom of Life（人生的智慧）》的图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

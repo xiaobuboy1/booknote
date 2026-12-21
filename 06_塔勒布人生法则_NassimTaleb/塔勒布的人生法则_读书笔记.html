@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>纳西姆·塔勒布的人生法则：BookNote 图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      margin-bottom: 16px;
+      font-size: 13.5px;
+    }
+
+    .breadcrumb a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 4px 10px 4px 0;
+      transition: color 0.15s ease;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--accent-red);
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chapter-body.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Diagram Figure */
+    .diagram-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 14px 12px;
+      text-align: center;
+      margin: 0;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 150px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .breadcrumb, .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <nav class="breadcrumb" aria-label="返回书架">
+      <a href="../index.html">← 返回 BookNote 图文笔记书架</a>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HZV5xvZX0AAwzSV.jpg" alt="Nassim Taleb's rules for life 封面页">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>纳西姆·塔勒布的人生法则</h1>
+        <p class="hero-subtitle">
+          <em>Nassim Taleb’s Rules for Life</em><br>
+          在不确定性世界中生存与决策的 15 条硬核准则：规避毁灭、识破噪音、区分极端斯坦、依靠时间与现实
+        </p>
+        <div class="hero-meta">
+          <span>思想来源：Nassim Nicholas Taleb（纳西姆·尼古拉斯·塔勒布，《不确定性》五部曲作者）</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2131743900939211179" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-12-12</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#ch-01"><span class="num">01</span> 绝不冒毁灭之险</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 评判另类历史</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 选“不像专家”的人</a></li>
+        <li><a href="#ch-04"><span class="num">04</span> 少看短期结果</a></li>
+        <li><a href="#ch-05"><span class="num">05</span> 白银法则</a></li>
+        <li><a href="#ch-06"><span class="num">06</span> 不要追赶火车</a></li>
+        <li><a href="#ch-07"><span class="num">07</span> 保持说“不”的独立</a></li>
+        <li><a href="#ch-08"><span class="num">08</span> 平均斯坦与极端斯坦</a></li>
+        <li><a href="#ch-09"><span class="num">09</span> 平静之后谁买单</a></li>
+        <li><a href="#ch-10"><span class="num">10</span> 留着未读的书</a></li>
+        <li><a href="#ch-11"><span class="num">11</span> 看见沉默的证据</a></li>
+        <li><a href="#ch-12"><span class="num">12</span> 准备而非预测</a></li>
+        <li><a href="#ch-13"><span class="num">13</span> 见欺诈必发声</a></li>
+        <li><a href="#ch-14"><span class="num">14</span> 信任结果评判</a></li>
+        <li><a href="#ch-15"><span class="num">15</span> 少数派法则</a></li>
+        <li><a href="#summary"><span class="num">★</span> 15 条法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">绝不冒无法翻身的风险</h2>
+        <span class="chapter-en">Never Take a Risk You Cannot Come Back From</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>纳西姆·塔勒布把一种风险与其他所有风险严格区分开来：<strong>那种一旦发生就无法翻身的风险</strong>。普通的亏损可以赚回来，但<strong>毁灭（ruin）</strong>会直接终结游戏，把未来所有可能的收益一并带走——因此没有任何回报大到足以让你去冒这个险。</p>
+          <p>大多数关于风险的建议都忽略了这一点，因为它们建立在“平均值”之上。塔勒布用赌场来说明其中的差别：如果 100 个人每人去赌一天，少数人会输光，但整个群体平均下来还过得去；可如果是 <strong>1 个人连续赌 100 天</strong>，在第 28 天输光了，那就再也没有第 29 天了。你的人生就是那“1 个人”——任何有一次就能把你彻底出局的风险，只要你不断重复，迟早都会找上你。</p>
+          <p>正因如此，塔勒布把<strong>生存</strong>排在第一位，甚至高于盈利和“证明自己是对的”。面对任何风险之前，先问一个问题：最坏的情况会不会让你彻底出局？如果会，赔率多诱人都不重要，塔勒布的法则就是直接拒绝。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 175" role="img" aria-label="群体平均与个体生存对比：100人赌1天群体没事，1人连赌100天在第28天破产即彻底出局">
+            <defs>
+              <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink)"/>
+              </marker>
+              <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-red)"/>
+              </marker>
+            </defs>
+            <!-- Top: 100 people x 1 day -->
+            <text x="24" y="28" font-size="12" font-weight="700" fill="var(--ink)">100 人 × 1 天（群体平均）</text>
+            <rect x="24" y="38" width="286" height="22" rx="4" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.4"/>
+            <rect x="278" y="38" width="32" height="22" rx="3" fill="var(--ink)"/>
+            <text x="150" y="53" text-anchor="middle" font-size="11.5" fill="var(--ink)">大多数人照常过关</text>
+            <text x="294" y="53" text-anchor="middle" font-size="10.5" fill="#ffffff">输光</text>
+
+            <!-- Bottom: 1 person x 100 days -->
+            <text x="24" y="96" font-size="12" font-weight="700" fill="var(--accent-red)">1 个人 × 100 天（你的人生）</text>
+            <line x1="24" y1="120" x2="128" y2="120" stroke="var(--ink)" stroke-width="2.4"/>
+            <circle cx="136" cy="120" r="8" fill="var(--accent-red)"/>
+            <text x="136" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">×</text>
+            <line x1="146" y1="120" x2="310" y2="120" stroke="var(--border)" stroke-width="2" stroke-dasharray="4 4"/>
+            <text x="24" y="144" font-size="11" fill="var(--text-muted)">第 1 天</text>
+            <text x="136" y="146" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">第 28 天破产</text>
+            <text x="234" y="144" text-anchor="middle" font-size="11" font-style="italic" fill="var(--text-muted)">没有第 29 天</text>
+          </svg>
+          <figcaption class="diagram-caption">生存高于一切：毁灭会带走未来所有收益</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 塔勒布法则</span>
+        <p class="rule-text">面对任何风险，先问最坏结果会不会让你彻底出局。只要会，无论赔率多高，一律拒绝。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">用“可能发生的一切”来评判决策</h2>
+        <span class="chapter-en">Judge a Decision by What Could Have Happened</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>大多数人只根据“结果怎么样”来评判一个决策。纳西姆·塔勒布认为这是大错特错，因为你看到的那个结果，只是<strong>原本可能发生的众多结果之一</strong>。</p>
+          <p>他用俄罗斯轮盘赌来说明这一点：有人出价 1000 万美元，让你拿一把装了一发子弹的六发左轮手枪对准太阳穴扣动扳机。六次里有五次你会大摇大摆地暴富离场，人们还会赞美你的胆识并向你请教成功秘诀；但第六次你就会当场毙命。塔勒布把那些没有真实发生、但原本可能发生的结果称为<strong>另类历史（alternative histories）</strong>，他主张应当综合所有可能的结果来评判决策，而不是只看碰巧成真的那一个。</p>
+          <p>这条原则双向适用：一场碰巧赢了的鲁莽豪赌，本质上依然是糟糕的决策；而一个审慎周全却碰巧失利的选择，依然是好决策。塔勒布审视自己或他人的选择时，永远在问：<strong>原本还可能发生什么？发生的概率有多大？</strong></p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 185" role="img" aria-label="六发左轮弹巢：5个弹仓是1000万美元，1个弹仓是致命毁灭">
+            <!-- Revolver cylinder -->
+            <circle cx="110" cy="92" r="62" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+            <circle cx="110" cy="92" r="10" fill="var(--border)" stroke="var(--ink)" stroke-width="1.4"/>
+            <!-- 5 empty safe chambers -->
+            <circle cx="110" cy="50" r="14" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.5"/>
+            <circle cx="146" cy="71" r="14" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.5"/>
+            <circle cx="146" cy="113" r="14" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.5"/>
+            <circle cx="110" cy="134" r="14" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.5"/>
+            <circle cx="74" cy="113" r="14" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.5"/>
+            <!-- 1 lethal chamber -->
+            <circle cx="74" cy="71" r="14" fill="var(--accent-red)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="74" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">弹</text>
+
+            <!-- Annotations -->
+            <line x1="160" y1="68" x2="206" y2="54" stroke="var(--ink)" stroke-width="1.4"/>
+            <text x="212" y="52" font-size="12.5" font-weight="700" fill="var(--ink)">5/6 概率</text>
+            <text x="212" y="68" font-size="11.5" fill="var(--text-muted)">赢走 $1000 万（可见结果）</text>
+
+            <line x1="88" y1="71" x2="206" y2="122" stroke="var(--accent-red)" stroke-width="1.6" stroke-dasharray="3 2"/>
+            <text x="212" y="120" font-size="12.5" font-weight="700" fill="var(--accent-red)">1/6 另类历史</text>
+            <text x="212" y="136" font-size="11.5" fill="var(--text-muted)">当场毙命（不可见风险）</text>
+          </svg>
+          <figcaption class="diagram-caption">别只看碰巧成真的结果，要看见所有“另类历史”</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 塔勒布法则</span>
+        <p class="rule-text">评判一个决定时，不要只看实际发生了什么，而要问：原本还可能发生什么，以及发生的概率有多大？</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">选择“看起来不像专家”的专家</h2>
+        <span class="chapter-en">Pick the Expert Who Does Not Look the Part</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>假设同一家医院里有两位职级完全相同的外科医生。一位身材修长、衣着考究，戴着银边眼镜，谈吐沉稳儒雅；另一位看起来活像个屠夫——体格粗壮、大手大脚、举止粗犷，衬衫下摆还露在外面。纳西姆·塔勒布说：<strong>选那个像屠夫的医生</strong>。这听起来很反直觉。</p>
+          <p>他的理由在于两人各自需要克服的阻力不同。那位儒雅的医生，职业生涯有一部分要归功于他“长得就像一位外科医生”——患者和同事天然信赖外表体面的人。而像屠夫的医生从外表上占不到半点便宜，他能爬到同样的职级，<strong>只能全靠实打实的手术成绩</strong>。塔勒布想说的是：“长得像专家”和“把活干好”是两种完全不同的技能，而社会往往会奖励前者。</p>
+          <p>医院之外同样如此。当两个人取得了同等成就时，塔勒布的建议是更看重那个<strong>没有靠形象加分</strong>的人，因为他能走到今天，全靠硬实力扛着。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="同等职级外科医生对比：体面医生靠外表加分加实力，屠夫医生全靠100%硬实力">
+            <!-- Doctor A -->
+            <text x="24" y="34" font-size="12" font-weight="700" fill="var(--ink)">体面儒雅的医生（同等职级）</text>
+            <rect x="24" y="44" width="120" height="24" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.3"/>
+            <text x="84" y="60" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">形象与谈吐加分</text>
+            <rect x="144" y="44" width="166" height="24" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+            <text x="227" y="60" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">实际能力</text>
+
+            <!-- Doctor B -->
+            <text x="24" y="102" font-size="12" font-weight="700" fill="var(--accent-red)">像“屠夫”的医生（同等职级）</text>
+            <rect x="24" y="112" width="286" height="24" fill="var(--accent-red)"/>
+            <text x="167" y="128" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">无形象红利 → 100% 靠硬实力与战绩</text>
+          </svg>
+          <figcaption class="diagram-caption">当两人成就相当，选那个没占到外表便宜的人</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 塔勒布法则</span>
+        <p class="rule-text">当两位专家取得同等成就时，优先信任那个“看起来不像专家”的人——因为他的位置全靠真实战绩撑起来。</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="ch-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">降低查看结果的频率</h2>
+        <span class="chapter-en">Look at Your Results Less Often</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>你查看某件事进展的频率越高，看到的随机波动就越多。纳西姆·塔勒布用一位拥有稳健投资组合的牙医来举例：这笔投资在任意一年里上涨的概率高达 <strong>93%</strong>。</p>
+          <p>如果牙医每年只看一次账户，他几乎每次看到的都是好消息。但如果他<strong>每天都看</strong>，这笔投资只有大约 <strong>54%</strong> 的交易日是上涨的，其余近一半时间都在下跌。投资标的根本没变，改变的只是观察窗口——在短时间尺度上，随机涨落的幅度远远盖过了真正的长期增长。塔勒布把这种随机波动称为<strong>噪音（noise）</strong>。因为损失带来的痛苦远大于同等收益带来的喜悦，天天盯盘的人面对完全相同的投资结果，心情反而会糟糕得多。</p>
+          <p>这条规律适用于一切缓慢改善的事物，从储蓄、创业到减重皆是如此。塔勒布的法则是：<strong>查看结果的频率不要高于事物真正发生变化的速度</strong>，并且坦然接受——单日里发生的大多数波动毫无意义。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 175" role="img" aria-label="同一笔稳健投资按天看只有54%上涨，按年看93%上涨">
+            <!-- Daily -->
+            <text x="24" y="34" font-size="12" font-weight="700" fill="var(--ink)">每天查看一次（充满噪音）</text>
+            <rect x="24" y="44" width="154" height="26" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.3"/>
+            <text x="101" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">54% 上涨</text>
+            <rect x="178" y="44" width="132" height="26" fill="var(--ink)"/>
+            <text x="244" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">46% 下跌（痛苦）</text>
+
+            <!-- Yearly -->
+            <text x="24" y="106" font-size="12" font-weight="700" fill="var(--accent-red)">每年查看一次（真实信号）</text>
+            <rect x="24" y="116" width="266" height="26" fill="var(--accent-red)"/>
+            <text x="157" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">93% 上涨</text>
+            <rect x="290" y="116" width="20" height="26" fill="var(--ink)"/>
+            <text x="300" y="156" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">7%</text>
+          </svg>
+          <figcaption class="diagram-caption">同一笔投资，看得越勤，承受的无效情绪折磨越多</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 塔勒布法则</span>
+        <p class="rule-text">查看进展的频率不要超过事物真正发生变化的速度；单日里的绝大多数起伏都只是噪音。</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" id="ch-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">己所不欲，勿施于人</h2>
+        <span class="chapter-en">Do Not Do to Others What You Hate</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>人类伦理史上最古老的法则有两个版本，纳西姆·塔勒布偏爱那个名气小一点的版本。著名的<strong>黄金法则（golden rule）</strong>说的是“己所欲，施于人”（按你希望被对待的方式去对待别人）；而更古老、更安静的版本只告诉你不要做什么：“不要以你讨厌的方式去对待别人”。塔勒布称之为<strong>白银法则（silver rule）</strong>。</p>
+          <p>这个差别看似微小，却至关重要。你非常清楚自己讨厌什么，因此白银法则极易遵守；但你很少真正知道别人想要什么，于是黄金法则反而会诱导你把自己的品味强加于人——“为他们好”地去改造他们、指教他们、替他们安排人生。当年犹太拉比希勒尔（Hillel）被要求单脚站立概括全部犹太律法时，他选择的正是白银法则。</p>
+          <p>塔勒布把白银法则用作检验一切干预行为的试金石——小到父母管教，大到政府施政。在你把自己的帮助、观点或生活方式强推给别人之前，先问自己：<strong>如果对方用同样的方式推销给我，我能接受吗？</strong>如果你自己都会讨厌，那就别去打扰他们。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="黄金法则与白银法则对比：黄金法则易强加品味，白银法则守住不越界底线">
+            <!-- Golden Rule Box -->
+            <rect x="18" y="22" width="144" height="120" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="90" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">黄金法则</text>
+            <text x="90" y="70" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">“己所欲，施于人”</text>
+            <line x1="36" y1="84" x2="144" y2="84" stroke="var(--border)" stroke-width="1.2"/>
+            <text x="90" y="106" text-anchor="middle" font-size="11.5" fill="var(--ink)">容易把自己的品味</text>
+            <text x="90" y="124" text-anchor="middle" font-size="11.5" fill="var(--ink)">强加于他人</text>
+
+            <!-- Silver Rule Box -->
+            <rect x="178" y="22" width="144" height="120" rx="8" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="2"/>
+            <text x="250" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">白银法则 ✓</text>
+            <text x="250" y="70" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">“己所不欲，勿施于人”</text>
+            <line x1="196" y1="84" x2="304" y2="84" stroke="var(--accent-red)" stroke-width="1.2" opacity="0.4"/>
+            <text x="250" y="106" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">边界清晰易执行</text>
+            <text x="250" y="124" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--accent-red)">避免越界干预</text>
+          </svg>
+          <figcaption class="diagram-caption">白银法则：检验一切善意干预的底线标准</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 塔勒布法则</span>
+        <p class="rule-text">在向别人强推你的帮助、观点或生活方式前，先问自己能不能接受对方这样对你；如果讨厌，就别去干涉。</p>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="chapter" id="ch-06">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">不要追赶火车</h2>
+        <span class="chapter-en">Do Not Run for Trains</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>纳西姆·塔勒布有一条听起来微不足道的人生守则：<strong>他绝不奔跑着去赶火车</strong>。错过一班火车之所以让人难受，仅仅是因为你跑着去追它了。如果你只是从容地走，你就从未在追赶它，错过时坦然搭下一班就好。</p>
+          <p>这里的“火车”，象征着<strong>别人替你设定的任何目标</strong>。塔勒布说，别人期待你拥有的成功也是如此——没达到他们眼中的职业高度、收入水平或生活方式，只有在你把它当成自己的目标去拼命追赶时，才会带来痛苦。选择不去追赶，才能把人生的主导权握在自己手里，而不是让别人的时刻表替你做主。</p>
+          <p>这绝不是鼓吹躺平。塔勒布对自己选定的事业极其投入；他的忠告是：<strong>挑选属于你自己的目标，别再因为周围所有人都在跑，就跟着盲目奔跑。</strong></p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="追赶他人的时刻表会焦虑受控，走自己的节奏则掌握主动权">
+            <!-- Top lane: running -->
+            <text x="24" y="34" font-size="12" font-weight="700" fill="var(--ink)">奔跑赶车（追逐他人的目标）</text>
+            <line x1="24" y1="54" x2="296" y2="54" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-ink)"/>
+            <rect x="24" y="42" width="110" height="24" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+            <text x="79" y="58" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">被时刻表牵着走</text>
+            <text x="220" y="72" text-anchor="middle" font-size="11" fill="var(--text-muted)">错过 = 痛苦与挫败</text>
+
+            <!-- Bottom lane: walking -->
+            <text x="24" y="108" font-size="12" font-weight="700" fill="var(--accent-red)">从容步行（选定自己的目标）</text>
+            <line x1="24" y1="128" x2="296" y2="128" stroke="var(--accent-red)" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+            <rect x="24" y="116" width="126" height="24" rx="4" fill="var(--highlight-yellow)" stroke="var(--accent-red)" stroke-width="1.4"/>
+            <text x="87" y="132" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">自己掌控节奏</text>
+            <text x="226" y="146" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">错过这班 → 坐下一班</text>
+          </svg>
+          <figcaption class="diagram-caption">别让别人的时刻表决定你的步伐</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 塔勒布法则</span>
+        <p class="rule-text">挑出属于你自己的目标去全力以赴，停止追赶那些只因为别人都在跑才跟着跑的目标。</p>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="chapter" id="ch-07">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2 class="chapter-title">保持足以说“不”的独立性</h2>
+        <span class="chapter-en">Keep Enough Independence to Say No</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>大多数人以为公司雇佣全职员工是为了把活干完。纳西姆·塔勒布却认为，公司雇人是为了一群<strong>可以被掌控、可以指望的人</strong>。大多数工作外包给独立承包商也能完成，而且往往更便宜——但独立承包商随时可以转身离开。全职员工则有太多东西输不起：薪水、养老金、晋升阶梯，以及只在公司内部才有效的声誉。这让他们变得可预测：他们会加班、保持沉默，并执行自己内心并不认同的指令。</p>
+          <p>相比之下，独立承包商、手艺人和小企业主拥有许多客户，没有任何单一对象能拿捏他们。塔勒布给出了一个刺耳的结论：漫长的全职打工履历在某种程度上是<strong>顺从的证明（evidence of submission）</strong>，而公司一直在为此买单。</p>
+          <p>他并不是劝所有人都去辞职，而是提醒你要看清“依赖”的代价。他的建议是：<strong>攒下足够多的储蓄，让“转身离开”成为真实选项</strong>；同时建立属于你个人和作品的声誉，而不是依附于某一家雇主——这样一来，当你说“不”的时候，你是认真的。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 175" role="img" aria-label="单一雇主依赖 vs 多元客户与储蓄独立性对比">
+            <!-- Left: Single Employer -->
+            <text x="86" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">单一雇主依赖</text>
+            <rect x="46" y="40" width="80" height="28" rx="4" fill="var(--ink)"/>
+            <text x="86" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">唯一雇主</text>
+            <line x1="86" y1="68" x2="86" y2="104" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow-ink)"/>
+            <circle cx="86" cy="122" r="14" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+            <text x="86" y="126" text-anchor="middle" font-size="11.5" fill="var(--ink)">你</text>
+            <text x="86" y="156" text-anchor="middle" font-size="11" fill="var(--text-muted)">输不起 → 难以说“不”</text>
+
+            <!-- Divider -->
+            <line x1="170" y1="20" x2="170" y2="160" stroke="var(--border)" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+            <!-- Right: Independent -->
+            <text x="254" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">多元支撑与独立</text>
+            <rect x="188" y="40" width="38" height="22" rx="3" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.2"/>
+            <text x="207" y="55" text-anchor="middle" font-size="10.5" fill="var(--ink)">储蓄</text>
+            <rect x="235" y="40" width="38" height="22" rx="3" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.2"/>
+            <text x="254" y="55" text-anchor="middle" font-size="10.5" fill="var(--ink)">声誉</text>
+            <rect x="282" y="40" width="38" height="22" rx="3" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.2"/>
+            <text x="301" y="55" text-anchor="middle" font-size="10.5" fill="var(--ink)">多客</text>
+            <line x1="207" y1="62" x2="244" y2="106" stroke="var(--accent-red)" stroke-width="1.5"/>
+            <line x1="254" y1="62" x2="254" y2="104" stroke="var(--accent-red)" stroke-width="1.5"/>
+            <line x1="301" y1="62" x2="264" y2="106" stroke="var(--accent-red)" stroke-width="1.5"/>
+            <circle cx="254" cy="122" r="14" fill="var(--accent-red)"/>
+            <text x="254" y="126" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">你</text>
+            <text x="254" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-red)">随时能走 → 底气说“不”</text>
+          </svg>
+          <figcaption class="diagram-caption">储蓄 + 可迁移的个人声誉 = 说“不”的底气</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 塔勒布法则</span>
+        <p class="rule-text">保持足够多的储蓄，并打造属于你个人而非某家公司的声誉，让“转身离开”始终是一个真实选项。</p>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="chapter" id="ch-08">
+      <div class="chapter-header">
+        <span class="chapter-num">08</span>
+        <h2 class="chapter-title">分清单个事件能否改变一切</h2>
+        <span class="chapter-en">Know Whether One Event Can Change Everything</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>纳西姆·塔勒布把世界划分为两类截然不同的领域。在第一类世界里，没有任何单个样本能显著改变总体：把 1000 个人放进一座体育场，再把世界上最重的人请进来，所有人的总体重几乎纹丝不动。他称之为<strong>平均斯坦（Mediocristan）</strong>。身高、体重和牙医的收入都属于这个世界。</p>
+          <p>在第二类世界里，单个样本就能压倒其余全部：把同样的 1000 个人放进体育场，再把比尔·盖茨请进来，他一个人就占据了全场超过 <strong>99.9%</strong> 的财富。塔勒布称之为<strong>极端斯坦（Extremistan）</strong>。财富、图书销量、战争和金融崩盘都属于这个世界。</p>
+          <p>这两个世界需要完全不同的生存规则。在平均斯坦里，平均值和过往经验是靠谱的向导；而在极端斯坦里，<strong>那一件你从未见过的极端事件，可能比之前所有平庸日子的总和还要重要</strong>。在相信任何“平均值”之前，塔勒布总是先问：这个决定属于哪一个世界？</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 180" role="img" aria-label="平均斯坦与极端斯坦柱状对比：平均斯坦高度均匀，极端斯坦一根巨柱占据99.9%">
+            <!-- Left: Mediocristan -->
+            <text x="86" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">平均斯坦</text>
+            <line x1="22" y1="142" x2="152" y2="142" stroke="var(--ink)" stroke-width="1.6"/>
+            <rect x="30" y="102" width="16" height="40" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.2"/>
+            <rect x="54" y="96" width="16" height="46" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.2"/>
+            <rect x="78" y="100" width="16" height="42" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.2"/>
+            <rect x="102" y="92" width="16" height="50" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.2"/>
+            <rect x="126" y="84" width="16" height="58" fill="var(--ink)"/>
+            <text x="86" y="162" text-anchor="middle" font-size="11" fill="var(--text-muted)">身高、体重、牙医收入</text>
+
+            <!-- Right: Extremistan -->
+            <text x="254" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">极端斯坦</text>
+            <line x1="188" y1="142" x2="318" y2="142" stroke="var(--ink)" stroke-width="1.6"/>
+            <rect x="196" y="136" width="16" height="6" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.2"/>
+            <rect x="220" y="134" width="16" height="8" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.2"/>
+            <rect x="244" y="34" width="22" height="108" fill="var(--accent-red)"/>
+            <text x="255" y="28" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent-red)">&gt;99.9%</text>
+            <rect x="274" y="135" width="16" height="7" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.2"/>
+            <rect x="298" y="137" width="16" height="5" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.2"/>
+            <text x="254" y="162" text-anchor="middle" font-size="11" fill="var(--text-muted)">财富、畅销书、战争、崩盘</text>
+          </svg>
+          <figcaption class="diagram-caption">相信平均值前，先分清平均斯坦与极端斯坦</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 塔勒布法则</span>
+        <p class="rule-text">在依赖平均值或过往经验之前，先判断这件事属于平均斯坦还是极端斯坦。</p>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="chapter" id="ch-09">
+      <div class="chapter-header">
+        <span class="chapter-num">09</span>
+        <h2 class="chapter-title">问问平静岁月结束时谁来买单</h2>
+        <span class="chapter-en">Ask Who Pays When the Calm Years End</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>有些人靠着数年风平浪静的“成功”赚得盆满钵满，却从不需要为把一切清零的那一年买单。纳西姆·塔勒布举的例子是美国前财政部长罗伯特·鲁宾（Robert Rubin）：在 2008 年金融危机爆发前的十年里，他从花旗银行拿走了超过 <strong>1.2 亿美元</strong>的薪酬；而当花旗银行濒临倒闭、由纳税人出钱救助时，他把那 1.2 亿美元一分不少地留在了自己口袋里。</p>
+          <p>塔勒布把这种模式称为<strong>鲍勃·鲁宾交易（Bob Rubin trade）</strong>：你承担一种极少爆发的隐蔽风险，在它潜伏期间稳稳领取丰厚回报，等到风险最终引爆时，把巨额亏损甩给别人承担。从外部看，这很像高超的能力，因为好几年里的业绩曲线都无比平滑。</p>
+          <p>这种模式在银行业屡见不鲜，也同样出现在为了冲短期 KPI 而削减设备维护的管理者、以及按销售额拿佣金的理财顾问身上。塔勒布的检验方法是：<strong>穿透那些好年份的亮眼记录，问一句“坏年份来临时谁来吞下损失？”</strong>如果买单的不是做决定的人，那就假定这份平静背后一定藏着猫腻。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 185" role="img" aria-label="鲍勃鲁宾交易曲线：多年平滑小赚归决策者，突然爆雷的巨额亏损由纳税人或他人买单">
+            <!-- Zero line -->
+            <line x1="28" y1="88" x2="314" y2="88" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Smooth positive years -->
+            <rect x="40" y="64" width="26" height="24" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.2"/>
+            <rect x="74" y="62" width="26" height="26" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.2"/>
+            <rect x="108" y="60" width="26" height="28" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.2"/>
+            <rect x="142" y="58" width="26" height="30" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.2"/>
+            <rect x="176" y="56" width="26" height="32" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.2"/>
+            <text x="120" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">多年平稳收益 → 决策者拿走</text>
+            <!-- Blowup bar -->
+            <rect x="242" y="88" width="44" height="78" fill="var(--accent-red)"/>
+            <text x="264" y="180" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">爆雷亏损 → 他人买单</text>
+            <text x="264" y="78" text-anchor="middle" font-size="11" fill="var(--accent-red)">危机爆发</text>
+          </svg>
+          <figcaption class="diagram-caption">鲍勃·鲁宾交易：收益归自己，尾部灾难归别人</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 塔勒布法则</span>
+        <p class="rule-text">穿透连年平滑的好成绩，追问“坏年份到来时谁来承担损失”——如果承担者不是决策者，这份平静多半暗藏隐患。</p>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="chapter" id="ch-10">
+      <div class="chapter-header">
+        <span class="chapter-num">10</span>
+        <h2 class="chapter-title">留着那些你还没读过的书</h2>
+        <span class="chapter-en">Keep the Books You Have Not Read</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>纳西姆·塔勒布认为，<strong>你还没读过的书，比你已经读过的书更有价值</strong>。已读的书里装的只是你已经知道的知识，而未读的书则在时刻提醒你：你不知道的东西还有多少。</p>
+          <p>他举了作家翁贝托·艾柯（Umberto Eco）的例子——艾柯家里藏有 30,000 本书。来访的客人总会问：“这些书你读过多少本？”仿佛书房的意义只在于那些已经读完的书。塔勒布把这批未读藏书称为<strong>反图书馆（antilibrary）</strong>，并建议只要财力和空间允许，你的反图书馆应该越大越好。</p>
+          <p>这个理念远不止于买书。人们习惯把已知的东西拿出来炫耀，把无知藏起来；而塔勒布把这种心态彻底倒了过来：<strong>把你不知道的一切摆在眼前，让它使你保持好奇，也让你少一点自以为是。</strong></p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="书架对比：已读的书占比小代表已知，庞大的未读藏书构成反图书馆提醒未知">
+            <!-- Shelf base -->
+            <rect x="24" y="126" width="292" height="10" rx="2" fill="var(--ink)"/>
+            <!-- Read books (small group) -->
+            <rect x="34" y="64" width="16" height="62" fill="var(--accent-red)"/>
+            <rect x="52" y="72" width="14" height="54" fill="var(--accent-red)" opacity="0.85"/>
+            <rect x="68" y="68" width="18" height="58" fill="var(--accent-red)" opacity="0.7"/>
+            <text x="60" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">已读</text>
+            <text x="60" y="154" text-anchor="middle" font-size="11" fill="var(--text-muted)">已知的</text>
+
+            <!-- Unread books (Antilibrary) -->
+            <g fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.3">
+              <rect x="104" y="44" width="18" height="82"/>
+              <rect x="124" y="54" width="16" height="72"/>
+              <rect x="142" y="38" width="20" height="88"/>
+              <rect x="164" y="50" width="16" height="76"/>
+              <rect x="182" y="42" width="22" height="84"/>
+              <rect x="206" y="58" width="16" height="68"/>
+              <rect x="224" y="46" width="18" height="80"/>
+              <rect x="244" y="40" width="20" height="86"/>
+              <rect x="266" y="52" width="18" height="74"/>
+              <rect x="286" y="48" width="18" height="78"/>
+            </g>
+            <text x="204" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">反图书馆（大量未读藏书）</text>
+            <text x="204" y="154" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">时刻提醒未知，保持谦逊与好奇</text>
+          </svg>
+          <figcaption class="diagram-caption">把未知摆在眼前，比炫耀已知更有力量</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 塔勒布法则</span>
+        <p class="rule-text">建立你的“反图书馆”：把你尚不知道的东西摆在明处，用它来激发好奇心、克制盲目自信。</p>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="chapter" id="ch-11">
+      <div class="chapter-header">
+        <span class="chapter-num">11</span>
+        <h2 class="chapter-title">把尝试过却失败的人也算进去</h2>
+        <span class="chapter-en">Count the People Who Tried and Failed</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>成功会留下记录，而失败大多悄无声息。纳西姆·塔勒布把缺失的那一部分称为<strong>沉默的证据（silent evidence）</strong>，他认为这比几乎任何其他因素都更容易蒙蔽世人。</p>
+          <p>他借用了西塞罗（Cicero）讲述的一则古老故事：有人向迪亚戈拉斯（Diagoras）展示挂在神庙里的画像，上面画着在风暴中祈祷并最终生还的水手，以此证明祈祷能在海上保佑平安。迪亚戈拉斯反问道：<strong>“那些同样祈祷过、却最终溺亡的水手，他们的画像挂在哪里？”</strong>溺亡者无法回来挂画像，所以留存下来的证据永远只指向同一个方向。</p>
+          <p>听成功人士的经验分享也是如此。一位百万富翁可能会把成功归功于自己的勇气和冒险精神，但有无数人带着同样的勇气冒了同样的险，最终倾家荡产——只是没有人去采访他们。在照搬赢家的做法之前，塔勒布总是先问：<strong>有多少人做过一模一样的事，最后却失败了？</strong></p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 175" role="img" aria-label="沉默的证据：水面之上是少数被看见的幸存者，水面之下是大量沉默的失败者">
+            <!-- Waterline -->
+            <line x1="20" y1="86" x2="320" y2="86" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="5 3"/>
+            <text x="314" y="78" text-anchor="end" font-size="11" fill="var(--text-muted)">可见边界</text>
+
+            <!-- Above water: survivors -->
+            <circle cx="145" cy="54" r="9" fill="var(--accent-red)"/>
+            <circle cx="172" cy="48" r="9" fill="var(--accent-red)"/>
+            <circle cx="199" cy="56" r="9" fill="var(--accent-red)"/>
+            <text x="172" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">被采访的赢家 / 挂上画像的生还者</text>
+
+            <!-- Below water: silent evidence -->
+            <rect x="24" y="92" width="292" height="72" rx="6" fill="var(--highlight-fill)"/>
+            <g fill="var(--ink)" opacity="0.55">
+              <circle cx="52" cy="112" r="5.5"/><circle cx="76" cy="112" r="5.5"/><circle cx="100" cy="112" r="5.5"/><circle cx="124" cy="112" r="5.5"/><circle cx="148" cy="112" r="5.5"/><circle cx="172" cy="112" r="5.5"/><circle cx="196" cy="112" r="5.5"/><circle cx="220" cy="112" r="5.5"/><circle cx="244" cy="112" r="5.5"/><circle cx="268" cy="112" r="5.5"/><circle cx="292" cy="112" r="5.5"/>
+              <circle cx="64" cy="130" r="5.5"/><circle cx="88" cy="130" r="5.5"/><circle cx="112" cy="130" r="5.5"/><circle cx="136" cy="130" r="5.5"/><circle cx="160" cy="130" r="5.5"/><circle cx="184" cy="130" r="5.5"/><circle cx="208" cy="130" r="5.5"/><circle cx="232" cy="130" r="5.5"/><circle cx="256" cy="130" r="5.5"/><circle cx="280" cy="130" r="5.5"/>
+            </g>
+            <text x="170" y="154" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">沉默的证据：同样冒险却失败的绝大多数人</text>
+          </svg>
+          <figcaption class="diagram-caption">溺亡者不会挂画像：别被幸存者偏差蒙蔽</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 塔勒布法则</span>
+        <p class="rule-text">在模仿任何赢家的成功路径之前，先查清楚有多少人做过同样的事却以失败告终。</p>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="chapter" id="ch-12">
+      <div class="chapter-header">
+        <span class="chapter-num">12</span>
+        <h2 class="chapter-title">为你无法预测的事做好准备</h2>
+        <span class="chapter-en">Prepare for What You Cannot Predict</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>纳西姆·塔勒布认为，人类做预测的水平远比自以为的糟糕，而且预测误差几乎总是<strong>偏向同一个方向</strong>：计划延期、预算超支的次数，远远多于提前完工、低于预算的次数。</p>
+          <p>悉尼歌剧院原计划于 <strong>1963 年</strong>落成，预算为 <strong>700 万澳元</strong>；结果它直到 <strong>1973 年</strong>才正式开放，最终耗资高达 <strong>1.04 亿澳元</strong>。计划之所以会这样失控，是因为任何预测都只包含规划者能想象到的因素，却漏掉了没人预料到的意外——而真正造成重创的恰恰是这些意外。塔勒布把这类罕见、高冲击的意外事件称为<strong>黑天鹅（Black Swans）</strong>。</p>
+          <p>既然无法预测，塔勒布的建议就是：<strong>停止预测，转为准备</strong>。这意味着在你的时间、金钱和计划里留出充足的缓冲空间，并且用“预测出错时，这套方案还能不能撑住”来评判任何计划。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 175" role="img" aria-label="悉尼歌剧院预算与实际对比：原计划700万澳元，实际耗资1.04亿澳元并延期10年">
+            <text x="170" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">悉尼歌剧院：预测 vs. 现实</text>
+            <!-- Planned -->
+            <text x="24" y="56" font-size="11.5" font-weight="600" fill="var(--text-muted)">原定预算（1963）</text>
+            <rect x="24" y="64" width="19" height="22" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.3"/>
+            <text x="50" y="80" font-size="12" font-weight="700" fill="var(--ink)">700 万澳元</text>
+            <!-- Actual -->
+            <text x="24" y="114" font-size="11.5" font-weight="700" fill="var(--accent-red)">实际耗资（1973，延期 10 年）</text>
+            <rect x="24" y="122" width="286" height="24" fill="var(--accent-red)"/>
+            <text x="167" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">1.04 亿澳元（超支近 15 倍）</text>
+            <text x="170" y="166" text-anchor="middle" font-size="11" font-style="italic" fill="var(--text-muted)">预测总会漏掉黑天鹅，唯有冗余能扛住意外</text>
+          </svg>
+          <figcaption class="diagram-caption">误差几乎总是单向的：留足时间、资金与方案冗余</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 塔勒布法则</span>
+        <p class="rule-text">停止试图精准预测，改为留足缓冲冗余；评判一个计划的标准，是它在预测出错时能否依然站得住脚。</p>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="chapter" id="ch-13">
+      <div class="chapter-header">
+        <span class="chapter-num">13</span>
+        <h2 class="chapter-title">看到欺诈就要大声说出来</h2>
+        <span class="chapter-en">Say It When You See Fraud</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>“<strong>如果你看到了欺诈却不指出那是欺诈，那你本身就是欺诈。</strong>”纳西姆·塔勒布这样写道。他认为人们不仅要为自己做过的事负责，也要为自己保持沉默的事负责。</p>
+          <p>他的逻辑很清晰：<strong>欺诈赖以生存的土壤正是沉默</strong>。一场不诚实的骗局之所以能持续运转，是因为察觉到问题的人都觉得站出来太麻烦、不值得惹一身骚。每个人都觉得自己手脚干净，因为自己并没有亲手造假——但骗局恰恰因为所有人的集体沉默才得以继续。塔勒布把这种沉默视为同谋。</p>
+          <p>发声是有代价的，塔勒布本人也为此与经济学家、银行家和记者打过漫长的公开论战。但他愿意承受这个代价，因为保持沉默的后果更糟。他的法则是：<strong>发现不诚实的事情时，坦荡直接地说出来</strong>——尤其是在你自己的专业领域，因为你是少数看得懂门道的人之一。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="沉默护盾让欺诈延续，发声打破沉默">
+            <!-- Top: Silence enables fraud -->
+            <rect x="20" y="20" width="90" height="36" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="65" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">察觉欺诈</text>
+            <line x1="110" y1="38" x2="136" y2="38" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+            <rect x="140" y="20" width="84" height="36" rx="6" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="182" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">各自沉默</text>
+            <line x1="224" y1="38" x2="250" y2="38" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+            <rect x="254" y="20" width="66" height="36" rx="6" fill="var(--ink)"/>
+            <text x="287" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">骗局延续</text>
+
+            <!-- Bottom: Speak up -->
+            <path d="M 65 56 L 65 112 L 136 112" fill="none" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arrow-red)"/>
+            <rect x="140" y="94" width="180" height="38" rx="6" fill="var(--accent-red)"/>
+            <text x="230" y="117" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">直指真相 → 打破沉默共谋</text>
+            <text x="170" y="154" text-anchor="middle" font-size="11" font-style="italic" fill="var(--text-muted)">尤其在你看得懂门道的专业领域</text>
+          </svg>
+          <figcaption class="diagram-caption">沉默是骗局的氧气，专业人士更应发声</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 塔勒布法则</span>
+        <p class="rule-text">看到不诚实与欺诈时要直接说出来，特别是在你自己的专业领域——沉默本身就是参与。</p>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="chapter" id="ch-14">
+      <div class="chapter-header">
+        <span class="chapter-num">14</span>
+        <h2 class="chapter-title">信任那些由结果评判工作的人</h2>
+        <span class="chapter-en">Trust People Whose Work Is Judged by Results</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>水管工和经济学家接受评判的方式截然不同。如果水管工修的管子漏水，客户会立刻找上门来；如果一直漏，他就会丢掉客户。而经济学家的水平，大多是由<strong>其他经济学家</strong>来评判的。纳西姆·塔勒布认为，这一区别比任何头衔或资历都更能告诉你该信任谁的建议。</p>
+          <p>由同行评判的工作很容易与现实严重脱节，因为同行圈子可以几十年如一日地追捧一个流行却毫无用处的理论；而由现实结果评判的工作绝不可能偏离太远。塔勒布最犀利的例子是<strong>飞行员——他和乘客坐在同一架飞机里</strong>。他说，世上唯一值得信赖的裁判只有两个：<strong>时间与现实（time and reality）</strong>，因为这两者都无法被阿谀奉承收买。</p>
+          <p>检验任何专家只需问一个问题：<strong>给他们打分的是受其工作影响的人，还是和他们做同一行的人？</strong>对你自己也是如此：想知道自己的工作做得好不好，看它给真正使用它的人带来了什么，而不要太在意同行的夸赞。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 170" role="img" aria-label="同行评判易脱离现实，结果评判受时间与现实约束">
+            <!-- Left: Peer judged -->
+            <rect x="18" y="20" width="144" height="128" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <text x="90" y="44" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">同行评判</text>
+            <text x="90" y="64" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">例：经济学家 ↔ 同行</text>
+            <line x1="36" y1="80" x2="144" y2="80" stroke="var(--border)" stroke-width="1.2"/>
+            <text x="90" y="102" text-anchor="middle" font-size="11.5" fill="var(--ink)">互相吹捧流行理论</text>
+            <text x="90" y="122" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">容易长期脱离现实</text>
+
+            <!-- Right: Reality judged -->
+            <rect x="178" y="20" width="144" height="128" rx="8" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="2"/>
+            <text x="250" y="44" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">结果评判 ✓</text>
+            <text x="250" y="64" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">例：水管工 / 飞行员</text>
+            <line x1="196" y1="80" x2="304" y2="80" stroke="var(--accent-red)" stroke-width="1.2" opacity="0.4"/>
+            <text x="250" y="102" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">接受时间与现实检验</text>
+            <text x="250" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">无法靠讨好蒙混过关</text>
+          </svg>
+          <figcaption class="diagram-caption">时间与现实是唯一无法被奉承的裁判</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 塔勒布法则</span>
+        <p class="rule-text">评判专家和自己时，看真正受影响的用户得到了什么结果，而不是看同行圈子的掌声。</p>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="chapter" id="ch-15">
+      <div class="chapter-header">
+        <span class="chapter-num">15</span>
+        <h2 class="chapter-title">固执的少数决定所有人的选择</h2>
+        <span class="chapter-en">A Stubborn Few Decide What Everyone Gets</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>“<strong>最不妥协的人赢（The most intolerant wins）。</strong>”纳西姆·塔勒布用这句话概括了群体行为中最奇特的规律之一：一个家庭、一家公司乃至整个市场，很少真正顺从大多数成员的意愿，而是顺从那<strong>极少数拒绝让步的人</strong>。</p>
+          <p>他称之为<strong>少数派法则（the minority rule）</strong>。它之所以生效，源于一种不对称性：固执的少数人绝不接受替代方案，而随和的大多数人其实无所谓，因此最省事的办法就是迁就那少数人。比如一场会议里，只要有一个人只会说英语，哪怕其他所有人都说法语，整场会议通常也会改用英语进行。塔勒布估算，只要妥协对其他人的成本很低，这个临界点大约只需要群体中 <strong>3% 到 4%</strong> 的人。</p>
+          <p>因此，要改变一个家庭、一支团队或一片市场，你并不需要赢得多数人的支持，只需要极少数绝不退让的人。塔勒布留给你人生的启示是：<strong>挑出极少数你绝不妥协的原则，对它们寸步不让；至于其他一切琐事，放轻松随和就好。</strong></p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 175" role="img" aria-label="少数派法则：3%到4%绝不妥协的少数人，让96%随和的大多数统一切换为同一种选择">
+            <!-- Left group: 25 dots (1 red stubborn, 24 flexible) -->
+            <text x="86" y="24" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">仅 3%–4% 绝不妥协</text>
+            <g>
+              <circle cx="46" cy="44" r="5" fill="var(--accent-red)"/>
+              <circle cx="66" cy="44" r="5" fill="var(--border)" stroke="var(--ink)" stroke-width="1"/>
+              <circle cx="86" cy="44" r="5" fill="var(--border)" stroke="var(--ink)" stroke-width="1"/>
+              <circle cx="106" cy="44" r="5" fill="var(--border)" stroke="var(--ink)" stroke-width="1"/>
+              <circle cx="126" cy="44" r="5" fill="var(--border)" stroke="var(--ink)" stroke-width="1"/>
+
+              <circle cx="46" cy="64" r="5" fill="var(--border)" stroke="var(--ink)" stroke-width="1"/>
+              <circle cx="66" cy="64" r="5" fill="var(--border)" stroke="var(--ink)" stroke-width="1"/>
+              <circle cx="86" cy="64" r="5" fill="var(--border)" stroke="var(--ink)" stroke-width="1"/>
+              <circle cx="106" cy="64" r="5" fill="var(--border)" stroke="var(--ink)" stroke-width="1"/>
+              <circle cx="126" cy="64" r="5" fill="var(--border)" stroke="var(--ink)" stroke-width="1"/>
+
+              <circle cx="46" cy="84" r="5" fill="var(--border)" stroke="var(--ink)" stroke-width="1"/>
+              <circle cx="66" cy="84" r="5" fill="var(--border)" stroke="var(--ink)" stroke-width="1"/>
+              <circle cx="86" cy="84" r="5" fill="var(--border)" stroke="var(--ink)" stroke-width="1"/>
+              <circle cx="106" cy="84" r="5" fill="var(--border)" stroke="var(--ink)" stroke-width="1"/>
+              <circle cx="126" cy="84" r="5" fill="var(--border)" stroke="var(--ink)" stroke-width="1"/>
+
+              <circle cx="46" cy="104" r="5" fill="var(--border)" stroke="var(--ink)" stroke-width="1"/>
+              <circle cx="66" cy="104" r="5" fill="var(--border)" stroke="var(--ink)" stroke-width="1"/>
+              <circle cx="86" cy="104" r="5" fill="var(--border)" stroke="var(--ink)" stroke-width="1"/>
+              <circle cx="106" cy="104" r="5" fill="var(--border)" stroke="var(--ink)" stroke-width="1"/>
+              <circle cx="126" cy="104" r="5" fill="var(--border)" stroke="var(--ink)" stroke-width="1"/>
+
+              <circle cx="46" cy="124" r="5" fill="var(--border)" stroke="var(--ink)" stroke-width="1"/>
+              <circle cx="66" cy="124" r="5" fill="var(--border)" stroke="var(--ink)" stroke-width="1"/>
+              <circle cx="86" cy="124" r="5" fill="var(--border)" stroke="var(--ink)" stroke-width="1"/>
+              <circle cx="106" cy="124" r="5" fill="var(--border)" stroke="var(--ink)" stroke-width="1"/>
+              <circle cx="126" cy="124" r="5" fill="var(--border)" stroke="var(--ink)" stroke-width="1"/>
+            </g>
+
+            <!-- Arrow -->
+            <line x1="146" y1="84" x2="190" y2="84" stroke="var(--accent-red)" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+            <text x="168" y="74" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent-red)">不对称性</text>
+
+            <!-- Right group: all 25 switched to red -->
+            <text x="254" y="24" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">全体顺从少数派</text>
+            <g fill="var(--accent-red)">
+              <circle cx="214" cy="44" r="5"/><circle cx="234" cy="44" r="5"/><circle cx="254" cy="44" r="5"/><circle cx="274" cy="44" r="5"/><circle cx="294" cy="44" r="5"/>
+              <circle cx="214" cy="64" r="5"/><circle cx="234" cy="64" r="5"/><circle cx="254" cy="64" r="5"/><circle cx="274" cy="64" r="5"/><circle cx="294" cy="64" r="5"/>
+              <circle cx="214" cy="84" r="5"/><circle cx="234" cy="84" r="5"/><circle cx="254" cy="84" r="5"/><circle cx="274" cy="84" r="5"/><circle cx="294" cy="84" r="5"/>
+              <circle cx="214" cy="104" r="5"/><circle cx="234" cy="104" r="5"/><circle cx="254" cy="104" r="5"/><circle cx="274" cy="104" r="5"/><circle cx="294" cy="104" r="5"/>
+              <circle cx="214" cy="124" r="5"/><circle cx="234" cy="124" r="5"/><circle cx="254" cy="124" r="5"/><circle cx="274" cy="124" r="5"/><circle cx="294" cy="124" r="5"/>
+            </g>
+            <text x="170" y="156" text-anchor="middle" font-size="11.5" font-style="italic" fill="var(--text-muted)">守住极少数底线，其余一切保持随和</text>
+          </svg>
+          <figcaption class="diagram-caption">少数派法则：最不妥协的 3%–4% 决定集体标准</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 塔勒布法则</span>
+        <p class="rule-text">选定极少数你绝不妥协的原则并寸步不让，对除此之外的一切事情则保持宽容随和。</p>
+      </div>
+    </section>
+
+    <!-- 15 Rules Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 纳西姆·塔勒布 15 条人生法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">绝不冒毁灭之险</span><span class="r-desc">生存高于盈利；只要最坏情况会让你彻底出局，无论赔率多诱人一律拒绝。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">评判另类历史</span><span class="r-desc">不要只看碰巧成真的结果，要综合所有原本可能发生的“另类历史”来评判决策。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">选“不像专家”的人</span><span class="r-desc">同等成就下，优先信任没有靠外表加分的人——他的位置全靠硬实力撑起。</span></li>
+        <li><span class="r-num">04</span><span class="r-topic">少看短期结果</span><span class="r-desc">查看结果的频率不要高于事物真正变化的速度，单日起伏大多只是噪音。</span></li>
+        <li><span class="r-num">05</span><span class="r-topic">白银法则</span><span class="r-desc">己所不欲，勿施于人；自己都讨厌被强推的东西，就别去干涉别人。</span></li>
+        <li><span class="r-num">06</span><span class="r-topic">不要追赶火车</span><span class="r-desc">挑出自己的目标去拼搏，别因为周围人都在跑就跟着追赶他人的时刻表。</span></li>
+        <li><span class="r-num">07</span><span class="r-topic">保持说“不”的独立</span><span class="r-desc">攒足储蓄并建立个人声誉，让“转身离开”始终是真实选项。</span></li>
+        <li><span class="r-num">08</span><span class="r-topic">平均斯坦与极端斯坦</span><span class="r-desc">相信平均值前，先分清单个极端事件能否彻底改写全局。</span></li>
+        <li><span class="r-num">09</span><span class="r-topic">平静之后谁买单</span><span class="r-desc">穿透平滑业绩，追问爆雷时谁吞下损失；若非决策者本人，背后必藏隐患。</span></li>
+        <li><span class="r-num">10</span><span class="r-topic">留着未读的书</span><span class="r-desc">建立“反图书馆”，把未知摆在眼前，让自己保持好奇与谦逊。</span></li>
+        <li><span class="r-num">11</span><span class="r-topic">看见沉默的证据</span><span class="r-desc">模仿赢家之前，先算算有多少人做过同样的事却默默失败了。</span></li>
+        <li><span class="r-num">12</span><span class="r-topic">准备而非预测</span><span class="r-desc">停止幻想精准预测，留足时间与资金冗余，让方案在预测出错时仍能扛住。</span></li>
+        <li><span class="r-num">13</span><span class="r-topic">见欺诈必发声</span><span class="r-desc">看到欺诈却保持沉默就是同谋，尤其在你看得懂门道的专业领域更要发声。</span></li>
+        <li><span class="r-num">14</span><span class="r-topic">信任结果评判</span><span class="r-desc">看受影响的用户得到什么结果，而非同行夸赞；时间与现实无法被奉承。</span></li>
+        <li><span class="r-num">15</span><span class="r-topic">少数派法则</span><span class="r-desc">最不妥协的少数人决定群体标准；守住极少数底线，对其余一切保持随和。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（3 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HZV5xvZX0AAwzSV.jpg" alt="塔勒布人生法则原图 第1页" loading="lazy">
+          <figcaption>第 1 页：01 绝不冒毁灭之险 / 02 另类历史 / 03 选“不像专家”的人 / 04 少看结果 / 05 白银法则</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HZV5xvdWwAAo-Yb.jpg" alt="塔勒布人生法则原图 第2页" loading="lazy">
+          <figcaption>第 2 页：06 不追火车 / 07 说“不”的独立 / 08 平均斯坦与极端斯坦 / 09 鲍勃·鲁宾交易 / 10 反图书馆</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HZV5xvYWIAABbAH.jpg" alt="塔勒布人生法则原图 第3页" loading="lazy">
+          <figcaption>第 3 页：11 沉默的证据 / 12 准备而非预测 / 13 见欺诈必发声 / 14 结果评判 / 15 少数派法则</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）《Nassim Taleb’s rules for life》图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

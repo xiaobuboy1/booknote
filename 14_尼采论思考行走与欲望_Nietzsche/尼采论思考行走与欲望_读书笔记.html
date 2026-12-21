@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>尼采论思考、行走与欲望：《偶像的黄昏》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chapter-body.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Editorial Pull Quote */
+    .quote-block {
+      margin: 0 0 16px;
+      padding: 12px 18px;
+      border-left: 3px solid var(--accent-red);
+      background: var(--surface-muted);
+      border-radius: 0 8px 8px 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    .quote-block .quote-en {
+      display: block;
+      margin-top: 4px;
+      font-family: Georgia, serif;
+      font-size: 13px;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 140px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回 BookNote 图文笔记书架</a>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HYPIDnFXYAI9c4p.jpg" alt="《偶像的黄昏与反基督者》书籍封面：Friedrich Nietzsche, Twilight of the Idols and The Anti-Christ">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>尼采论思考、行走与欲望：《偶像的黄昏》</h1>
+        <p class="hero-subtitle">
+          <em>Twilight of the Idols</em>（封面为 Penguin Classics 合集 <em>Twilight of the Idols and The Anti-Christ</em>）<br>
+          关于意义、行走、延迟反应、因果谬误、知识节制与欲望升华的 7 则哲学洞见
+        </p>
+        <div class="hero-meta">
+          <span>原著作者：Friedrich Nietzsche（弗里德里希·尼采）</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2128481880437842380" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-12-03</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#ch-01"><span class="num">01</span> 有理由就能承受苦难</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 边走边想而非静坐</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 不要立刻做出反应</a></li>
+        <li><a href="#ch-04"><span class="num">04</span> 分清习惯与结果的因果</a></li>
+        <li><a href="#ch-05"><span class="num">05</span> 警惕最先冒出的解释</a></li>
+        <li><a href="#ch-06"><span class="num">06</span> 决定哪些事不必知道</a></li>
+        <li><a href="#ch-07"><span class="num">07</span> 升华欲望而非割除它</a></li>
+        <li><a href="#summary"><span class="num">★</span> 7 条行动法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">有了理由，几乎任何苦难都能忍受</h2>
+        <span class="chapter-en">A Reason Makes Almost Any Hardship Bearable</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <blockquote class="quote-block">
+            “如果我们拥有人生中属于自己的‘为什么’，我们就能忍受几乎任何一种‘怎么样’。”
+            <span class="quote-en">“If we have our own why in life, we shall get along with almost any how.” — Friedrich Nietzsche</span>
+          </blockquote>
+          <p>“为什么（why）”是你做某件事的理由，“怎么样（how）”是你做这件事时不得不身处的条件。大多数人以为是艰苦的条件让自己不快乐，以为自己真正想要的是享乐（pleasure）。尼采认为这种想法把顺序搞反了。一旦人们拥有了属于自己的理由，几乎任何条件都能忍受；他们真正无法忍受的，是<strong>毫无意义的苦难</strong>。</p>
+          <p>尼采把这种理由称为<strong>你自己人生的“为什么”（your own why in life）</strong>，还顺带开了个玩笑：“人并不追求享乐；只有英国人才这么做。”这句话针对的是他那个时代的英国思想家，他们宣称享乐是所有人追求的终极目标。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">当工作的条件让你感到难以忍受时，在急着去改变条件之前，第一件该检查的事是：你是否还清楚自己为什么要做这件事。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">边走边想，而非坐着苦思</h2>
+        <span class="chapter-en">Think While You Walk, Not While You Sit</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>法国小说家古斯塔夫·福楼拜（Gustave Flaubert）认为，人只有坐着才能思考和写作。弗里德里希·尼采引用这句话，正是为了彻底反驳它。“我抓住你了，虚无主义者！”他如此回应——“虚无主义者（nihilist）”正是尼采用来称呼那些背离生命之人的词。</p>
+          <blockquote class="quote-block">
+            “唯有在行走中抵达的思想才有价值。”
+            <span class="quote-en">“Only thoughts reached by walking have value.”</span>
+          </blockquote>
+          <p>尼采把<strong>久坐的生活（the sedentary life）</strong>——一天中大部分时间坐着不动的习惯——称为“亵渎圣灵之罪”（the very sin against the Holy Spirit），在基督教教义中，这是唯一不可饶恕的大罪。</p>
+          <p>尼采对健康也持相同看法。他写道，尤利乌斯·凯撒（Julius Caesar）正是靠长途行军、简朴饮食、待在户外新鲜空气中以及持续不断的体力劳作，来抵御病痛与头痛的。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">面对在书桌前解不开的难题，带着它去走一段长路；比起静坐硬逼出来的念头，更要信任你在行走中抵达的想法。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">事情发生的那一刻，不要立刻反应</h2>
+        <span class="chapter-en">Do Not React the Moment Something Happens</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>弗里德里希·尼采认为，人必须被教导三件事：看（to see）、思考（to think），以及说话与写作（to speak and write）。其中第一件事——<strong>学会去看（learning to see）</strong>——他将其描述为一套方法：</p>
+          <p><strong>第一步</strong>，对迎面而来的一切不要立刻做出反应；<strong>第二步</strong>，推迟评判；<strong>第三步</strong>，绕着事情走一圈，从各个侧面仔细端详，然后再做任何决定。尼采说，这很接近人们常说的“坚强意志（strong will）”，只不过真正的力量在于能够<strong>按住一个决定不发</strong>。</p>
+          <p>他相信，人们口中大多数的“恶习（vice）”，底层都是同一种软弱：无力做到不去反应。他说，一个必须立刻回应每一种冲动的人，表现出的其实是精疲力竭的征兆。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在学习与处世中，让自己慢下来、带一点审慎的怀疑；让新事物自己走到你面前，先冷静地审视一番，再决定是否接纳它。</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="ch-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">先问清楚：究竟是习惯造就了结果吗？</h2>
+        <span class="chapter-en">Ask Whether the Habit Caused the Result</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>16 世纪，一位名叫路易吉·科尔纳罗（Luigi Cornaro）的意大利贵族写了一本书，推崇极度清淡少食的饮食法，称其为健康长寿之道。弗里德里希·尼采在 1888 年写道，这本书在英国每年仍能卖出数千册。他认为，除了《圣经》之外，几乎没有哪本书像它这样缩短了那么多人的寿命。</p>
+          <p>尼采的解读是，科尔纳罗把因果关系完全搞反了。科尔纳罗天生新陈代谢极其缓慢——这既是他长寿的原因，也是他吃得极少的原因，因为多吃反而会让他生病。并不是节食造就了他的长寿，而是造就了他长寿的那副身体，同时也造就了他的节食习惯。一个新陈代谢快的人，需要的是好好吃饭。</p>
+          <p>尼采把这种错误称为<strong>混淆因果（confusing cause and effect）</strong>，并说没有任何谬误对理性的伤害比它更大。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在模仿任何人的习惯之前，先问一句：究竟是这个习惯成就了他们，还是他们原本的体质与条件让这个习惯对他们来说轻而易举？</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" id="ch-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">最先冒出来的解释，只是最让人舒服的那一个</h2>
+        <span class="chapter-en">The First Explanation Is the Comfortable One</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>当你感觉糟糕时，原因往往看起来显而易见。但弗里德里希·尼采认为，这个“原因”是在情绪之后才到来的——你选中它，是因为它能带来宽慰，而不是因为它是真的。</p>
+          <p>一种模糊的不安属于“未知”，而未知令人难受，因此大脑急于让它消失。“任何解释都好过没有解释，”他写道。第一个把未知转化为熟悉事物的解释会让人感觉舒服，而这种舒服的感觉又被当成了它正确的证据。</p>
+          <p>最先浮现的解释，通常就是你平时用得最多的那一个。在尼采举的例子里：银行家会立刻想到生意，基督徒会想到罪孽，热恋中的姑娘会想到她深爱的男人。他把这些称为<strong>臆想的原因（imaginary causes）</strong>，并指出，习惯性地随手抓起这些现成解释，会让你停下寻找真正原因的脚步。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">对那个来得最快、听起来最熟悉的解释保持最高警惕；在断定是什么引起了某种感受之前，先如实地察觉这份感受本身。</p>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="chapter" id="ch-06">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">决定哪些事情你不需要知道</h2>
+        <span class="chapter-en">Decide What You Do Not Need to Know</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>智慧的一部分，在于知道什么时候该停止接收新东西。弗里德里希·尼采为自己立下一条准则：“我下定决心，彻底做到不去知道许多事情。智慧要求<strong>在知识上保持节制（moderation in knowledge）</strong>，正如在其他事情上一样。”</p>
+          <p>在书的另一处，他描绘了自己极力避免的那种习惯：把每一扇门都敞开，在每一个微不足道的事实面前俯首帖耳，随时准备把自己抛进别人和别的事物里。他所处的时代将此赞美为“客观”，尼采却称之为“品位低劣（bad taste）”。</p>
+          <p>在同一组格言中，他写道：“哪怕我们当中最勇敢的人，也很少有勇气去面对他已经知道的东西。”大多数人并不缺事实，他们缺的是按已知事实去行动的胆量。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">主动选择哪些事你不去关注、不去阅读、也不去发表意见，好让你的注意力倾注在少数你认定真正重要的事情上。</p>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="chapter" id="ch-07">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2 class="chapter-title">升华欲望，而不是将它连根拔除</h2>
+        <span class="chapter-en">Refine a Desire Instead of Cutting It Out</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>当某种欲望带来麻烦时，常见的建议是彻底摆脱它。弗里德里希·尼采把这种做法比作一位为了止痛而把牙齿拔掉的牙医。</p>
+          <p>他看到了处理激情的两种方式。第一种是将其连根拔除，他称之为教会的方法——这可以追溯到《登山宝训》（Sermon on the Mount）中“若是眼睛叫你跌倒，就把它剜出来”的训诫。第二种是保留这份激情，并赋予它更精致、更具智慧的形态。尼采称之为<strong>激情的灵性化／升华（the spiritualisation of passion）</strong>，他举的例子是爱情——爱情正是经过如此提炼升华后的性欲。</p>
+          <p>他说，彻底禁绝（a total ban）是意志过于薄弱、无法做到节制之人的选择——因为一旦诱惑摆在面前，他们就无力停止回应。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">面对带来困扰的欲望，不要急于靠彻底禁绝一刀切；真正的力量在于节制与驯化，把原始冲动升华为更精致、更有智慧的形态。</p>
+      </div>
+    </section>
+
+    <!-- 7 Rules Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 7 条核心行动法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">人生的“为什么”</span><span class="r-desc">当条件难以忍受时，在急着改变条件之前，先确认自己是否还清楚为什么要做这件事。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">边走边想</span><span class="r-desc">书桌前解不开的难题，带着它去走一段长路；更信任行走中抵达的想法，而非静坐硬逼出的念头。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">延迟反应</span><span class="r-desc">放慢节奏、保持审慎怀疑；先冷静端详新事物，推迟评判，再决定是否接纳。</span></li>
+        <li><span class="r-num">04</span><span class="r-topic">辨明因果</span><span class="r-desc">模仿别人习惯前先问：是习惯成就了他们，还是他们的体质与条件让这习惯轻而易举？</span></li>
+        <li><span class="r-num">05</span><span class="r-topic">警惕臆想原因</span><span class="r-desc">对来得最快、最熟悉的解释保持最高警惕；先如实察觉情绪本身，再追问真正成因。</span></li>
+        <li><span class="r-num">06</span><span class="r-topic">知识上的节制</span><span class="r-desc">主动选择不关注、不阅读、不表态的领域，把注意力留给少数真正重要的事。</span></li>
+        <li><span class="r-num">07</span><span class="r-topic">欲望的升华</span><span class="r-desc">不靠一刀切的彻底禁绝来逃避欲望，而是以节制与智慧将其提炼、升华。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（8 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HYPIDnFXYAI9c4p.jpg" alt="《偶像的黄昏与反基督者》书籍封面" loading="lazy">
+          <figcaption>图 1：《偶像的黄昏与反基督者》书籍封面</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HYPJHemXYAAcqlp.jpg" alt="BookNote 原图 01: A Reason Makes Almost Any Hardship Bearable" loading="lazy">
+          <figcaption>图 2：01 A Reason Makes Almost Any Hardship Bearable</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HYPJH-DWMAEbWJ3.jpg" alt="BookNote 原图 02: Think While You Walk, Not While You Sit" loading="lazy">
+          <figcaption>图 3：02 Think While You Walk, Not While You Sit</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HYPJIe3XgAIh2eQ.jpg" alt="BookNote 原图 03: Do Not React the Moment Something Happens" loading="lazy">
+          <figcaption>图 4：03 Do Not React the Moment Something Happens</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/05_HYPJJALW4AEMsRe.jpg" alt="BookNote 原图 04: Ask Whether the Habit Caused the Result" loading="lazy">
+          <figcaption>图 5：04 Ask Whether the Habit Caused the Result</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/06_HYPJJh5WEAA1Sll.jpg" alt="BookNote 原图 05: The First Explanation Is the Comfortable One" loading="lazy">
+          <figcaption>图 6：05 The First Explanation Is the Comfortable One</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/07_HYPJJ-yW4AAXZMg.jpg" alt="BookNote 原图 06: Decide What You Do Not Need to Know" loading="lazy">
+          <figcaption>图 7：06 Decide What You Do Not Need to Know</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/08_HYPJKgBWIAAEgdd.jpg" alt="BookNote 原图 07: Refine a Desire Instead of Cutting It Out" loading="lazy">
+          <figcaption>图 8：07 Refine a Desire Instead of Cutting It Out</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）对弗里德里希·尼采《Twilight of the Idols（偶像的黄昏）》的图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

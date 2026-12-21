@@ -1,0 +1,1324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>每个人都该懂的 11 个博弈论核心概念 · BookNote 图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      margin-bottom: 16px;
+      font-size: 13.5px;
+    }
+
+    .breadcrumb a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 4px 10px;
+      margin-left: -10px;
+      border-radius: 8px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--accent-red);
+      background: var(--surface-muted);
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chapter-body.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .metaphor-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 12px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .metaphor-tag b {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Diagram Figure */
+    .diagram-box {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 14px 12px;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      max-width: 390px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Payoff Matrix Table */
+    .payoff-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .payoff-table th,
+    .payoff-table td {
+      border: 1px solid var(--border);
+      padding: 9px 8px;
+      line-height: 1.45;
+      vertical-align: middle;
+    }
+
+    .payoff-table thead th {
+      background: var(--surface-muted);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+
+    .payoff-table tbody th {
+      background: var(--surface-muted);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 12.5px;
+      width: 24%;
+    }
+
+    .payoff-table .cell-best {
+      background: var(--highlight-fill);
+    }
+
+    .payoff-table .cell-eq {
+      background: color-mix(in srgb, var(--accent-red) 11%, var(--surface));
+      border: 1.5px solid var(--accent-red);
+    }
+
+    .payoff-badge {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-red {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .badge-ink {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    .cell-sub {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 148px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .breadcrumb, .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!-- Top Breadcrumb -->
+    <nav class="breadcrumb" aria-label="返回书架">
+      <a href="../index.html">← 返回 BookNote 图文笔记书架</a>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HZLt4fsXkAE2kg6.jpg" alt="Game Theory No. 01 Signalling 原图卡片封面">
+      <div>
+        <div class="hero-kicker">BookNote 图文笔记 · 博弈论专题中文整理版</div>
+        <h1>每个人都该懂的 11 个博弈论核心概念</h1>
+        <p class="hero-subtitle">
+          <em>Game Theory Concepts Everyone Should Know</em><br>
+          看懂人类合作、竞争、承诺与集体困境背后的底层激励结构：从信号传递、搭便车、猎鹿博弈到纳什均衡与选美博弈
+        </p>
+        <div class="hero-meta">
+          <span>专题分类：博弈论（Game Theory · NO. 01 – NO. 11）</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2131028228928401708" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-12-10</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="概念目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#ch-01"><span class="num">01</span> 信号传递</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 搭便车问题</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 零和博弈</a></li>
+        <li><a href="#ch-04"><span class="num">04</span> 赢家诅咒</a></li>
+        <li><a href="#ch-05"><span class="num">05</span> 重复博弈</a></li>
+        <li><a href="#ch-06"><span class="num">06</span> 猎鹿博弈</a></li>
+        <li><a href="#ch-07"><span class="num">07</span> 纳什均衡</a></li>
+        <li><a href="#ch-08"><span class="num">08</span> 破釜沉舟</a></li>
+        <li><a href="#ch-09"><span class="num">09</span> 一报还一报</a></li>
+        <li><a href="#ch-10"><span class="num">10</span> 公地悲剧</a></li>
+        <li><a href="#ch-11"><span class="num">11</span> 选美博弈</a></li>
+        <li><a href="#summary"><span class="num">★</span> 11 个核心概念速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图（11 张）</a></li>
+      </ul>
+    </nav>
+
+    <!-- Shared SVG defs (hidden) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink)"/>
+        </marker>
+        <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-red)"/>
+        </marker>
+      </defs>
+    </svg>
+
+    <!-- 01 Signalling -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">信号传递</h2>
+        <span class="chapter-en">Signalling</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>当某种内在品质无法被直接观测时，人们会通过一种<strong>伪造成本极高的行动</strong>来证明它。</p>
+          <p>一纸<strong>大学学位</strong>向雇主证明，持有人有能力完成长达四年的刻苦学习；一份<strong>超长质保承诺</strong>向消费者表明，制造商真心预期自己的产品足够耐用。相反，<strong>廉价信号（cheap signals）</strong>会被人们自动忽略，因为任何人都可以毫不费力地发出它们。</p>
+          <div class="metaphor-tag">原图意象：<b>孔雀尾羽</b>——演化史上最著名的“昂贵信号”，唯有基因足够强健的个体才负担得起。</div>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 380 185" role="img" aria-label="信号传递对比图：廉价信号因人人可发而被忽视，昂贵信号因伪造成本高而可信">
+            <!-- Top path: Cheap signal -->
+            <rect x="14" y="20" width="96" height="52" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="62" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">廉价信号</text>
+            <text x="62" y="60" text-anchor="middle" font-size="11" fill="var(--text-muted)">口头自夸 / 零成本</text>
+
+            <line x1="110" y1="46" x2="146" y2="46" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+
+            <rect x="150" y="20" width="94" height="52" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="197" y="42" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">人人都能发</text>
+            <text x="197" y="60" text-anchor="middle" font-size="11" fill="var(--text-muted)">伪造成本极低</text>
+
+            <line x1="244" y1="46" x2="278" y2="46" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+
+            <rect x="282" y="20" width="84" height="52" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="324" y="44" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text-muted)">被直接忽视</text>
+            <text x="324" y="61" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">无区分度</text>
+
+            <!-- Divider -->
+            <line x1="18" y1="92" x2="362" y2="92" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+
+            <!-- Bottom path: Costly signal -->
+            <rect x="14" y="112" width="96" height="56" rx="8" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="62" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">昂贵信号</text>
+            <text x="62" y="154" text-anchor="middle" font-size="11" fill="var(--ink)">学位 / 超长质保</text>
+
+            <line x1="110" y1="140" x2="146" y2="140" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+            <rect x="150" y="112" width="94" height="56" rx="8" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.5"/>
+            <text x="197" y="135" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">伪造代价极高</text>
+            <text x="197" y="154" text-anchor="middle" font-size="11" fill="var(--text-muted)">低质者负担不起</text>
+
+            <line x1="244" y1="140" x2="278" y2="140" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+            <rect x="282" y="112" width="84" height="56" rx="8" fill="var(--highlight-yellow)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="324" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">可信证明</text>
+            <text x="324" y="154" text-anchor="middle" font-size="10.5" fill="var(--ink)">凸显真实品质</text>
+          </svg>
+          <figcaption class="diagram-caption">信号的可信度，取决于伪造它所需付出的代价</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">CORE RULE · 核心法则</span>
+        <p class="rule-text">想证明难以直接看见的品质，别靠人人都能说的便宜话，而要给出对方伪造不起的代价证明。</p>
+      </div>
+    </section>
+
+    <!-- 02 Free Rider Problem -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">搭便车问题</h2>
+        <span class="chapter-en">Free Rider Problem</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>当某样东西无论你是否出钱出力，<strong>所有人都能从中受益</strong>时，对每个个体而言最“聪明”的选择就是让别人去买单。</p>
+          <p>只要有足够多的人抱有这种想法，这件事就永远建不起来。正如现实中几乎每一个小组作业一样：<strong>总是一个人在干活，另外三个人跟着拿成绩。</strong></p>
+          <div class="metaphor-tag">原图意象：<b>旋转闸机</b>——若没有检票拦截机制，人人都有动机逃票搭便车。</div>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 380 190" role="img" aria-label="搭便车问题示意图：小组作业1人干活3人拿分，若人人都搭便车则公共品无法建成">
+            <!-- Top: Group project split -->
+            <text x="190" y="20" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">小组作业（4 人共享同一份成绩）</text>
+
+            <!-- 1 worker -->
+            <rect x="20" y="34" width="110" height="54" rx="8" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="75" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">1 人实际干活</text>
+            <text x="75" y="74" text-anchor="middle" font-size="11" fill="var(--ink)">承担全部成本</text>
+
+            <!-- 3 free riders -->
+            <rect x="148" y="34" width="212" height="54" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="254" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">3 人选择“搭便车”</text>
+            <text x="254" y="74" text-anchor="middle" font-size="11" fill="var(--text-muted)">零投入，照样拿成绩</text>
+
+            <!-- Down arrow -->
+            <line x1="190" y1="94" x2="190" y2="120" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arrow-red)"/>
+            <text x="268" y="112" text-anchor="middle" font-size="11" fill="var(--text-muted)">若足够多人效仿…</text>
+
+            <!-- Bottom: Collapse -->
+            <rect x="44" y="126" width="292" height="50" rx="8" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.6" stroke-dasharray="5 3"/>
+            <text x="190" y="148" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent-red)">人人都等别人买单 → 公共品永远建不起来</text>
+            <text x="190" y="166" text-anchor="middle" font-size="11" fill="var(--text-muted)">个体“精明”叠加成集体失灵</text>
+          </svg>
+          <figcaption class="diagram-caption">非排他性收益会诱发普遍的“等别人买单”心理</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">CORE RULE · 核心法则</span>
+        <p class="rule-text">只要收益不与贡献挂钩，搭便车就会成为个体的理性选择；设计合作机制时，必须让贡献可见、让偷懒有代价。</p>
+      </div>
+    </section>
+
+    <!-- 03 Zero-Sum Game -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">零和博弈</h2>
+        <span class="chapter-en">Zero-Sum Game</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p><strong>零和博弈</strong>指的是这样一种局面：<strong>一方之所得，恰好等于另一方之所失。</strong></p>
+          <p>扑克牌桌就是典型的零和博弈。但现实生活中的绝大多数事情并非如此：在一场交易、一份工作或一段友谊中，<strong>双方都可以同时变得更好</strong>。那些把世间万事都当成零和博弈的人，总是盯着一块大小固定的蛋糕你争我抢，却忘了他们本可以携手把蛋糕做大。</p>
+          <div class="metaphor-tag">原图意象：<b>切开的馅饼</b>——执着于切分固定存量，不如思考如何把整块饼做大。</div>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 380 190" role="img" aria-label="零和博弈与正和博弈对比：固定蛋糕的此消彼长 vs 把蛋糕做大的双方共赢">
+            <!-- Left: Zero-sum -->
+            <text x="95" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">零和博弈（扑克牌桌）</text>
+            <circle cx="95" cy="96" r="46" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+            <!-- Highlighted slice -->
+            <path d="M 95 96 L 95 50 A 46 46 0 0 1 138 112 Z" fill="var(--accent-red)" opacity="0.82"/>
+            <text x="114" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">+1</text>
+            <text x="72" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">-1</text>
+            <text x="95" y="162" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">蛋糕固定：你赢 = 我输</text>
+            <text x="95" y="178" text-anchor="middle" font-size="11" fill="var(--text-muted)">总收益恒为 0</text>
+
+            <!-- Vertical divider -->
+            <line x1="190" y1="18" x2="190" y2="178" stroke="var(--border)" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+            <!-- Right: Positive-sum -->
+            <text x="285" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">非零和 / 正和博弈</text>
+            <!-- Outer expanded pie -->
+            <circle cx="285" cy="96" r="54" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="2"/>
+            <!-- Inner original pie dashed -->
+            <circle cx="285" cy="96" r="32" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <text x="285" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">把蛋糕做大</text>
+            <text x="285" y="109" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">双方同获增量</text>
+            <text x="285" y="165" text-anchor="middle" font-size="11.5" fill="var(--ink)">交易 · 工作 · 友谊</text>
+            <text x="285" y="180" text-anchor="middle" font-size="11" fill="var(--text-muted)">双方都能胜出</text>
+          </svg>
+          <figcaption class="diagram-caption">别用牌桌思维处理本可共赢的人生局</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">CORE RULE · 核心法则</span>
+        <p class="rule-text">先分清你身处的是零和牌桌还是正和合作：绝大多数现实关系里，把蛋糕做大远比抢存量更划算。</p>
+      </div>
+    </section>
+
+    <!-- 04 Winner's Curse -->
+    <section class="chapter" id="ch-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">赢家诅咒</h2>
+        <span class="chapter-en">Winner's Curse</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>有些拍卖出售的标的是<strong>没人能确切知道真实价值</strong>的东西。最经典的例子是石油公司竞拍某块油田的开采权。</p>
+          <p>每家公司都会估算地下究竟埋藏着多少石油——有些估算偏低，有些估算偏高。最终竞拍胜出的，往往是<strong>估值最高</strong>的那家公司，而这通常意味着它是<strong>高估得最离谱</strong>的那一家。在信息不确定的竞拍中，赢得竞标往往就是你出价过高的第一个信号。</p>
+          <div class="metaphor-tag">原图意象：<b>拍卖槌</b>——一槌定音的喜悦背后，可能藏着最乐观的误判。</div>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 380 195" role="img" aria-label="赢家诅咒分布图：各家公司对油田储量估价分布，真实值居中，最右侧最高估价者中标但往往高估最严重">
+            <!-- Overestimation highlight area -->
+            <path d="M 244 96 C 266 116, 286 136, 330 144 L 244 144 Z" fill="var(--highlight-fill)"/>
+            <!-- Baseline -->
+            <line x1="28" y1="144" x2="352" y2="144" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Bell curve -->
+            <path d="M 38 144 C 90 142, 128 46, 184 46 C 240 46, 278 142, 336 144" fill="none" stroke="var(--ink)" stroke-width="2.2"/>
+            <!-- True value dashed line -->
+            <line x1="184" y1="30" x2="184" y2="144" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <text x="184" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">油田真实价值</text>
+            <!-- Low estimates -->
+            <text x="98" y="164" text-anchor="middle" font-size="11" fill="var(--text-muted)">低估区间</text>
+            <text x="184" y="164" text-anchor="middle" font-size="11" fill="var(--text-muted)">平均估值</text>
+            <text x="278" y="164" text-anchor="middle" font-size="11" fill="var(--accent-red)" font-weight="600">高估区间</text>
+            <!-- Winner dot -->
+            <circle cx="290" cy="128" r="5.5" fill="var(--accent-red)"/>
+            <line x1="290" y1="74" x2="290" y2="120" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arrow-red)"/>
+            <rect x="228" y="34" width="132" height="38" rx="6" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.5"/>
+            <text x="294" y="51" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">中标者（最高估价）</text>
+            <text x="294" y="66" text-anchor="middle" font-size="10.5" fill="var(--ink)">通常高估最严重</text>
+            <text x="190" y="185" text-anchor="middle" font-size="11" fill="var(--text-muted)">各竞拍方的估值高低 →</text>
+          </svg>
+          <figcaption class="diagram-caption">竞争越激烈，中标越意味着你的估值站在了最盲目乐观的一端</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">CORE RULE · 核心法则</span>
+        <p class="rule-text">在价值不确定的多人竞价中，出价前要主动为“赢家诅咒”打折扣——赢下竞标本身，往往就是买贵了的预警。</p>
+      </div>
+    </section>
+
+    <!-- 05 Repeated Games -->
+    <section class="chapter" id="ch-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">重复博弈</h2>
+        <span class="chapter-en">Repeated Games</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>别人如何对待你，很大程度上取决于<strong>他们预期未来还会不会再见到你</strong>。</p>
+          <p>如果你们此生不再相见，欺骗你不会带来任何后续代价；但如果你们要打上好几年的交道，骗你一次就意味着失去此后所有本可发生的交易。正因如此，<strong>景点旁边的餐厅</strong>即便菜品糟糕也能混下去，因为游客不会再来；而<strong>社区里的老店</strong>绝不敢这么做，因为它靠的是同一批街坊每周反复光顾。</p>
+          <div class="metaphor-tag">原图意象：<b>餐盘与刀叉</b>——“回头客”的预期，是比道德说教更可靠的品质约束。</div>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 380 190" role="img" aria-label="单次博弈与重复博弈对比：景区餐厅一次性客流欺骗无代价，社区餐厅靠回头客必须守信">
+            <!-- Top row: One-shot -->
+            <rect x="14" y="18" width="106" height="62" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="67" y="42" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">单次博弈</text>
+            <text x="67" y="62" text-anchor="middle" font-size="11" fill="var(--text-muted)">景点旁餐厅</text>
+
+            <line x1="120" y1="49" x2="152" y2="49" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+
+            <rect x="156" y="18" width="210" height="62" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="261" y="42" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">顾客一去不复返</text>
+            <text x="261" y="62" text-anchor="middle" font-size="11" fill="var(--text-muted)">以次充好、坑一次也没有后续代价</text>
+
+            <!-- Divider -->
+            <line x1="18" y1="95" x2="362" y2="95" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+
+            <!-- Bottom row: Repeated -->
+            <rect x="14" y="110" width="106" height="64" rx="8" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="67" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">重复博弈</text>
+            <text x="67" y="155" text-anchor="middle" font-size="11" fill="var(--ink)">社区邻里餐厅</text>
+
+            <line x1="120" y1="142" x2="152" y2="142" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+            <rect x="156" y="110" width="210" height="64" rx="8" fill="var(--highlight-yellow)" stroke="var(--accent-red)" stroke-width="1.5"/>
+            <text x="261" y="135" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">每周面对同一批熟客</text>
+            <text x="261" y="155" text-anchor="middle" font-size="11" fill="var(--ink)">欺骗一次 = 失去未来所有交易</text>
+          </svg>
+          <figcaption class="diagram-caption">未来的阴影（Shadow of the Future）塑造了当下的诚信</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">CORE RULE · 核心法则</span>
+        <p class="rule-text">想让对方善待你，就尽量把“一锤子买卖”变成长期重复博弈——或者优先和重视回头客的人打交道。</p>
+      </div>
+    </section>
+
+    <!-- 06 Stag Hunt -->
+    <section class="chapter" id="ch-06">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">猎鹿博弈</h2>
+        <span class="chapter-en">Stag Hunt</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>两位猎人既可以联手捕获一头<strong>大鹿</strong>，也可以各自单独去抓一只<strong>野兔</strong>。一头鹿足够让两人吃得远比野兔丰盛得多，但前提是<strong>必须两人同时配合</strong>。</p>
+          <p>一旦其中一方怀疑另一方会不会如约现身，抓野兔就成了更稳妥的选择。现实中也是如此：原本可以合伙创业的朋友，常常最终都选择继续守着各自的安稳工作——<strong>因为没人愿意第一个辞职，结果回头发现别人都还留在原地。</strong></p>
+          <div class="metaphor-tag">原图意象：<b>鹿角战利品</b>——高回报的合作往往不败于“贪婪”，而败于“互不信任”。</div>
+        </div>
+        <figure class="diagram-box">
+          <table class="payoff-table" aria-label="猎鹿博弈收益矩阵">
+            <thead>
+              <tr>
+                <th>伙伴 A \ 伙伴 B</th>
+                <th>合作猎鹿<br><span class="cell-sub">（辞职创业）</span></th>
+                <th>独自猎兔<br><span class="cell-sub">（留守稳妥工作）</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>合作猎鹿<br><span class="cell-sub">（辞职创业）</span></th>
+                <td class="cell-best">
+                  <strong>大丰收，大丰收</strong>
+                  <span class="cell-sub">共享大鹿，回报最高</span>
+                  <span class="payoff-badge badge-red">收益最优均衡</span>
+                </td>
+                <td>
+                  <strong>落空，稳吃野兔</strong>
+                  <span class="cell-sub">A 先辞职却孤立无援</span>
+                </td>
+              </tr>
+              <tr>
+                <th>独自猎兔<br><span class="cell-sub">（留守稳妥工作）</span></th>
+                <td>
+                  <strong>稳吃野兔，落空</strong>
+                  <span class="cell-sub">B 先辞职却孤立无援</span>
+                </td>
+                <td class="cell-eq">
+                  <strong>小获，小获</strong>
+                  <span class="cell-sub">各自安稳，但错失大鹿</span>
+                  <span class="payoff-badge badge-ink">风险最小均衡</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <figcaption class="diagram-caption">猎鹿博弈收益矩阵：缺乏互信时，双方都会退守“抓野兔”</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">CORE RULE · 核心法则</span>
+        <p class="rule-text">高回报合作卡壳，往往不是因为不想赢，而是怕对方临阵退缩；通过同步承诺消除猜疑，才能一起拿下大鹿。</p>
+      </div>
+    </section>
+
+    <!-- 07 Nash Equilibrium -->
+    <section class="chapter" id="ch-07">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2 class="chapter-title">纳什均衡</h2>
+        <span class="chapter-en">Nash Equilibrium</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p><strong>纳什均衡</strong>指的是一种僵局：<strong>没有任何一个人能通过单方面改变自己的选择而变得更好</strong>，于是所有人都停留在原地——即便大家内心其实都更想要另一种结果。</p>
+          <p>在演唱会上，前排有一个人为了看得更清楚而站了起来，接着全场所有人都被迫站了起来。结果<strong>没人比大家坐着时看得更清楚</strong>，但也没有任何一个人敢先坐下——因为只要你独自坐下，视线就会被彻底挡住。</p>
+          <div class="metaphor-tag">原图意象：<b>三张剧院座椅</b>——明明坐着看最舒服，个体理性却把所有人锁死在“一起站着”。</div>
+        </div>
+        <figure class="diagram-box">
+          <table class="payoff-table" aria-label="演唱会站与坐的纳什均衡矩阵">
+            <thead>
+              <tr>
+                <th>你 \ 其他观众</th>
+                <th>大家坐着</th>
+                <th>大家站着</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>你坐着</th>
+                <td class="cell-best">
+                  <strong>看得清 + 舒服</strong>
+                  <span class="cell-sub">人人更想要，但不稳定</span>
+                </td>
+                <td>
+                  <strong>完全被挡住</strong>
+                  <span class="cell-sub">单方面坐下最吃亏</span>
+                </td>
+              </tr>
+              <tr>
+                <th>你站着</th>
+                <td>
+                  <strong>独占好视野</strong>
+                  <span class="cell-sub">诱使第一批人站起来</span>
+                </td>
+                <td class="cell-eq">
+                  <strong>视野未变 + 很累</strong>
+                  <span class="cell-sub">谁先坐下谁看不见</span>
+                  <span class="payoff-badge badge-red">纳什均衡</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <figcaption class="diagram-caption">纳什均衡不等于最佳结果，它只是“谁都不敢单方面先改”的稳定态</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">CORE RULE · 核心法则</span>
+        <p class="rule-text">陷入“人人都累却没人敢停”的内卷僵局时，靠个人觉悟破局几乎无效，必须改写规则或达成集体协同。</p>
+      </div>
+    </section>
+
+    <!-- 08 Burning the Boats -->
+    <section class="chapter" id="ch-08">
+      <div class="chapter-header">
+        <span class="chapter-num">08</span>
+        <h2 class="chapter-title">破釜沉舟</h2>
+        <span class="chapter-en">Burning the Boats</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>无论是威胁还是承诺，<strong>只有在对方相信你无法反悔时才会奏效</strong>。因此，有时候最有力的策略恰恰是<strong>主动剥夺自己的退路</strong>。</p>
+          <p>一支烧掉自己战船的军队已经无路可退，敌人便会确信他们必将血战到底。在日常生活中，人们也可以用更温和的方式做到同样的事——比如<strong>公开宣布自己的目标</strong>，让半途而废的代价变成实打实的声誉损失。</p>
+          <div class="metaphor-tag">原图意象：<b>燃烧的战船</b>——看似减少了自由度，实则用“不可逆”换来了极高的可信度。</div>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 380 190" role="img" aria-label="破釜沉舟策略图：保留退路导致承诺不可信，主动切断退路使对手确信必将执行到底">
+            <!-- Top branch: Keep exit -->
+            <rect x="14" y="20" width="102" height="54" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="65" y="43" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">保留退路</text>
+            <text x="65" y="61" text-anchor="middle" font-size="11" fill="var(--text-muted)">随时可撤退 / 反悔</text>
+
+            <line x1="116" y1="47" x2="148" y2="47" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+
+            <rect x="152" y="20" width="100" height="54" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="202" y="43" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">对手心存侥幸</text>
+            <text x="202" y="61" text-anchor="middle" font-size="11" fill="var(--text-muted)">“你迟早会退”</text>
+
+            <line x1="252" y1="47" x2="282" y2="47" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+
+            <rect x="286" y="20" width="80" height="54" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="326" y="44" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text-muted)">威胁/承诺</text>
+            <text x="326" y="61" text-anchor="middle" font-size="11" fill="var(--text-muted)">失效</text>
+
+            <!-- Divider -->
+            <line x1="18" y1="92" x2="362" y2="92" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+
+            <!-- Bottom branch: Burn boats -->
+            <rect x="14" y="110" width="102" height="60" rx="8" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="65" y="135" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">主动断绝退路</text>
+            <text x="65" y="155" text-anchor="middle" font-size="10.5" fill="var(--ink)">烧船 / 公开立目标</text>
+
+            <line x1="116" y1="140" x2="148" y2="140" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+            <rect x="152" y="110" width="100" height="60" rx="8" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.5"/>
+            <text x="202" y="135" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">反悔代价极高</text>
+            <text x="202" y="155" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">无路可退 / 损声誉</text>
+
+            <line x1="252" y1="140" x2="282" y2="140" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+            <rect x="286" y="110" width="80" height="60" rx="8" fill="var(--highlight-yellow)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="326" y="135" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">可信承诺</text>
+            <text x="326" y="155" text-anchor="middle" font-size="10.5" fill="var(--ink)">改变对手预期</text>
+          </svg>
+          <figcaption class="diagram-caption">减少自己的选项，反而能增强你的战略力量</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">CORE RULE · 核心法则</span>
+        <p class="rule-text">要让承诺或震慑真正落地，不要只靠口头表决心，而是主动加上“反悔代价”——切断自己的退路。</p>
+      </div>
+    </section>
+
+    <!-- 09 Tit for Tat -->
+    <section class="chapter" id="ch-09">
+      <div class="chapter-header">
+        <span class="chapter-num">09</span>
+        <h2 class="chapter-title">一报还一报</h2>
+        <span class="chapter-en">Tit for Tat</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>这是用来与<strong>同一个人反复打交道</strong>的经典策略。规则极其简单：<strong>第一轮先选择合作；从第二轮起，照搬对方上一轮的做法。</strong></p>
+          <p>它兼具三重特质：<strong>先释放善意</strong>（绝不率先背叛）、<strong>立刻惩罚背叛</strong>（绝不容忍剥削），以及<strong>只要对方恢复合作就立刻宽恕</strong>（不记仇、避免陷入无限报复）。在著名的计算机博弈锦标赛中，这套极简策略击败了无数复杂得多的算法。</p>
+          <div class="metaphor-tag">原图意象：<b>棋盘上的黑白双兵</b>——简单、透明、有底线、也懂得及时止损与和解。</div>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 380 205" role="img" aria-label="一报还一报策略流程图：第1轮先合作，此后复制对手上一轮选择，遇背叛即刻报复，遇回合作即刻宽恕">
+            <!-- Step 1 -->
+            <rect x="116" y="12" width="148" height="40" rx="20" fill="var(--highlight-yellow)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="190" y="37" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">第 1 轮：主动合作</text>
+
+            <!-- Down arrow -->
+            <line x1="190" y1="52" x2="190" y2="76" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+
+            <!-- Step 2: Mirror rule -->
+            <rect x="78" y="80" width="224" height="36" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="190" y="103" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">后续每轮：复制对手上一轮动作</text>
+
+            <!-- Branch arrows -->
+            <line x1="138" y1="116" x2="96" y2="142" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+            <line x1="242" y1="116" x2="284" y2="142" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+            <!-- Left outcome: Cooperate -->
+            <rect x="14" y="146" width="164" height="48" rx="8" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.4"/>
+            <text x="96" y="167" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">对手合作 → 立刻宽恕/合作</text>
+            <text x="96" y="185" text-anchor="middle" font-size="11" fill="var(--text-muted)">迅速重建互信，长期共赢</text>
+
+            <!-- Right outcome: Defect -->
+            <rect x="202" y="146" width="164" height="48" rx="8" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.6"/>
+            <text x="284" y="167" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">对手背叛 → 立刻报复</text>
+            <text x="284" y="185" text-anchor="middle" font-size="11" fill="var(--text-muted)">清晰亮明底线，绝不纵容</text>
+          </svg>
+          <figcaption class="diagram-caption">善意起步 + 及时报复 + 迅速宽恕 + 规则清晰</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">CORE RULE · 核心法则</span>
+        <p class="rule-text">长期关系里的最优处世法：先释放善意，遭遇背叛立刻亮出底线，一旦对方回归合作就立刻放下前嫌。</p>
+      </div>
+    </section>
+
+    <!-- 10 Tragedy of the Commons -->
+    <section class="chapter" id="ch-10">
+      <div class="chapter-header">
+        <span class="chapter-num">10</span>
+        <h2 class="chapter-title">公地悲剧</h2>
+        <span class="chapter-en">Tragedy of the Commons</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>当一项资源是<strong>大家共享且免费使用</strong>时，每个人只要多索取一点，就能独享额外收益，而由此带来的损耗却会被<strong>平摊到所有人头上</strong>。</p>
+          <p>单独看，每个人的选择都合情合理；可一旦所有人同时这样做，就会联手摧毁这项公共资源。这就是为什么海洋会被<strong>过度捕捞</strong>，也是为什么办公室里的<strong>公共茶水间/厨房总是脏乱不堪</strong>。</p>
+          <div class="metaphor-tag">原图意象：<b>盘中的鱼骨</b>——当收益归己、代价公摊，资源终将被吃到只剩空骨。</div>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 380 195" role="img" aria-label="公地悲剧机制图：个体多取独享收益、代价所有人平摊，叠加后导致公共资源枯竭">
+            <!-- Top: Individual calculus -->
+            <rect x="20" y="16" width="340" height="58" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+            <text x="190" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">每个人的理性盘算（共享免费资源）</text>
+            <text x="108" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">多取一点：收益 100% 归自己</text>
+            <text x="278" y="60" text-anchor="middle" font-size="12" fill="var(--text-muted)">损耗代价：所有人平摊</text>
+
+            <!-- Arrows down -->
+            <line x1="95" y1="74" x2="155" y2="112" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+            <line x1="190" y1="74" x2="190" y2="112" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arrow-red)"/>
+            <line x1="285" y1="74" x2="225" y2="112" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+            <text x="315" y="100" text-anchor="middle" font-size="11" fill="var(--text-muted)">个体选择叠加</text>
+
+            <!-- Bottom: Collective ruin -->
+            <rect x="34" y="118" width="312" height="62" rx="8" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="190" y="143" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent-red)">集体结果：公共资源被彻底摧毁</text>
+            <text x="190" y="165" text-anchor="middle" font-size="11.5" fill="var(--ink)">海洋过度捕捞 · 办公室公共厨房永远脏乱</text>
+          </svg>
+          <figcaption class="diagram-caption">单看每步都理性，合起来却是集体的毁灭</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">CORE RULE · 核心法则</span>
+        <p class="rule-text">只要资源“免费共享且无人担责”，公地悲剧几乎必然发生；保护公共资源靠的不是口号，而是明晰产权、配额或监督规则。</p>
+      </div>
+    </section>
+
+    <!-- 11 The Beauty Contest -->
+    <section class="chapter" id="ch-11">
+      <div class="chapter-header">
+        <span class="chapter-num">11</span>
+        <h2 class="chapter-title">选美博弈</h2>
+        <span class="chapter-en">The Beauty Contest</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>有时候，胜出的关键不在于选出<strong>你自己认为最好</strong>的选项，而在于猜中<strong>你认为其他人都会选</strong>的选项。</p>
+          <p>于是，每个人都在猜测“别人会怎么猜”。<strong>股票、房产和收藏品</strong>的价格正可以沿着这套逻辑持续上涨好几年——并非因为它们本身变值钱了，而是因为<strong>每一位买家都在指望后面还有下一个买家愿意接盘</strong>。</p>
+          <div class="metaphor-tag">原图意象：<b>镜中套镜的手镜</b>——层层递归的预期博弈（凯恩斯选美竞赛），驱动着市场泡沫。</div>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 380 200" role="img" aria-label="选美博弈递归层级图：从我觉得最好，到我猜大家会选什么，再到我猜大家觉得大家会选什么，最终推动资产价格接力上涨">
+            <!-- Outer ring / Level 3 -->
+            <rect x="16" y="14" width="348" height="122" rx="14" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="190" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-muted)">第 3 层：我猜“大家觉得大家会选什么”</text>
+
+            <!-- Level 2 -->
+            <rect x="44" y="44" width="292" height="80" rx="12" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.6"/>
+            <text x="190" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">第 2 层：我猜“大家会选什么”</text>
+
+            <!-- Level 1 -->
+            <rect x="86" y="76" width="208" height="36" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="190" y="99" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">第 1 层：我自己觉得哪个最好</text>
+
+            <!-- Bottom arrow & market outcome -->
+            <line x1="190" y1="136" x2="190" y2="156" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arrow-red)"/>
+            <rect x="28" y="160" width="324" height="32" rx="8" fill="var(--highlight-yellow)" stroke="var(--accent-red)" stroke-width="1.4"/>
+            <text x="190" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">股票 · 房产 · 收藏品持续上涨（每人都在等下一位买家）</text>
+          </svg>
+          <figcaption class="diagram-caption">当“猜别人的猜想”取代基本面，资产价格便进入击鼓传花</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">CORE RULE · 核心法则</span>
+        <p class="rule-text">在金融市场和潮流热点中，先分清自己买的是“内在价值”，还是“押注下一个人会出更高价”的选美博弈。</p>
+      </div>
+    </section>
+
+    <!-- 11 Concepts Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 11 个博弈论核心概念速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">信号传递</span><span class="r-desc">内在品质看不见时，只有伪造成本高昂的信号（如学位、超长质保）才可信；廉价信号会被忽视。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">搭便车问题</span><span class="r-desc">人人都能免费受益时，个体最优解是等别人买单；若人人都这么想，公共品就永远建不起来。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">零和博弈</span><span class="r-desc">扑克牌桌是你赢我输的零和游戏，但交易、工作与友谊大多是正和博弈——别盯着固定蛋糕互撕。</span></li>
+        <li><span class="r-num">04</span><span class="r-topic">赢家诅咒</span><span class="r-desc">在价值不确定的拍卖中，中标者往往是高估最严重的人；赢得竞拍常是买贵了的第一个信号。</span></li>
+        <li><span class="r-num">05</span><span class="r-topic">重复博弈</span><span class="r-desc">是否期待下次相见决定了诚信程度：景点餐厅不怕没回头客，社区老店则绝不敢砸自己招牌。</span></li>
+        <li><span class="r-num">06</span><span class="r-topic">猎鹿博弈</span><span class="r-desc">联手猎鹿回报远高于独自猎兔，但缺乏互信时大家都会退守安全选项（如守着安稳工作不敢先辞职创业）。</span></li>
+        <li><span class="r-num">07</span><span class="r-topic">纳什均衡</span><span class="r-desc">没人能靠单方面改变策略变好时的僵局——如演唱会全场站着看，谁也不敢先坐下，哪怕大家都想坐。</span></li>
+        <li><span class="r-num">08</span><span class="r-topic">破釜沉舟</span><span class="r-desc">承诺和威胁只在“无法反悔”时才可信；主动切断退路（烧船或公开立目标）往往是最强的一步棋。</span></li>
+        <li><span class="r-num">09</span><span class="r-topic">一报还一报</span><span class="r-desc">重复博弈中的常胜极简策略：第一轮先合作，此后照搬对手上一轮动作——善意、果断、宽恕。</span></li>
+        <li><span class="r-num">10</span><span class="r-topic">公地悲剧</span><span class="r-desc">免费共享资源下，多取的收益归己、代价公摊；个体理性叠加会毁掉公共资源（过度捕捞、脏乱茶水间）。</span></li>
+        <li><span class="r-num">11</span><span class="r-topic">选美博弈</span><span class="r-desc">目标不是选你觉得最好的，而是猜大家会选什么；层层猜忌让股票、房产和收藏品靠“等下家接盘”连年上涨。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（11 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HZLt4fsXkAE2kg6.jpg" alt="Game Theory No. 01: Signalling" loading="lazy">
+          <figcaption>NO. 01：Signalling（信号传递）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HZLt5T1WYAAZTMQ.jpg" alt="Game Theory No. 02: Free Rider Problem" loading="lazy">
+          <figcaption>NO. 02：Free Rider Problem（搭便车问题）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HZLt59MWoAAA31N.jpg" alt="Game Theory No. 03: Zero-Sum Game" loading="lazy">
+          <figcaption>NO. 03：Zero-Sum Game（零和博弈）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HZLt6iIXoAE2_bt.jpg" alt="Game Theory No. 04: Winner's Curse" loading="lazy">
+          <figcaption>NO. 04：Winner's Curse（赢家诅咒）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/05_HZLt7GeW0AAPcGJ.jpg" alt="Game Theory No. 05: Repeated Games" loading="lazy">
+          <figcaption>NO. 05：Repeated Games（重复博弈）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/06_HZLt7tBXoAAzqPD.jpg" alt="Game Theory No. 06: Stag Hunt" loading="lazy">
+          <figcaption>NO. 06：Stag Hunt（猎鹿博弈）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/07_HZLt8Q3W8AAw1dT.jpg" alt="Game Theory No. 07: Nash Equilibrium" loading="lazy">
+          <figcaption>NO. 07：Nash Equilibrium（纳什均衡）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/08_HZLt84iW0AAjegG.jpg" alt="Game Theory No. 08: Burning the Boats" loading="lazy">
+          <figcaption>NO. 08：Burning the Boats（破釜沉舟）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/09_HZLt9f6XYAAeunH.jpg" alt="Game Theory No. 09: Tit for Tat" loading="lazy">
+          <figcaption>NO. 09：Tit for Tat（一报还一报）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/10_HZLt-EOXsAA8HOw.jpg" alt="Game Theory No. 10: Tragedy of the Commons" loading="lazy">
+          <figcaption>NO. 10：Tragedy of the Commons（公地悲剧）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/11_HZLt-qAWAAAksME.jpg" alt="Game Theory No. 11: The Beauty Contest" loading="lazy">
+          <figcaption>NO. 11：The Beauty Contest（选美博弈）</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）图文专题《Game Theory Concepts Everyone Should Know》· 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

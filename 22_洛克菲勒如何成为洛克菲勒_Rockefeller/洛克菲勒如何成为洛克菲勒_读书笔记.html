@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>洛克菲勒如何成为洛克菲勒：《泰坦：老约翰·D·洛克菲勒传（Titan）》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chapter-body.single-col {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .quote-callout {
+      margin: 0 0 16px;
+      padding: 14px 18px;
+      border-left: 3px solid var(--accent-red);
+      background: var(--surface-muted);
+      border-radius: 0 8px 8px 0;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--text);
+    }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .stat-item {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent-red);
+      line-height: 1.3;
+    }
+
+    .stat-label {
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 148px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .stat-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回 BookNote 图文笔记书架</a>
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HXvV5m_XsAEYs1v.jpg" alt="Titan 书籍封面：The Life of John D. Rockefeller, Sr.">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>洛克菲勒如何成为洛克菲勒：《泰坦（Titan）》</h1>
+        <p class="hero-subtitle">
+          <em>Titan: The Life of John D. Rockefeller, Sr.</em><br>
+          现代商业帝国缔造者的三条底层心法：让钱成为仆人、在顺境中保持最高警惕、以能持续几十年的匀速节奏工作
+        </p>
+        <div class="hero-meta">
+          <span>原著作者：Ron Chernow（罗恩·切尔诺）</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2124526843009057024" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-11-22</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#ch-01"><span class="num">01</span> 让钱为你工作</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 赢的时候最要警惕</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 以持续几十年的节奏工作</a></li>
+        <li><a href="#summary"><span class="num">★</span> 3 条行动法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">让钱为你工作</h2>
+        <span class="chapter-en">Let Your Money Do the Work for You</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>少年时期的约翰·D·洛克菲勒（John D. Rockefeller）住在纽约州北部，靠养火鸡和干杂活攒下了 50 美元。母亲建议他把这笔钱借给当地一位农场主。一年后，农场主连本带利还了回来，附带 <strong>3.50 美元的利息</strong>。当时洛克菲勒也在帮邻居挖土豆，每天工钱是 37 美分。他算了一笔账：这笔利息差不多相当于自己埋头挖十天土豆的报酬，而他为此什么也没做。</p>
+        </div>
+        <div class="stat-strip">
+          <div class="stat-item">
+            <div class="stat-val">$50 → +$3.50</div>
+            <div class="stat-label">本金借出一年所得利息</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val">$0.37 / 天</div>
+            <div class="stat-label">帮邻居挖土豆的日薪</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-val">≈ 10 天体力活</div>
+            <div class="stat-label">利息等价于十天劳作</div>
+          </div>
+        </div>
+        <div class="prose">
+          <p>他后来说，正是从那一刻起，他下定决心<strong>让钱成为自己的仆人（make money his servant）</strong>，绝不做金钱的奴隶。在他停止去办公室上班之后的几十年里，他的财富依然在持续增长。</p>
+          <p>工资听起来像是唯一真实的收入，因此大多数人很晚才明白这个道理。在你花掉工作结余之前，先把一部分放进能生钱的地方，然后把它的收益，与赚到同等金额所需消耗的工时做个对比。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在花掉劳动结余之前，先把一部分投入能生息增值的资产，并拿它的收益去对照自己付出同样金额所需的工时。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">在赢的时候最要保持警惕</h2>
+        <span class="chapter-en">Be Most Careful When You Are Winning</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <blockquote class="quote-callout">
+            “就因为开了个好头，你就觉得自己是个了不起的商人了。小心点，不然你会冲昏头脑。稳着来。”
+          </blockquote>
+          <p>这是二十多岁的洛克菲勒在克利夫兰的炼油厂刚开始赚到大钱时，晚上躺在床上对自己说的话。</p>
+          <p>用他自己的话说，他最害怕的是承受不住顺境与繁荣，从而变得<strong>飘飘然（puffed up）</strong>。罗恩·切尔诺（Ron Chernow）揭示了这种恐惧的由来：石油热潮让许多人在短短一个季度里暴富，洛克菲勒亲眼看着他们大肆挥霍、拿资产抵押借债，再把一切押注在下一口油井上。没过几年，许多人又变得身无分文。</p>
+          <p>大多数人只在输掉之后才会自我反思，一旦赢了就停止怀疑。洛克菲勒却把最严苛的拷问留给了顺风顺水的日子——因为那正是他最输不起、也最缺乏怀疑的时刻。当一切进展顺利时，让你的开支和风险敞口保持在原来的水平，并且假定：<strong>运气在其中起的作用，比你愿意承认的要大得多。</strong></p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">顺境才是最危险的时刻：保持原有的开支与风险底线，把最严厉的自我拷问留给正在赢的日子，并默认运气的成分比你以为的更大。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">以能坚持几十年的节奏工作</h2>
+        <span class="chapter-en">Work at a Pace You Can Keep for Decades</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>在缔造世界上最庞大公司的那些年里，约翰·D·洛克菲勒每天午饭后都会小睡一会儿。三十多岁时，他从办公室拉了一条电报线到家里，这样每周就有好几个下午可以在家种树，同时不耽误随时联络。</p>
+          <p>洛克菲勒用一句话解释了其中的道理：<strong>如果我们避免盲目奔忙，而是保持一种匀速的节奏（an even pace）前行，我们能做成的事会多得惊人。</strong>罗恩·切尔诺指出，他几乎从未显得匆忙慌乱。他深信，充分休息的头脑更少犯下代价高昂的错误，而急于求成的人要么过早透支，要么在最糟糕的节骨眼上做出错误决定。最终，他活到了 <strong>97 岁</strong>。</p>
+          <p>如今，长时间加班依然常被当作“认真努力”的证明。但洛克菲勒是用少数几个关键决策来衡量自己，并用心保护那些让决策保持清醒的休息时间。设定一种你能维持几十年的节奏，<strong>在感到疲惫之前就先休息。</strong></p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">用关键决策的质量而非加班时长来衡量自己；设定一种能维持几十年的匀速节奏，并在感到疲惫之前就主动休息。</p>
+      </div>
+    </section>
+
+    <!-- 3 Rules Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 3 条核心行动法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">让钱为你工作</span><span class="r-desc">在花掉劳动结余前先配置生息资产，拿资本收益对照赚取同等金额所需的工时，让钱成为仆人而非主人。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">赢时保持最高警惕</span><span class="r-desc">把最严厉的自我反思留给顺风顺水的日子；保持既有开支与风险水平，承认运气占了更大比重。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">保持匀速长期节奏</span><span class="r-desc">拒绝盲目奔忙，保护清醒决策所需的休息时间；以能坚持几十年的节奏前行，在疲惫之前先休息。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（4 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HXvV5m_XsAEYs1v.jpg" alt="Titan 书籍封面" loading="lazy">
+          <figcaption>图 1：《Titan: The Life of John D. Rockefeller, Sr.》书籍封面</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HXvV5m_XYAAVT7l.jpg" alt="Let Your Money Do the Work for You" loading="lazy">
+          <figcaption>图 2：01 Let Your Money Do the Work for You</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HXvV5nYXIAAH-93.jpg" alt="Be Most Careful When You Are Winning" loading="lazy">
+          <figcaption>图 3：02 Be Most Careful When You Are Winning</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HXvV5mzWcAAfRkY.jpg" alt="Work at a Pace You Can Keep for Decades" loading="lazy">
+          <figcaption>图 4：03 Work at a Pace You Can Keep for Decades</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）对《Titan: The Life of John D. Rockefeller, Sr.》的图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

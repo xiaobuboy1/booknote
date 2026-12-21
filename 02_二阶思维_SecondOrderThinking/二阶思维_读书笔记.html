@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>如何用二阶思维领先 99% 的人：BookNote 图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      margin-bottom: 16px;
+      font-size: 13.5px;
+    }
+
+    .breadcrumb a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 4px 10px 4px 0;
+      transition: color 0.15s ease;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--accent-red);
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Intro Box */
+    .intro-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-red);
+      border-radius: 12px;
+      padding: 22px 26px;
+      margin-bottom: 24px;
+    }
+
+    .intro-box p {
+      margin: 0 0 12px;
+      text-align: justify;
+    }
+
+    .intro-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chapter-body.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Diagram Figure */
+    .diagram-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 14px 12px;
+      text-align: center;
+      margin: 0;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 140px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .breadcrumb, .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <nav class="breadcrumb" aria-label="返回书架">
+      <a href="../index.html">← 返回 BookNote 图文笔记书架</a>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HZf6RibWcAA_BCI.jpg" alt="How to Use Second-Order Thinking to Get Ahead of 99% of People 封面">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>如何用二阶思维领先 99% 的人</h1>
+        <p class="hero-subtitle">
+          <em>How to Use Second-Order Thinking to Get Ahead of 99% of People</em><br>
+          看穿决定的连锁反应：追问“然后呢？”，识破副作用、博弈反馈与长期复利
+        </p>
+        <div class="hero-meta">
+          <span>核心思想：二阶思维（Second-Order Thinking）· 加勒特·哈丁 / 霍华德·马克斯 / 杰夫·贝索斯</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2133555315786576171" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-12-17</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Intro -->
+    <section class="intro-box" aria-label="引言">
+      <p>大多数人评判一个决定，只看做出决定后<strong>立刻发生的事情</strong>。如果当下的结果感觉不错，这个决定看起来就是好的。这就是<strong>一阶思维（first-order thinking）</strong>，几乎所有人在几乎所有事情上都是这样决策的。</p>
+      <p>问题在于，每一个结果都会引发下一个结果，而且后面的结果往往与最初的结果<strong>截然相反</strong>。<strong>二阶思维（second-order thinking）</strong>就是养成这样一种习惯：追问“接下来会发生什么？”，然后再问“那之后又会发生什么？”。这听起来很简单，但极少有人真正做到——而这恰恰就是它能让你领先于大多数人的原因。</p>
+    </section>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#ch-01"><span class="num">01</span> 一阶与二阶</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 追问“然后呢？”</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 永不只做一件事</a></li>
+        <li><a href="#ch-04"><span class="num">04</span> 越修越糟</a></li>
+        <li><a href="#ch-05"><span class="num">05</span> 别人的反应</a></li>
+        <li><a href="#ch-06"><span class="num">06</span> 先苦后甜</a></li>
+        <li><a href="#ch-07"><span class="num">07</span> 10-10-10 法则</a></li>
+        <li><a href="#ch-08"><span class="num">08</span> 比大众快一步</a></li>
+        <li><a href="#ch-09"><span class="num">09</span> 打持久战</a></li>
+        <li><a href="#ch-10"><span class="num">10</span> 微小效应累积</a></li>
+        <li><a href="#ch-11"><span class="num">11</span> 纸上画因果链</a></li>
+        <li><a href="#ch-12"><span class="num">12</span> 何时不必使用</a></li>
+        <li><a href="#ch-13"><span class="num">13</span> 案例：升职</a></li>
+        <li><a href="#ch-14"><span class="num">14</span> 案例：大促销</a></li>
+        <li><a href="#ch-15"><span class="num">15</span> 止步第一步</a></li>
+        <li><a href="#summary"><span class="num">★</span> 13 条法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">一阶效应 vs. 二阶效应</h2>
+        <span class="chapter-en">First-Order vs. Second-Order</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>一个决定的<strong>一阶效应（first-order effect）</strong>是立刻发生的事情。<strong>二阶效应（second-order effect）</strong>则是那个结果进而引发的后果，往往出现在几周、几个月甚至几年之后。一阶效应很容易察觉，因为它来得很快；二阶效应却很容易被忽略，因为等它真正到来时，你早已不再把它和当初的决定联系在一起。</p>
+          <p>想象一个人，因为觉得自己的旧车丢面子，于是贷款买了一辆新车。一阶效应非常美妙：新车外观亮眼、开起来顺手，朋友们也纷纷投来羡慕的目光。但二阶效应是长达五年的月供——这笔月供决定了他们能不能辞掉不满意的工作、能攒下多少钱，以及当真正的好机会出现时，他们是否有底气去冒这个险。选这辆车只花了几个小时，却塑造了接下来五年的人生。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 175" role="img" aria-label="一阶效应与二阶效应对比：买新车当下感觉很好，二阶效应是持续五年的月供">
+            <defs>
+              <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink)"/>
+              </marker>
+              <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-red)"/>
+              </marker>
+            </defs>
+            <!-- First-order bar -->
+            <rect x="44" y="22" width="28" height="68" fill="var(--accent-red)" rx="2"/>
+            <text x="84" y="42" font-size="12" font-weight="700" fill="var(--accent-red)">一阶效应</text>
+            <text x="84" y="60" font-size="12" font-style="italic" fill="var(--text-muted)">开上新车感觉真棒</text>
+            <!-- Timeline axis -->
+            <line x1="30" y1="92" x2="310" y2="92" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrow-ink)"/>
+            <!-- Second-order long bar -->
+            <rect x="44" y="100" width="248" height="28" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <text x="168" y="119" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">二阶效应（长期持续）</text>
+            <!-- Bottom labels -->
+            <text x="44" y="150" text-anchor="start" font-size="11.5" fill="var(--text-muted)">今天</text>
+            <text x="168" y="150" text-anchor="middle" font-size="12" font-style="italic" fill="var(--ink)">长达五年的月供</text>
+            <text x="292" y="150" text-anchor="end" font-size="11.5" fill="var(--text-muted)">第 5 年</text>
+          </svg>
+          <figcaption class="diagram-caption">几小时做出的决定，带来长达五年的二阶后果</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在做决定前，写下立刻会发生什么，再写下这会在一年后引向何处。用这两者共同评判这个决定。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">追问“然后呢？”</h2>
+        <span class="chapter-en">Ask “And Then What?”</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>生态学家加勒特·哈丁（Garrett Hardin）认为，大多数糟糕的决定都源于思考停得太早。他提出了一个用来纠偏的问题：<strong>“然后呢？（And then what?）”</strong>先对你的决定问一次，再对得到的答案继续追问，一直问到答案不再有太大变化为止。</p>
+          <p>想象一个人在公司度过了糟糕的一天，想当场裸辞。一阶结果是感到自由和解脱。<strong>然后呢？</strong>他们需要找新工作，而求职通常要花好几个月。<strong>然后呢？</strong>他们的积蓄只够付大约六周的房租，于是只好匆忙接受拿到的第一个 offer，不管它有多差。仅仅追问了三次，原本听起来像“自由”的计划，就变成了“慌乱中接下一份更差的工作”。这并不是说他们应该委屈留下，而是说明他们应该在离开之前先找好下家。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 200" role="img" aria-label="连续追问然后呢的因果链：当场裸辞导致漫长求职、积蓄见底、匆忙接受更差工作">
+            <line x1="68" y1="36" x2="108" y2="76" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+            <line x1="126" y1="94" x2="166" y2="134" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+            <line x1="184" y1="152" x2="216" y2="178" stroke="var(--accent-red)" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+
+            <circle cx="58" cy="26" r="9" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+            <text x="76" y="30" font-size="12.5" font-weight="700" fill="var(--ink)">当场裸辞</text>
+
+            <text x="76" y="64" font-size="12" font-style="italic" font-weight="700" fill="var(--accent-red)">然后呢？</text>
+            <circle cx="116" cy="84" r="9" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+            <text x="134" y="88" font-size="12.5" font-weight="600" fill="var(--ink)">漫长的求职期</text>
+
+            <text x="134" y="122" font-size="12" font-style="italic" font-weight="700" fill="var(--accent-red)">然后呢？</text>
+            <circle cx="174" cy="142" r="9" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+            <text x="192" y="146" font-size="12.5" font-weight="600" fill="var(--ink)">积蓄见底</text>
+
+            <text x="180" y="176" font-size="12" font-style="italic" font-weight="700" fill="var(--accent-red)">然后呢？</text>
+            <circle cx="226" cy="184" r="9" fill="var(--accent-red)"/>
+            <text x="242" y="182" font-size="12.5" font-weight="700" fill="var(--accent-red)">更差的工作</text>
+            <text x="242" y="196" font-size="11" font-style="italic" fill="var(--text-muted)">（匆忙中接下）</text>
+          </svg>
+          <figcaption class="diagram-caption">连问三次“然后呢？”，看清冲动背后的真实终点</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在做任何难以撤销的决定之前，至少连续追问三次“然后呢？”。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">你永远不可能只做一件事</h2>
+        <span class="chapter-en">You Can Never Do Just One Thing</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>哈丁还有另一句名言：<strong>你永远不可能只做一件事（you can never do merely one thing）</strong>。每一个行动都会带来你想要的效果，外加你并未选择的副作用。副作用不是倒霉，不管你有没有看见它们，它们都是这个决定本身的一部分。</p>
+          <p>想象一位客服经理，希望团队提升响应速度，于是开始按“关闭工单的速度”来奖励员工。不到一周，工单关闭时间就降了下来——这正是她想要的效果。但员工很快摸透了窍门：最快关单的办法就是随便敷衍几句，然后直接把工单标记为“已解决”。问题没得到解决的客户只能重新提交新工单，越来越愤怒，最后纷纷流失。奖励机制完全达成了设定目标，而客户服务却变得更糟了。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 360 190" role="img" aria-label="同心圆涟漪图：奖励速度带来更快关单，同时引发敷衍回复和客户流失的副作用">
+            <!-- Outer dashed ring -->
+            <circle cx="110" cy="94" r="72" fill="none" stroke="var(--accent-red)" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <!-- Middle dashed ring -->
+            <circle cx="110" cy="94" r="50" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <!-- Inner solid ring -->
+            <circle cx="110" cy="94" r="28" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+            <!-- Center dot -->
+            <circle cx="110" cy="94" r="7" fill="var(--ink)"/>
+
+            <!-- Pointers -->
+            <circle cx="145" cy="58" r="3.5" fill="var(--ink)"/>
+            <line x1="145" y1="58" x2="210" y2="58" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="2 2"/>
+            <text x="216" y="55" font-size="12.5" font-weight="700" fill="var(--ink)">敷衍短答</text>
+            <text x="216" y="70" font-size="11" font-style="italic" fill="var(--text-muted)">未预料的副作用</text>
+
+            <circle cx="138" cy="94" r="3.5" fill="var(--ink)"/>
+            <line x1="138" y1="94" x2="210" y2="94" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="2 2"/>
+            <text x="216" y="92" font-size="12.5" font-weight="700" fill="var(--ink)">更快关单</text>
+            <text x="216" y="107" font-size="11" font-style="italic" fill="var(--text-muted)">她想要的效果</text>
+
+            <circle cx="164" cy="138" r="3.5" fill="var(--accent-red)"/>
+            <line x1="164" y1="138" x2="210" y2="138" stroke="var(--accent-red)" stroke-width="1.2" stroke-dasharray="2 2"/>
+            <text x="216" y="142" font-size="12.5" font-weight="700" fill="var(--accent-red)">客户愤怒流失</text>
+
+            <text x="110" y="182" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)">行动：奖励关单速度</text>
+          </svg>
+          <figcaption class="diagram-caption">目标之外的涟漪，也是决定不可分割的一部分</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">当你设定一个目标或奖励机制时，先问自己：达成它最省力的捷径是什么？人们最终就会走那条路。</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="ch-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">当修补让问题变得更糟</h2>
+        <span class="chapter-en">When the Fix Makes It Worse</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>有些修补措施不只是产生副作用，它们会让原本的问题变得更大——因为这个修补办法给了人们<strong>让问题继续存在的理由</strong>。</p>
+          <p>相传在英属印度时期，德里官员为城里泛滥的眼镜蛇感到担忧，于是宣布：每上交一条死眼镜蛇就发放一笔赏金。起初这招很有效。但很快有人意识到，可以在家里人工养殖眼镜蛇，杀了去领赏。官员发现后取消了赏金，而手里留着一文不值的蛇的养殖户索性把蛇全部放生。最终，德里的眼镜蛇比之前还要多。经济学家如今把这种现象称为<strong>眼镜蛇效应（the cobra effect）</strong>。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 185" role="img" aria-label="眼镜蛇效应曲线：悬赏初期减少，随后进入养殖期，取消悬赏后蛇的数量暴增至超过最初水平">
+            <!-- Area under curve -->
+            <path d="M 36 86 C 72 90, 96 116, 134 118 L 210 114 C 228 112, 232 52, 250 48 L 310 42 L 310 144 L 36 144 Z" fill="var(--highlight-fill)"/>
+            <!-- Before dashed baseline -->
+            <line x1="36" y1="86" x2="310" y2="86" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="4 4"/>
+            <text x="42" y="78" font-size="11.5" font-weight="600" fill="var(--text-muted)">悬赏前水平</text>
+            <!-- Phase dividers -->
+            <line x1="130" y1="40" x2="130" y2="144" stroke="var(--border)" stroke-width="1.3" stroke-dasharray="3 3"/>
+            <line x1="216" y1="40" x2="216" y2="144" stroke="var(--border)" stroke-width="1.3" stroke-dasharray="3 3"/>
+            <!-- X axis -->
+            <line x1="28" y1="144" x2="316" y2="144" stroke="var(--ink)" stroke-width="1.8"/>
+            <!-- Curve -->
+            <path d="M 36 86 C 72 90, 96 116, 134 118 L 210 114 C 228 112, 232 52, 250 48 L 310 42" fill="none" stroke="var(--accent-red)" stroke-width="2.6"/>
+            <text x="308" y="30" text-anchor="end" font-size="12" font-weight="700" font-style="italic" fill="var(--accent-red)">眼镜蛇比之前更多</text>
+            <!-- Phase labels -->
+            <text x="82" y="164" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">悬赏阶段</text>
+            <text x="173" y="164" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">人工养殖</text>
+            <text x="266" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">取消悬赏</text>
+          </svg>
+          <figcaption class="diagram-caption">眼镜蛇效应：错误激励让问题越治越严重</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在用“花钱买结果”的方式解决一个问题之前，先问问：有没有人能靠让这个问题持续存在而赚到更多钱？</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" id="ch-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">别人会对你的行动做出反应</h2>
+        <span class="chapter-en">People React to What You Do</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>决定从来不是在空无一人的房间里做出的。别人会看到你的举动，并随之改变自己的做法，而他们的反应会反过来改变你的结果。一阶思维默认其他人都站在原地不动，但他们几乎从不如此。</p>
+          <p>想象一家小店老板，为了从街对面的竞争对手那里抢客，把商品降价了 20%。第一周这招奏效了。但很快，对面小店察觉后也跟着降价 20%。现在两家店面对的还是原来那批顾客，价格却双双降低，结果两家赚得都更少了。一阶效应是“顾客变多”；一旦对手做出反应，二阶效应就变成了<strong>“同样的顾客，更少的利润”</strong>。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 170" role="img" aria-label="价格战博弈：你降价20%，对手跟着降价20%，结果同样的顾客，更少的利润">
+            <!-- Shop 1: You -->
+            <polygon points="32,48 44,24 116,24 128,48" fill="var(--accent-red)"/>
+            <rect x="38" y="48" width="84" height="68" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+            <rect x="52" y="58" width="56" height="28" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.3"/>
+            <text x="80" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-red)">-20%</text>
+            <rect x="70" y="94" width="20" height="22" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+            <text x="80" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">你的小店</text>
+
+            <!-- Mutual arrows -->
+            <line x1="138" y1="68" x2="198" y2="68" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+            <line x1="202" y1="84" x2="142" y2="84" stroke="var(--accent-red)" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+
+            <!-- Shop 2: Rival -->
+            <polygon points="212,48 224,24 296,24 308,48" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.5"/>
+            <rect x="218" y="48" width="84" height="68" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+            <rect x="232" y="58" width="56" height="28" fill="var(--surface-muted)" stroke="var(--ink)" stroke-width="1.3"/>
+            <text x="260" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">-20%</text>
+            <rect x="250" y="94" width="20" height="22" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+            <text x="260" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">街对面对手</text>
+
+            <text x="170" y="158" text-anchor="middle" font-size="12.5" font-style="italic" font-weight="700" fill="var(--accent-red)">同样的顾客，更少的利润</text>
+          </svg>
+          <figcaption class="diagram-caption">别把竞争对手当成静止不动的木桩</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在采取任何会影响他人的行动之前，先问问他们可能会如何回应，以及在他们回应之后，你的结果会变成什么样。</p>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="chapter" id="ch-06">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">先苦后甜</h2>
+        <span class="chapter-en">Bad Now, Good Later</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>许多最好的决定起初感觉都很糟糕，只有到后来才会带来回报；而许多最糟的决定起初感觉很美妙，代价却在后面等着你。正因为大多数人只凭第一反应来做判断，他们总是避开前者，却一次次选择后者。</p>
+          <p>想象一个全职上班的人，决定每周抽出两个晚上备考一项职业资格证。第一年的感受全是负面的：自由时间变少、睡眠不足、朋友们渐渐不再约他出门——还没有任何好事发生。到了第二年，这张证书帮他拿到了一份更好的工作；从那以后的每一年，他和从未开始行动的人之间的差距都在不断拉大。绝大多数人都在第一年放弃了，因为那正是<strong>所有代价全部显现、而回报丝毫未见</strong>的阶段。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="先苦后甜J型曲线：第一年全是代价，大多数人在此放弃，第二年起进入回报期">
+            <!-- Cost area (below baseline y=88) -->
+            <path d="M 36 88 C 72 88, 96 138, 134 138 C 166 138, 184 114, 204 88 Z" fill="var(--highlight-fill)"/>
+            <!-- Reward area (above baseline y=88) -->
+            <path d="M 204 88 C 232 62, 268 42, 308 26 L 308 88 Z" fill="color-mix(in srgb, var(--accent-red) 18%, transparent)"/>
+            <!-- Baseline -->
+            <line x1="30" y1="88" x2="314" y2="88" stroke="var(--ink)" stroke-width="1.5"/>
+            <!-- J Curve -->
+            <path d="M 36 88 C 72 88, 96 138, 134 138 C 168 138, 186 112, 204 88 C 232 62, 268 42, 308 26" fill="none" stroke="var(--accent-red)" stroke-width="2.6"/>
+            <!-- Labels -->
+            <text x="116" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">前期代价</text>
+            <text x="268" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">长期回报</text>
+            <!-- Quit here pointer -->
+            <line x1="142" y1="140" x2="180" y2="148" stroke="var(--ink)" stroke-width="1.4"/>
+            <text x="184" y="152" font-size="11.5" font-style="italic" font-weight="600" fill="var(--ink)">大多数人在此放弃</text>
+            <!-- Timeline -->
+            <text x="118" y="176" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">第 1 年</text>
+            <text x="204" y="176" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">第 2 年</text>
+            <text x="292" y="176" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">未来</text>
+          </svg>
+          <figcaption class="diagram-caption">跨越第一年的低谷，复利才会开始显现</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">当一个选择当下让你感觉难受时，问问它一年后会带来什么。如果后期的结果是好的，那份难受只是你必须支付的价格，而不是选错的信号。</p>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="chapter" id="ch-07">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2 class="chapter-title">10 分钟、10 个月、10 年</h2>
+        <span class="chapter-en">10 Minutes, 10 Months, 10 Years</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>作家苏茜·韦尔奇（Suzy Welch）提出了一个看透一阶效应的简单方法：在面对艰难抉择前，问自己——<strong>10 分钟后、10 个月后和 10 年后</strong>，你会对这个选择有什么感受？这三个时间点给出的答案往往截然不同，而第一个声音通常最响亮。</p>
+          <p>想象一个人，手头有一个重要的工作截止日期，恰好与挚友的婚礼撞在同一周。<strong>10 分钟后</strong>，为了赶项目而缺席婚礼看起来非常理智，因为截止日期迫在眉睫；<strong>10 个月后</strong>，项目早已结项并被遗忘，但朋友依然记得谁没来参加婚礼；<strong>10 年后</strong>，再也没人记得那个项目，而婚礼照片依然挂在墙上。这样一看，当初那个显得很“理智”的决定，其实恰恰是错的。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="10分钟、10个月、10年权重对比：工作截止日随时间迅速衰减，挚友婚礼随时间愈发重要">
+            <!-- Legend -->
+            <rect x="64" y="14" width="12" height="12" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.2"/>
+            <text x="82" y="24" font-size="11.5" fill="var(--ink)">工作截止日</text>
+            <rect x="184" y="14" width="12" height="12" fill="var(--accent-red)"/>
+            <text x="202" y="24" font-size="11.5" font-weight="600" fill="var(--accent-red)">挚友的婚礼</text>
+            <!-- Baseline -->
+            <line x1="32" y1="150" x2="310" y2="150" stroke="var(--ink)" stroke-width="1.8"/>
+            <!-- 10 Minutes -->
+            <rect x="52" y="54" width="28" height="96" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.4"/>
+            <rect x="86" y="102" width="28" height="48" fill="var(--accent-red)"/>
+            <text x="83" y="170" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">10 分钟后</text>
+            <!-- 10 Months -->
+            <rect x="142" y="122" width="28" height="28" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.4"/>
+            <rect x="176" y="80" width="28" height="70" fill="var(--accent-red)"/>
+            <text x="173" y="170" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">10 个月后</text>
+            <!-- 10 Years -->
+            <rect x="232" y="144" width="28" height="6" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.4"/>
+            <rect x="266" y="66" width="28" height="84" fill="var(--accent-red)"/>
+            <text x="263" y="170" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">10 年后</text>
+          </svg>
+          <figcaption class="diagram-caption">时间会放大真正重要的事，稀释眼前的焦虑</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">面对任何艰难选择，写下你预计在 10 分钟、10 个月和 10 年后的感受，并把最大的权重交给 10 年后的那个答案。</p>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="chapter" id="ch-08">
+      <div class="chapter-header">
+        <span class="chapter-num">08</span>
+        <h2 class="chapter-title">比大众再多想一步</h2>
+        <span class="chapter-en">Think One Step Past the Crowd</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>当别人也在和你做同样的决定时，二阶思维最为关键。在这种局面下，仅仅“判断正确”是不够的——你必须<strong>在大众忽略的地方判断正确</strong>。</p>
+          <p>投资大师霍华德·马克斯（Howard Marks）称之为<strong>第二层次思维（second-level thinking）</strong>。第一层次思维者看到一家好公司，会说：“这是一家好公司，所以应该买它的股票。”而第二层次思维者会进一步追问：“如果所有人都知道这是一家好公司，它的股价大概早就涨到反映这份优秀了，那还剩下多少回报空间？”有时候，一家好公司反而是笔糟糕的投资，因为所有人都已经为它的优秀付过溢价了。第一个答案人人都想得到，<strong>真正的优势藏在第二个答案里</strong>。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 185" role="img" aria-label="第二层次思维：第一层看到好公司就买入，第二层追问股价是否已高估从而选择不买">
+            <!-- Starting node -->
+            <circle cx="62" cy="94" r="8" fill="var(--ink)"/>
+            <text x="46" y="90" text-anchor="end" font-size="12" font-weight="700" fill="var(--ink)">好公司</text>
+            <!-- First level path -->
+            <path d="M 68 86 Q 94 36, 168 38" fill="none" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+            <text x="122" y="28" text-anchor="middle" font-size="11.5" font-style="italic" fill="var(--text-muted)">第一层次</text>
+            <text x="180" y="42" font-size="12.5" font-weight="700" fill="var(--ink)">买入</text>
+            <!-- Crowd dots (2x5) -->
+            <g fill="var(--ink)">
+              <circle cx="222" cy="32" r="4"/><circle cx="236" cy="32" r="4"/><circle cx="250" cy="32" r="4"/><circle cx="264" cy="32" r="4"/><circle cx="278" cy="32" r="4"/>
+              <circle cx="222" cy="46" r="4"/><circle cx="236" cy="46" r="4"/><circle cx="250" cy="46" r="4"/><circle cx="264" cy="46" r="4"/><circle cx="278" cy="46" r="4"/>
+            </g>
+            <text x="250" y="64" text-anchor="middle" font-size="11" fill="var(--text-muted)">（大众共识）</text>
+
+            <!-- Second level path -->
+            <path d="M 68 102 Q 94 146, 146 146" fill="none" stroke="var(--accent-red)" stroke-width="2"/>
+            <circle cx="154" cy="146" r="6" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="2"/>
+            <text x="154" y="170" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-muted)">股价早已高估</text>
+            <line x1="162" y1="146" x2="232" y2="146" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arrow-red)"/>
+            <text x="198" y="136" text-anchor="middle" font-size="11.5" font-style="italic" font-weight="600" fill="var(--accent-red)">第二层次</text>
+            <circle cx="250" cy="146" r="9" fill="var(--accent-red)"/>
+            <text x="266" y="150" font-size="12.5" font-weight="700" fill="var(--accent-red)">不买</text>
+          </svg>
+          <figcaption class="diagram-caption">霍华德·马克斯的第二层次思维：超越共识才有超额优势</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">当所有人都对某件事达成共识时，问问他们已经为此采取了什么行动。真正的机会，通常藏在他们尚未注意到的地方。</p>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="chapter" id="ch-09">
+      <div class="chapter-header">
+        <span class="chapter-num">09</span>
+        <h2 class="chapter-title">打一场持久战</h2>
+        <span class="chapter-en">Playing the Long Game</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>如果大多数人只盯着一阶效应，那么任何愿意接受“不好看的一阶结果”的人，面临的竞争都会少得多。这是二阶思维转化为竞争优势最主要的方式之一。</p>
+          <p>1997 年，杰夫·贝索斯（Jeff Bezos）写下了他致亚马逊股东的第一封信。他明确告诉投资者：公司会基于<strong>长期增长</strong>而不是短期利润来做决策，这在短期内有时会显得很难看。随后多年，亚马逊持续降价、大举兴建仓库，而不是急着赚钱；许多投资人和报纸都称它是一个失败者。直到 <strong>2003 年</strong>，亚马逊才实现第一个全年盈利——而到那时，它已经筑起了一道让那些追逐短期利润的竞争对手再也无法追赶的护城河。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="亚马逊1997至2003年盈亏示意：前六年持续亏损，2003年实现首个全年盈利">
+            <!-- Zero line -->
+            <line x1="28" y1="60" x2="314" y2="60" stroke="var(--ink)" stroke-width="1.8"/>
+            <!-- Year labels -->
+            <text x="52" y="48" text-anchor="middle" font-size="11" fill="var(--text-muted)">’97</text>
+            <text x="92" y="48" text-anchor="middle" font-size="11" fill="var(--text-muted)">’98</text>
+            <text x="132" y="48" text-anchor="middle" font-size="11" fill="var(--text-muted)">’99</text>
+            <text x="172" y="48" text-anchor="middle" font-size="11" fill="var(--text-muted)">’00</text>
+            <text x="212" y="48" text-anchor="middle" font-size="11" fill="var(--text-muted)">’01</text>
+            <text x="252" y="48" text-anchor="middle" font-size="11" fill="var(--text-muted)">’02</text>
+            <text x="292" y="44" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">’03</text>
+            <!-- Loss bars -->
+            <rect x="40" y="60" width="24" height="6" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.2"/>
+            <rect x="80" y="60" width="24" height="14" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.2"/>
+            <rect x="120" y="60" width="24" height="58" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.2"/>
+            <rect x="160" y="60" width="24" height="96" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.2"/>
+            <rect x="200" y="60" width="24" height="46" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.2"/>
+            <rect x="240" y="60" width="24" height="14" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.2"/>
+            <!-- Profit bar '03 -->
+            <rect x="280" y="48" width="24" height="12" fill="var(--accent-red)"/>
+            <text x="310" y="26" text-anchor="end" font-size="12" font-weight="700" font-style="italic" fill="var(--accent-red)">首个全年盈利</text>
+            <text x="154" y="176" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text-muted)">连续多年的战略性亏损</text>
+          </svg>
+          <figcaption class="diagram-caption">亚马逊的长期主义：愿意承受短期难看，换来无人能敌的终局</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">寻找那些“初期结果不好看，但后期回报极佳”的选择——几乎没多少人会和你竞争。</p>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="chapter" id="ch-10">
+      <div class="chapter-header">
+        <span class="chapter-num">10</span>
+        <h2 class="chapter-title">微小效应的累积</h2>
+        <span class="chapter-en">Small Effects Add Up</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>并非所有二阶效应都以单个重大事件的形式出现。许多二阶效应表现为每天重复发生的一点点微小代价——放在任何一天都小到难以察觉，但几个月累积下来却会酿成巨大的后果。</p>
+          <p>想象一个人决定每晚少睡一小时，好让自己多干点活。第一天确实管用：他多赚了一个小时。但往后每个疲惫的日子里，他干活变慢了一点，犯错多了一点，耐心也消耗得更快了一点。一个月后，他在更长的工作时间里完成的事情，反而比以前睡足觉、工作时间更短时还要少——而此时，他早已不再把这种低效和少睡的那一小时联系起来。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 155" role="img" aria-label="30天疲劳累积矩阵：从第1天到第30天颜色逐日加深，每天多一点疲惫">
+            <text x="34" y="24" font-size="11.5" font-weight="600" fill="var(--text-muted)">第 1 天</text>
+            <!-- Row 1: Days 1-10 -->
+            <g stroke="var(--ink)" stroke-width="1.2">
+              <rect x="34" y="32" width="24" height="22" fill="var(--accent-red)" fill-opacity="0.06"/>
+              <rect x="62" y="32" width="24" height="22" fill="var(--accent-red)" fill-opacity="0.10"/>
+              <rect x="90" y="32" width="24" height="22" fill="var(--accent-red)" fill-opacity="0.14"/>
+              <rect x="118" y="32" width="24" height="22" fill="var(--accent-red)" fill-opacity="0.18"/>
+              <rect x="146" y="32" width="24" height="22" fill="var(--accent-red)" fill-opacity="0.22"/>
+              <rect x="174" y="32" width="24" height="22" fill="var(--accent-red)" fill-opacity="0.26"/>
+              <rect x="202" y="32" width="24" height="22" fill="var(--accent-red)" fill-opacity="0.30"/>
+              <rect x="230" y="32" width="24" height="22" fill="var(--accent-red)" fill-opacity="0.34"/>
+              <rect x="258" y="32" width="24" height="22" fill="var(--accent-red)" fill-opacity="0.38"/>
+              <rect x="286" y="32" width="24" height="22" fill="var(--accent-red)" fill-opacity="0.42"/>
+              <!-- Row 2: Days 11-20 -->
+              <rect x="34" y="58" width="24" height="22" fill="var(--accent-red)" fill-opacity="0.45"/>
+              <rect x="62" y="58" width="24" height="22" fill="var(--accent-red)" fill-opacity="0.49"/>
+              <rect x="90" y="58" width="24" height="22" fill="var(--accent-red)" fill-opacity="0.53"/>
+              <rect x="118" y="58" width="24" height="22" fill="var(--accent-red)" fill-opacity="0.57"/>
+              <rect x="146" y="58" width="24" height="22" fill="var(--accent-red)" fill-opacity="0.61"/>
+              <rect x="174" y="58" width="24" height="22" fill="var(--accent-red)" fill-opacity="0.65"/>
+              <rect x="202" y="58" width="24" height="22" fill="var(--accent-red)" fill-opacity="0.69"/>
+              <rect x="230" y="58" width="24" height="22" fill="var(--accent-red)" fill-opacity="0.73"/>
+              <rect x="258" y="58" width="24" height="22" fill="var(--accent-red)" fill-opacity="0.77"/>
+              <rect x="286" y="58" width="24" height="22" fill="var(--accent-red)" fill-opacity="0.81"/>
+              <!-- Row 3: Days 21-30 -->
+              <rect x="34" y="84" width="24" height="22" fill="var(--accent-red)" fill-opacity="0.83"/>
+              <rect x="62" y="84" width="24" height="22" fill="var(--accent-red)" fill-opacity="0.85"/>
+              <rect x="90" y="84" width="24" height="22" fill="var(--accent-red)" fill-opacity="0.87"/>
+              <rect x="118" y="84" width="24" height="22" fill="var(--accent-red)" fill-opacity="0.89"/>
+              <rect x="146" y="84" width="24" height="22" fill="var(--accent-red)" fill-opacity="0.91"/>
+              <rect x="174" y="84" width="24" height="22" fill="var(--accent-red)" fill-opacity="0.93"/>
+              <rect x="202" y="84" width="24" height="22" fill="var(--accent-red)" fill-opacity="0.95"/>
+              <rect x="230" y="84" width="24" height="22" fill="var(--accent-red)" fill-opacity="0.97"/>
+              <rect x="258" y="84" width="24" height="22" fill="var(--accent-red)" fill-opacity="0.99"/>
+              <rect x="286" y="84" width="24" height="22" fill="var(--accent-red)" fill-opacity="1.0"/>
+            </g>
+            <text x="310" y="122" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--accent-red)">第 30 天</text>
+            <text x="172" y="144" text-anchor="middle" font-size="12" font-style="italic" fill="var(--ink)">每天都比前一天更累一点</text>
+          </svg>
+          <figcaption class="diagram-caption">单日微不足道的损耗，30 天后足以压垮效率</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">对于任何日常习惯，问问自己坚持做满一年会累积出什么结果。用一年的总和来评判这个习惯，而不是只看单天。</p>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="chapter" id="ch-11">
+      <div class="chapter-header">
+        <span class="chapter-num">11</span>
+        <h2 class="chapter-title">在纸上画出因果链</h2>
+        <span class="chapter-en">Map the Chain on Paper</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>二阶效应很难只靠大脑硬记，因为每一个结果又会分叉出更多结果。把它们写在纸上，能让你一眼看清整条因果链。</p>
+          <p>在纸的最上方画一个方框，写下这个决定。在下方画出箭头，连向所有会立刻发生的结果（一阶）；再从每一个结果出发画箭头，连向它们在未来几个月会引发的后果（二阶）；然后再往下画第三行（三阶）。为每个结果标上“好（+）”或“坏（−）”。许多在第一行看起来很棒的决定，一旦填满第二行和第三行，面目就会截然不同；而有时在最上方看起来不太好的决定，往下推演却会变得极佳。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 210" role="img" aria-label="三层决策树：第一层全是正号，推演到第三层却大多是负号，应先读最底行">
+            <!-- Top decision box -->
+            <rect x="120" y="12" width="110" height="28" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+            <text x="175" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">某项重大决定</text>
+            <!-- Row labels -->
+            <text x="42" y="74" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-muted)">一阶</text>
+            <text x="42" y="124" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-muted)">二阶</text>
+            <text x="42" y="174" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">三阶</text>
+            <!-- Connectors -->
+            <g stroke="var(--ink)" stroke-width="1.5">
+              <line x1="175" y1="40" x2="122" y2="58"/>
+              <line x1="175" y1="40" x2="228" y2="58"/>
+              <line x1="122" y1="82" x2="90" y2="108"/>
+              <line x1="122" y1="82" x2="150" y2="108"/>
+              <line x1="228" y1="82" x2="200" y2="108"/>
+              <line x1="228" y1="82" x2="260" y2="108"/>
+              <line x1="90" y1="132" x2="90" y2="158"/>
+              <line x1="150" y1="132" x2="150" y2="158"/>
+              <line x1="200" y1="132" x2="200" y2="158"/>
+              <line x1="260" y1="132" x2="260" y2="158"/>
+            </g>
+            <!-- 1st row: +, + -->
+            <circle cx="122" cy="70" r="12" fill="var(--accent-red)"/>
+            <text x="122" y="75" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">+</text>
+            <circle cx="228" cy="70" r="12" fill="var(--accent-red)"/>
+            <text x="228" y="75" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">+</text>
+            <!-- 2nd row: +, -, -, + -->
+            <circle cx="90" cy="120" r="12" fill="var(--accent-red)"/>
+            <text x="90" y="125" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">+</text>
+            <circle cx="150" cy="120" r="12" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+            <text x="150" y="125" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">−</text>
+            <circle cx="200" cy="120" r="12" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+            <text x="200" y="125" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">−</text>
+            <circle cx="260" cy="120" r="12" fill="var(--accent-red)"/>
+            <text x="260" y="125" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">+</text>
+            <!-- 3rd row: -, -, -, + -->
+            <circle cx="90" cy="170" r="12" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+            <text x="90" y="175" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">−</text>
+            <circle cx="150" cy="170" r="12" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+            <text x="150" y="175" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">−</text>
+            <circle cx="200" cy="170" r="12" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+            <text x="200" y="175" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">−</text>
+            <circle cx="260" cy="170" r="12" fill="var(--accent-red)"/>
+            <text x="260" y="175" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">+</text>
+
+            <text x="175" y="202" text-anchor="middle" font-size="12" font-style="italic" font-weight="700" fill="var(--accent-red)">先看最下面一行</text>
+          </svg>
+          <figcaption class="diagram-caption">把三层后果画出来，真相往往在最底行</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">面对重大决定，在做选择之前至少画出三层后果，并且先读最底下的那一行。</p>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="chapter" id="ch-12">
+      <div class="chapter-header">
+        <span class="chapter-num">12</span>
+        <h2 class="chapter-title">什么时候不要用二阶思维</h2>
+        <span class="chapter-en">When Not to Use It</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>二阶思维非常耗费时间与精力，而大多数日常决定根本不值得动用它。午饭吃什么、上班走哪条路，这类决定的影响很小，也不会传得很远。为这些小事往后推演三步，只会白白消耗你留给真正重要选择的精力。</p>
+          <p>只有在三种情况下，二阶思维才值得投入精力：<strong>决定本身足够重大</strong>、<strong>一旦做出难以撤销</strong>、以及<strong>别人会对此做出反应</strong>。在这些决定里，后续效应远大于第一效应，一旦选错，代价会持续困扰你好几年。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">日常小事要快速决策；把二阶思维留给重大、难以撤销，或可能引发他人反应的决定。</p>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="chapter" id="ch-13">
+      <div class="chapter-header">
+        <span class="chapter-num">13</span>
+        <h2 class="chapter-title">实战案例：升职加薪</h2>
+        <span class="chapter-en">Worked Case: The Promotion</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>安娜（Anna）是一名设计师，公司提出将她晋升为团队经理，薪水上涨 20%。一阶效应显而易见：更多的收入、更体面的头衔。她差点就当场答应了。</p>
+          <p>但她先问了自己一句“然后呢？”。新岗位意味着每周多工作大约 10 个小时，而且大部分时间都在开会。<strong>然后呢？</strong>她将不再亲手做自己最擅长的设计工作，几年后专业技能就会逐渐生疏。<strong>然后呢？</strong>如果日后想跳槽，她只是一个技能退化的新手经理，而不再是业内顶尖的设计师之一。接着她又算了一笔经济账：扣掉税款、摊上多出来的工作时长，她的<strong>时薪其实几乎没涨，甚至还降了 4%</strong>。</p>
+          <p>她没有简单地拒绝，而是提出换成一个高级设计师岗位，同时争取一部分加薪——并且成功了。二阶思维并没有替她做决定，而是让她看清了<strong>摆在面前的究竟是一份怎样的交易</strong>。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 210" role="img" aria-label="升职对比：薪资涨20%，工时涨25%，实际时薪反降4%">
+            <!-- Legend -->
+            <rect x="34" y="12" width="12" height="12" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.2"/>
+            <text x="52" y="22" font-size="11.5" fill="var(--ink)">现在</text>
+            <rect x="122" y="12" width="12" height="12" fill="var(--accent-red)"/>
+            <text x="140" y="22" font-size="11.5" font-weight="600" fill="var(--accent-red)">升职后</text>
+
+            <!-- Pay -->
+            <text x="34" y="48" font-size="11.5" font-weight="700" fill="var(--ink)">总薪资（PAY）</text>
+            <rect x="34" y="54" width="175" height="12" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.2"/>
+            <rect x="34" y="70" width="210" height="12" fill="var(--accent-red)"/>
+            <text x="252" y="80" font-size="12" font-weight="700" fill="var(--accent-red)">+20%</text>
+
+            <!-- Hours -->
+            <text x="34" y="106" font-size="11.5" font-weight="700" fill="var(--ink)">工作时长（HOURS）</text>
+            <rect x="34" y="112" width="168" height="12" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.2"/>
+            <rect x="34" y="128" width="210" height="12" fill="var(--accent-red)"/>
+            <text x="252" y="138" font-size="12" font-weight="700" fill="var(--accent-red)">+25%</text>
+
+            <!-- Pay per hour -->
+            <text x="34" y="164" font-size="11.5" font-weight="700" fill="var(--ink)">单位时薪（PAY PER HOUR）</text>
+            <rect x="34" y="170" width="208" height="12" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.2"/>
+            <rect x="34" y="186" width="198" height="12" fill="var(--ink)"/>
+            <text x="240" y="196" font-size="12" font-weight="700" fill="var(--ink)">−4%</text>
+          </svg>
+          <figcaption class="diagram-caption">看似加薪 20%，计入工时增加后实际时薪反而下降 4%</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="chapter" id="ch-14">
+      <div class="chapter-header">
+        <span class="chapter-num">14</span>
+        <h2 class="chapter-title">实战案例：全场大促销</h2>
+        <span class="chapter-en">Worked Case: The Big Sale</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>汤姆（Tom）经营着一家小咖啡馆，这个冬天生意冷清。他打算搞一周“全场六折（40% off）”大促销。一阶效应不难预料：热热闹闹忙上一周，门外排起长队。</p>
+          <p>但他顺着因果链多推演了一步：上周刚付过原价的老顾客，会发现原来他的正常售价可以打掉将近一半，于是其中一些人会决定以后等打折再来；冲着折扣来的新顾客，大多本来就只爱薅羊毛，很少有人会在恢复原价后回头；而且街对面的咖啡馆很可能会跟着打折。</p>
+          <p>最终，汤姆换了另一种做法：他给常客发了一张集点卡，<strong>每买九杯送一杯免费咖啡</strong>。他的定价保持不变，老客来得更勤了，也没有教会任何人去等打折。这比一场大促销起效慢，但每一个后续效应都朝着正确的方向发展。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 185" role="img" aria-label="全场六折促销 vs 常客集点卡：促销短期飙升后跌破原水平，集点卡稳步持续增长">
+            <!-- Before dashed line -->
+            <line x1="34" y1="104" x2="310" y2="104" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="4 4"/>
+            <text x="38" y="120" font-size="11" fill="var(--text-muted)">促销前水平</text>
+            <!-- X axis -->
+            <line x1="34" y1="146" x2="310" y2="146" stroke="var(--ink)" stroke-width="1.8"/>
+            <!-- 40% Off spike and drop -->
+            <path d="M 34 104 L 74 104 C 86 104, 96 28, 110 28 C 124 28, 130 124, 150 124 L 306 120" fill="none" stroke="var(--ink)" stroke-width="2.2"/>
+            <text x="306" y="138" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--ink)">全场六折（40% OFF）</text>
+            <!-- Loyalty Card steady rise -->
+            <path d="M 34 104 C 120 100, 210 86, 306 58" fill="none" stroke="var(--accent-red)" stroke-width="2.6"/>
+            <text x="306" y="48" text-anchor="end" font-size="12" font-weight="700" fill="var(--accent-red)">常客集点卡</text>
+            <!-- Bottom labels -->
+            <text x="110" y="166" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">促销周</text>
+            <text x="246" y="166" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">数月之后</text>
+          </svg>
+          <figcaption class="diagram-caption">慢一点的集点卡，每一个二阶效应都指向正确方向</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="chapter" id="ch-15">
+      <div class="chapter-header">
+        <span class="chapter-num">15</span>
+        <h2 class="chapter-title">为什么大多数人止步于第一步</h2>
+        <span class="chapter-en">Why Most People Stop at Step One</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>既然二阶思维如此有效，人们自然会问：为什么真正用它的人这么少？最主要的原因是，<strong>回报到来的时间不同</strong>。一阶思维的奖赏立竿见影：新车、忙碌的一周、立等可取的胜利，全都能立刻被人看见并称赞。而二阶思维在一开始往往显得像是错的，等到真正的回报降临时，时间已经过去太久，再也没人把它和当初的决定联系在一起。</p>
+          <p>而这个落差，正是机会所在。大多数人只为未来几周做选择，极少有人把目光投向几个月以后。你并不需要比别人更聪明，你只需要<strong>比他们多问一次“然后呢？”</strong>，并且愿意在一段时间内看起来像是“做错了”。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 195" role="img" aria-label="99人止步于第一步，只有1人继续走向第二步">
+            <text x="112" y="24" text-anchor="middle" font-size="12.5" font-style="italic" font-weight="600" fill="var(--ink)">99 个人止步于此</text>
+            <!-- Crowd grid (9 cols x 5 rows = 45 dots symbolizing 99 people) -->
+            <g fill="var(--ink)">
+              <circle cx="48" cy="40" r="3.8"/><circle cx="64" cy="40" r="3.8"/><circle cx="80" cy="40" r="3.8"/><circle cx="96" cy="40" r="3.8"/><circle cx="112" cy="40" r="3.8"/><circle cx="128" cy="40" r="3.8"/><circle cx="144" cy="40" r="3.8"/><circle cx="160" cy="40" r="3.8"/><circle cx="176" cy="40" r="3.8"/>
+              <circle cx="48" cy="54" r="3.8"/><circle cx="64" cy="54" r="3.8"/><circle cx="80" cy="54" r="3.8"/><circle cx="96" cy="54" r="3.8"/><circle cx="112" cy="54" r="3.8"/><circle cx="128" cy="54" r="3.8"/><circle cx="144" cy="54" r="3.8"/><circle cx="160" cy="54" r="3.8"/><circle cx="176" cy="54" r="3.8"/>
+              <circle cx="48" cy="68" r="3.8"/><circle cx="64" cy="68" r="3.8"/><circle cx="80" cy="68" r="3.8"/><circle cx="96" cy="68" r="3.8"/><circle cx="112" cy="68" r="3.8"/><circle cx="128" cy="68" r="3.8"/><circle cx="144" cy="68" r="3.8"/><circle cx="160" cy="68" r="3.8"/><circle cx="176" cy="68" r="3.8"/>
+              <circle cx="48" cy="82" r="3.8"/><circle cx="64" cy="82" r="3.8"/><circle cx="80" cy="82" r="3.8"/><circle cx="96" cy="82" r="3.8"/><circle cx="112" cy="82" r="3.8"/><circle cx="128" cy="82" r="3.8"/><circle cx="144" cy="82" r="3.8"/><circle cx="160" cy="82" r="3.8"/><circle cx="176" cy="82" r="3.8"/>
+              <circle cx="48" cy="96" r="3.8"/><circle cx="64" cy="96" r="3.8"/><circle cx="80" cy="96" r="3.8"/><circle cx="96" cy="96" r="3.8"/><circle cx="112" cy="96" r="3.8"/><circle cx="128" cy="96" r="3.8"/><circle cx="144" cy="96" r="3.8"/><circle cx="160" cy="96" r="3.8"/><circle cx="176" cy="96" r="3.8"/>
+            </g>
+            <!-- One goes on -->
+            <text x="234" y="102" text-anchor="middle" font-size="12" font-style="italic" font-weight="700" fill="var(--accent-red)">1 个人继续向前</text>
+            <path d="M 184 114 Q 230 112, 260 134" fill="none" stroke="var(--accent-red)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-red)"/>
+            <circle cx="270" cy="144" r="9" fill="var(--accent-red)"/>
+            <!-- Axis -->
+            <line x1="36" y1="158" x2="310" y2="158" stroke="var(--ink)" stroke-width="1.8"/>
+            <line x1="112" y1="152" x2="112" y2="164" stroke="var(--ink)" stroke-width="1.8"/>
+            <line x1="270" y1="152" x2="270" y2="164" stroke="var(--accent-red)" stroke-width="2"/>
+            <text x="112" y="180" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text-muted)">第一步</text>
+            <text x="270" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">第二步</text>
+          </svg>
+          <figcaption class="diagram-caption">无需更聪明，只需比别人多问一次“然后呢？”</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">要做好心理准备：你最好的决定在起初往往会被别人看作是错的。用它们最终通向何方来评判它们，而不是看前几周的样子。</p>
+      </div>
+    </section>
+
+    <!-- 13 Rules Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 13 条二阶思维行动法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">一阶与二阶</span><span class="r-desc">在做决定前，写下立刻会发生什么，再写下一年后会引向何处，用两者共同评判。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">追问“然后呢？”</span><span class="r-desc">在做任何难以撤销的决定前，至少连续追问三次“然后呢？”。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">永不只做一件事</span><span class="r-desc">设定目标或奖励时，先问达成它最省力的捷径是什么——人们最终就会走那条路。</span></li>
+        <li><span class="r-num">04</span><span class="r-topic">越修越糟</span><span class="r-desc">用花钱买结果的方式解决问题前，先问有没有人能靠让问题持续存在赚更多钱。</span></li>
+        <li><span class="r-num">05</span><span class="r-topic">别人的反应</span><span class="r-desc">采取影响他人的行动前，先预判对方会如何回应，以及回应后的最终结果。</span></li>
+        <li><span class="r-num">06</span><span class="r-topic">先苦后甜</span><span class="r-desc">选择当下难受但一年后结果极佳时，难受只是必付的价格，而非选错的信号。</span></li>
+        <li><span class="r-num">07</span><span class="r-topic">10-10-10 法则</span><span class="r-desc">写下 10 分钟、10 个月和 10 年后的感受，把最大权重交给 10 年后的答案。</span></li>
+        <li><span class="r-num">08</span><span class="r-topic">比大众快一步</span><span class="r-desc">当所有人达成共识时，问问他们已采取了什么行动；机会在他们尚未注意之处。</span></li>
+        <li><span class="r-num">09</span><span class="r-topic">打持久战</span><span class="r-desc">寻找初期结果难看、后期回报极佳的选择，几乎没人会和你竞争。</span></li>
+        <li><span class="r-num">10</span><span class="r-topic">微小效应累积</span><span class="r-desc">用坚持做满一年的总和来评判日常习惯，而不是只看单天。</span></li>
+        <li><span class="r-num">11</span><span class="r-topic">纸上画因果链</span><span class="r-desc">面对重大决定，至少画出三层后果，并且先读最底下的那一行。</span></li>
+        <li><span class="r-num">12</span><span class="r-topic">何时不必使用</span><span class="r-desc">日常小事快速决策；把二阶思维留给重大、难撤销或会引发他人反应的决定。</span></li>
+        <li><span class="r-num">15</span><span class="r-topic">忍受短期误解</span><span class="r-desc">最好的决定起初常显得像错的；用它通向何方评判，而非前几周的观感。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（8 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HZf6RibWcAA_BCI.jpg" alt="二阶思维原图 第1页" loading="lazy">
+          <figcaption>第 1 页：引言 &amp; 01 First-Order vs. Second-Order</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HZf6St4XYAAvskF.jpg" alt="二阶思维原图 第2页" loading="lazy">
+          <figcaption>第 2 页：02 Ask "And Then What?" &amp; 03 You Can Never Do Just One Thing</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HZf6TIHXwAIA5gb.jpg" alt="二阶思维原图 第3页" loading="lazy">
+          <figcaption>第 3 页：04 When the Fix Makes It Worse &amp; 05 People React to What You Do</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HZf6Tj0WkAA5gGC.jpg" alt="二阶思维原图 第4页" loading="lazy">
+          <figcaption>第 4 页：06 Bad Now, Good Later &amp; 07 10 Minutes, 10 Months, 10 Years</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/05_HZf6T-TXoAEtGM1.jpg" alt="二阶思维原图 第5页" loading="lazy">
+          <figcaption>第 5 页：08 Think One Step Past the Crowd &amp; 09 Playing the Long Game</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/06_HZf6UZpWsAALDxk.jpg" alt="二阶思维原图 第6页" loading="lazy">
+          <figcaption>第 6 页：10 Small Effects Add Up &amp; 11 Map the Chain on Paper</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/07_HZf6U0WWcAAZUrX.jpg" alt="二阶思维原图 第7页" loading="lazy">
+          <figcaption>第 7 页：12 When Not to Use It &amp; 13 Worked Case: The Promotion</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/08_HZf6VPJWIAAHnRn.jpg" alt="二阶思维原图 第8页" loading="lazy">
+          <figcaption>第 8 页：14 Worked Case: The Big Sale &amp; 15 Why Most People Stop at Step One</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）《How to Use Second-Order Thinking to Get Ahead of 99% of People》图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

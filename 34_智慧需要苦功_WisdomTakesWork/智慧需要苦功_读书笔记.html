@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>智慧需要苦功：《Wisdom Takes Work》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chapter-body.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .practice-box {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      border-left: 3px solid var(--accent-red);
+      font-size: 15px;
+    }
+
+    .practice-box-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent-red);
+      margin: 0 0 6px;
+    }
+
+    .practice-box p {
+      margin: 0;
+      text-align: justify;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 136px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回 BookNote 图文笔记书架</a>
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HW2rRdcWEAAg0Aq.jpg" alt="Wisdom Takes Work 书籍封面">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>智慧需要苦功：《Wisdom Takes Work》</h1>
+        <p class="hero-subtitle">
+          <em>Wisdom Takes Work: Learn. Apply. Repeat.</em>（斯多葛美德系列）<br>
+          通往真正智慧的三堂核心课：深挖到底、与逝者对话、功成名就后依然保持学习
+        </p>
+        <div class="hero-meta">
+          <span>原著作者：Ryan Holiday（瑞安·霍利迪，《障碍即道路》《每日斯多葛》作者）</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2120539324370297023" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-11-11</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#ch-01"><span class="num">01</span> 要么深挖到底，要么别费功夫</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 与逝者对话</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 足够优秀之后继续学习</a></li>
+        <li><a href="#summary"><span class="num">★</span> 3 条核心洞见速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">要么深挖到底，要么别费功夫</h2>
+        <span class="chapter-en">Go Deep or Do Not Bother</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p><strong>列奥纳多·达·芬奇（Leonardo da Vinci）</strong>为了把人体画得精准无误，亲手解剖了人体。据他自己统计，他在烛光下解剖了大约三十具尸体——而在那个年代，古老的解剖学典籍早已被视为盖棺定论。但他不轻信书本，他要亲眼看见。</p>
+          <p>霍利迪用达·芬奇来写关于“深度”的章节，其中传递的观点对每一个读了很多书的人来说都相当刺耳：<strong>智慧不是一劳永逸的工作</strong>。了解一个主题的大意，会让你产生“我已经懂了”的错觉，其实并非如此。真正懂行的人，从不满足于只知道个大概。霍利迪把这种做法称为<strong>“围攻主题（swarm the topic）”</strong>：先读一手原典，再读批评者的著作，再读相关传记，最后去读那些别人都懒得翻看的东西。</p>
+          <div class="practice-box">
+            <p class="practice-box-title">行动练习</p>
+            <p>审视一下你所谓的专业领域，问问自己上一次突破表层是什么时候。然后挑出其中一个极窄的切口，用一个月的时间一竿子插到底——只攻一个主题，读透几本书，看原著而非摘要，直到你能把这套东西讲给原作者听。</p>
+          </div>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 核心洞见</span>
+        <p class="rule-text">广度让你在餐桌上显得有趣，唯独深度才能让你真正有用。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">与逝者对话</h2>
+        <span class="chapter-en">Talk to the Dead</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p><strong>塞涅卡（Seneca）</strong>曾写道，没有人能靠碰运气获得智慧。他还说，古往今来最有智慧的人，只要你愿意，任何一个夜晚都能随时与你相见，因为他们把自己的思想留在了书里。霍利迪把这件事称为<strong>“与逝者对话（talking to the dead）”</strong>，而且这是字面意义上的对话：读一本书，就是和一个花了一辈子钻研某个问题的人交谈——而那个问题，你可能才刚想了一周。</p>
+          <p>症结在于，大多数人读书就像刷信息流一样：翻上几页、划个重点、获得一种“学到了东西”的感觉，结果什么也没留下来。塞涅卡给出的指引截然不同——要<strong>“像探险家一样阅读（read like an explorer）”</strong>：慢慢地读，精读几本而非泛读很多本，反复回到同一批作者的作品里，直到你摸透他们的思维方式。</p>
+          <div class="practice-box">
+            <p class="practice-box-title">行动练习</p>
+            <p>挑选一位已经离世的人物，他的一生正好围绕着你当下正面临的难题展开。去读他亲笔写下的文字，而不是别人替他写的摘要。一直读下去，直到你能预测出他会对你目前的处境说些什么——就在那一刻，书本不再是冷冰冰的信息，而变成了真正的人生忠告。</p>
+          </div>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 核心洞见</span>
+        <p class="rule-text">逝者是你一生能拥有的最好导师，也是唯一永远不会“太忙”的导师。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">在已经足够优秀之后，继续学习</h2>
+        <span class="chapter-en">Keep Learning After You Are Already Good</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>1862 年，身兼美国总统、三军总司令以及伊利诺伊州最优秀诉讼律师的<strong>亚伯拉罕·林肯（Abraham Lincoln）</strong>，从国会图书馆借出了一本书——那是一位西点军校将军撰写的军事战略教科书。他手下的将军们都受过这方面的专业训练，而他没有；于是他在深夜里挑灯自学，就像早年向律师<strong>约翰·斯图尔特（John Stuart）</strong>借书自学法律那样。</p>
+          <p>霍利迪把全书的最后一章留给了林肯，因为他毕生都在这样做：<strong>一个已经功成名就的人，依然像尚未成名时一样刻苦钻研</strong>。这正是书名的真正含义：智慧需要苦功，而且这份苦功不会因为你取得了成功就画上句号。相反，它在成功后会变得更加稀缺，因为周围已经没有人再这样要求你了。</p>
+          <div class="practice-box">
+            <p class="practice-box-title">行动练习</p>
+            <p>找出你生活中那件由你负责、但你其实并不真正懂的课题——每个人都有这样一个盲区。然后像林肯一样：找来真正的专业教科书，而不是简明摘要，在夜里像饭碗全系于此一样去啃透它。</p>
+          </div>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 核心洞见</span>
+        <p class="rule-text">业余者在拿到头衔时就停止了学习；伟大的人则把头衔当作真正开始学习的入场券。</p>
+      </div>
+    </section>
+
+    <!-- Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 3 条核心洞见速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">要么深挖到底</span><span class="r-desc">广度让你在餐桌上显得有趣，唯独深度才能让你真正有用；用“围攻主题”的方法读原典而非摘要。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">与逝者对话</span><span class="r-desc">像探险家一样慢读少数伟大作者的原著，直到能预测他们对你的忠告——逝者是永远不忙的最好导师。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">功成后继续学习</span><span class="r-desc">业余者拿到头衔就停步，伟大的人把头衔视为起点；找出你负责却不懂的课题，挑灯啃透真正的教科书。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（4 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HW2rRdcWEAAg0Aq.jpg" alt="Wisdom Takes Work 书籍封面" loading="lazy">
+          <figcaption>图 1：Wisdom Takes Work 书籍封面</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HW2rRdlWcAAbbEU.jpg" alt="BookNote 原图 01: Go Deep or Do Not Bother" loading="lazy">
+          <figcaption>图 2：Go Deep or Do Not Bother</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HW2rRduXgAAPDil.jpg" alt="BookNote 原图 02: Talk to the Dead" loading="lazy">
+          <figcaption>图 3：Talk to the Dead</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HW2rRd0W0AAyrRz.jpg" alt="BookNote 原图 03: Keep Learning After You Are Already Good" loading="lazy">
+          <figcaption>图 4：Keep Learning After You Are Already Good</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）对《Wisdom Takes Work》的图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

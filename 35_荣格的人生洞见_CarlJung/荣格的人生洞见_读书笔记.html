@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>荣格的人生洞见：《寻找灵魂的现代人》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chapter-body.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .practice-box {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      border-left: 3px solid var(--accent-red);
+      font-size: 15px;
+    }
+
+    .practice-box-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent-red);
+      margin: 0 0 6px;
+    }
+
+    .practice-box p {
+      margin: 0;
+      text-align: justify;
+    }
+
+    /* Four Functions Mini Grid */
+    .functions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .func-card {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+
+    .func-card-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-red);
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .func-card-pair {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 136px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .functions-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回 BookNote 图文笔记书架</a>
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HWximpyXgAAUiSH.jpg" alt="Modern Man in Search of a Soul 书籍封面">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>荣格的人生洞见：《寻找灵魂的现代人》</h1>
+        <p class="hero-subtitle">
+          <em>Modern Man in Search of a Soul</em><br>
+          卡尔·荣格最改变人生的三条心理洞见：拒绝万能配方、接纳心理类型与劣势功能、破解秘密的孤立机制
+        </p>
+        <div class="hero-meta">
+          <span>原著作者：C. G. Jung（卡尔·古斯塔夫·荣格）</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2120177948279906537" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-11-10</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#ch-01"><span class="num">01</span> 人生没有万能配方</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 认清类型，别再对抗</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 秘密是心灵的毒药</a></li>
+        <li><a href="#summary"><span class="num">★</span> 3 条核心洞见速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">人生没有万能配方</h2>
+        <span class="chapter-en">There Is No Recipe for Living</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>荣格拒绝给自己的来访者开出统一的方法。他写道：<strong>适合一个人的鞋子，穿在另一个人脚上就会挤脚</strong>；世上根本不存在适用于所有人的<strong>人生配方（recipe for living）</strong>。用他的话说，每个人都携带着自己独一无二的生命形态，心理治疗师的职责是帮他找到这种形态，而不是把别人的模板塞给他。</p>
+          <p>这条建议执行起来比听上去难得多，因为整个现代“人生建议产业”都建立在截然相反的假设之上：创业者的晨间作息、亿万富翁的阅读习惯……荣格会说，这些全都只是别人的鞋子，你试穿时感到的疼痛不是软弱的表现，而是有价值的信息。</p>
+          <div class="practice-box">
+            <p class="practice-box-title">行动练习</p>
+            <p>真正要做的功课，是觉察究竟什么对你有效——尤其是那些“不合常规”的地方。比如你思维最敏锐的时段（在所有效率书里可能都被判为错误）；你所需要的独处时长（在别人眼里可能显得不合群）；以及属于你自己的节奏。然后围绕这些事实来搭建生活，而不是把它们强行修正成一个谁都不合脚的“平均值”。</p>
+          </div>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 核心洞见</span>
+        <p class="rule-text">别人的规则，只适用于别人的人生。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">认清自己的类型，别再与它对抗</h2>
+        <span class="chapter-en">Know Your Type and Stop Fighting It</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>正是因为荣格，“内向（introvert）”和“外向（extravert）”这两个词才得以诞生。而在这本书中，他展开了这套体系的其余部分——人用来面对世界的四种心理功能：</p>
+          <div class="functions-grid">
+            <div class="func-card">
+              <div class="func-card-label">判断功能（Judging）</div>
+              <div class="func-card-pair">思维（Thinking） vs 情感（Feeling）</div>
+            </div>
+            <div class="func-card">
+              <div class="func-card-label">感知功能（Perceiving）</div>
+              <div class="func-card-pair">感觉（Sensation） vs 直觉（Intuition）</div>
+            </div>
+          </div>
+          <p>每个人都会以其中一种功能为主导；而与之相对的那一种，则往往虚弱、笨拙且大多停留在潜意识里——所有麻烦也正源于此。</p>
+          <p>这套体系的实用价值并不在于给自己贴标签，而在于<strong>看清你忽略了哪一种功能，因为它总会在暗处伏击你</strong>：理性思考者会突然陷入令人尴尬的情绪爆发；情感主导者会突然做出一次冷酷而灾难性的算计；直觉型的人会看不见摆在眼前的事实。荣格把这种薄弱的功能称为<strong>劣势功能（inferior function）</strong>，并指出它同时也是通往“你尚未成为的一切”的大门。</p>
+          <div class="practice-box">
+            <p class="practice-box-title">行动练习</p>
+            <p>看看自己在哪些地方总是稳定地表现糟糕，借此找到你的劣势功能，然后给它安排一份微小而规律的日常差事。如果你总是活在脑子里，每天就亲手做一件动手的事；如果你靠感觉做决定，就试着把某一个决定写成数字列出来。目的不是“修好”它，而是不再被它打个措手不及。</p>
+          </div>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 核心洞见</span>
+        <p class="rule-text">大多数人花了一辈子，去打磨那项他们本来就已经很擅长的能力。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">秘密是心灵的毒药</h2>
+        <span class="chapter-en">Secrets Are a Psychic Poison</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>荣格的心理治疗四阶段始于<strong>倾诉（confession）</strong>，他的理由非常直白：凡是隐瞒之事皆为秘密，而他写道，怀揣秘密就像藏着一剂<strong>心灵毒药（psychic poison）</strong>，会把守秘者与其他所有人隔绝开来。少量的秘密或许有益，但一旦越过界限，它就会让你与最亲近的人渐行渐远。</p>
+          <p>荣格还敏锐地察觉到秘密对守秘者自身的影响。被压抑的情绪和隐瞒的事实并不会安分地待在原地，它们会重新组织你的行为，迫使你围绕着“保护秘密”去运转：你会回避某些话题、回避某些人、甚至回避某些念头。<strong>孤独并不是隐瞒的副作用，它本身就是隐瞒运作的机制。</strong></p>
+          <div class="practice-box">
+            <p class="practice-box-title">行动练习</p>
+            <p>忏悔室之所以存在了数百年，正是因为这个道理千真万确；而荣格认为，心理治疗只是继承了这项职责。但你不靠忏悔室也不靠心理治疗，同样可以完成这第一步：选一件你从未大声说出口的事，告诉一个值得托付的人。不必和盘托出整个人生，也不要发到互联网上——只需要一个事实，一位倾听者。</p>
+          </div>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 核心洞见</span>
+        <p class="rule-text">如果你身处爱你的人之中却依然感到孤独，通常是因为你心里藏着一件没有告诉他们的事。</p>
+      </div>
+    </section>
+
+    <!-- Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 3 条核心洞见速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">没有万能配方</span><span class="r-desc">别人的规则只适用于别人的人生；留意那些不合常规但对你真正有效的节律，围绕自身事实构建生活。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">接纳心理类型</span><span class="r-desc">别只打磨擅长的功能；识别你忽略的“劣势功能”，每天给它安排微小规律的差事，避免被它暗中伏击。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">秘密是心灵毒药</span><span class="r-desc">孤独不是守秘的副作用，而是其机制本身；挑一件从未说出口的事实，讲给一位值得托付的倾听者。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（4 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HWximpyXgAAUiSH.jpg" alt="Modern Man in Search of a Soul 书籍封面" loading="lazy">
+          <figcaption>图 1：Modern Man in Search of a Soul 书籍封面</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HWximp9WkAAq6PQ.jpg" alt="BookNote 原图 01: There Is No Recipe for Living" loading="lazy">
+          <figcaption>图 2：There Is No Recipe for Living</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HWximqIWEAAw3rg.jpg" alt="BookNote 原图 02: Know Your Type and Stop Fighting It" loading="lazy">
+          <figcaption>图 3：Know Your Type and Stop Fighting It</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HWximp2XkAA-saa.jpg" alt="BookNote 原图 03: Secrets Are a Psychic Poison" loading="lazy">
+          <figcaption>图 4：Secrets Are a Psychic Poison</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）对《Modern Man in Search of a Soul》的图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

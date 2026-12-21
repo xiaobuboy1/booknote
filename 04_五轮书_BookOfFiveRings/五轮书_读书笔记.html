@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>日本剑圣的人生法则：《五轮书（The Book of Five Rings）》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      margin-bottom: 16px;
+    }
+
+    .breadcrumb a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--accent-red);
+      border-color: var(--accent-red);
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Diagram Figure */
+    .diagram-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 14px 12px;
+      text-align: center;
+      margin: 0;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 140px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .breadcrumb, .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Shared SVG markers and patterns -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink)"/>
+      </marker>
+      <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-red)"/>
+      </marker>
+      <pattern id="hatch-ink" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="0" x2="0" y2="6" stroke="var(--ink)" stroke-width="1" opacity="0.28"/>
+      </pattern>
+      <pattern id="hatch-red" width="6" height="6" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+        <line x1="0" y1="0" x2="0" y2="6" stroke="var(--accent-red)" stroke-width="1.2" opacity="0.4"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="返回目录">
+      <a href="../index.html">← 返回 BookNote 图文笔记书架</a>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HZgNa18XkAAcc_O.jpg" alt="The Book of Five Rings 书籍封面：Miyamoto Musashi">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>日本剑圣的人生法则：《五轮书》</h1>
+        <p class="hero-subtitle">
+          <em>The Book of Five Rings: A Classic Text on the Japanese Way of the Sword</em><br>
+          宫本武藏六十余战不败背后的九条处世与战略心法：识道、破执、平常构、观全局、守节奏、先机与换位
+        </p>
+        <div class="hero-meta">
+          <span>原著作者：宫本武藏（Miyamoto Musashi）· 英译：Thomas Cleary</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2132469184953037213" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-12-14</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航（9 堂人生课）</p>
+      <ul class="toc-list">
+        <li><a href="#ch-01"><span class="num">01</span> 赢了不代表你懂为何而赢</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 不要执着于单一武器</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 承压与日常姿态如一</a></li>
+        <li><a href="#ch-04"><span class="num">04</span> 观全局，而非盯刀刃</a></li>
+        <li><a href="#ch-05"><span class="num">05</span> 真正的高手从不匆忙</a></li>
+        <li><a href="#ch-06"><span class="num">06</span> 每一招都应指向目标</a></li>
+        <li><a href="#ch-07"><span class="num">07</span> 在问题萌芽前将其按住</a></li>
+        <li><a href="#ch-08"><span class="num">08</span> 同一招绝不用第三次</a></li>
+        <li><a href="#ch-09"><span class="num">09</span> 站在对手的位置看全局</a></li>
+        <li><a href="#summary"><span class="num">★</span> 9 条剑圣心法速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">赢了并不证明你懂得为何而赢</h2>
+        <span class="chapter-en">Winning Does Not Prove You Know Why</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>宫本武藏十三岁初登决斗场便一举获胜；到二十九岁时，他已历经六十余场决斗而从未一败。然而当他三十岁回望这些胜绩时，却对所见的一切并不满意。</p>
+          <p>他断定，自己之所以取胜，并非因为真正领悟了剑道。他写道，那或许只是凭着天分、运气，或是因为遇到的对手训练不足——这些全都不是可以倚仗的<strong>法则（principle）</strong>。于是他重新回到朝夕苦练之中，直到年近五十，才终于觉得自己领悟了其中的真谛。</p>
+          <p>大多数人只要一个办法屡屡见效，就会停止追问。武藏的经历揭示了这有多危险：一连串的胜利，可能源自你从未主动选择、也无法复制的偶然因素。当你做成某件事时，要分清其中有多少来自真正的技艺，又有多少来自天赋、运气或弱小的对手——然后像那些外在优势根本不存在一样，继续打磨你的技艺。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="木刀与胜因拆解：区分偶然因素（天赋、运气、弱对手）与可复制的剑道法则">
+            <!-- Minimalist Bokken (wooden sword) -->
+            <g transform="translate(170, 56) rotate(-18)">
+              <rect x="-118" y="-6" width="54" height="12" rx="2" fill="var(--ink)"/>
+              <line x1="-108" y1="-6" x2="-102" y2="6" stroke="var(--surface)" stroke-width="1.2"/>
+              <line x1="-96" y1="-6" x2="-90" y2="6" stroke="var(--surface)" stroke-width="1.2"/>
+              <line x1="-84" y1="-6" x2="-78" y2="6" stroke="var(--surface)" stroke-width="1.2"/>
+              <path d="M -64 -6 L 106 -5 Q 116 -4, 118 0 Q 116 5, 104 6 L -64 6 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+              <line x1="-64" y1="1" x2="108" y2="1" stroke="var(--ink)" stroke-width="0.9" opacity="0.5"/>
+            </g>
+            <!-- Divider -->
+            <line x1="28" y1="102" x2="312" y2="102" stroke="var(--border)" stroke-width="1.2"/>
+            <!-- Comparison pills -->
+            <rect x="26" y="118" width="132" height="54" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <text x="92" y="140" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text-muted)">不可复制的胜因</text>
+            <text x="92" y="160" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">天赋 · 运气 · 对手太弱</text>
+
+            <rect x="182" y="118" width="132" height="54" rx="8" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="248" y="140" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">可倚仗的法则</text>
+            <text x="248" y="160" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">三十而省 · 朝夕苦练</text>
+          </svg>
+          <figcaption class="diagram-caption">木刀与省思：剥离运气与天赋，持续打磨真正可复制的技艺</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">MUSASHI'S PRINCIPLE · 武藏心法</span>
+        <p class="rule-text">当你成功时，厘清其中多少来自技艺、多少来自天赋、运气或弱小的对手——然后假装那些外力全不存在，继续精进技艺。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">不要执着于单一武器</h2>
+        <span class="chapter-en">Do Not Get Attached to One Weapon</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>每位武士都有一件自己最信赖的兵器，但宫本武藏认为这恰恰是个弱点。他写道：<strong>“不可偏爱某一兵器”</strong>，并且补充说，对一件兵器过于纯熟，与对它不够纯熟同样是毛病。</p>
+          <p>他的理由在于，每一种工具都有适配的场合，也有失灵的境地，他为此逐一拆解：<strong>弓箭</strong>在开战之初威力强大，但一旦近身肉搏便毫无用处；<strong>火枪</strong>在城墙掩体后堪称利器，在开阔地带却施展不开；<strong>短刀</strong>则最适合狭窄空间。偏爱某件兵器的武士，无论走到哪里都会下意识伸手去拿它——包括那些注定会输的场合。</p>
+          <p>大多数人也有自己的“偏爱兵器”：一种惯用的争辩方式、一类拿手的解题套路，或赖以安身立命的看家本领。武藏的忠告是：在伸手去用你最擅长的招数之前，先问清楚<strong>眼前的局势真正需要什么</strong>，并且让你的其他工具始终保持随时可用的状态。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="弓箭与场景适配：弓箭适合远距，火枪适合掩体，短刀适合窄巷">
+            <!-- Bow and arrow motif on left -->
+            <g transform="translate(72, 95)">
+              <path d="M 8 -68 C -26 -36, -26 36, 8 68" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/>
+              <line x1="8" y1="-68" x2="8" y2="68" stroke="var(--ink)" stroke-width="1.1"/>
+              <!-- Arrow -->
+              <line x1="20" y1="62" x2="20" y2="-56" stroke="var(--accent-red)" stroke-width="2"/>
+              <polygon points="20,-66 15,-52 25,-52" fill="var(--accent-red)"/>
+              <path d="M 15 48 L 20 56 L 25 48 M 15 56 L 20 64 L 25 56" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
+            </g>
+            <!-- Scenario rows on right -->
+            <rect x="128" y="24" width="188" height="40" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+            <text x="142" y="42" font-size="12.5" font-weight="700" fill="var(--ink)">弓箭</text>
+            <text x="180" y="42" font-size="11.5" fill="var(--text-muted)">开战远距强 / 近身无用</text>
+            <text x="142" y="56" font-size="10.5" fill="var(--accent-red)">适配：初战开阔</text>
+
+            <rect x="128" y="75" width="188" height="40" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+            <text x="142" y="93" font-size="12.5" font-weight="700" fill="var(--ink)">火枪</text>
+            <text x="180" y="93" font-size="11.5" fill="var(--text-muted)">掩体后极佳 / 旷野受限</text>
+            <text x="142" y="107" font-size="10.5" fill="var(--accent-red)">适配：据墙防守</text>
+
+            <rect x="128" y="126" width="188" height="40" rx="6" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.6"/>
+            <text x="142" y="144" font-size="12.5" font-weight="700" fill="var(--ink)">短刀</text>
+            <text x="180" y="144" font-size="11.5" fill="var(--ink)">贴身灵活 / 长距不及</text>
+            <text x="142" y="158" font-size="10.5" font-weight="700" fill="var(--accent-red)">适配：狭窄空间</text>
+          </svg>
+          <figcaption class="diagram-caption">兵器因势而用：先审局势，再择其器</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">MUSASHI'S PRINCIPLE · 武藏心法</span>
+        <p class="rule-text">在伸手去拿你最擅长的看家本领之前，先问当前局势真正需要什么；并让你的其余工具随时保持良好状态。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">承压之姿与日常之姿如一</h2>
+        <span class="chapter-en">Stand the Same Way Under Pressure as at Rest</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>你迎战时的姿态应当就是你日常生活的姿态，而你日常生活的姿态也应当就是迎战时的姿态。宫本武藏不仅是对身体定下这条铁律，对心境亦是如此。</p>
+          <p>身体层面很简单：头正、肩沉、背挺、面容平静。心境层面则难得多：他说，在交战之时，你的心神应与平日无异；而在寻常日子里，心神也应如临战般警觉而沉静。武藏称之为<strong>平常构（everyday stance）</strong>。如果一个人遇到危险才去寻找某种特殊心态，他就不得不在时间最紧迫的那一刻临时切换。</p>
+          <p>大多数人活在两个“自我”里：平时松垮懈怠，一到紧要关头便强行绷紧神经。恰恰是这种切换，让人僵住或反应过度。武藏的解法是从两端弥合这道鸿沟：<strong>把你在高压下渴望拥有的沉静专注带进日常琐事，同时把关键时刻看得与寻常琐事并无二致</strong>。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="木屐与平常构：日常之态与临战之态合二为一">
+            <!-- Minimalist Geta (wooden sandals) motif -->
+            <g transform="translate(170, 56)">
+              <!-- Back geta -->
+              <rect x="-56" y="-28" width="66" height="14" rx="2" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+              <rect x="-44" y="-14" width="8" height="14" fill="var(--ink)"/>
+              <rect x="-10" y="-14" width="8" height="14" fill="var(--ink)"/>
+              <path d="M -38 -28 Q -23 -42, -8 -28" fill="none" stroke="var(--accent-red)" stroke-width="2"/>
+              <!-- Front geta -->
+              <rect x="-10" y="-4" width="66" height="14" rx="2" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.8"/>
+              <rect x="2" y="10" width="8" height="14" fill="var(--ink)"/>
+              <rect x="36" y="10" width="8" height="14" fill="var(--ink)"/>
+              <path d="M 8 -4 Q 23 -18, 38 -4" fill="none" stroke="var(--accent-red)" stroke-width="2"/>
+            </g>
+            <!-- Bridge diagram -->
+            <rect x="28" y="114" width="110" height="44" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="83" y="134" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">日常之姿</text>
+            <text x="83" y="150" text-anchor="middle" font-size="11" fill="var(--text-muted)">警觉 · 沉静</text>
+
+            <line x1="142" y1="136" x2="198" y2="136" stroke="var(--accent-red)" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+            <line x1="198" y1="136" x2="142" y2="136" stroke="var(--accent-red)" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+            <text x="170" y="124" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">平常构</text>
+
+            <rect x="202" y="114" width="110" height="44" rx="8" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="257" y="134" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">承压之姿</text>
+            <text x="257" y="150" text-anchor="middle" font-size="11" fill="var(--ink)">不僵 · 不躁</text>
+          </svg>
+          <figcaption class="diagram-caption">木屐与平常构：弥合“日常自我”与“高压自我”的鸿沟</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">MUSASHI'S PRINCIPLE · 武藏心法</span>
+        <p class="rule-text">把高压下渴望拥有的沉静专注带入日常琐事，并把关键时刻视作寻常小事——消除临时切换带来的僵硬与失控。</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="ch-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">观全局，而非盯刀刃</h2>
+        <span class="chapter-en">Look at the Whole Field, Not the Blade</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>在宫本武藏看来，看事物有两种方式：第一种是<strong>“见”（sight）</strong>，双眼死死盯住眼前的局部；第二种他称之为<strong>“观”（perception）</strong>，用宽广的视野将整个局势及其动向尽收眼底。他强调：<strong>“观之目要强，见之目要弱。”</strong></p>
+          <p>紧盯着对手剑尖的武士，会对每一次晃动都做出反应，而其中绝大多数晃动毫无意义。视野开阔的武士，则能在对方出剑之前就看清其全身的动向。武藏刻意训练自己不动眼珠即可兼顾两侧，并且<strong>“远物近观，近物远观”</strong>。</p>
+          <p>远离刀光剑影的生活里，人们同样犯着这个错误：死死盯住眼前的一封邮件、一句话或一个难看的数字，却忽略了它所属的更大格局。武藏的忠告是：停止追逐每一个细枝末节的晃动；当某件事抓住你的注意力时，<strong>向后退一步，看清它是哪一个更大整体的一部分，再从那个高度做出判断</strong>。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="刀镡与观见之目：宽广的观之目洞察全局，弱化死盯局部的见之目">
+            <!-- Outer wide perception ring -->
+            <circle cx="170" cy="88" r="66" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8" stroke-dasharray="5 4"/>
+            <!-- Tsuba (sword guard) -->
+            <circle cx="170" cy="88" r="42" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.2"/>
+            <circle cx="170" cy="88" r="36" fill="url(#hatch-ink)" stroke="var(--ink)" stroke-width="1"/>
+            <!-- Center blade slot & side openings -->
+            <polygon points="170,64 166,112 174,112" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+            <ellipse cx="149" cy="88" rx="6" ry="12" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+            <ellipse cx="191" cy="88" rx="6" ry="12" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+            <!-- Labels -->
+            <text x="52" y="42" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">观之目（强）</text>
+            <text x="52" y="58" text-anchor="middle" font-size="11" fill="var(--text-muted)">统摄全局动向</text>
+            <line x1="92" y1="50" x2="116" y2="62" stroke="var(--accent-red)" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+
+            <text x="288" y="138" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">见之目（弱）</text>
+            <text x="288" y="154" text-anchor="middle" font-size="11" fill="var(--text-muted)">不盯单一刀刃</text>
+            <line x1="246" y1="132" x2="212" y2="112" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#arrow-ink)"/>
+
+            <text x="170" y="176" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">远物近观 · 近物远观</text>
+          </svg>
+          <figcaption class="diagram-caption">刀镡与“观见之目”：退后一步看见整体格局，不被局部虚招牵制</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">MUSASHI'S PRINCIPLE · 武藏心法</span>
+        <p class="rule-text">停止追逐每一个细小的晃动。当某件事抓住你的注意力时，退后到足以看清全局的位置，再做判断。</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" id="ch-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">真正的高手从不显得匆忙</h2>
+        <span class="chapter-en">People Who Are Good Never Look Rushed</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>“快”看起来很像“强”。出招飞快的武士、手脚麻利的员工、语速极快的演说者，全都显得很厉害。但宫本武藏并不认同，他写道：<strong>“疾速并非真道。”</strong></p>
+          <p>他举的例子都来自剑术之外：技艺纯熟的信使能奔跑一整天、行出极远的距离，却从不显得急躁；蹩脚的信使同样跑一整天，走的路程却短得多。在能剧（Noh theatre）舞台上，唱功差的歌者站在高手身旁，一旦掉队就会慌忙赶拍。在武藏眼中，显得太快或太慢，都是<strong>丢掉了事情本身节奏（rhythm）</strong>的表现；真正的高手与节奏合拍，因此从不显得匆忙。</p>
+          <p>匆忙通常是落后的信号。当你察觉自己在赶时间、发急时，武藏的做法是<strong>放慢到足以重新找回任务本身所需的步调</strong>——用你的稳健程度，而不是速度，来衡量自己的功力。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="能剧小鼓与节奏：高手合拍稳健，生手仓促失拍">
+            <!-- Minimalist Tsuzumi (Noh hand drum) -->
+            <g transform="translate(88, 92)">
+              <ellipse cx="0" cy="-46" rx="32" ry="9" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.8"/>
+              <ellipse cx="0" cy="46" rx="32" ry="9" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+              <!-- Hourglass wooden body -->
+              <path d="M -22 -42 C -18 -14, -8 -10, -8 0 C -8 10, -18 14, -22 42" fill="none" stroke="var(--ink)" stroke-width="2"/>
+              <path d="M 22 -42 C 18 -14, 8 -10, 8 0 C 8 10, 18 14, 22 42" fill="none" stroke="var(--ink)" stroke-width="2"/>
+              <!-- Tension cords -->
+              <line x1="-26" y1="-40" x2="-26" y2="40" stroke="var(--accent-red)" stroke-width="1.3"/>
+              <line x1="-14" y1="-38" x2="-14" y2="38" stroke="var(--accent-red)" stroke-width="1.3"/>
+              <line x1="0" y1="-37" x2="0" y2="37" stroke="var(--accent-red)" stroke-width="1.3"/>
+              <line x1="14" y1="-38" x2="14" y2="38" stroke="var(--accent-red)" stroke-width="1.3"/>
+              <line x1="26" y1="-40" x2="26" y2="40" stroke="var(--accent-red)" stroke-width="1.3"/>
+              <line x1="-18" y1="0" x2="18" y2="0" stroke="var(--ink)" stroke-width="2.2"/>
+            </g>
+            <!-- Rhythm waveforms -->
+            <text x="150" y="44" font-size="12" font-weight="700" fill="var(--accent-red)">高手：合拍稳健，从容致远</text>
+            <path d="M 150 68 Q 170 46, 190 68 T 230 68 T 270 68 T 310 68" fill="none" stroke="var(--accent-red)" stroke-width="2.4"/>
+
+            <text x="150" y="114" font-size="12" font-weight="600" fill="var(--text-muted)">生手：失拍落后，仓促赶工</text>
+            <path d="M 150 138 L 164 124 L 176 150 L 194 134 L 204 120 L 222 152 L 246 130 L 260 148 L 284 126 L 310 144" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="4 3"/>
+          </svg>
+          <figcaption class="diagram-caption">能剧小鼓与节奏：以稳健合拍为尺度，而非以仓促疾速为能</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">MUSASHI'S PRINCIPLE · 武藏心法</span>
+        <p class="rule-text">察觉自己开始匆忙时，先慢下来找回事情本身所需的节奏——用稳健程度而非快慢，来评判你的功力。</p>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="chapter" id="ch-06">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">每一招都应指向最终目标</h2>
+        <span class="chapter-en">Every Move Should Serve the Goal</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>宫本武藏写道，你挥剑所做的每一个动作，都应当怀着<strong>“斩断对手”的意图</strong>。格挡、击打、拨开对方兵刃，每一招都应在同一个连贯动作中直贯斩击。</p>
+          <p>原因很简单：只想着防守格挡的武士，或许能挡得很漂亮，却永远赢不了。每一次防御动作都显得很有用，但每一次都让对手安然无恙地站在原地。武藏把这种贯穿始终的指向称为<strong>斩杀之意（the intention to cut）</strong>，并将它置于一切招式技巧之上——没有它，其他所有本领都会沦为徒劳的忙碌。</p>
+          <p>大多数工作也有它自己的“格挡”：反复复盘上周老问题的会议、只为让对话继续下去的回复、看起来像在推进实则只是整理桌面的忙碌。这些事本身都没错，但哪一件也没有真正完成任何事。武藏的标准是：审视你做的每一件事，追问它<strong>是否让你离想要的结果更近一步</strong>；即便遇到无法回避的防御性工作，也要尽可能让它服务于最终结果。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="斩竹意象：格挡只保不败，唯有贯穿斩杀之意才能达成结果">
+            <!-- Standing cut bamboo tatami roll -->
+            <g transform="translate(88, 96)">
+              <!-- Base stand -->
+              <rect x="-42" y="48" width="84" height="10" rx="2" fill="var(--ink)"/>
+              <!-- Lower bamboo section -->
+              <path d="M -16 48 L -16 -36 L 16 -52 L 16 48 Z" fill="url(#hatch-ink)" stroke="var(--ink)" stroke-width="1.8"/>
+              <ellipse cx="0" cy="-44" rx="18" ry="6" transform="rotate(-26 0 -44)" fill="var(--highlight-yellow)" stroke="var(--accent-red)" stroke-width="1.8"/>
+              <!-- Cut top piece fallen on right -->
+              <rect x="34" y="34" width="46" height="22" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+              <ellipse cx="34" cy="45" rx="5" ry="11" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.6"/>
+              <!-- Cut trajectory arrow -->
+              <line x1="-38" y1="-22" x2="36" y2="-62" stroke="var(--accent-red)" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arrow-red)"/>
+            </g>
+            <!-- Comparison text on right -->
+            <rect x="172" y="28" width="144" height="54" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <text x="244" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text-muted)">只做“格挡”</text>
+            <text x="244" y="69" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">会议 · 客套 · 表面忙碌</text>
+
+            <rect x="172" y="100" width="144" height="58" rx="8" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="244" y="123" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">贯注“斩杀之意”</text>
+            <text x="244" y="143" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">每一步都推进最终结果</text>
+          </svg>
+          <figcaption class="diagram-caption">斩竹与“斩杀之意”：拒绝徒劳的防御性忙碌，招招指向结果</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">MUSASHI'S PRINCIPLE · 武藏心法</span>
+        <p class="rule-text">拷问自己做的每一件事是否真正推进了目标；即便面对无法避免的防御性事务，也要尽可能借力导向最终结果。</p>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="chapter" id="ch-07">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2 class="chapter-title">在问题萌芽之前将其按住</h2>
+        <span class="chapter-en">Stop a Problem Before It Gets Started</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p><strong>“按枕”（Holding down the pillow，即枕押）</strong>是宫本武藏为“在攻击发起前便将其制止”所起的名字——意指不让对手把头从枕头上抬起来。在实战中，就是敏锐察觉对手进攻的第一个苗头，在它尚未积聚力量之前当场摁住。</p>
+          <p>武藏指出，大多数武士总是等对手出招之后才去招架，到那时他们就已经被对手牵着鼻子走了。而他要掌握主动权，就必须在对手刚刚起念、初动之际出手。此外，他还补充了一条极易被忽略的准则：<strong>任由对方去做那些毫无用处的动作，只制止真正有用的动作</strong>。</p>
+          <p>面对分歧、坏习惯或走偏的项目，道理完全一样。问题在起初微不足道，拖到后来代价高昂，而大多数人总是等到代价显而易见时才肯动手。武藏的方法是：<strong>熟识你最常遇到的麻烦的早期征兆，在第一个苗头出现时果断介入，而对无伤大雅的小事置之不理</strong>。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="按枕之法：在第一个苗头处介入，放过无害杂音，不待问题滚大">
+            <!-- Japanese pillow (Makura) motif -->
+            <g transform="translate(86, 86)">
+              <!-- Wooden trapezoidal base -->
+              <polygon points="-40,34 -32,0 32,0 40,34" fill="url(#hatch-ink)" stroke="var(--ink)" stroke-width="1.8"/>
+              <!-- Top cylindrical bolster -->
+              <rect x="-34" y="-22" width="68" height="22" rx="11" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.8"/>
+              <ellipse cx="-24" cy="-11" rx="6" ry="11" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+              <!-- Downward press arrow -->
+              <line x1="0" y1="-56" x2="0" y2="-28" stroke="var(--accent-red)" stroke-width="2.6" marker-end="url(#arrow-red)"/>
+              <text x="0" y="-62" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">按枕（先机）</text>
+            </g>
+            <!-- Cost escalation curve on right -->
+            <line x1="158" y1="142" x2="314" y2="142" stroke="var(--ink)" stroke-width="1.5"/>
+            <line x1="158" y1="32" x2="158" y2="142" stroke="var(--ink)" stroke-width="1.5"/>
+            <path d="M 162 136 Q 236 132, 304 42" fill="none" stroke="var(--ink)" stroke-width="2.2"/>
+            <!-- Early intervention point -->
+            <circle cx="192" cy="132" r="6" fill="var(--accent-red)"/>
+            <text x="192" y="114" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">初动即止</text>
+            <text x="284" y="40" text-anchor="end" font-size="11.5" fill="var(--text-muted)">拖延后代价高昂</text>
+            <text x="236" y="164" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">只止有害之动 · 放过无用之举</text>
+          </svg>
+          <figcaption class="diagram-caption">按枕（枕押）：识破早期征兆、抢占先手，不被动接招</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">MUSASHI'S PRINCIPLE · 武藏心法</span>
+        <p class="rule-text">摸清最常遇到的问题的早期征兆，在第一个苗头出现时果断介入，同时放过那些无伤大雅的事情。</p>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="chapter" id="ch-08">
+      <div class="chapter-header">
+        <span class="chapter-num">08</span>
+        <h2 class="chapter-title">同一招绝不用第三次</h2>
+        <span class="chapter-en">Never Try the Same Thing a Third Time</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p><strong>“不得已时可试两次，但绝不可试第三次。”</strong>宫本武藏把这条原则称为<strong>“山海之法”（the mountain and the sea）</strong>。他说，一记进攻若第一次落空，下一次再试的胜算便已微乎其微；若两次皆败，就必须彻底改换打法。</p>
+          <p>这个名字源自他对“如何变换”的教诲：<strong>如果对手预判你会如山般进攻，就如海般袭去；如果对手防备你如海般涌来，就如山般压上</strong>。关键在于转向对方毫无防备的维度——只在失败招式上做一点微小修补，并不算数。</p>
+          <p>重复已经失败的做法，感觉上很像“坚持”，实际上多半只是惯性，而且对手早在第一次时就已经摸清了你的套路。无论是一次提案、一场辩论，还是向人求助的方式，只要某条路径连续失败两次，武藏的铁律就是：<strong>停止微调它，彻底换一个方向切入问题</strong>。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="山海之法：若对手防山则以海攻，若防海则以山攻，绝不重复第三次">
+            <!-- Mountain and Sea emblem -->
+            <g transform="translate(92, 92)">
+              <!-- Mountain peak -->
+              <polygon points="-54,40 0,-50 54,40" fill="url(#hatch-ink)" stroke="var(--ink)" stroke-width="2"/>
+              <polygon points="0,-50 -14,-24 0,-18 14,-24" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+              <!-- Sea wave crashing in front -->
+              <path d="M -54 40 Q -34 2, -10 12 Q -24 20, -14 30 Q 8 28, 30 36 L 54 40 Z" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="2"/>
+              <text x="0" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">山海之法</text>
+            </g>
+            <!-- Switching logic on right -->
+            <rect x="166" y="24" width="150" height="44" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="241" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">第 1–2 次落空</text>
+            <text x="241" y="60" text-anchor="middle" font-size="11" fill="var(--text-muted)">对手已识破原套路</text>
+
+            <line x1="241" y1="68" x2="241" y2="96" stroke="var(--accent-red)" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+
+            <rect x="166" y="100" width="150" height="62" rx="8" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="241" y="122" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">绝不试第 3 次</text>
+            <text x="241" y="140" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">防山攻海 · 防海攻山</text>
+            <text x="241" y="155" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">彻底换维，而非微调</text>
+          </svg>
+          <figcaption class="diagram-caption">山海之法：区分真正的坚持与无效的惯性重复</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">MUSASHI'S PRINCIPLE · 武藏心法</span>
+        <p class="rule-text">当一种方法已经失败两次，别再继续微调它——彻底换一个全新的方向去切入问题。</p>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="chapter" id="ch-09">
+      <div class="chapter-header">
+        <span class="chapter-num">09</span>
+        <h2 class="chapter-title">站在对手的位置看全局</h2>
+        <span class="chapter-en">Picture the Fight From the Other Side</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>一名窃贼被困在屋子里，屋外的人都不敢贸然冲进去——他们把屋里的人想象得手持利刃、亡命顽抗。宫本武藏却让他们设身处地想象自己就是那个窃贼：从屋里向外看，全世界都是敌人，自己已无路可逃。武藏写道：<strong>困在屋里的人不过是一只野鸡，而冲进去的人才是一头雄鹰</strong>。</p>
+          <p>武藏将这招称为<strong>“化身为敌”（becoming the enemy）</strong>。他发现人们总是习惯性地假设对手很强大，因而变得畏首畏尾。可一旦换到对方的位置来看，对手往往同样心里没底，甚至比你更加忐忑。</p>
+          <p>同样的情形也发生在每一场谈判、艰难对话或竞争之前：你对自己的短板了如指掌，却只看见对方的自信外表。武藏的忠告是：在做任何决定之前，先在心里<strong>坐到对方坐的位置上</strong>——想清楚他们在害怕什么、他们看不见什么，再以此为出发点制定你的方案。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="鹰羽与化身为敌：换位思考看清对方的恐惧与盲区">
+            <!-- Hawk feather motif on left -->
+            <g transform="translate(80, 96) rotate(22)">
+              <path d="M 0 -64 C 14 -38, 16 14, 4 46 L 0 58 L -4 46 C -16 14, -14 -38, 0 -64 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+              <!-- Banded hawk stripes -->
+              <path d="M -9 -36 L 9 -36 L 11 -22 L -11 -22 Z" fill="var(--ink)" opacity="0.78"/>
+              <path d="M -12 -6 L 12 -6 L 11 8 L -11 8 Z" fill="var(--accent-red)" opacity="0.82"/>
+              <path d="M -9 22 L 9 22 L 6 34 L -6 34 Z" fill="var(--ink)" opacity="0.78"/>
+              <!-- Central quill -->
+              <line x1="0" y1="-64" x2="0" y2="70" stroke="var(--ink)" stroke-width="2"/>
+            </g>
+            <!-- Perspective flip -->
+            <rect x="148" y="24" width="168" height="54" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+            <text x="232" y="45" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text-muted)">站在己方视角</text>
+            <text x="232" y="64" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">放大己方短板 · 误判对手强大</text>
+
+            <line x1="232" y1="78" x2="232" y2="104" stroke="var(--accent-red)" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+
+            <rect x="148" y="108" width="168" height="58" rx="8" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="232" y="130" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">化身为敌（雄鹰视角）</text>
+            <text x="232" y="150" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">看清对方所惧与所盲，据此谋篇</text>
+          </svg>
+          <figcaption class="diagram-caption">鹰羽与“化身为敌”：先坐到对手的位置，再制定策略</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">MUSASHI'S PRINCIPLE · 武藏心法</span>
+        <p class="rule-text">在做任何决定之前，先在心里坐到对方的位置上——弄清他们在害怕什么、看不见什么，再由此制定计划。</p>
+      </div>
+    </section>
+
+    <!-- 9 Lessons Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 宫本武藏 9 条人生与战略心法速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">赢了不等于懂道</span><span class="r-desc">分清成功中多少来自技艺、多少来自运气与弱对手，永远把技艺当成唯一可倚仗的法则去苦练。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">不偏爱单一兵器</span><span class="r-desc">先审视局势真正需要什么，再选择工具，不要走到哪都只抓自己最顺手的那一招。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">平常构（心体如一）</span><span class="r-desc">在日常琐事中保持临战般的沉静警觉，在关键时刻保持日常般的平稳从容。</span></li>
+        <li><span class="r-num">04</span><span class="r-topic">观之目强，见之目弱</span><span class="r-desc">别死盯眼前的局部晃动；退后一步看清整体格局与动向，再做判断。</span></li>
+        <li><span class="r-num">05</span><span class="r-topic">疾速并非真道</span><span class="r-desc">匆忙往往意味着失拍落后；放慢找回任务应有的节奏，以稳健而非速度衡量功力。</span></li>
+        <li><span class="r-num">06</span><span class="r-topic">贯注斩杀之意</span><span class="r-desc">每一招、每件事都要指向最终结果，不要沉溺于只保不败却毫无推进的防御性忙碌。</span></li>
+        <li><span class="r-num">07</span><span class="r-topic">按枕（制于初动）</span><span class="r-desc">识别常见问题的早期征兆，在第一个苗头出现时果断按住，对无害杂音置之不理。</span></li>
+        <li><span class="r-num">08</span><span class="r-topic">山海之法（不过三）</span><span class="r-desc">同一做法失败两次后绝不再试第三次，停止微调，彻底切换至对手无防备的新方向。</span></li>
+        <li><span class="r-num">09</span><span class="r-topic">化身为敌</span><span class="r-desc">决策前先在心里坐到对手的位置，看清他们的恐惧与盲区，再从那里出发制定计划。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（4 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HZgNa18XkAAcc_O.jpg" alt="五轮书英文封面" loading="lazy">
+          <figcaption>图 1：《The Book of Five Rings》英文书籍封面</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HZgNa2AXAAAgM9P.jpg" alt="BookNote 五轮书原图 1-3" loading="lazy">
+          <figcaption>图 2：Winning Does Not Prove You Know Why / Do Not Get Attached to One Weapon / Stand the Same Way</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HZgNa2AWIAAlpbo.jpg" alt="BookNote 五轮书原图 4-6" loading="lazy">
+          <figcaption>图 3：Look at the Whole Field / People Who Are Good Never Look Rushed / Every Move Should Serve the Goal</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HZgNa2BXUAEf_Fi.jpg" alt="BookNote 五轮书原图 7-9" loading="lazy">
+          <figcaption>图 4：Stop a Problem Before It Gets Started / Never Try the Same Thing a Third Time / Picture the Fight From the Other Side</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）对宫本武藏《The Book of Five Rings（五轮书）》的图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

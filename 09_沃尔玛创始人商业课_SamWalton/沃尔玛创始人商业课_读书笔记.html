@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>沃尔玛创始人的商业课：《山姆·沃尔顿自传》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      margin-bottom: 16px;
+    }
+
+    .breadcrumb a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--accent-red);
+      border-color: var(--accent-red);
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chapter-body.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Diagram Figure */
+    .diagram-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 14px 12px;
+      text-align: center;
+      margin: 0;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 140px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .breadcrumb, .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <nav class="breadcrumb" aria-label="返回导航">
+      <a href="../index.html">← 返回 BookNote 图文笔记书架</a>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HZGb3RuXIAAtymr.jpg" alt="Sam Walton: Made in America 书籍封面">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>沃尔玛创始人的商业课：《山姆·沃尔顿自传》</h1>
+        <p class="hero-subtitle">
+          <em>Sam Walton: Made in America — My Story</em><br>
+          从阿肯色州小镇杂货店到全球零售帝国：向对手学习、薄利多销、逆流而上、利润分享与倾听一线
+        </p>
+        <div class="hero-meta">
+          <span>原著作者：Sam Walton（山姆·沃尔顿） with John Huey</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2130655479500030041" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-12-09</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#ch-01"><span class="num">01</span> 多逛对手的店</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 低价赚更多</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 读懂关键条款</a></li>
+        <li><a href="#ch-04"><span class="num">04</span> 去大玩家不屑处</a></li>
+        <li><a href="#ch-05"><span class="num">05</span> 分享利润</a></li>
+        <li><a href="#ch-06"><span class="num">06</span> 杜绝浪费</a></li>
+        <li><a href="#ch-07"><span class="num">07</span> 庆祝与自嘲</a></li>
+        <li><a href="#ch-08"><span class="num">08</span> 问候与日落法则</a></li>
+        <li><a href="#ch-09"><span class="num">09</span> 倾听一线员工</a></li>
+        <li><a href="#summary"><span class="num">★</span> 9 条商业法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">多花时间逛竞争对手的店</h2>
+        <span class="chapter-en">Spend More Time in Your Competitors' Stores</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>“我做过的大多数事情，都是从别人那里抄来的。”山姆·沃尔顿曾这样评价自己，而且他是把这当成一套方法论来用的。在他职业生涯的大部分时间里，他花在别人门店里的时间，比花在自己店里的还要多。他会拿着一本笔记本走进凯马特（Kmart）的过道，向店员打听生意如何，并记下货架是怎么陈列的、每样商品卖多少钱。</p>
+          <p>他并不是去挑竞争对手的毛病。他说，任何一家店都能在对手身上找到缺点。他要找的，是对手比沃尔玛做得更好的<strong>那一件事情</strong>，好把它带回家直接用起来。</p>
+          <p>大多数人研究竞争对手，是为了让自己感觉良好；而沃尔顿的习惯则更难做到。当你观察与你做同样工作的人时，跳过他们的失误，专找他们做得更好的地方，然后把它落实到你自己的工作中。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="逛竞争对手门店的方法：带笔记本观察，跳过缺点，提取一件对手做得更好的事带回落地">
+            <defs>
+              <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink)"/>
+              </marker>
+              <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-red)"/>
+              </marker>
+            </defs>
+            <!-- Top: Visit rival -->
+            <rect x="75" y="16" width="190" height="32" rx="6" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+            <text x="170" y="37" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">带笔记本逛竞争对手门店</text>
+            <!-- Branches -->
+            <line x1="130" y1="48" x2="86" y2="86" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-ink)"/>
+            <line x1="210" y1="48" x2="254" y2="86" stroke="var(--accent-red)" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+            <!-- Left: Ordinary habit -->
+            <text x="84" y="106" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--text-muted)">挑对手的毛病</text>
+            <text x="84" y="124" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">只换来心理安慰</text>
+            <!-- Right: Walton habit -->
+            <rect x="178" y="90" width="150" height="44" rx="6" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.5"/>
+            <text x="253" y="109" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">找出做得更好的 1 件事</text>
+            <text x="253" y="126" text-anchor="middle" font-size="11" fill="var(--ink)">陈列 · 定价 · 流程</text>
+            <!-- Arrow down to apply -->
+            <line x1="253" y1="134" x2="253" y2="156" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arrow-red)"/>
+            <text x="253" y="176" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">带回自家门店立刻落地</text>
+          </svg>
+          <figcaption class="diagram-caption">调研同行的正确姿势：找长板，而非找短板</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">观察同行时，跳过他们的失误，专找他们比你做得更好的地方，然后立刻应用到自己的工作里。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">更低的价格反而能赚更多钱</h2>
+        <span class="chapter-en">A Lower Price Can Earn You More Money</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>只要能带来足够多的额外销量，每笔交易赚得更少，总利润反而会更高。山姆·沃尔顿在他的第一家店——阿肯色州纽波特（Newport, Arkansas）的一家杂货店里学会了这个道理，并以此为基石建立了沃尔玛。</p>
+          <p>他在纽约找到一家供应商，愿意以每打 2 美元的价格卖给他女士内裤，而他之前进货要付 2.50 美元。这让他可以把售价从“1 美元 3 条”降到“1 美元 4 条”；商品卖得如此之快，以至于他赚得比以前更多。后来他用直白的数字道破了这条规律：一件进价 80 美分的商品，定价 <strong>1 美元</strong>时的销量大约是定价 <strong>1.20 美元</strong>时的 <strong>3 倍</strong>——单件利润减半，总利润却上升了。</p>
+          <p>这就是<strong>折扣零售（discounting）</strong>的基本逻辑，但大多数卖家依然抗拒它，因为降价感觉像是在把钱白白送人。沃尔顿的建议是：在你认定“高价更稳妥”之前，先算清楚在“更低价格 + 更大销量”下你能赚多少钱。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 195" role="img" aria-label="进价0.80美元商品的定价对比：售价1.20美元单件赚0.40美元卖1倍，售价1.00美元单件赚0.20美元卖3倍总利润更高">
+            <text x="170" y="20" text-anchor="middle" font-size="12" fill="var(--text-muted)">进货成本：&#36;0.80 / 件</text>
+            <!-- Baseline -->
+            <line x1="36" y1="146" x2="304" y2="146" stroke="var(--ink)" stroke-width="1.8"/>
+            <!-- High price bar -->
+            <rect x="66" y="86" width="76" height="60" fill="var(--ink)"/>
+            <text x="104" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">总利 &#36;0.40</text>
+            <text x="104" y="114" text-anchor="middle" font-size="11" fill="var(--bg)">&#36;0.40 × 1x</text>
+            <text x="104" y="166" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">定价 &#36;1.20</text>
+            <text x="104" y="182" text-anchor="middle" font-size="11" fill="var(--text-muted)">单件利高 · 销量低</text>
+            <!-- Low price bar -->
+            <rect x="196" y="56" width="76" height="90" fill="var(--accent-red)"/>
+            <rect x="196" y="34" width="76" height="18" rx="4" fill="var(--highlight-yellow)"/>
+            <text x="234" y="47" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">总利 +50%</text>
+            <text x="234" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">&#36;0.60</text>
+            <text x="234" y="114" text-anchor="middle" font-size="11" fill="#ffffff">&#36;0.20 × 3x</text>
+            <text x="234" y="166" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">定价 &#36;1.00</text>
+            <text x="234" y="182" text-anchor="middle" font-size="11" fill="var(--text-muted)">单件利减半 · 销量 3 倍</text>
+          </svg>
+          <figcaption class="diagram-caption">薄利多销的算术：单件利润减半，总利润反而高出 50%</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在你认定“定高价更安全”之前，先算清楚“更低价格 × 更大销量”能带来多少总利润。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">读懂那条可能夺走你一切的条款</h2>
+        <span class="chapter-en">Read the Clause That Could Take It All Away</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>山姆·沃尔顿的第一家店是位于阿肯色州纽波特的本·富兰克林（Ben Franklin）杂货店，不到五年就成了当地业绩最好的门店。随后，房东拒绝续签租约——他看到门店生意兴隆，想把店收回来给自己的儿子做。沃尔顿的租约里没有<strong>续租选择权（option to renew）</strong>条款，结果只能卖掉门店，离开小镇。</p>
+          <p>他称这是自己商业生涯的最低谷。当初他太急于开业，竟然从未检查那一行决定五年心血是否归自己所有的条款。他从中总结出两条教训：认真阅读合同；并且把失去当作新的起点——对他来说，这意味着前往名叫本顿维尔（Bentonville）的小镇，开出一家新店。</p>
+          <p>大多数人只在交易庞大时才看细则，兴奋上头时却直接跳过。无论你在别人的房产、平台还是授权之上搭建什么事业，在投入多年心血之前，务必弄清楚：谁有权把它拿走，以及依据什么条件。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 185" role="img" aria-label="关键条款风险图：五年心血搭建在他人房产平台之上，缺失续租条款导致被迫离场">
+            <!-- Base platform -->
+            <rect x="34" y="128" width="272" height="36" rx="6" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+            <text x="170" y="151" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">他人的房产 / 平台 / 授权</text>
+            <!-- Your work on top -->
+            <rect x="64" y="34" width="212" height="44" rx="6" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="170" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">你投入数年建起的事业</text>
+            <text x="170" y="70" text-anchor="middle" font-size="11" fill="var(--text-muted)">如：纽波特 5 年做成的区域第一门店</text>
+            <!-- Red clause gate between them -->
+            <line x1="48" y1="104" x2="292" y2="104" stroke="var(--accent-red)" stroke-width="2.4" stroke-dasharray="6 4"/>
+            <rect x="92" y="90" width="156" height="26" rx="4" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.6"/>
+            <text x="170" y="107" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">关键条款（续约/收回权）</text>
+          </svg>
+          <figcaption class="diagram-caption">别在兴奋时跳过小字：先查清谁能拿走你的地基</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">凡是搭建在他人房产、平台或授权上的事业，在投入多年心血之前，务必先查清谁有权收回以及收回条件。</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="ch-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">去大玩家不屑一顾的地方</h2>
+        <span class="chapter-en">Go Where the Big Players Will Not Bother</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>沃尔玛初创时，凯马特（Kmart）等大型折扣连锁都把门店开在人口 5 万以上的城市。当时的普遍共识是：小镇养活不了一家大型折扣店。山姆·沃尔顿认为这种共识是错的，于是他把门店开进了大连锁从未正眼瞧过的 5000 人小镇。</p>
+          <p>那些小镇里住满了原本要开车一小时去城里购物的人。沃尔顿的门店业绩远超所有人的预测，而且在好几年里，竞争对手甚至都没注意到，因为他们根本没往那里看。他的原则是<strong>逆流而上（swim upstream）</strong>：如果每个人都在往同一个方向走，你往反方向走，很有可能找到自己的生态位。</p>
+          <p>拥挤的地方看起来像机会，因为所有人都在那里。沃尔顿的建议是：看看你所在领域里的大竞争对手认为“太小而不值得费心”的地方，然后从那里起步。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="市场规模选择对比：大连锁挤在5万人以上城市，沃尔玛选择5千人小镇逆流而上">
+            <!-- Left: Big cities -->
+            <circle cx="95" cy="86" r="54" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="5 3"/>
+            <text x="95" y="74" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">50,000+ 人口城市</text>
+            <text x="95" y="94" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">凯马特等大连锁扎堆</text>
+            <text x="95" y="112" text-anchor="middle" font-size="11" fill="var(--text-muted)">竞争拥挤</text>
+            <!-- Arrow -->
+            <line x1="158" y1="86" x2="196" y2="86" stroke="var(--accent-red)" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+            <text x="177" y="75" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-red)">逆流</text>
+            <!-- Right: Small towns -->
+            <circle cx="252" cy="86" r="44" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="2.2"/>
+            <text x="252" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">5,000 人小镇</text>
+            <text x="252" y="96" text-anchor="middle" font-size="11.5" fill="var(--ink)">沃尔玛切入点</text>
+            <text x="252" y="112" text-anchor="middle" font-size="11" fill="var(--ink)">大玩家多年未察觉</text>
+            <!-- Bottom note -->
+            <text x="170" y="168" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">原本需开车 1 小时进城购物的居民，成了忠实客群</text>
+          </svg>
+          <figcaption class="diagram-caption">逆流而上（Swim Upstream）：从巨头忽略的缝隙起步</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">别一头扎进最拥挤的赛道；去寻找大竞争对手觉得“太小而不屑一顾”的市场，并从那里起步。</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" id="ch-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">把利润分给创造利润的人</h2>
+        <span class="chapter-en">Share the Profits With the People Who Make Them</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>山姆·沃尔顿坦言，在早期那些年里，他给店员开的工资能压多低就压多低。他一心只想做出漂亮的利润，把工资当成一项必须压低的成本——后来他把这列为自己犯过的错误之一。</p>
+          <p>改变他想法的是<strong>利润分享（profit sharing）</strong>。1971 年，沃尔玛开始与每一位在公司工作的人分享利润，并改称他们为<strong>合伙人（associates）</strong>，而不是“雇员”。分红资金进入一个与公司业绩挂钩的基金，其中很大一部分用于购买沃尔玛股票。许多坚持留下来的收银员和卡车司机，退休时坐拥数十万美元。沃尔顿发现，参与利润分享的人会像老板一样对待顾客，而门店赚到的钱比以前更多。</p>
+          <p>通常的本能是通过压低薪酬来保住利润率。但沃尔顿的逻辑是：离一线工作最近的人，决定了大部分利润率的高低。如果别人帮你建起一份事业，除了按工时发工资，更要让他们分享事业成果。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="1971年沃尔玛利润分享飞轮：利润分享与股票激励让员工成为合伙人，像老板一样对待顾客，带来更高利润">
+            <!-- Top -->
+            <rect x="75" y="16" width="190" height="34" rx="6" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="170" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">1971：全员利润分享 + 持股</text>
+            <line x1="170" y1="50" x2="170" y2="76" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arrow-red)"/>
+            <!-- Middle -->
+            <rect x="65" y="80" width="210" height="34" rx="6" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="170" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">“雇员”变为“合伙人（Associates）”</text>
+            <line x1="170" y1="114" x2="170" y2="140" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+            <!-- Bottom -->
+            <text x="170" y="162" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">像老板一样服务顾客 → 门店赚得更多</text>
+            <text x="170" y="180" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">老收银员与卡车司机退休时拥有数十万美元股票</text>
+          </svg>
+          <figcaption class="diagram-caption">利润率由离一线最近的人决定</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">如果有人帮你把事业做大，除了按工时发工资，更要给他们一份与结果挂钩的利润分享。</p>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="chapter" id="ch-06">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">浪费的每一美元，都出自顾客的口袋</h2>
+        <span class="chapter-en">Every Wasted Dollar Comes Out of the Customer's Pocket</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>开支更少的商店，才能收更低的价。山姆·沃尔顿坚信，沃尔玛愚蠢花掉的每一美元，都是直接从顾客口袋里掏出来的；即便在他成为美国首富之后，他依然按这条信念经营公司。</p>
+          <p>去纽约采购出差时，他的经理们几人合住一间酒店房间，步行去开会而不坐出租车。本顿维尔的总部简朴无华。沃尔顿自己开着一辆旧皮卡，后斗里装着猎鸟犬的笼子；当记者问这位亿万富翁为什么开皮卡时，他反问道：“不然我拿什么拉我的狗，劳斯莱斯吗？”在他眼里，<strong>节俭（thrift）</strong>是对顾客的一种尊重。</p>
+          <p>大多数人钱一到手就会放松开支，沃尔顿却反而收得更紧。审视一下那些你仅仅因为“负担得起”才花出去的钱，然后问自己：为你买单的那个人，会同意这笔钱花得值吗？</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="成本传导图：公司浪费每一美元直接抬高顾客成本；极致节俭是对顾客的尊重">
+            <!-- Row 1: Waste -->
+            <rect x="24" y="28" width="110" height="44" rx="6" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="79" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">公司多余开支</text>
+            <text x="79" y="64" text-anchor="middle" font-size="11" fill="var(--text-muted)">豪华总部 · 铺张差旅</text>
+            <line x1="138" y1="50" x2="188" y2="50" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+            <rect x="194" y="28" width="122" height="44" rx="6" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <text x="255" y="48" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">顾客口袋买单</text>
+            <text x="255" y="64" text-anchor="middle" font-size="11" fill="var(--text-muted)">商品被迫卖得更贵</text>
+
+            <!-- Divider -->
+            <line x1="24" y1="96" x2="316" y2="96" stroke="var(--border)" stroke-width="1.2"/>
+
+            <!-- Row 2: Thrift -->
+            <rect x="24" y="116" width="110" height="48" rx="6" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="79" y="137" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">极致节俭</text>
+            <text x="79" y="154" text-anchor="middle" font-size="11" fill="var(--ink)">合住 · 步行 · 旧皮卡</text>
+            <line x1="138" y1="140" x2="188" y2="140" stroke="var(--accent-red)" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+            <rect x="194" y="116" width="122" height="48" rx="6" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="255" y="137" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">更低售价回馈</text>
+            <text x="255" y="154" text-anchor="middle" font-size="11" fill="var(--ink)">对顾客的真正尊重</text>
+          </svg>
+          <figcaption class="diagram-caption">赚到钱后不是放松开支，而是把成本扣得更紧</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">检查那些你仅仅因为“负担得起”才花掉的钱，并反问自己：为你买单的人会觉得它值吗？</p>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="chapter" id="ch-07">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2 class="chapter-title">庆祝胜利，并敢于让别人笑话你</h2>
+        <span class="chapter-en">Celebrate the Wins and Let People Laugh at You</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>1984 年，山姆·沃尔顿穿上草裙、戴上花环，在华尔街跳起了草裙舞。他曾和经理们打赌，说沃尔玛那年无法实现 <strong>8%</strong> 的税前利润率。结果他们做到了，于是他在摄影记者的围观下兑现了赌约。</p>
+          <p>沃尔顿认为，乐趣是工作的一部分。沃尔玛有企业欢呼口号、竞赛和变装噱头，而他自己总是亲自参与其中——这比噱头本身重要得多。他经营企业的法则之一是：<strong>庆祝你的成功（celebrate your successes）</strong>，在失败中寻找幽默感，别把自己太当回事，这样你周围的每个人也都会跟着放松下来。</p>
+          <p>管理者往往习惯端着架子，把表扬留到年底。沃尔顿却大方地“挥霍”自己的体面，他的团队也因此干得更卖力。当与你共事的人达成目标时，用一种他们会牢记的方式去标记这一刻，别害怕成为那个看起来有点滑稽的人。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 175" role="img" aria-label="1984年华尔街草裙舞打赌流程：立下8%税前利润率目标，团队达成，创始人愿赌服输跳草裙舞，全员士气高涨">
+            <text x="58" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">立下赌约</text>
+            <text x="58" y="74" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">税前利润率 8%</text>
+
+            <line x1="98" y1="54" x2="128" y2="54" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+
+            <rect x="132" y="32" width="84" height="48" rx="6" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.6"/>
+            <text x="174" y="53" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">目标达成</text>
+            <text x="174" y="70" text-anchor="middle" font-size="11" fill="var(--ink)">1984 华尔街</text>
+
+            <line x1="220" y1="54" x2="250" y2="54" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+            <text x="288" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">愿赌服输</text>
+            <text x="288" y="74" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">穿草裙跳舞</text>
+
+            <line x1="28" y1="104" x2="312" y2="104" stroke="var(--border)" stroke-width="1.2"/>
+            <text x="170" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">老板敢于放下架子自嘲</text>
+            <text x="170" y="152" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">团队放松投入 · 胜利被真正铭记</text>
+          </svg>
+          <figcaption class="diagram-caption">老板亲自下场玩在一起，比噱头本身更重要</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">当共事的人达成目标时，用一种他们会记住的方式去庆祝，并且别害怕做那个看起来有点滑稽的人。</p>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="chapter" id="ch-08">
+      <div class="chapter-header">
+        <span class="chapter-num">08</span>
+        <h2 class="chapter-title">迅速问候，并在当天日落前回复</h2>
+        <span class="chapter-en">Greet People Quickly and Answer Them the Same Day</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>沃尔玛的门店靠两条小规矩运转，而山姆·沃尔顿认为，它们对公司的贡献超过了大多数宏伟计划。</p>
+          <p>第一条是<strong>十英尺法则（ten-foot rule）</strong>：每当员工走到距离顾客十英尺（约 3 米）以内时，必须直视顾客的眼睛，主动问好，并询问是否可以帮忙。沃尔顿知道这对大多数人来说并非自然而然，所以他把它定成一项明确承诺，而不是一厢情愿的希望。</p>
+          <p>第二条是<strong>日落法则（sundown rule）</strong>：任何来自顾客、门店或供应商的请求，都必须在收到的当天结束前给予回复。答案不必一定是“可以”，但必须在太阳落山之前给出回应。</p>
+          <p>这两条规矩源于同一个信念：人们评判你，取决于他们多快感受到自己被重视。为自己定下简单明了的问候与回复规则，并在最忙的时候依然守住它——因为恰恰在忙碌时，它才最算数。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="沃尔玛两条小规矩：十英尺法则空间内主动问候，日落法则当天结束前必有回复">
+            <!-- Card 1: Ten-foot rule -->
+            <rect x="22" y="20" width="296" height="66" rx="8" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.6"/>
+            <text x="38" y="45" font-size="13.5" font-weight="700" fill="var(--accent-red)">① 十英尺法则（Ten-Foot Rule）</text>
+            <text x="38" y="68" font-size="12" fill="var(--ink)">距离顾客 ≤ 10 英尺 → 眼神接触 · 微笑问好 · 询问帮忙</text>
+
+            <!-- Card 2: Sundown rule -->
+            <rect x="22" y="102" width="296" height="66" rx="8" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+            <text x="38" y="127" font-size="13.5" font-weight="700" fill="var(--ink)">② 日落法则（Sundown Rule）</text>
+            <text x="38" y="150" font-size="12" fill="var(--text-muted)">任何请求（顾客/门店/供应商）→ 当天日落前必有回复</text>
+          </svg>
+          <figcaption class="diagram-caption">越是在忙碌的时候，越要守住这两条底线</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">为自己立下清晰的问候和回复时限规则，并在最忙碌的时候坚持执行——那才是它真正起作用的时刻。</p>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="chapter" id="ch-09">
+      <div class="chapter-header">
+        <span class="chapter-num">09</span>
+        <h2 class="chapter-title">去问真正在干活的人</h2>
+        <span class="chapter-en">Ask the People Who Do the Work</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>有一天夜里，山姆·沃尔顿睡不着，于是买了四打甜甜圈，在凌晨两点半带去了沃尔玛的配送中心。他坐在装卸货码头上和夜班工人聊近况。工人们告诉他，他们需要更多的淋浴间。他立刻让人建了起来。</p>
+          <p>沃尔顿每年巡视数百家门店，在每一家都做同样的事：在和经理谈话之前，他先找收银员、理货员和卡车司机聊天。他的原则是<strong>倾听公司里的每一个人（listen to everyone）</strong>，因为直接和顾客打交道的人，远比总部更早知道哪里出了问题。</p>
+          <p>大多数管理者只从汇报里听到问题——那已经是经过好几个人层层粉饰和软化之后的版本。沃尔顿直接走向源头，问最朴素的问题。找到离你所依赖的工作最近的人，问他们什么地方运转不畅，然后至少修好他们告诉你的其中一件事。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="信息传递对比：层层汇报会粉饰软化问题，沃尔顿凌晨两点半直接去一线听真话">
+            <!-- Top: Filtered chain -->
+            <text x="26" y="34" font-size="11.5" font-weight="600" fill="var(--text-muted)">常规层级汇报（层层粉饰）：</text>
+            <text x="52" y="60" text-anchor="middle" font-size="12" fill="var(--ink)">一线员工</text>
+            <line x1="84" y1="56" x2="112" y2="56" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#arrow-ink)"/>
+            <text x="144" y="60" text-anchor="middle" font-size="12" fill="var(--text-muted)">中层过滤</text>
+            <line x1="176" y1="56" x2="204" y2="56" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#arrow-ink)"/>
+            <text x="264" y="60" text-anchor="middle" font-size="12" fill="var(--text-muted)">总部（失真且滞后）</text>
+
+            <line x1="24" y1="84" x2="316" y2="84" stroke="var(--border)" stroke-width="1.2"/>
+
+            <!-- Bottom: Walton direct -->
+            <text x="26" y="108" font-size="11.5" font-weight="700" fill="var(--accent-red)">沃尔顿做法（直抵源头）：</text>
+            <rect x="24" y="120" width="118" height="44" rx="6" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.6"/>
+            <text x="83" y="139" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">02:30 带甜甜圈</text>
+            <text x="83" y="155" text-anchor="middle" font-size="11" fill="var(--ink)">先问收银员/司机/夜班</text>
+            <line x1="146" y1="142" x2="184" y2="142" stroke="var(--accent-red)" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+            <rect x="190" y="120" width="126" height="44" rx="6" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+            <text x="253" y="139" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">听到真实痛点</text>
+            <text x="253" y="155" text-anchor="middle" font-size="11" fill="var(--text-muted)">立刻落地修好 1 件事</text>
+          </svg>
+          <figcaption class="diagram-caption">离顾客和现场最近的人，永远最先知道问题所在</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">找到离你所依赖的工作最近的人，直接问他们哪里不顺手，然后把他们说的问题至少修好一个。</p>
+      </div>
+    </section>
+
+    <!-- 9 Rules Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 9 条核心商业法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">多逛对手的店</span><span class="r-desc">观察同行时跳过他们的失误，专找他们做得更好的那件事，立刻带回自家落地。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">低价赚更多</span><span class="r-desc">别凭直觉认为高价更稳妥，先算清“更低价格 × 更大销量”的总利润。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">读懂关键条款</span><span class="r-desc">在他人房产、平台或授权上投入数年之前，先查清谁能拿走它及依据什么条款。</span></li>
+        <li><span class="r-num">04</span><span class="r-topic">去大玩家不屑处</span><span class="r-desc">逆流而上，从行业巨头觉得“太小不值得做”的细分市场起步。</span></li>
+        <li><span class="r-num">05</span><span class="r-topic">分享利润</span><span class="r-desc">离一线最近的人决定利润率；除了发工资，更要让共创者分享经营利润。</span></li>
+        <li><span class="r-num">06</span><span class="r-topic">杜绝浪费</span><span class="r-desc">浪费的每一美元都出自顾客口袋；审视每笔“负担得起”的开支是否真的值得。</span></li>
+        <li><span class="r-num">07</span><span class="r-topic">庆祝与自嘲</span><span class="r-desc">团队达成目标时用难忘的方式庆祝，老板敢于放下架子，团队才会更投入。</span></li>
+        <li><span class="r-num">08</span><span class="r-topic">问候与日落法则</span><span class="r-desc">立下“十英尺主动问候”与“当日日落前回复”的规矩，并在最忙时守住它。</span></li>
+        <li><span class="r-num">09</span><span class="r-topic">倾听一线员工</span><span class="r-desc">绕过层层粉饰的汇报，直接问真正在干活的人哪里有问题，并至少修好一个。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（4 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HZGb3RuXIAAtymr.jpg" alt="Sam Walton: Made in America 书籍封面" loading="lazy">
+          <figcaption>图 1：《Sam Walton: Made in America》书籍封面</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HZGb3SZWcAAe6-v.jpg" alt="BookNote 原图 01-03" loading="lazy">
+          <figcaption>图 2：01 Competitors' Stores / 02 Lower Price / 03 Read the Clause</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HZGb3R5WwAAISOw.jpg" alt="BookNote 原图 04-06" loading="lazy">
+          <figcaption>图 3：04 Small Towns / 05 Profit Sharing / 06 Every Wasted Dollar</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HZGb3RmXwAE3cp9.jpg" alt="BookNote 原图 07-09" loading="lazy">
+          <figcaption>图 4：07 Celebrate Wins / 08 Ten-Foot &amp; Sundown / 09 Ask the People</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）对《Sam Walton: Made in America》的图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

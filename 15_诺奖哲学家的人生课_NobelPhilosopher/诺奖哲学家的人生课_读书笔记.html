@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>诺奖哲学家的人生课：伯特兰·罗素《幸福之路》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chapter-body.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Editorial Pull Quote */
+    .quote-block {
+      margin: 0 0 16px;
+      padding: 12px 18px;
+      border-left: 3px solid var(--accent-red);
+      background: var(--surface-muted);
+      border-radius: 0 8px 8px 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    .quote-block .quote-en {
+      display: block;
+      margin-top: 4px;
+      font-family: Georgia, serif;
+      font-size: 13px;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    /* Structured Step / Maxim List */
+    .structured-list {
+      margin: 12px 0 14px;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .structured-list li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 8px;
+      align-items: baseline;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 15px;
+    }
+
+    .structured-list .s-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 140px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回 BookNote 图文笔记书架</a>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HYPB5SdWkAMbHPU.jpg" alt="《幸福之路》书籍封面：Bertrand Russell's The Conquest of Happiness">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>诺奖哲学家的人生课：伯特兰·罗素《幸福之路》</h1>
+        <p class="hero-subtitle">
+          <em>The Conquest of Happiness</em>（封面版本：<em>A Modern-Day Interpretation of a Self-Help Classic</em> by Tim Phillips）<br>
+          关于嫉妒、自我沉溺、无聊、恐惧、被害妄想与生活兴致的 6 堂幸福实践课
+        </p>
+        <div class="hero-meta">
+          <span>原著作者：Bertrand Russell（伯特兰·罗素，1950 年诺贝尔文学奖得主）</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2127757107210653769" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-12-01</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#ch-01"><span class="num">01</span> 成功消除不了嫉妒</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 快乐的人少想自己</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 学会忍受无聊</a></li>
+        <li><a href="#ch-04"><span class="num">04</span> 把最坏情况想透</a></li>
+        <li><a href="#ch-05"><span class="num">05</span> 别人没那么在意你</a></li>
+        <li><a href="#ch-06"><span class="num">06</span> 兴趣越多越易幸福</a></li>
+        <li><a href="#summary"><span class="num">★</span> 6 条行动法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">成功消除不了嫉妒</h2>
+        <span class="chapter-en">Success Does Not Get Rid of Envy</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>一个人原本可以对自己的薪水很满意，直到他听说某个并不比自己强的人赚的是自己的两倍。他手头拥有的一切顿时显得寒酸，他也觉得自己受到了不公的对待。伯特兰·罗素用这个例子来解释<strong>嫉妒（envy）</strong>——他将嫉妒形容为一种恶习，其本质在于看事情“从不看事物本身，而只看它们之间的比较关系”。</p>
+          <p>常见的解法是去赚更多的钱。罗素说这根本行不通，因为那个拿着双倍薪水的人，同样在为另一个赚他两倍的人而备受煎熬。</p>
+          <blockquote class="quote-block">
+            “如果你渴望荣耀，你可能会嫉妒拿破仑。但拿破仑嫉妒凯撒，凯撒嫉妒亚历山大，而我敢说，亚历山大大概在嫉妒赫拉克勒斯——一个根本不存在的人。”
+            <span class="quote-en">“If you desire glory, you may envy Napoleon. But Napoleon envied Caesar, Caesar envied Alexander, and Alexander, I daresay, envied Hercules, who never existed.”</span>
+          </blockquote>
+          <p>他的解药是一种心智自律：“不去想无益之念的习惯（the habit of not thinking profitless thoughts）”。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">摆脱嫉妒的方法是：享受迎面而来的乐趣，做好自己该做的工作，并避免与那些你想象中（也许完全是误以为）比你更幸运的人攀比。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">快乐的人，较少围着自己打转</h2>
+        <span class="chapter-en">Happy People Think About Themselves Less</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>“我并非生来就快乐，”伯特兰·罗素写道。5 岁那年，他算了一笔账：如果能活到 70 岁，自己才刚走完人生的十四分之一，眼前漫长的无聊显得几乎令人无法忍受。少年时期，他憎恶生活，常常走到自杀边缘。他说自己之所以克制住没有那样做，是因为“还想多学一点数学”。</p>
+          <p>到了五十多岁后期，他反而一年比一年更享受生活，而他把这主要归功于“对自己的执念日益减弱（a diminishing preoccupation with myself）”。他从小接受的教育让他不断反刍自己的罪过与缺陷，他把这种习惯称为<strong>自我沉溺（self-absorption）</strong>。渐渐地，他把注意力转向了自身之外的事物：世界的局势、各门学问，以及他所喜爱的人。</p>
+          <p>罗素并不建议专门留出时间来审视自己，因为那只会助长自我沉溺的习惯。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">不要专门腾出时间反复审视自己；每当你察觉注意力又拐回到自己的缺点上时，立刻把它交给身外的某样事物。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">学会忍受无聊</h2>
+        <span class="chapter-en">Learn to Put Up With Being Bored</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>能够忍受无聊，比大多数人以为的更重要。伯特兰·罗素写道，这种能力“对幸福人生至关重要，也是应当教给年轻人的品质之一”。</p>
+          <p>他的理由是，刺激（excitement）就像毒品一样，你摄取的越多，需要的就越多。他说，一个靠消遣度日的人，满脑子想的永远是下一场欢愉，而从不去想一项遥远的成就。</p>
+          <p>罗素的证据来自伟大人物的一生。据说康德（Kant）一生从未离开过柯尼斯堡（Königsberg）十英里之外；达尔文（Darwin）在环球航行之后，余生几乎都待在自己的宅邸里。“所有伟大的著作中都有枯燥的篇章，”罗素写道，“所有伟大的人生中也都有平淡无奇的岁月。”</p>
+          <p>他把这种有益的平淡称为<strong>富有成果的单调（fruitful monotony）</strong>。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">把安静、重复的日子当作任何严肃工作的一部分来接纳，不要每次一觉得无聊就伸手去抓某种新鲜刺激。</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="ch-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">把可能发生的最坏情况想透</h2>
+        <span class="chapter-en">Think Through the Worst That Could Happen</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>罗素书中有一套专门用来对付反复袭来的恐惧的方法。他相信，几乎每个人心里都潜伏着某种<strong>隐秘的恐惧（lurking fear）</strong>：一场疾病、财务破产，或是某个秘密被揭穿。大多数人会试图去想点别的事。罗素说这是用错了方法，因为“任何一种恐惧，只要你不去正视它，就会变得更糟”。</p>
+          <p>他的方法正好相反，分为三步：</p>
+          <ol class="structured-list">
+            <li><span class="s-num">01</span><span>“严肃而审慎地思考，可能发生的最坏情况究竟是什么。”</span></li>
+            <li><span class="s-num">02</span><span>给自己找出充分的理由，说明即便真的发生了，也绝非什么毁灭性的灾难。罗素说，这样的理由永远存在，因为“退一万步讲，发生在个人身上的任何事，放在宇宙尺度下都无关紧要（no cosmic importance）”。</span></li>
+            <li><span class="s-num">03</span><span>重复这一过程，直到你发自内心地确信，那其实并没有那么大不了。</span></li>
+          </ol>
+          <p>他说，经过这一番推演，焦虑便会“缩小到极其惊人的程度”。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">对于任何让你反复沉溺、挥之不去的担忧，比你本能愿意的更深入、更彻底地去想它，直到它对你的魔力彻底消散为止。</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" id="ch-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">别人其实没你想的那么在意你</h2>
+        <span class="chapter-en">Other People Think About You Less Than You Do</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>几乎每个人都会在背后说熟人的坏话，也几乎每个人在听说别人同样这样议论自己时，都会感到震惊与愤慨。伯特兰·罗素将此视为一种轻微的<strong>被害妄想（persecution mania）</strong>——总觉得所有人都在亏待自己。他认为，几乎每个人或多或少都有这种倾向。</p>
+          <p>他的解释是，我们评价自己和评价别人时，用的是两本不同的账。你记得自己 99 次忍住没说出口的公道批评，却忘了唯独说出口的那 1 次；而对方知道的，恰恰只有那 1 次。</p>
+          <p>罗素为任何觉得自己受到亏待的人留下了四条箴言：</p>
+          <ol class="structured-list">
+            <li><span class="s-num">01</span><span>记住，你的动机并不总是像你自己以为的那样无私；</span></li>
+            <li><span class="s-num">02</span><span>不要高估自己的功德与优点；</span></li>
+            <li><span class="s-num">03</span><span>不要指望别人像你自己那样对你充满兴趣；</span></li>
+            <li><span class="s-num">04</span><span>也不要以为大多数人会花那么多心思去想你，以至于专门想要迫害你。</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">当你觉得别人都在针对你时，用这四条箴言校准视角——大多数人其实并没有花那么多心思去想你。</p>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="chapter" id="ch-06">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">兴趣越广泛，幸福的机会就越多</h2>
+        <span class="chapter-en">More Interests Mean More Chances to Be Happy</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>一个人喜欢吃草莓，另一个人不喜欢。伯特兰·罗素用这两个人来反驳那些以为“对什么都提不起兴致才是智慧的标志”的人。世上并没有什么证据能证明草莓是好是坏，但喜欢草莓的那个人，“拥有了另一个人所没有的一份乐趣”，就这一点而言，他的生活更令人愉悦。</p>
+          <p>罗素认为，在更大的事情上也是同样的道理。他把这种对世界的胃口称为<strong>兴致／生活热情（zest）</strong>，并给出了一个非常务实的理由：</p>
+          <blockquote class="quote-block">
+            “一个人感兴趣的事物越多，他获得幸福的机会就越多，受命运摆布的程度就越低——因为即便失去了一样东西，他还可以转向另一样。”
+            <span class="quote-en">“The more things a man is interested in, the more opportunities of happiness he has, and the less he is at the mercy of fate, since if he loses one thing he can fall back upon another.”</span>
+          </blockquote>
+          <p>他把因一次失去就被彻底击垮的状态称为<strong>“生命力的衰竭（a failure in vitality）”</strong>。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">趁着一切顺遂的时候，就培养起广泛的兴趣，这样任何单一的失去，都不至于夺走你在乎的一切。</p>
+      </div>
+    </section>
+
+    <!-- 6 Rules Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 6 条核心行动法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">摆脱嫉妒</span><span class="r-desc">享受眼前的乐趣、做好该做的工作，避免与你想象中更幸运的人攀比。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">跳出自我沉溺</span><span class="r-desc">不专门留时间反刍自身缺点；每当注意力拐回自己身上，就立刻投向身外事物。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">接纳富有成果的单调</span><span class="r-desc">把安静、重复的日子当作严肃工作的一部分，别一觉得无聊就伸手找新刺激。</span></li>
+        <li><span class="r-num">04</span><span class="r-topic">直面最坏情况</span><span class="r-desc">对挥之不去的担忧，审慎想透最坏结果并反复推演，直到它失去魔力。</span></li>
+        <li><span class="r-num">05</span><span class="r-topic">校准他人视角</span><span class="r-desc">别高估自己的无私与分量，大多数人并没有花那么多心思来专门针对你。</span></li>
+        <li><span class="r-num">06</span><span class="r-topic">广植生活兴致</span><span class="r-desc">趁顺遂时培养广泛兴趣，让任何单一的失去都无法夺走你在乎的一切。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（7 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HYPB5SdWkAMbHPU.jpg" alt="《幸福之路》书籍封面" loading="lazy">
+          <figcaption>图 1：《幸福之路（The Conquest of Happiness）》书籍封面</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HYPCiN_XoAAXfXk.jpg" alt="BookNote 原图 01: Success Does Not Get Rid of Envy" loading="lazy">
+          <figcaption>图 2：01 Success Does Not Get Rid of Envy</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HYPCtDPXUAAgKnO.jpg" alt="BookNote 原图 02: Happy People Think About Themselves Less" loading="lazy">
+          <figcaption>图 3：02 Happy People Think About Themselves Less</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HYPCtj-XgAAQ3xa.jpg" alt="BookNote 原图 03: Learn to Put Up With Being Bored" loading="lazy">
+          <figcaption>图 4：03 Learn to Put Up With Being Bored</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/05_HYPCuGzWgAExnqD.jpg" alt="BookNote 原图 04: Think Through the Worst That Could Happen" loading="lazy">
+          <figcaption>图 5：04 Think Through the Worst That Could Happen</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/06_HYPCuo2WIAApuNX.jpg" alt="BookNote 原图 05: Other People Think About You Less Than You Do" loading="lazy">
+          <figcaption>图 6：05 Other People Think About You Less Than You Do</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/07_HYPCvHHXkAA3-lx.jpg" alt="BookNote 原图 06: More Interests Mean More Chances to Be Happy" loading="lazy">
+          <figcaption>图 7：06 More Interests Mean More Chances to Be Happy</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）对伯特兰·罗素《The Conquest of Happiness（幸福之路）》的图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

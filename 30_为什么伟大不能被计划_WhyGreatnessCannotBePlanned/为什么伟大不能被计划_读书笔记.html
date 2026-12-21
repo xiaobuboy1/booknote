@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>为什么伟大不能被计划：《Why Greatness Cannot Be Planned》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .prose .closing-line {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      color: var(--text);
+      padding-left: 14px;
+      border-left: 3px solid var(--accent-red);
+      margin-top: 16px;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 148px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回 BookNote 图文笔记书架</a>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HXLSxcwXMAAhHAk.jpg" alt="Why Greatness Cannot Be Planned 书籍封面：The Myth of the Objective">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>为什么伟大不能被计划：《对目标的迷思》</h1>
+        <p class="hero-subtitle">
+          <em>Why Greatness Cannot Be Planned: The Myth of the Objective</em><br>
+          识破“目标的欺骗性”：用新奇性搜索打破僵局，把趣味性当作探索未知的指南针
+        </p>
+        <div class="hero-meta">
+          <span>原著作者：Kenneth O. Stanley（肯尼斯·斯坦利） &amp; Joel Lehman（乔尔·莱曼）</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2121990128398651437" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-11-15</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#ch-01"><span class="num">01</span> 宏大目标很少靠直接瞄准达成</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 陷入停滞时，去追逐新事物</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 毫无理由地追随你的兴趣</a></li>
+        <li><a href="#summary"><span class="num">★</span> 3 条核心法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">宏大目标很少靠直接瞄准来达成</h2>
+        <span class="chapter-en">Big Goals Are Rarely Reached by Aiming at Them</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>肯尼斯·斯坦利（Kenneth Stanley）和乔尔·莱曼（Joel Lehman）开发了一批模拟机器人，并给它们布置了一项简单的任务：穿过迷宫到达出口。训练它们最直观的办法，就是奖励每个最终离目标更近的机器人。但这个方法失败了。迷宫出口的正旁边藏着死胡同，追随评分的机器人径直走入死胡同，然后卡在里面动弹不得。</p>
+          <p>两位作者将这种现象称为<strong>欺骗性（deception）</strong>：通往宏大成就的步骤，往往看起来像是在往反方向走。按照你选定的衡量指标越来越接近目标，反而可能把你带离真正想要的东西越来越远。</p>
+          <p>这一点值得在你自己的计划中反复检视，因为衡量指标很快就会开始让人觉得它就是目标本身。写下你为自己最大野心所追踪的那个数字，然后问自己：明年达成这个数字，是真的让你更接近你想要的东西，还是仅仅让你更接近那个数字而已？</p>
+          <p class="closing-line">许多人一路达成了每一个既定目标，最终却抵达了一个自己根本不想去的地方。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">写下你为最大野心追踪的核心数字，然后诚实自问：明年达成它，是让你离真正想要的东西更近了，还是只离这个数字更近了？</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">陷入停滞时，去追逐新事物</h2>
+        <span class="chapter-en">When You Are Stuck, Chase Something New</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>肯尼斯·斯坦利和乔尔·莱曼把模拟机器人放进出口正旁边设有死胡同的迷宫中。那些因“更接近出口”而获得奖励的机器人屡屡受困。于是他们设计了第二种机器人：完全无视出口，只奖励它最终停在此前没有任何机器人到过的新位置。他们将这种方法称为<strong>新奇性搜索（novelty search）</strong>。听起来它似乎只会永远漫无目的地游荡下去；但在实验中，它找到出口的频率远远高于那些一心奔着出口去的机器人。</p>
+          <p>不断尝试新事物会一扇接一扇地推开新的门，迟早有一扇会通向你原本想去的地方；而死死追逐目标，只会让你不断推向同一堵墙。</p>
+          <p>这种做法听起来很不负责任，这也正是人们陷入僵局时极少尝试它的原因。如果你已经在同一个问题上死磕了好几个月却毫无进展，请停止继续打磨原有方案。去尝试一种与你迄今为止做过的任何事都截然不同的做法——哪怕它在纸面上看起来更糟。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">如果你在同一个问题上僵持数月仍无进展，停止继续打磨旧方案——去尝试某种与以往完全不同的新路径，哪怕它在纸面上看起来更糟。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">毫无理由地追随让你感兴趣的事</h2>
+        <span class="chapter-en">Follow What Interests You Without a Reason</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>肯尼斯·斯坦利的实验室搭建了一个名为 <strong>Picbreeder</strong> 的网站，人们可以通过挑选自己喜欢的图片来“繁育”出新图像。最终演化出最惊艳作品的人，并不是一开始就有明确计划的人，而是不断点击当下看起来有趣的东西的人。斯坦利把这种直觉当作一种真实的信息——<strong>趣味性（interestingness）</strong>本身就是一座指南针，因为那些让你觉得有趣的事物里，往往隐藏着新的可能性。</p>
+          <p>问题在于，现实生活的大多数场景都会要求你先用一个明确的目标来为选择辩护：学校想知道你读这个学位有什么用，老板在项目启动前就要看到预期结果。于是，真正有趣的选项往往被舍弃，取而代之的是更容易自圆其说的选项。</p>
+          <p>要保护自己免受这种惯性的吞噬，需要一条刻意设定的规则：每周给自己留出一个晚上，在这一晚，做某件事唯一需要的理由，就是它让你感兴趣。</p>
+          <p class="closing-line">如今牢牢吸引你兴趣的东西，往往正是日后真正举足轻重的东西。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">每周为自己保留一个晚上，做任何事唯一需要的理由就是“它让我感兴趣”——别用功利目标提前扼杀未来的踏脚石。</p>
+      </div>
+    </section>
+
+    <!-- 3 Rules Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 3 条核心行动法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">警惕指标的欺骗性</span><span class="r-desc">检视你为最大野心追踪的数字：达成它究竟让你更接近真正想要的东西，还是只让你更接近那个数字？</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">用新奇性打破僵局</span><span class="r-desc">在同一个问题上停滞数月时，停止打磨旧方法，去尝试截然不同的新路径，哪怕它在纸面上显得更糟。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">把兴趣当作指南针</span><span class="r-desc">每周留出一个“无需理由”的夜晚，只追随让你感兴趣的事物——当下吸引你的线索往往会在未来变得至关重要。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（4 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HXLSxcwXMAAhHAk.jpg" alt="Why Greatness Cannot Be Planned 书籍封面" loading="lazy">
+          <figcaption>图 1：《Why Greatness Cannot Be Planned》书籍封面</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HXLSxbHWAAAlDBW.jpg" alt="Big Goals Are Rarely Reached by Aiming at Them" loading="lazy">
+          <figcaption>图 2：Big Goals Are Rarely Reached by Aiming at Them</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HXLSxbBWkAAQWRp.jpg" alt="When You Are Stuck, Chase Something New" loading="lazy">
+          <figcaption>图 3：When You Are Stuck, Chase Something New</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HXLSxa_XQAAa3Ga.jpg" alt="Follow What Interests You Without a Reason" loading="lazy">
+          <figcaption>图 4：Follow What Interests You Without a Reason</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）对《Why Greatness Cannot Be Planned: The Myth of the Objective》的图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

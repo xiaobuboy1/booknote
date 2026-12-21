@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>像达尔文和芒格一样思考：《探索智慧》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      margin-bottom: 16px;
+    }
+
+    .breadcrumb a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--accent-red);
+      border-color: var(--accent-red);
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Diagram Figure */
+    .diagram-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 14px 12px;
+      text-align: center;
+      margin: 0;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 140px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .breadcrumb, .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <nav class="breadcrumb" aria-label="返回导航">
+      <a href="../index.html">← 返回 BookNote 图文笔记书架</a>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HY8I6poXQAAO-NN.jpg" alt="Seeking Wisdom: From Darwin to Munger 书籍封面">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>像达尔文和芒格一样思考：《探索智慧》</h1>
+        <p class="hero-subtitle">
+          <em>Seeking Wisdom: From Darwin to Munger</em><br>
+          反证笔记、均值回归、二阶后果、安全边际与决策简化：构建更少犯错的思维模型
+        </p>
+        <div class="hero-meta">
+          <span>原著作者：Peter Bevelin（彼得·贝弗林）</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2129930957905866933" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-12-07</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#ch-01"><span class="num">01</span> 记下反驳你的事实</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 耐心胜过机敏</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 均值回归</a></li>
+        <li><a href="#ch-04"><span class="num">04</span> 二阶连锁后果</a></li>
+        <li><a href="#ch-05"><span class="num">05</span> 留意未发生的事</a></li>
+        <li><a href="#ch-06"><span class="num">06</span> 安全边际</a></li>
+        <li><a href="#ch-07"><span class="num">07</span> 串联概率陷阱</a></li>
+        <li><a href="#ch-08"><span class="num">08</span> 不惩罚报信者</a></li>
+        <li><a href="#ch-09"><span class="num">09</span> 聚焦关键决策</a></li>
+        <li><a href="#summary"><span class="num">★</span> 9 条思维法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">记下每一条反驳你的事实</h2>
+        <span class="chapter-en">Write Down Every Fact That Goes Against You</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>查尔斯·达尔文（Charles Darwin）在自己大半个工作生涯里都遵守一条规则，并称之为“黄金法则”。每当遇到与自己结论相悖的事实、观察或想法时，他都会立刻写下来。他很早就发现，这类事实从记忆里溜走的速度，远比赞同自己的事实快得多。</p>
+          <p>彼得·贝弗林（Peter Bevelin）正是出于这个原因，把达尔文放在《探索智慧》的开篇位置。大脑会紧紧抓住印证既有信念的东西，却悄悄丢掉威胁它的东西。达尔文不相信自己能天生保持公正，于是建立了一个不依赖“自觉公正”的习惯。《物种起源》中甚至有整整一章，专门用来剖析他自己理论所面临的困难。</p>
+          <p>大多数人只收集支持自己已有观点的证据。贝弗林从达尔文身上提炼出的习惯是：为所有反驳你观点的材料单独建一份笔记，并在它出现的那一刻立刻写进去，不给记忆留任何遗忘的机会。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 185" role="img" aria-label="记忆留存对比：支持观点的证据容易被记住，反驳观点的事实迅速流失，需用反证笔记立刻锁住">
+            <defs>
+              <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink)"/>
+              </marker>
+              <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-red)"/>
+              </marker>
+            </defs>
+            <!-- Axes -->
+            <line x1="42" y1="22" x2="42" y2="146" stroke="var(--ink)" stroke-width="1.6"/>
+            <line x1="42" y1="146" x2="314" y2="146" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Confirming curve -->
+            <path d="M 46 42 C 130 44, 210 48, 300 54" fill="none" stroke="var(--ink)" stroke-width="2.2"/>
+            <text x="296" y="42" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--ink)">赞同观点的证据（大脑自动牢记）</text>
+            <!-- Disconfirming curve -->
+            <path d="M 46 42 C 74 62, 108 118, 296 136" fill="none" stroke="var(--accent-red)" stroke-width="2.4" stroke-dasharray="5 3"/>
+            <text x="296" y="128" text-anchor="end" font-size="11.5" font-weight="700" fill="var(--accent-red)">反驳观点的事实（迅速遗忘）</text>
+            <!-- Capture zone -->
+            <rect x="46" y="34" width="60" height="46" rx="4" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.4"/>
+            <text x="76" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent-red)">立刻写下</text>
+            <text x="76" y="70" text-anchor="middle" font-size="10" fill="var(--ink)">反证笔记</text>
+            <!-- Axis labels -->
+            <text x="22" y="86" text-anchor="middle" font-size="11" fill="var(--text-muted)" transform="rotate(-90 22 86)">记忆留存</text>
+            <text x="296" y="166" text-anchor="end" font-size="11" fill="var(--text-muted)">时间</text>
+          </svg>
+          <figcaption class="diagram-caption">达尔文黄金法则：赶在大脑遗忘前把反证记下来</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">单独维护一份“反证笔记”，只要出现与你观点相反的事实，立刻写进去，别给记忆留遗忘的机会。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">耐心比聪明的头脑更重要</h2>
+        <span class="chapter-en">Patience Matters More Than a Quick Mind</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>大多数人认为，高质量的思考需要一颗反应飞快的头脑。彼得·贝弗林以达尔文为例，指出事实并非如此。达尔文亲口写道，自己领悟东西很慢，跟不上冗长的抽象论证，对日期和诗句的记忆力也很差。</p>
+          <p>他对自身成就的解释是：对科学的热爱、思考难题时无尽的<strong>耐心（patience）</strong>、在观察和收集事实上的勤勉，以及相当程度的常识。这份清单里没有哪一项需要天赋异禀。他在发表自己的理论之前，潜心研究了大约二十年。</p>
+          <p>思维不算敏捷的人常常认定“严肃的思考是留给别人的事”。贝弗林对达尔文的解读指向相反的方向：在同一个问题上停留得比常人认为合理的更久，并在允许自己做决定之前，收集比你以为需要的更多的事实。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 185" role="img" aria-label="达尔文的四项基石：热爱、无尽耐心、勤奋收集事实、常识，历时20年打磨演化论">
+            <rect x="22" y="18" width="138" height="44" rx="6" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.6"/>
+            <text x="91" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">无尽的耐心</text>
+
+            <rect x="180" y="18" width="138" height="44" rx="6" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="249" y="45" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">勤奋观察与收集事实</text>
+
+            <rect x="22" y="76" width="138" height="44" rx="6" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="91" y="103" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">对科学的热爱</text>
+
+            <rect x="180" y="76" width="138" height="44" rx="6" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="249" y="103" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">相当程度的常识</text>
+
+            <line x1="22" y1="138" x2="318" y2="138" stroke="var(--border)" stroke-width="1.2"/>
+            <text x="170" y="162" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">无需“反应飞快的天赋” → 20 年潜心打磨终成巨著</text>
+          </svg>
+          <figcaption class="diagram-caption">慢思考的复利：在问题上多停留一会儿</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在同一个问题上停留得比常人以为合理的更久；在允许自己下结论前，收集比你以为需要的更多的事实。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">极端结果之后，往往跟着一个普通结果</h2>
+        <span class="chapter-en">An Extreme Result Is Usually Followed by an Ordinary One</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>任何远高于或远低于正常水平的结果，接下来都很可能跟着一个更接近正常的结果。彼得·贝弗林称之为<strong>均值回归（regression to the mean）</strong>，他的解释非常直白：每一次测量结果，一部分来自真实能力，另一部分来自运气。一个极端分数通常意味着那一次的运气成分格外强，而运气不会听从召唤反复出现。</p>
+          <p>贝弗林举了一位名叫约翰（John）的经理的例子：他手下一些新员工在技能测试中表现很差，于是他派他们去参加培训项目。他们下一次的分数变好了，约翰便认定培训奏效了。其实培训可能什么作用都没起——得分最低的人本来就很可能回升，因为他们发挥失常的那一天有一部分是运气太差。</p>
+          <p>同样的错误让人们迷信自己在一次糟糕结果之后所做的任何改变。在把功劳归给某项改动之前，先问一句：如果没有这项改动，结果本身是不是也会向正常水平回落或回升？</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="均值回归示意图：单次测试极端低分受坏运气影响，即使不做培训，下一次也会自然向真实能力均值回归">
+            <!-- Mean line -->
+            <line x1="36" y1="90" x2="312" y2="90" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="5 4"/>
+            <text x="310" y="82" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--ink)">真实能力（均值）</text>
+
+            <!-- Extreme low point -->
+            <circle cx="90" cy="144" r="6" fill="var(--accent-red)"/>
+            <text x="90" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">首次极端低分</text>
+            <text x="90" y="182" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">（真实能力 + 坏运气）</text>
+
+            <!-- Training intervention label -->
+            <rect x="136" y="108" width="76" height="24" rx="4" fill="var(--highlight-yellow)"/>
+            <text x="174" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">送去培训？</text>
+
+            <!-- Regression arrow -->
+            <path d="M 98 140 Q 175 130, 244 98" fill="none" stroke="var(--accent-red)" stroke-width="2.4" marker-end="url(#arrow-red)"/>
+
+            <!-- Next normal point -->
+            <circle cx="256" cy="94" r="6" fill="var(--ink)"/>
+            <text x="256" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">下次回归普通分</text>
+            <text x="256" y="68" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">（哪怕什么都不做也会回升）</text>
+          </svg>
+          <figcaption class="diagram-caption">结果 = 真实能力 + 运气；极端之后大概率回归均值</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在把好转的功劳归给“糟糕结果之后的某次改动”前，先问：就算不做改动，它是不是也会自然回归均值？</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="ch-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">每一个行动都会带来你并未选择的后果</h2>
+        <span class="chapter-en">Every Action Has Effects You Did Not Choose</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>每一个行动都不止产生一个后果。彼得·贝弗林在《探索智慧》的这一部分立足于生态学家加勒特·哈丁（Garrett Hardin）的生态学第一定律：<strong>我们永远不可能只做一件事（we can never do merely one thing）</strong>。每个行动都发生在某个系统之内，而系统总会做出反击或回应。</p>
+          <p>第一层后果是我们计划好的、也是我们能立刻看见的：止痛药消除了头痛，但同时也掩盖了身体的警报。更靠后的后果往往影响更大，而且在我们已经不再关注之后才姗姗来迟，因此我们极少将它们与当初的举动联系起来。</p>
+          <p>哈丁的防御之道，是对每一项提议都追问一句：<strong>“然后呢？（and then what?）”</strong>贝弗林的建议是把这个问题多问几次——沿着决定越过你想要的直接结果，一直追踪到它引发的第二层、第三层后果，包括其他人会对此作何反应。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 185" role="img" aria-label="多阶后果链条：行动引发一阶预期结果，随后引发二阶与三阶非预期系统反应">
+            <!-- Action -->
+            <rect x="16" y="64" width="66" height="44" rx="6" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+            <text x="49" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">行动</text>
+            <text x="49" y="100" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">吃止痛药</text>
+
+            <line x1="84" y1="86" x2="108" y2="86" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+
+            <!-- 1st order -->
+            <rect x="112" y="64" width="84" height="44" rx="6" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="154" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">一阶后果</text>
+            <text x="154" y="100" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">头痛消失</text>
+
+            <line x1="198" y1="86" x2="222" y2="86" stroke="var(--accent-red)" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+
+            <!-- 2nd & 3rd order -->
+            <rect x="226" y="48" width="100" height="76" rx="6" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="276" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">二阶/三阶后果</text>
+            <text x="276" y="92" text-anchor="middle" font-size="10.5" fill="var(--ink)">掩盖身体警报</text>
+            <text x="276" y="110" text-anchor="middle" font-size="10.5" fill="var(--ink)">系统反作用更大</text>
+
+            <text x="170" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">多问几次：“然后呢？（And then what?）”</text>
+          </svg>
+          <figcaption class="diagram-caption">哈丁生态学第一定律：你永远不可能只做一件事</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">对每个决定连续追问几次“然后呢？”，越过眼前想要的结果，把二阶、三阶连锁反应与他人的反应都算进去。</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" id="ch-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">留意那些“没有发生”的事</h2>
+        <span class="chapter-en">Notice What Did Not Happen</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>在一则福尔摩斯探案故事里，一匹赛马夜间从马厩里失踪。警探问福尔摩斯有没有什么觉得古怪的地方。福尔摩斯指向“那只狗在夜里的反常举动”。警探说，狗夜里什么也没做。福尔摩斯回答：“这正是反常之处。”</p>
+          <p>狗没有吠叫，说明闯入者是狗认识的人。彼得·贝弗林借这则故事点出了关于证据的关键洞察：我们总盯着已经发生的事，却很少问“原本应该发生、却没有发生什么”。这种<strong>缺席的证据（missing evidence）</strong>往往能告诉你更多。</p>
+          <p>“没有发生的事”之所以容易被漏掉，是因为没有任何动静会吸引你的注意。当你检验一个解释时，先列出如果它为真、你预期应该看到的现象，然后专门去寻找那些“不在场”的东西。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 185" role="img" aria-label="福尔摩斯缺席证据检验法：列出假设为真时预期应出现的现象，对照现实找出本该发生却未发生的线索">
+            <!-- Step 1 -->
+            <rect x="24" y="18" width="292" height="36" rx="6" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="170" y="41" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">假设：陌生人夜间潜入马厩偷马</text>
+
+            <line x1="170" y1="54" x2="170" y2="78" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+
+            <!-- Compare -->
+            <rect x="24" y="82" width="134" height="52" rx="6" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="91" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">预期应发生</text>
+            <text x="91" y="122" text-anchor="middle" font-size="11" fill="var(--text-muted)">看门狗大声吠叫</text>
+
+            <text x="170" y="113" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">≠</text>
+
+            <rect x="182" y="82" width="134" height="52" rx="6" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="249" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">实际（缺席证据）</text>
+            <text x="249" y="122" text-anchor="middle" font-size="11" fill="var(--ink)">狗整晚没有叫</text>
+
+            <text x="170" y="164" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">结论：闯入者是狗认识的熟人</text>
+          </svg>
+          <figcaption class="diagram-caption">沉默的狗：缺席的证据往往比在场的更有力</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">检验一个解释时，先列出如果它为真你预期会看到什么，然后专门去寻找那些“本该出现却没有出现”的东西。</p>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="chapter" id="ch-06">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">为“犯错”留出余地</h2>
+        <span class="chapter-en">Leave Room for Being Wrong</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>我们的估算出错的频率远比自己以为的更高，而且误差大多偏向同一边：成本超支，工期拉长。一个只有在万事如期时才能成立的计划，对任何意外都没有容错空间。</p>
+          <p>彼得·贝弗林的答案是<strong>安全边际（margin of safety）</strong>——他从工程学借来的概念。沃伦·巴菲特曾用一座桥来形象说明：如果一座桥建来能承受 <strong>30,000 磅</strong>的重量，你只让 <strong>10,000 磅</strong>的卡车开过去。</p>
+          <p>大多数人只为“最可能的结果”做计划，然后寄希望于好运。贝弗林的建议是：为“自己大错特错”做计划。算清楚当你的估算严重失准时会发生什么，把方案建成即便遭遇坏意外、牺牲一些舒适感，依然能够活下来。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 185" role="img" aria-label="安全边际示意图：桥梁设计承重30000磅，实际只通行10000磅卡车，留出20000磅安全缓冲">
+            <!-- Bar container: 30,000 lb capacity -->
+            <text x="170" y="28" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">桥梁设计承重上限：30,000 磅</text>
+            <rect x="30" y="42" width="280" height="44" rx="6" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.8"/>
+            <!-- Actual load: 1/3 -->
+            <rect x="30" y="42" width="93" height="44" rx="6" fill="var(--accent-red)"/>
+            <text x="76" y="69" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">10,000 磅</text>
+            <text x="216" y="69" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">安全边际（20,000 磅缓冲）</text>
+
+            <!-- Ticks -->
+            <text x="76" y="106" text-anchor="middle" font-size="11" fill="var(--accent-red)">实际通行卡车</text>
+            <text x="216" y="106" text-anchor="middle" font-size="11" fill="var(--text-muted)">应对估算失准与意外冲击</text>
+
+            <line x1="30" y1="126" x2="310" y2="126" stroke="var(--border)" stroke-width="1.2"/>
+            <text x="170" y="152" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">别只为“最可能发生”做计划</text>
+            <text x="170" y="170" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">要让方案在“估算大错特错”时依然能存活</text>
+          </svg>
+          <figcaption class="diagram-caption">巴菲特的桥梁比喻：3 万磅承重只跑 1 万磅车</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">别只为“最可能的结果”做打算；算清估算严重出错的后果，设计出遭遇意外依然能存活的安全边际。</p>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="chapter" id="ch-07">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2 class="chapter-title">需要每一步都顺利的计划，注定会失败</h2>
+        <span class="chapter-en">A Plan That Needs Everything to Go Right Will Fail</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>一个由许多“高概率步骤”拼起来的计划，远没有看起来那么稳妥。每一步单独看都很有把握，但整个计划合起来却像抛硬币一样悬，因为概率是<strong>相乘</strong>的。彼得·贝弗林指出：<strong>7 个各自有 90% 成功率的步骤</strong>串联在一起，全部顺利过关的概率还不到一半（0.9<sup>7</sup> ≈ 47.8%）。</p>
+          <p>大脑习惯逐个步骤去评判计划，因此风险藏在整条<strong>链条（chain）</strong>里。只要一个薄弱环节就足以让链条崩断，而环节越多，其中某个断裂的可能性就越大。</p>
+          <p>用这套方法检验计划只需三步：第一，写下计划成功必须发生的每一件独立事件；第二，给每一件打上一个诚实的成功概率；第三，把它们全部相乘。如果算出的结果低于你的预期，就砍掉多余步骤，或者想办法让某一步失败时计划依然能运转。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="串联概率衰减图：单步90%看似很高，7步相乘后整体成功率骤降至47.8%（不到一半）">
+            <!-- Axes -->
+            <line x1="42" y1="22" x2="42" y2="144" stroke="var(--ink)" stroke-width="1.6"/>
+            <line x1="42" y1="144" x2="314" y2="144" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- 50% line -->
+            <line x1="42" y1="88" x2="310" y2="88" stroke="var(--accent-red)" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <text x="50" y="82" font-size="10.5" fill="var(--accent-red)">50%（抛硬币线）</text>
+
+            <!-- Bars for 1..7 steps (0.9^n): heights scaled from 100%=112px -->
+            <!-- 1: 90% -> h=101, y=43 -->
+            <rect x="54" y="43" width="24" height="101" fill="var(--ink)"/>
+            <text x="66" y="37" text-anchor="middle" font-size="10" fill="var(--ink)">90%</text>
+            <text x="66" y="159" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">1步</text>
+            <!-- 2: 81% -> h=91, y=53 -->
+            <rect x="90" y="53" width="24" height="91" fill="var(--ink)"/>
+            <text x="102" y="159" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">2步</text>
+            <!-- 3: 73% -> h=82, y=62 -->
+            <rect x="126" y="62" width="24" height="82" fill="var(--ink)"/>
+            <text x="138" y="159" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">3步</text>
+            <!-- 4: 66% -> h=74, y=70 -->
+            <rect x="162" y="70" width="24" height="74" fill="var(--ink)"/>
+            <text x="174" y="159" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">4步</text>
+            <!-- 5: 59% -> h=66, y=78 -->
+            <rect x="198" y="78" width="24" height="66" fill="var(--ink)"/>
+            <text x="210" y="159" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">5步</text>
+            <!-- 6: 53% -> h=59, y=85 -->
+            <rect x="234" y="85" width="24" height="59" fill="var(--ink)"/>
+            <text x="246" y="159" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">6步</text>
+            <!-- 7: 47.8% -> h=54, y=90 -->
+            <rect x="270" y="90" width="26" height="54" fill="var(--accent-red)"/>
+            <text x="283" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-red)">47.8%</text>
+            <text x="283" y="159" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent-red)">7步</text>
+
+            <text x="176" y="179" text-anchor="middle" font-size="11" fill="var(--text-muted)">每步 90% 成功率 × 7 步串联 = 0.9⁷ &lt; 50%</text>
+          </svg>
+          <figcaption class="diagram-caption">风险藏在链条的长度里：步骤越多，越容易断链</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">列出计划成功所需的每一步，诚实估算概率并相乘；若整体胜算太低，就砍掉步骤或设计容错备份。</p>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="chapter" id="ch-08">
+      <div class="chapter-header">
+        <span class="chapter-num">08</span>
+        <h2 class="chapter-title">不要惩罚带来坏消息的人</h2>
+        <span class="chapter-en">Do Not Punish the Person Who Brings Bad News</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>一则古老的故事说，波斯国王会处死带回战败消息的信使。彼得·贝弗林用它来揭示大脑的一种心理习惯，称为<strong>联想效应（association）</strong>：我们会讨厌任何与不愉快事件同时出现的东西，哪怕它对那件坏事毫无责任。</p>
+          <p>仗不是信使打输的，但国王的怒火需要一个靶子，而站在面前的人远比遥远的事件更容易痛恨。结果显而易见：处死几个信使之后，剩下的人再也不敢送坏消息了，国王也就成了最后一个知道自己大祸临头的人。</p>
+          <p>同样的事情发生在任何一个对坏消息怒目相向的办公室或家庭里。如果你想尽早听到麻烦，请感谢那个告诉你坏消息的人，并把你对“消息”的反应，与你对“人”的反应彻底分开。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 185" role="img" aria-label="波斯信使效应对比：惩罚报信者导致坏消息被隐瞒，感谢报信者才能尽早发现并解决问题">
+            <!-- Row 1: Punish -->
+            <rect x="20" y="22" width="118" height="46" rx="6" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="79" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">迁怒报信者</text>
+            <text x="79" y="58" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">联想效应作祟</text>
+            <line x1="142" y1="45" x2="184" y2="45" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-ink)"/>
+            <rect x="190" y="22" width="130" height="46" rx="6" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <text x="255" y="42" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text-muted)">众人停止报忧</text>
+            <text x="255" y="58" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">你最后一个知道危机</text>
+
+            <line x1="20" y1="92" x2="320" y2="92" stroke="var(--border)" stroke-width="1.2"/>
+
+            <!-- Row 2: Thank -->
+            <rect x="20" y="112" width="118" height="50" rx="6" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="79" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">感谢报信者</text>
+            <text x="79" y="150" text-anchor="middle" font-size="10.5" fill="var(--ink)">对事不对人</text>
+            <line x1="142" y1="137" x2="184" y2="137" stroke="var(--accent-red)" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+            <rect x="190" y="112" width="130" height="50" rx="6" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="255" y="134" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">尽早听见麻烦</text>
+            <text x="255" y="150" text-anchor="middle" font-size="10.5" fill="var(--ink)">赢得宝贵处理窗口</text>
+          </svg>
+          <figcaption class="diagram-caption">把对“坏消息”的反应，与对“报信人”的态度分开</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">想尽早听到麻烦，就先感谢那个向你报告坏消息的人，并把你对消息本身的情绪与对他的态度彻底分开。</p>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="chapter" id="ch-09">
+      <div class="chapter-header">
+        <span class="chapter-num">09</span>
+        <h2 class="chapter-title">真正重要的决定只有少数几个</h2>
+        <span class="chapter-en">Only a Few Decisions Really Matter</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>大多数人认为，更好的决策来自更多的信息。彼得·贝弗林却认为事实往往相反：更多信息并不等于更多知识或更好的决策，其中很大一部分只是让我们感觉更笃定，而最终的决定却丝毫未变。</p>
+          <p>他的替代方案是<strong>简化（simplify）</strong>。用他的话说，真正至关重要的决定只有寥寥数个；它们对人生或事业的塑造力，远远超过周围成千上万个微小的选择。</p>
+          <p>贝弗林的建议是：找出那少数几个真正关键的决定，把你的时间倾注其上；其余的小决定，用简单的规则迅速解决。在为任何事继续收集更多事实之前，先问自己两个问题：这属于那少数真正重要的决定吗？下一条事实会改变我打算采取的行动吗？</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 185" role="img" aria-label="决策简化矩阵：少数重大决定投入深度时间，数千个微小选择用简单规则快速处理">
+            <!-- Top: Few big decisions -->
+            <rect x="22" y="20" width="296" height="58" rx="8" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="38" y="44" font-size="13" font-weight="700" fill="var(--accent-red)">少数真正重要的决定（极少数）</text>
+            <text x="38" y="65" font-size="11.5" fill="var(--ink)">→ 倾注时间与精力 · 决定人生与事业走向</text>
+
+            <!-- Bottom: Thousands of small choices -->
+            <rect x="22" y="94" width="296" height="52" rx="8" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="38" y="116" font-size="12.5" font-weight="700" fill="var(--ink)">成千上万个微小选择（绝大多数）</text>
+            <text x="38" y="135" font-size="11.5" fill="var(--text-muted)">→ 用简单规则快速拍板，不陷入信息焦虑</text>
+
+            <text x="170" y="172" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-muted)">收集信息前先问：“下一条事实会改变我的行动吗？”</text>
+          </svg>
+          <figcaption class="diagram-caption">信息过载只增加虚假自信，不提升决策质量</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">收集更多信息前先问两句：这是少数真正重要的决定吗？下一条事实会改变我的行动吗？其余小事用简单规则速决。</p>
+      </div>
+    </section>
+
+    <!-- 9 Rules Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 9 条智慧思维法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">记下反驳的事实</span><span class="r-desc">专门建一份“反证笔记”，反面证据一出现就立刻记下，赶在记忆悄悄抹去它之前。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">耐心胜过机敏</span><span class="r-desc">在同一个问题上停留得比常人更久，做决定前收集比你以为需要的更多事实。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">均值回归</span><span class="r-desc">把功劳归给某项改动前，先问结果本身是不是本来就会向正常水平回归。</span></li>
+        <li><span class="r-num">04</span><span class="r-topic">二阶连锁后果</span><span class="r-desc">对每个决定多问几次“然后呢？”，追踪二阶、三阶后果及他人的系统反应。</span></li>
+        <li><span class="r-num">05</span><span class="r-topic">留意未发生的事</span><span class="r-desc">先列出假设为真时应看到的现象，专门寻找那些“本该发生却没有发生”的缺席证据。</span></li>
+        <li><span class="r-num">06</span><span class="r-topic">安全边际</span><span class="r-desc">为“自己大错特错”做计划，像 3 万磅的桥只跑 1 万磅卡车一样留足缓冲。</span></li>
+        <li><span class="r-num">07</span><span class="r-topic">串联概率陷阱</span><span class="r-desc">把计划每一步的概率相乘；若整体胜算太低，就砍掉多余环节或加设容错。</span></li>
+        <li><span class="r-num">08</span><span class="r-topic">不惩罚报信者</span><span class="r-desc">感谢带来坏消息的人，把对消息的情绪与对人的态度彻底分开，才能尽早知晓危机。</span></li>
+        <li><span class="r-num">09</span><span class="r-topic">聚焦关键决策</span><span class="r-desc">把时间留给少数真正重大的决定，小事用简单规则速决，不收集不会改变行动的信息。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（4 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HY8I6poXQAAO-NN.jpg" alt="Seeking Wisdom 书籍封面" loading="lazy">
+          <figcaption>图 1：《Seeking Wisdom: From Darwin to Munger》书籍封面</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HY8I6ptWEAAIrr4.jpg" alt="BookNote 原图 01-03" loading="lazy">
+          <figcaption>图 2：01 Darwin's Golden Rule / 02 Patience / 03 Regression to the Mean</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HY8I6poWQAAI8nO.jpg" alt="BookNote 原图 04-06" loading="lazy">
+          <figcaption>图 3：04 Second-Order Effects / 05 Missing Evidence / 06 Margin of Safety</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HY8I6pzWsAApWVr.jpg" alt="BookNote 原图 07-09" loading="lazy">
+          <figcaption>图 4：07 Chain Probability / 08 Persian Messenger / 09 Simplify Decisions</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）对《Seeking Wisdom: From Darwin to Munger》的图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

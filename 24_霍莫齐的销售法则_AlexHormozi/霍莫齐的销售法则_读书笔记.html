@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>霍莫齐的销售法则：《$100M Offers》读书笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chapter-body.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Formula Callout */
+    .formula-box {
+      margin: 18px 0 4px;
+      padding: 18px 20px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .formula-label {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .formula-eq {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .formula-lhs {
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--text);
+    }
+
+    .formula-frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .formula-num {
+      padding: 4px 14px;
+      border-bottom: 2px solid var(--ink);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .formula-den {
+      padding: 4px 14px;
+      color: var(--accent-red);
+      font-weight: 700;
+      background: var(--highlight-fill);
+      border-radius: 6px;
+    }
+
+    .formula-note {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 140px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic,
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回 BookNote 图文笔记书架</a>
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HXqMURwWkAAXL5A.jpg" alt="$100M Offers 书籍封面：How to Make Offers So Good People Feel Stupid Saying No">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>霍莫齐的销售法则：《$100M Offers》</h1>
+        <p class="hero-subtitle">
+          <em>$100M Offers: How to Make Offers So Good People Feel Stupid Saying No</em><br>
+          如何设计让人觉得“拒绝就太傻了”的超级报价：跳出价格战、重塑价值公式、承担买家风险
+        </p>
+        <div class="hero-meta">
+          <span>原著作者：Alex Hormozi（亚历克斯·霍莫齐）</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2124164462844203123" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-11-21</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#ch-01"><span class="num">01</span> 让人觉得拒绝就太傻的报价</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 为“等得更少、做得更少”付钱</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 替买家承担风险</a></li>
+        <li><a href="#summary"><span class="num">★</span> 3 条销售法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">打造让人觉得拒绝就太傻的报价</h2>
+        <span class="chapter-en">Make an Offer People Feel Stupid Refusing</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>亚历克斯·霍莫齐曾经经营过健身房。在那个市场里，每一个竞争对手卖的都是完全一样的东西——按月付费的会员卡。赢得客户的唯一办法就是卖得更便宜，于是价格一路下跌。直到另一位健身房老板特拉维斯·琼斯（Travis Jones）送给他一句话：<strong>给人们一个好到让他们觉得拒绝都显得愚蠢的报价。</strong></p>
+          <p>霍莫齐把这种方案称为<strong>大满贯报价（Grand Slam Offer）</strong>。它的设计初衷，就是让它无法与市场上的任何其他产品进行直接对比。他说，只要客户能把两个报价放在一起比较，更便宜的那个就会赢；而当市场上没有可比之物时，客户只能根据<strong>价值</strong>来做决定，定价权也就回到了卖家手里。</p>
+          <p>这条规律适用于每一个出售自己劳动成果的人，包括职场雇员和自由职业者。如果你提供的东西和别人一模一样，你最终拿到的报酬，就会被同类中要价最低的那个人拉平。霍莫齐的建议是：<strong>不要动价格，去改变报价里包含的内容，直到“横向比价”彻底失效为止。</strong></p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">别在价格上妥协，而是重塑你交付的价值组合，直到你的方案与市场上任何竞品都无法直接比价。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">人们愿意为“等得更少、做得更少”付钱</h2>
+        <span class="chapter-en">People Pay to Wait Less and Work Less</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>亚历克斯·霍莫齐对比了两种减脂方式。办一张健身房会员卡花钱很少，但需要耗费数月时间、要求每天坚持锻炼，而且最后还不一定有效；抽脂手术动辄数千美元，但一个下午就能结束、不需要你付出任何努力，而且效果几乎板上钉钉。人们愿意为第二种方式付出高得多的代价，霍莫齐认为，这背后的原因解释了一切定价的本质。</p>
+          <p>他把这总结为一个公式，称为<strong>价值公式（value equation）</strong>。分子上是客户梦寐以求的结果（Dream Outcome）以及他们相信这个结果能实现的概率（Perceived Likelihood of Achievement）；分母上是实现结果所需的时间（Time Delay）以及客户必须付出的精力与代价（Effort &amp; Sacrifice）。分子越大，价值越高；而<strong>当分母趋近于零时，价值会以更快的速度飙升</strong>。</p>
+          <div class="formula-box" aria-label="价值公式：价值等于梦想结果乘以感知成功概率，除以时间延迟乘以付出与代价">
+            <div class="formula-label">THE VALUE EQUATION · 霍莫齐价值公式</div>
+            <div class="formula-eq">
+              <span class="formula-lhs">价值 =</span>
+              <span class="formula-frac">
+                <span class="formula-num">梦想结果 × 感知成功概率</span>
+                <span class="formula-den">时间延迟 × 客户付出的努力与代价</span>
+              </span>
+            </div>
+            <div class="formula-note">多数卖家都在分子上卷“更大的承诺”；真正的高手把分母压缩到趋近于零。</div>
+          </div>
+          <p>大多数卖家习惯在分子上竞争，不断许诺更宏大的结果。霍莫齐的建议却是<strong>在分母上下功夫</strong>，因为很少有人这么做。审视你正在出售的产品或服务，找出如何让客户更快拿到结果、同时自己付出更少努力的方法。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">别只顾着吹嘘更大的结果；去压缩客户等待的时间、削减客户要费的力气，价值会成倍跃升。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">替买家承担风险</h2>
+        <span class="chapter-en">Carry the Risk So the Buyer Does Not</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>亚历克斯·霍莫齐指出，人们不买单的最主要原因，是害怕这东西对自己没用。相比价格本身，他们更害怕付了钱之后却觉得自己像个傻瓜。他的解法是给出一个足够强硬的承诺，把风险从买家身上转移到卖家身上：<strong>如果你没有拿到承诺的结果，就把钱退给你。</strong></p>
+          <p>他把这叫做<strong>风险逆转（risk reversal）</strong>，并用算术为它辩护：大胆的担保确实会带来更多退款，但它同样会带来更多成交——在他的实战经验里，<strong>新增销售额的涨幅远远大于退款的增加</strong>。</p>
+          <p>卖家之所以回避承诺，是因为他们总在脑海里把每个客户都想象成来占便宜的骗子。霍莫齐却把担保当成检验报价本身的试金石：<strong>如果你自己都不敢承诺结果，那真正需要改进的是你的报价本身。</strong>清清楚楚地告诉客户，如果你没能兑现交付会发生什么，并且让这个后果真的让你付出代价。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">用敢于承担后果的担保把风险揽到自己身上；如果你不敢担保结果，先回去打磨你的产品与报价。</p>
+      </div>
+    </section>
+
+    <!-- Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 3 条核心销售法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">大满贯报价</span><span class="r-desc">不要降价竞争，而是改造报价内容，直到它无法与市场上的任何竞品直接比价。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">价值公式分母</span><span class="r-desc">少卷宏大承诺，专注缩短客户等待时间、降低客户付出成本，让价值加速放大。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">风险逆转</span><span class="r-desc">给出清晰且让自己付出代价的结果担保，消除买家的愚蠢感，成交增量远胜退款。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（4 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HXqMURwWkAAXL5A.jpg" alt="$100M Offers 书籍封面" loading="lazy">
+          <figcaption>图 1：《$100M Offers》书籍封面</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HXqMURzWQAATofW.jpg" alt="BookNote 原图 01：Make an Offer People Feel Stupid Refusing" loading="lazy">
+          <figcaption>图 2：Make an Offer People Feel Stupid Refusing</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HXqMUSvWoAAWBks.jpg" alt="BookNote 原图 02：People Pay to Wait Less and Work Less" loading="lazy">
+          <figcaption>图 3：People Pay to Wait Less and Work Less</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HXqMURnWsAAk8qo.jpg" alt="BookNote 原图 03：Carry the Risk So the Buyer Does Not" loading="lazy">
+          <figcaption>图 4：Carry the Risk So the Buyer Does Not</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）对《$100M Offers: How to Make Offers So Good People Feel Stupid Saying No》的图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

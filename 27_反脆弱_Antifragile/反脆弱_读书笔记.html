@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>变得反脆弱：《反脆弱（Antifragile）》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chapter-body.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 140px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回 BookNote 图文笔记书架</a>
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HXJlHdTXIAAHaA9.jpg" alt="Antifragile 书籍封面：Things that Gain from Disorder">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>变得反脆弱：《反脆弱（Antifragile）》</h1>
+        <p class="hero-subtitle">
+          <em>Antifragile: Things that Gain from Disorder</em><br>
+          从混乱与波动中获益：短促压力与充分恢复、斯多葛心理预演、否定法做减法，以及杠铃策略
+        </p>
+        <div class="hero-meta">
+          <span>原著作者：Nassim Nicholas Taleb（纳西姆·尼古拉斯·塔勒布）</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2123076010014908517" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-11-18</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#ch-01"><span class="num">01</span> 越受伤越强大</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 失去前先清零</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 用减法改善生活</a></li>
+        <li><a href="#ch-04"><span class="num">04</span> 杠铃策略</a></li>
+        <li><a href="#summary"><span class="num">★</span> 4 条行动法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">有些事物越受伤越强大</h2>
+        <span class="chapter-en">Some Things Get Stronger When You Hurt Them</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>本都国王<strong>米特里达梯（Mithridates）</strong>在父亲遇刺后被迫藏匿，他预料自己下一个就会遭人下毒。于是他开始主动吞服小剂量的毒药，每次比上一次多一点，直到他的身体能够承受足以毒死常人的剂量。纳西姆·塔勒布以他作为全书开篇，因为他展现了一种我们的语言中原本没有对应词汇的特质。</p>
+          <p>问别人“脆弱（fragile）”的反义词是什么，大家通常会回答“强韧/稳健（robust）”。塔勒布说这不对。脆弱的事物在压力下会破碎，强韧的事物在压力下保持不变；真正的反义词是在压力下变得更好，他将其命名为<strong>反脆弱（antifragile）</strong>。你的身体正是如此运作：骨骼在承重下变得更致密，肌肉在拉伤后长得更强壮。</p>
+          <p>这也意味着，安逸舒适的生活并不像看上去那么安全——因为任何从不承受压力的东西，最终都会变得更虚弱。塔勒布的原则是：<strong>短促而强烈的压力，配合充分的恢复</strong>。不要再把每一丝困难都从日常中清除出去。选择剧烈而短暂的压力，胜过温和而持续的消耗，并且在迎接下一次挑战前让自己彻底恢复。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">停止把日常里的所有困难都剔除干净。选择短促而强烈的压力，而非温和却绵长的内耗，并在承担更多之前确保充分恢复。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">在失去之前，先将拥有的一切清零</h2>
+        <span class="chapter-en">Write Off What You Own Before You Lose It</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p><strong>塞涅卡（Seneca）</strong>既是斯多葛学派哲学家，也是罗马帝国最富有的人之一。纳西姆·塔勒布最感兴趣的是，他如何做到不被财富反过来奴役。塞涅卡会定期在脑海中清点自己拥有的一切，并把它们当成已经失去的东西，这样一来，当真正的损失降临时，它夺走的也不过是他早已放下的事物。</p>
+          <p>塔勒布由此提炼出一条成功人士往往不愿面对的规律：一旦你拥有的东西很多，你“可能失去的”就会多于“可能得到的”，而这种<strong>不对称性（asymmetry）</strong>会让你变得脆弱。此时，坏消息带给你的伤害远远大于好消息能带来的帮助，于是“害怕失去”便开始替你做决定。</p>
+          <p>塞涅卡的这项练习至今依然有效。塔勒布在做交易员时就用过这一招：先假设最坏的情况已经发生，于是最后剩下的任何东西都算赚到。挑出你最害怕失去的那样东西，在心里把它彻底当成已经失去，然后再去做那个原本被恐惧拦住的决定。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">挑出你最害怕失去的东西，在心里把它当作已经彻底失去，然后做出那个原本因恐惧而不敢做的决定。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">用“做减法”来改善生活</h2>
+        <span class="chapter-en">Improve Your Life by Taking Things Away</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>纳西姆·塔勒布重述了一则关于<strong>米开朗基罗（Michelangelo）</strong>的古老故事：教皇问他究竟是如何雕出《大卫》像的，他天才般的秘诀是什么？米开朗基罗回答说，很简单——他只是把大理石上所有不属于大卫的部分都凿掉了。</p>
+          <p>塔勒布以此建立了一套生活哲学，并用一个古老的术语来命名它：<strong>否定法 / 减法之道（via negativa）</strong>，即通过“去除”来实现改善。他的逻辑在于，我们对“什么是错的”远比对“什么是对的”更有把握——什么东西在伤害你通常一清二楚，而什么东西可能帮到你大多只是猜测。他举的例子是吸烟：单是戒烟这一件事对人类健康的贡献，几乎超过了战后发明的所有药物。</p>
+          <p>大多数人试图用相反的方式改善自己：养成一个新习惯、吃一种新补剂、再装一个新 App。在接下来的一个月里，什么都不要新增。写下三件总能稳定让你一天变糟的事情，然后删掉其中一件。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">接下来一个月里什么都不要新增。写下三件总会让你这一天变糟的事，然后删掉其中一件。</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="ch-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">极度稳健与极度大胆，绝不走中间路线</h2>
+        <span class="chapter-en">Be Very Safe and Very Bold, Never in Between</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p><strong>弗朗茨·卡夫卡（Franz Kafka）</strong>在保险公司上班，<strong>斯宾诺莎（Spinoza）</strong>靠磨镜片谋生。纳西姆·塔勒布将他们列为那些守着一份枯燥但安稳的工作、在业余时间完成真正伟大事业的作家与思想家。日常工作付清了房租，因此在真正热爱的作品中，他们可以冒一切风险，而不必讨好任何人。</p>
+          <p>塔勒布把这种结构称为<strong>杠铃策略（barbell）</strong>：一端极度安全，另一端极度冒险，中间地带什么都不留。做交易员时，他也用同样的方式打理资金：把 90% 的钱放在最枯燥稳妥的地方，剩下 10% 押在可能带来数倍回报的高赔率赌注上。他最多也就亏掉那 10%。</p>
+          <p>这与人们常说的“凡事适度、折中稳妥”正好相反。去找出你正在承担“中等风险”的地方——比如一份既不安稳也不令人兴奋的工作——把它推向两端中的一端。让那些绝不能失败的部分保持枯燥稳健，同时把固定十分之一的时间或金钱，投入到收益没有上限的事情上。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">避开“中等风险”的中间地带：让不能出错的底盘保持枯燥安全，再把固定 10% 的时间或金钱投入收益无上限的探索。</p>
+      </div>
+    </section>
+
+    <!-- Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 4 条核心行动法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">越受伤越强大</span><span class="r-desc">停止剔除生活中的所有困难；选择短促而强烈的压力（而非温和持续的消耗），并在下一次挑战前充分恢复。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">失去前先清零</span><span class="r-desc">把你最害怕失去的东西在心里预演为“已经失去”，摆脱不对称的恐惧，再去做出那个你一直犹豫的决定。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">用减法改善生活</span><span class="r-desc">践行否定法（via negativa）：接下来一个月不新增任何习惯或工具，列出三件稳定让你变糟的事，删掉其中一件。</span></li>
+        <li><span class="r-num">04</span><span class="r-topic">杠铃策略</span><span class="r-desc">淘汰既不安全又不兴奋的“中等风险”；90% 保底求稳，固定 10% 的时间或金钱押注于收益无上限的领域。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（5 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HXJlHdTXIAAHaA9.jpg" alt="Antifragile 书籍封面" loading="lazy">
+          <figcaption>图 1：《Antifragile》书籍封面</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HXJlIIjW0AA3RB_.jpg" alt="BookNote 原图 01: Some Things Get Stronger When You Hurt Them" loading="lazy">
+          <figcaption>图 2：01 Some Things Get Stronger When You Hurt Them</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HXJlIlXXkAAbi6l.jpg" alt="BookNote 原图 02: Write Off What You Own Before You Lose It" loading="lazy">
+          <figcaption>图 3：02 Write Off What You Own Before You Lose It</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HXJlI4oXIAAMyJM.jpg" alt="BookNote 原图 03: Improve Your Life by Taking Things Away" loading="lazy">
+          <figcaption>图 4：03 Improve Your Life by Taking Things Away</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/05_HXJlJJKXcAEh231.jpg" alt="BookNote 原图 04: Be Very Safe and Very Bold, Never in Between" loading="lazy">
+          <figcaption>图 5：04 Be Very Safe and Very Bold, Never in Between</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）对《Antifragile: Things that Gain from Disorder》的图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

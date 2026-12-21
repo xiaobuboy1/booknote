@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>古罗马人生法则：《希腊罗马名人传》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      margin-bottom: 16px;
+    }
+
+    .breadcrumb a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--accent-red);
+      border-color: var(--accent-red);
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Diagram Figure */
+    .diagram-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 14px 12px;
+      text-align: center;
+      margin: 0;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 140px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .breadcrumb, .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <nav class="breadcrumb" aria-label="返回导航">
+      <a href="../index.html">← 返回 BookNote 图文笔记书架</a>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HZBUGneWkAAOhgO.jpg" alt="Plutarch's Lives 书籍封面">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>古罗马人生法则：《希腊罗马名人传》</h1>
+        <p class="hero-subtitle">
+          <em>Plutarch's Lives (Volume I)</em><br>
+          穿越两千年的古典政治与人生智慧：从西塞罗、德摩斯梯尼、费边到梭伦与老加图
+        </p>
+        <div class="hero-meta">
+          <span>原著作者：Plutarch（普鲁塔克）· 英译：George Long &amp; Aubrey Stewart</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2130295103935639920" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-12-08</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#ch-01"><span class="num">01</span> 让人看见你的工作</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 让放弃付出代价</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 用嫉妒认清渴望</a></li>
+        <li><a href="#ch-04"><span class="num">04</span> 顶住嘲笑守住计划</a></li>
+        <li><a href="#ch-05"><span class="num">05</span> 赢了之后做什么</a></li>
+        <li><a href="#ch-06"><span class="num">06</span> 警惕一致赞同</a></li>
+        <li><a href="#ch-07"><span class="num">07</span> 先在自家试行变革</a></li>
+        <li><a href="#ch-08"><span class="num">08</span> 盖棺方能论人生</a></li>
+        <li><a href="#ch-09"><span class="num">09</span> 只管做事不讨荣誉</a></li>
+        <li><a href="#summary"><span class="num">★</span> 9 条古典法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">没有人像你一样紧盯着你的工作</h2>
+        <span class="chapter-en">Nobody Is Watching Your Work as Closely as You Are</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>在视线之外做出的好成绩很容易被忽略，而做出成绩的人往往是最后一个意识到这件事的人。他们自己清楚付出过的每一个细节，于是理所当然地以为别人至少也知道一些。</p>
+          <p>普鲁塔克记录了西塞罗（Cicero）早年仕途的一则故事：在西西里辛辛苦苦往罗马运送了一整年粮食之后，西塞罗满怀期待地乘船回到罗马等待赞誉，结果遇到的第一位名流却问他：“你去哪儿了？”</p>
+          <p>西塞罗由此总结出一条恪守终生的准则：在他看来，罗马人<strong>“耳朵迟钝，眼睛却很敏锐（had dull ears but sharp eyes）”</strong>——他们会忘记只是听说的事，只记得亲眼看见的事。</p>
+          <p>大多数人至今仍然以为，自己努力的消息会自动传到对的人耳中。现实几乎从不如此。请让自己和你的工作出现在决策者看得见的地方，并用直白的话告诉他们你在做什么。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 185" role="img" aria-label="西塞罗的教训：远在西西里运粮一年无人知晓，罗马人耳朵迟钝眼睛敏锐，必须让决策者亲眼看见你的工作">
+            <defs>
+              <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink)"/>
+              </marker>
+              <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-red)"/>
+              </marker>
+            </defs>
+            <!-- Left: Out of sight -->
+            <rect x="20" y="24" width="132" height="58" rx="6" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <text x="86" y="47" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">视线之外苦干</text>
+            <text x="86" y="66" text-anchor="middle" font-size="11" fill="var(--text-muted)">西西里运粮 1 年</text>
+            <line x1="86" y1="82" x2="86" y2="114" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+            <text x="86" y="136" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text-muted)">“耳朵迟钝”</text>
+            <text x="86" y="154" text-anchor="middle" font-size="11" fill="var(--text-muted)">被问：你去哪儿了？</text>
+
+            <!-- Right: Visible -->
+            <rect x="186" y="24" width="134" height="58" rx="6" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="253" y="47" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">站在视线之内</text>
+            <text x="253" y="66" text-anchor="middle" font-size="11" fill="var(--ink)">直白汇报你的成果</text>
+            <line x1="253" y1="82" x2="253" y2="114" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arrow-red)"/>
+            <text x="253" y="136" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">“眼睛敏锐”</text>
+            <text x="253" y="154" text-anchor="middle" font-size="11" fill="var(--ink)">亲眼所见方能铭记</text>
+          </svg>
+          <figcaption class="diagram-caption">西塞罗法则：人们会忘掉听说的，只记住亲眼看见的</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">别指望努力的消息会自动传开；让自己和成果留在决策者的视野里，并直白告诉他们你在做什么。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">让半途而废付出代价</h2>
+        <span class="chapter-en">Make Quitting Cost You Something</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>德摩斯梯尼（Demosthenes）第一次在雅典公民大会上演讲时，遭到全场嘲笑。他的声音微弱，句子说到一半就喘不上气，吐字也含糊不清。普鲁塔克记述了他的回应方式：他在地下修了一间密室，每天走下去练习演讲。为了把自己锁在里面，他剃掉了<strong>一半的头发</strong>，这样在接下来的两三个月里，他就会因为太丢人而不敢出门见人。</p>
+          <p>他还往嘴里含着小石子练习，以让吐字更清晰；并一边往山上跑一边发表演说，以锻炼气息。最终，他成为了雅典最伟大的演说家。</p>
+          <p>剃掉半边头发，才是最值得照搬的部分。德摩斯梯尼不信任自己的意志力，于是他让“出门”变得比“留下来苦练”更难堪。大多数人会在事情变难时给自己敞开每一道退路。当某件事对你真正重要时，请提前设计好机制，让放弃付出的代价高于坚持。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 185" role="img" aria-label="德摩斯梯尼的承诺机制：对比放弃成本与坚持成本，剃掉半边头发让出门放弃比留下苦练更难堪">
+            <!-- Fulcrum balance -->
+            <line x1="40" y1="150" x2="300" y2="150" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Left bar: Cost of continuing -->
+            <rect x="64" y="96" width="84" height="54" fill="var(--ink)"/>
+            <text x="106" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">坚持的代价</text>
+            <text x="106" y="122" text-anchor="middle" font-size="11" fill="var(--bg)">地下室苦练</text>
+            <text x="106" y="138" text-anchor="middle" font-size="10.5" fill="var(--bg)">含石子 · 跑上坡</text>
+
+            <!-- Right bar: Cost of quitting (higher) -->
+            <rect x="192" y="40" width="84" height="110" fill="var(--accent-red)"/>
+            <rect x="184" y="16" width="100" height="20" rx="4" fill="var(--highlight-yellow)"/>
+            <text x="234" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">放弃代价更高</text>
+            <text x="234" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">剃掉半边头</text>
+            <text x="234" y="108" text-anchor="middle" font-size="11" fill="#ffffff">两三个月</text>
+            <text x="234" y="124" text-anchor="middle" font-size="11" fill="#ffffff">羞于出门见人</text>
+
+            <text x="170" y="172" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">不依赖意志力，而是用结构堵死退路</text>
+          </svg>
+          <figcaption class="diagram-caption">德摩斯梯尼的自我约束：让退出比坚持更痛苦</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">当一件事对你足够重要时，不要指望意志力——提前设置条件，让放弃付出比坚持更高的代价。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">用嫉妒发现你真正想要什么</h2>
+        <span class="chapter-en">Use Envy to Find Out What You Want</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>嫉妒（envy）通常被视作一种应该藏起来的情绪。同事升了职，或者朋友的生意腾飞了，那种刺痛感往往被我们找借口搪塞掉，或者发酵成对别人的怨恨。</p>
+          <p>普鲁塔克的解读是：嫉妒在告诉你你真正想要什么。它指向某种你尚未向自己承认的渴望。隐藏它会浪费这份情报，而怨恨对方则会白白消耗你的能量。</p>
+          <p>他举的例子是地米斯托克利（Themistocles）：马拉松战役获胜后，年轻的他彻夜难眠，因为赢得战役的米太亚德将军所获得的<strong>战利品与荣光（the trophies of Miltiades）</strong>让他无法安睡。他把这股情绪转化为行动，花了接下来十年推动雅典建立起一支舰队，最终赢得了萨拉米斯海战（Salamis）。</p>
+          <p>真正有用的回应方式是：坦率说出你从别人的成功中究竟渴望得到什么，然后把能量投入到“亲手赢得它”，而不是怨恨那个先到达终点的人。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="嫉妒的两种去向：隐藏或怨恨会浪费信息与能量；坦承渴望并投入行动则能成就大业">
+            <!-- Top -->
+            <rect x="85" y="14" width="170" height="32" rx="6" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="170" y="35" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">感到嫉妒（信号出现）</text>
+
+            <!-- Branches -->
+            <line x1="130" y1="46" x2="86" y2="86" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-ink)"/>
+            <line x1="210" y1="46" x2="254" y2="86" stroke="var(--accent-red)" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+
+            <!-- Left -->
+            <text x="84" y="106" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--text-muted)">掩饰 / 怨恨他人</text>
+            <text x="84" y="126" text-anchor="middle" font-size="11" fill="var(--text-muted)">浪费情报 · 耗尽能量</text>
+
+            <!-- Right -->
+            <rect x="178" y="90" width="146" height="44" rx="6" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.6"/>
+            <text x="251" y="109" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">坦承“我想要它”</text>
+            <text x="251" y="126" text-anchor="middle" font-size="11" fill="var(--ink)">转化为十年行动</text>
+
+            <line x1="251" y1="134" x2="251" y2="156" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arrow-red)"/>
+            <text x="251" y="176" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">建成舰队 · 赢得萨拉米斯</text>
+          </svg>
+          <figcaption class="diagram-caption">把嫉妒当成指南针，而不是毒药</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">坦白说出你从他人成功背后究竟渴望什么，把能量花在亲手赢得它，而非怨恨先到一步的人。</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="ch-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">当众人骂你是懦夫时，守住你的计划</h2>
+        <span class="chapter-en">Keep Your Plan When People Call You a Coward</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>针对一个计划的批评分为两种：其中一小部分指出了你遗漏的缺陷；而大多数只是嘲讽。嘲讽之所以更难忽视，是因为它攻击的是你的心理防线与颜面，而不是你的推理逻辑。</p>
+          <p>普鲁塔克最清晰的案例是费边·马克西穆斯（Fabius Maximus）。当汉尼拔接连摧毁一支又一支罗马军团时，费边拒绝与他正面决战，转而缓慢消耗对手。罗马人嘲笑他是<strong>“汉尼拔的仆从（Hannibal's servant）”</strong>。费边回应说，因为别人的嘲笑而放弃计划，是比在敌人面前逃跑更恶劣的怯懦。在坎尼战役（Cannae）惨败之后，罗马人最终又回到了费边的战术。</p>
+          <p>检验的方法说起来容易，用起来极难：当别人批评你深思熟虑过的计划时，先问一句——他们有没有告诉你任何关于“这个计划能否奏效”的新事实？如果他们所做的只是嘲笑你，那就继续坚持下去。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 185" role="img" aria-label="批评过滤器：区分指出漏洞的实质批评与攻击心理防线的嘲讽">
+            <!-- Top -->
+            <rect x="92" y="14" width="156" height="32" rx="6" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+            <text x="170" y="35" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">收到对计划的批评</text>
+
+            <line x1="130" y1="46" x2="86" y2="86" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+            <line x1="210" y1="46" x2="254" y2="86" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+            <!-- Left: Flaw -->
+            <rect x="18" y="90" width="136" height="46" rx="6" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="86" y="109" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">指出遗漏的漏洞</text>
+            <text x="86" y="126" text-anchor="middle" font-size="11" fill="var(--text-muted)">提供新信息 → 修正计划</text>
+
+            <!-- Right: Mockery -->
+            <rect x="186" y="90" width="136" height="46" rx="6" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.6"/>
+            <text x="254" y="109" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">纯粹嘲讽与羞辱</text>
+            <text x="254" y="126" text-anchor="middle" font-size="11" fill="var(--ink)">只攻颜面 → 顶住继续</text>
+
+            <text x="170" y="168" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">费边：因嘲笑而弃计划，比临阵脱逃更怯懦</text>
+          </svg>
+          <figcaption class="diagram-caption">费边过滤器：对方有没有说出任何新事实？</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">当别人批评你深思熟虑过的计划时，先问他们是否提供了关于“可行性”的新信息；若只是嘲笑，继续走你的路。</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" id="ch-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">问问自己：赢了之后你要做什么？</h2>
+        <span class="chapter-en">Ask What You Will Do After You Win</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>在皮洛士国王（King Pyrrhus）启航入侵意大利之前，他的谋士西尼亚斯（Cineas）向他提了几个简单的问题：“如果我们打败了罗马人，然后呢？”皮洛士说：“整个意大利就归我们了。”“拿下意大利之后呢？”“西西里。”“西西里之后呢？”“迦太基和北非。”“等这些全都到手之后呢？”皮洛士回答：“到那时，我们就好好休息、饮酒，与朋友们畅谈。”</p>
+          <p>西尼亚斯反问：“那现在是什么拦着我们不这样做呢？”他们早已拥有足够过上那种生活的一切，根本不需要在中间经历连年流血。普鲁塔克说，这个回答让皮洛士颇为不安，却没能改变他的计划——他把余生耗在战争里，最终死在希腊的一场巷战中。</p>
+          <p>许多野心最终指向的生活，你现在就已经大半触手可及。西尼亚斯的追问——<strong>“然后呢？（what then）”</strong>——值得用来拷问每一个宏大目标。把目标一路推演到终点，说清楚抵达之后你打算做什么；如果其中大部分现在就能实现，就先开始过上它，再决定那个目标是否还配得上它的代价。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="西尼亚斯的追问链条：征服意大利、西西里、迦太基后，终点不过是休息饮酒聊天，而这现在就能拥有">
+            <!-- Long bloody route -->
+            <text x="170" y="24" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-muted)">皮洛士的漫长征战路线（代价：一生流血）：</text>
+            <text x="48" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">意大利</text>
+            <line x1="74" y1="50" x2="100" y2="50" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+            <text x="130" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">西西里</text>
+            <line x1="156" y1="50" x2="182" y2="50" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+            <text x="218" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">迦太基</text>
+            <line x1="248" y1="50" x2="274" y2="50" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+            <text x="304" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">终点</text>
+
+            <!-- End state box -->
+            <rect x="66" y="78" width="208" height="44" rx="8" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="170" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">休息 · 饮酒 · 与朋友畅谈</text>
+            <text x="170" y="114" text-anchor="middle" font-size="11" fill="var(--ink)">其实此刻就已经触手可及</text>
+
+            <!-- Shortcut -->
+            <text x="170" y="152" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">西尼亚斯之问：“然后呢？（What then?）”</text>
+            <text x="170" y="172" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">先直奔终点检验，再决定目标是否值得付出代价</text>
+          </svg>
+          <figcaption class="diagram-caption">别为现在就能拥有的生活，付出半生流血的弯路</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">把每个宏大目标一路追问到“然后呢”；如果终点想要的生活现在就能过上大半，就先开始过它，再重估代价。</p>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="chapter" id="ch-06">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">当所有人都赞同你时，保持警惕</h2>
+        <span class="chapter-en">Be Suspicious When Everyone Agrees With You</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>一致赞同听起来像是证明你是对的，但更常见的是：它只证明你说出了屋里人原本就相信的话。人群会为奉承他们的话鼓掌，而赢得<strong>廉价掌声（easy applause）</strong>的论点，通常是那些不向任何人提出任何要求的话。</p>
+          <p>掌声很悦耳，所以极少有人去怀疑它。曾四十五次当选雅典将军的福基翁（Phocion）正是少数例外之一。普鲁塔克记载，有一次整个公民大会都为他的演讲欢呼喝彩，他却转过身问身边的朋友：“我是不是不知不觉说了什么蠢话？”</p>
+          <p>他的习惯放在会议室或网络上同样适用：当所有人立刻齐声赞同你时，回头复盘你刚说过的话，找出其中你还没有检验过的那一部分。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 185" role="img" aria-label="福基翁的警惕：全场立刻鼓掌往往意味着迎合了固有偏见，应回头检查未经检验的假设">
+            <!-- Top -->
+            <rect x="64" y="18" width="212" height="36" rx="6" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="170" y="41" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">全场立刻欢呼 / 一致赞同</text>
+
+            <line x1="170" y1="54" x2="170" y2="82" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+            <!-- Middle warning -->
+            <rect x="44" y="86" width="252" height="44" rx="6" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="170" y="105" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">福基翁自检：“我是不是说了蠢话？”</text>
+            <text x="170" y="122" text-anchor="middle" font-size="11" fill="var(--text-muted)">廉价掌声 = 迎合偏见 · 不要求任何人付出</text>
+
+            <line x1="170" y1="130" x2="170" y2="152" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+            <text x="170" y="172" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">回看论点，找出尚未检验的漏洞</text>
+          </svg>
+          <figcaption class="diagram-caption">45 次当选将军的福基翁：把掌声当成警报</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在会议或网上，当所有人立刻赞同你时，立刻回头复盘你刚说的话，找出其中未经检验的部分。</p>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="chapter" id="ch-07">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2 class="chapter-title">要求别人改变之前，先在自己家里试行</h2>
+        <span class="chapter-en">Practise a Change at Home Before You Demand It</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>对一整个群体发号施令、教他们该如何改变很容易；在你自己掌控的范围里落实改变则难得多，而且这是检验一个想法究竟行不行得通的唯一真正测试。</p>
+          <p>斯巴达有个人不停敦促城邦立法者莱库古（Lycurgus）把斯巴达改造成民主制。普鲁塔克记录了莱库古的回复：莱库古让他先回家，<strong>在自己家里建立起民主制（set up a democracy in his own household）</strong>。</p>
+          <p>这句话听起来像一句反呛，但同时极其务实。一个要求全城平等投票、在自己家里却事事发号施令的人，根本还没尝过“平等投票”的真实代价。先在家里跑一遍这个方案，就能照出他自己到底相不相信它，以及它会在哪里失灵。</p>
+          <p>莱库古的回应适用于大多数提议：在工作或公共生活中呼吁某项变革之前，先在决策权本来就在你手里的地方试行它，然后依据“实际发生了什么”来立论，而不是依据“你预期会发生什么”。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 185" role="img" aria-label="莱库古原则：先在自己可控范围内小规模试行变革，再用真实结果而非纸上预期去说服更大群体">
+            <!-- Step 1 -->
+            <rect x="24" y="34" width="124" height="58" rx="6" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="86" y="57" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">① 先在自家试行</text>
+            <text x="86" y="76" text-anchor="middle" font-size="11" fill="var(--ink)">在可控范围内落地</text>
+
+            <line x1="152" y1="63" x2="188" y2="63" stroke="var(--accent-red)" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+
+            <!-- Step 2 -->
+            <rect x="194" y="34" width="124" height="58" rx="6" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+            <text x="256" y="57" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">② 再向群体倡导</text>
+            <text x="256" y="76" text-anchor="middle" font-size="11" fill="var(--text-muted)">用真实结果说话</text>
+
+            <line x1="24" y1="116" x2="316" y2="116" stroke="var(--border)" stroke-width="1.2"/>
+            <text x="170" y="142" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">自家试跑 = 真实代价与断点测试</text>
+            <text x="170" y="162" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">基于“真实发生了什么”，而非“你以为会发生什么”</text>
+          </svg>
+          <figcaption class="diagram-caption">斯巴达立法者莱库古的检验法：先在自家跑通</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">呼吁群体变革之前，先在自己做主的范围里试行，拿真实发生的结果而非纸上预期去说服别人。</p>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="chapter" id="ch-08">
+      <div class="chapter-header">
+        <span class="chapter-num">08</span>
+        <h2 class="chapter-title">盖棺之前，别称任何人生为“好”</h2>
+        <span class="chapter-en">Do Not Call a Life Good Until It Is Finished</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>“盖棺之前，莫言人幸福（Call no man happy until he is dead）。”普鲁塔克讲出了这句名言的出处：当时天下首富、吕底亚国王克罗伊斯（Croesus），带着雅典立法者梭伦（Solon）参观自己的满库金银，然后问他见过最幸福的人是谁。他本期待听到自己的名字，梭伦却说出一个普通雅典人泰卢斯（Tellus）的名字——他养育了优秀的子女，并在保卫城邦时英勇战死。</p>
+          <p>克罗伊斯觉得大受冒犯。多年后，波斯国王居鲁士（Cyrus）夺取了他的王国，把他绑上火刑架准备烧死。在火堆上，克罗伊斯连喊了三声梭伦的名字。居鲁士追问缘由，听完这段往事后饶了他一命。</p>
+          <p>梭伦的核心观点是：<strong>命运（fortune）</strong>无常，人生只有在落幕后才能评判，而财富与成功恰恰是变化最快的部分。顺风顺水时，别把好运当成“人生已成定局”的证明；把精力投入到那些即便命运逆转也无法从你身上夺走的东西上。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="梭伦的命运曲线：财富与成功大起大落如克罗伊斯，唯有品格与稳固根基不会因命运逆转被夺走">
+            <!-- Axes -->
+            <line x1="42" y1="22" x2="42" y2="150" stroke="var(--ink)" stroke-width="1.6"/>
+            <line x1="42" y1="150" x2="314" y2="150" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Volatile fortune curve -->
+            <path d="M 46 116 C 95 40, 145 34, 185 52 C 216 66, 240 138, 286 142" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 3"/>
+            <text x="155" y="32" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">克罗伊斯：财富与好运（易逆转）</text>
+            <!-- Steady inner worth line -->
+            <path d="M 46 120 Q 175 104, 294 82" fill="none" stroke="var(--accent-red)" stroke-width="2.6"/>
+            <text x="296" y="74" text-anchor="end" font-size="12" font-weight="700" fill="var(--accent-red)">逆转也夺不走的东西</text>
+            <!-- Labels -->
+            <text x="22" y="88" text-anchor="middle" font-size="11" fill="var(--text-muted)" transform="rotate(-90 22 88)">境遇</text>
+            <text x="52" y="170" font-size="11" fill="var(--text-muted)">起点</text>
+            <text x="298" y="170" text-anchor="end" font-size="11" fill="var(--text-muted)">盖棺定论</text>
+          </svg>
+          <figcaption class="diagram-caption">梭伦警语：财富与成功是命运里变化最快的部分</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">顺境时别把好运当成人生成功的终局证明；把精力投入到即便命运骤然逆转也夺不走的东西上。</p>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="chapter" id="ch-09">
+      <div class="chapter-header">
+        <span class="chapter-num">09</span>
+        <h2 class="chapter-title">只管做事，把荣誉留给别人去颁</h2>
+        <span class="chapter-en">Do the Work and Let Others Hand Out the Honours</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>头衔、奖项和公开赞美很容易让人追逐上瘾；一旦开始追逐它们，你就会开始按照“看起来有多体面”来挑选自己要做的事。</p>
+          <p>老加图（Cato the Elder）生活的罗马城里到处立着雕像，其中许多都是雕像本人自掏腰包竖起来的。老加图拒绝立像，并说：“我宁愿人们问‘为什么没有加图的雕像’，也不愿人们问‘为什么会有他的雕像’。”普鲁塔克特意指出，老加图绝非谦虚之人，他一向毫不避讳地夸赞自己的功绩；他拒绝的是<strong>自己讨要来的荣誉（honour he had asked for）</strong>。他说，一个好公民只应在赞美有益于国家时才接受它。</p>
+          <p>加图的检验法至今管用：在你去追逐某个头衔或奖项之前，先问自己——如果永远没人给你这份荣誉，你还会去做这件事吗？如果答案是“会”，那就把全部精力投入到事情本身。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 185" role="img" aria-label="老加图的荣誉检验法：如果永远没人颁奖你还会做吗？会，就把精力放回事情本身">
+            <!-- Top question -->
+            <rect x="28" y="18" width="284" height="44" rx="8" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="170" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">加图之问（Cato's Test）</text>
+            <text x="170" y="54" text-anchor="middle" font-size="11.5" fill="var(--ink)">“如果永远没人给头衔/奖项，你还会做吗？”</text>
+
+            <line x1="120" y1="62" x2="86" y2="100" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow-ink)"/>
+            <line x1="220" y1="62" x2="254" y2="100" stroke="var(--accent-red)" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+
+            <!-- Left: No -->
+            <text x="86" y="122" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--text-muted)">不会</text>
+            <text x="86" y="142" text-anchor="middle" font-size="11" fill="var(--text-muted)">你只是在追逐虚名</text>
+            <text x="86" y="158" text-anchor="middle" font-size="11" fill="var(--text-muted)">（自费立像）</text>
+
+            <!-- Right: Yes -->
+            <text x="254" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">会</text>
+            <text x="254" y="142" text-anchor="middle" font-size="11.5" fill="var(--ink)">把全部精力放回做事本身</text>
+            <text x="254" y="158" text-anchor="middle" font-size="11" fill="var(--text-muted)">把荣誉留给别人去颁</text>
+          </svg>
+          <figcaption class="diagram-caption">宁愿人们问“为何没雕像”，也不愿人问“为何有雕像”</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">追逐头衔或奖项之前，先问如果永远没人颁给你，你还会不会做；若答案是肯定的，就把精力全部放回工作本身。</p>
+      </div>
+    </section>
+
+    <!-- 9 Rules Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 9 条古典人生法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">让人看见工作</span><span class="r-desc">人们耳朵迟钝而眼睛敏锐；把成果放在决策者看得见的地方，直白告知你在做什么。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">让放弃有代价</span><span class="r-desc">别高估意志力；对真正重要的事，设计让“放弃”比“坚持”代价更高的机制。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">用嫉妒认清渴望</span><span class="r-desc">别掩饰或怨恨；坦承你真正想要的东西，把能量投入到亲手赢得它。</span></li>
+        <li><span class="r-num">04</span><span class="r-topic">顶住嘲笑守计划</span><span class="r-desc">区分指出漏洞的新信息与纯粹嘲讽；如果对手只是嘲笑，就坚持深思熟虑的计划。</span></li>
+        <li><span class="r-num">05</span><span class="r-topic">赢了之后做什么</span><span class="r-desc">用“然后呢”把野心推到终点；若终点生活现在就触手可及，先过起来再重估代价。</span></li>
+        <li><span class="r-num">06</span><span class="r-topic">警惕一致赞同</span><span class="r-desc">全场立刻鼓掌往往是在迎合固有偏见；回头检查你尚未真正检验过的那部分。</span></li>
+        <li><span class="r-num">07</span><span class="r-topic">先在自家试行</span><span class="r-desc">要求群体改变之前，先在自己做主的范围里跑通，用真实结果而非预期去论证。</span></li>
+        <li><span class="r-num">08</span><span class="r-topic">盖棺方论人生</span><span class="r-desc">财富与成功最易逆转；顺境中把精力投向命运反转也无法从你手中夺走的东西。</span></li>
+        <li><span class="r-num">09</span><span class="r-topic">做事不讨荣誉</span><span class="r-desc">如果永远没人颁奖你依然会做，那就把全部心力投入做事本身，把荣誉留给他人。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（4 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HZBUGneWkAAOhgO.jpg" alt="Plutarch's Lives 书籍封面" loading="lazy">
+          <figcaption>图 1：《Plutarch's Lives》书籍封面</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HZBUGnbXIAAbJ9L.jpg" alt="BookNote 原图 01-03" loading="lazy">
+          <figcaption>图 2：01 Cicero / 02 Demosthenes / 03 Themistocles</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HZBUGnNWwAIaFfw.jpg" alt="BookNote 原图 04-06" loading="lazy">
+          <figcaption>图 3：04 Fabius Maximus / 05 Pyrrhus &amp; Cineas / 06 Phocion</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HZBUGn0XEAAWJVn.jpg" alt="BookNote 原图 07-09" loading="lazy">
+          <figcaption>图 4：07 Lycurgus / 08 Croesus &amp; Solon / 09 Cato the Elder</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）对《Plutarch's Lives》的图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

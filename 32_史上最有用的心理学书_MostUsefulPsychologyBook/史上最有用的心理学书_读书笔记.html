@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>史上最有用的心理学书：《被讨厌的勇气》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .prose .closing-line {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      color: var(--text);
+      padding-left: 14px;
+      border-left: 3px solid var(--accent-red);
+      margin-top: 16px;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 148px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回 BookNote 图文笔记书架</a>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HXA_1HVWgAANxn6.jpg" alt="The Courage to Be Disliked 书籍封面">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>史上最有用的心理学书：《被讨厌的勇气》</h1>
+        <p class="hero-subtitle">
+          <em>The Courage to Be Disliked</em><br>
+          阿德勒心理学三则核心洞见：看穿愤怒的目的、直面人际关系的本质，并像跳舞一样认真活在当下
+        </p>
+        <div class="hero-meta">
+          <span>原著作者：Ichiro Kishimi（岸见一郎） &amp; Fumitake Koga（古贺史健）</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2121265614006157814" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-11-13</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#ch-01"><span class="num">01</span> 愤怒是你主动拿起的工具</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 一切烦恼皆源于人际关系</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 像跳舞一样去生活</a></li>
+        <li><a href="#summary"><span class="num">★</span> 3 条核心法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">愤怒是你主动拿起的工具</h2>
+        <span class="chapter-en">Anger Is a Tool You Pick Up</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>一位母亲正在冲女儿大声咆哮。突然电话响了，打来的是女儿的老师——母亲的声音瞬间变得客气又温和。她打了五分钟电话，挂断之后，立刻又恢复了刚才的咆哮。</p>
+          <p>阿德勒（Adler）会说，愤怒并没有“淹没”她，因为她能够随心所欲地把它关掉。她其实是在<strong>使用</strong>愤怒。高声发怒是让女儿屈服的快捷方式，她拿起愤怒，就像你顺手拿起一把锤子一样。那个冲着把咖啡洒在自己身上的服务员大吼大叫的男人也是如此——他本可以平静地把话说清楚，但他选择了提高音量，因为这一招管用。</p>
+          <p>一旦你看清愤怒是一种工具，就必须承认是自己主动伸手拿起了它。所以下一次怒火升起时，先问问自己：这份愤怒是用来干什么的？我到底想让对方做什么？然后去做那件让人不太舒服的事——用正常的语气把那句话说出来。</p>
+          <p class="closing-line">没有人是被愤怒“冲昏头脑”的。人们选择愤怒，只是因为它比“努力让别人理解自己”来得更快。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">下次怒火升起时，先问自己“我想借愤怒让对方做什么”，然后放下情绪工具，用正常的语气把真实诉求说出来。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">一切烦恼皆源于人际关系</h2>
+        <span class="chapter-en">All Problems Are Interpersonal Problems</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>在一点上，阿德勒比他之前的所有心理学家走得都更远：世界上根本不存在纯粹“私人的烦恼”。在他看来，你所有的困扰，本质上都是伪装起来的人际关系困扰。就连孤独感也需要他人的存在才能成立，因为你只有在与他人的关系之中，才会感到孤独。</p>
+          <p>书中举了一个患有<strong>赤面恐惧症（fear of blushing）</strong>的年轻女孩的例子。她希望能治好这个毛病，好让自己去向喜欢的男孩表白。阿德勒的解读是：脸红其实一直在替她“打工”。只要她还有这个毛病，她就可以理所当然地回避表白，也就永远不会被拒绝。症状是一种自我保护，而它保护她去逃避的真正问题，是另一个人。</p>
+          <p>这会彻底改变你面对持续困扰时的观察方向：别再只问“我到底怎么了”，而是去问“这件事究竟和谁有关”。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">当某件事反复困扰你时，不要只问“我到底哪里出了问题”，转而去问“这件事究竟是关于谁的”。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">像跳舞一样去生活</h2>
+        <span class="chapter-en">Live Like You Are Dancing</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>我们大多数人都把人生想象成一场向山顶攀登的旅程：宏大的人生、一切努力终得回报的那个顶点。而这本书把那座山移走了。它说，人生并不是一条通往山顶的直线，而是一连串刹那的集合，像一个个独立的点——唯一真实存在的，只有此刻这一个点。</p>
+          <p>书中用的意象是<strong>跳舞</strong>。没有人跳舞是为了“到达某个地方”。跳舞本身就是目的，而认真跳好当下每一步的人，即便从未刻意瞄准终点，最终也自然会抵达某个地方。至于另一种活法——把当下仅仅当成通往某个不断后移的“以后”的准备——书中称之为<strong>人生谎言（a life lie）</strong>，因为那个“以后”永远不会到来，而“现在”全被消耗在了等待里。书里也毫不避讳地点出了实现这种转变的前提：<strong>成为普通人的勇气（the courage to be normal）</strong>——不再要求自己必须先变得与众不同，才配活在当下。</p>
+          <p>挑出一件你一直推迟到“准备好了再做”的事情，就在今天认真地做一次，仿佛今天本身就是终点。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">挑出一件你一直推迟到“准备好了再做”的事，就在今天认真做一次——仿佛今天本身就是目的。</p>
+      </div>
+    </section>
+
+    <!-- 3 Rules Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 3 条核心行动法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">看穿愤怒的目的</span><span class="r-desc">承认愤怒是主动拿起的工具；情绪升起时追问其目的，再用正常语气直接表达诉求。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">直面人际关系</span><span class="r-desc">遇到反复挥之不去的困扰，别只向内归咎“我怎么了”，而是追问“这件事究竟和谁有关”。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">认真跳好当下</span><span class="r-desc">拒绝把现在当成等待未来的“人生谎言”，今天就认真去做那件你一直推迟的事。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（4 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HXA_1HVWgAANxn6.jpg" alt="The Courage to Be Disliked 书籍封面" loading="lazy">
+          <figcaption>图 1：《The Courage to Be Disliked》书籍封面</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HXA_1JQW8AE0bla.jpg" alt="Anger Is a Tool You Pick Up" loading="lazy">
+          <figcaption>图 2：Anger Is a Tool You Pick Up</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HXA_1H0X0AAFN89.jpg" alt="All Problems Are Interpersonal Problems" loading="lazy">
+          <figcaption>图 3：All Problems Are Interpersonal Problems</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HXA_1HrXsAA1TrO.jpg" alt="Live Like You Are Dancing" loading="lazy">
+          <figcaption>图 4：Live Like You Are Dancing</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）对《The Courage to Be Disliked》的图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

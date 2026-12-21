@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>你为什么渴望你所渴望的：《模仿的欲望（Wanting）》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chapter-body.single-col {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .quote-callout {
+      margin: 16px 0;
+      padding: 14px 18px;
+      border-left: 3px solid var(--accent-red);
+      background: var(--surface-muted);
+      border-radius: 0 8px 8px 0;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--text);
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .concept-grid.three-col {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .concept-card {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .concept-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent-red);
+      margin-bottom: 4px;
+    }
+
+    .concept-card h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .concept-card p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-muted);
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 148px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .concept-grid,
+      .concept-grid.three-col {
+        grid-template-columns: 1fr;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回 BookNote 图文笔记书架</a>
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HX5DsicXwAA2WXe.jpg" alt="Wanting 书籍封面：The Power of Mimetic Desire in Everyday Life">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>你为什么渴望你所渴望的：《模仿的欲望（Wanting）》</h1>
+        <p class="hero-subtitle">
+          <em>Wanting: The Power of Mimetic Desire in Everyday Life</em><br>
+          看穿模仿欲望（Mimetic Desire）的隐形力量：识别榜样、远离近距嫉妒、排定价值层级，在静默中找回真正属于自己的深层渴望
+        </p>
+        <div class="hero-meta">
+          <span>原著作者：Luke Burgis（卢克·伯吉斯）</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2125582779358593511" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-11-25</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#ch-01"><span class="num">01</span> 欲望源自模仿他人</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 嫉妒身边人而非名人</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 为价值观排定次序</a></li>
+        <li><a href="#ch-04"><span class="num">04</span> 回看真正满足过你的事</a></li>
+        <li><a href="#ch-05"><span class="num">05</span> 用静默看清真实渴望</a></li>
+        <li><a href="#summary"><span class="num">★</span> 5 条行动法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">你的欲望是从别人那里学来的</h2>
+        <span class="chapter-en">You Learned Your Wants From Other People</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>大多数人相信自己的渴望完全发自内心。他们以为自己是审视了各种选项、逐一比较之后，挑出了最喜欢的职业、城市或生活方式。卢克·伯吉斯（Luke Burgis）把这种信念称为<strong>“浪漫谎言”（Romantic Lie）</strong>。</p>
+          <p>他的这本书建立在法国教授<strong>勒内·吉拉尔（René Girard）</strong>对欲望的研究之上。吉拉尔发现，人很少直接渴望某样东西；我们渴望它，是因为某个我们仰慕或与之竞争的人先渴望了它。一份工作，往往是在朋友入职了类似岗位之后才显得诱人；一个街区，往往是在你敬重的人搬进去之后才看起来更宜居。</p>
+          <p>伯吉斯给出的第一条建议是：<strong>点出你的榜样（name your models）</strong>。把你正在努力追求的事情逐一过一遍，为每一项写下那个让你产生渴望的人——包括那些你宁愿不承认自己在模仿的人。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">逐一盘点你正在追求的目标，写下背后让你产生渴望的模仿对象——别漏掉那些你最不愿承认自己在模仿的人。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">你嫉妒的是身边人，而不是名人</h2>
+        <span class="chapter-en">You Envy People Close to You, Not Celebrities</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>你可以模仿的人分为两种，卢克·伯吉斯分别为它们起了名字。</p>
+        </div>
+        <div class="concept-grid">
+          <div class="concept-card">
+            <span class="concept-tag">远距榜样 · CELEBRISTAN</span>
+            <h3>名人国（Celebristan）</h3>
+            <p>离你很遥远的人：名人、巨富、早已故去的历史人物。你可以模仿他们所渴望的东西而不惹来麻烦，因为你永远不会和他们争夺同一份工作、同一个伴侣或同一份认可。</p>
+          </div>
+          <div class="concept-card">
+            <span class="concept-tag">近距榜样 · FRESHMANISTAN</span>
+            <h3>新生国（Freshmanistan）</h3>
+            <p>离你很近的人：同事、朋友、兄弟姐妹、同龄同行。你同样在模仿他们渴望的东西，但在这里，你们最终会争夺同样的资源。这就是为什么同事升职比亿万富翁暴富更让你难受。</p>
+          </div>
+        </div>
+        <div class="prose">
+          <p>伯吉斯的建议是：<strong>与不健康的榜样划清界限</strong>。如果有一个人，你总是忍不住去查看他的进展，并在他遭遇挫折时暗自窃喜，那就停止关注他的一切。取消关注、别再打听他的消息，做决定时彻底不再把他当作参照。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">一旦发现某人的进展让你焦虑、某人的挫折让你暗喜，立刻取关并停止打听，把与他有关的参照从你的决策中彻底移除。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">为你的价值观排定次序</h2>
+        <span class="chapter-en">Put Your Values in Order</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>问别人看重什么，你会得到一张清单：家庭、健康、工作、诚实、自由。卢克·伯吉斯说，光有一张清单远远不够。</p>
+          <blockquote class="quote-callout">
+            “仅仅列出价值观是不够的。它们必须被排序。当所有价值都同等重要时，其实没有任何东西被真正珍视。”
+          </blockquote>
+          <p>原因在于<strong>价值观彼此之间会发生冲突</strong>。工作会抢占原本属于家庭的夜晚；坚持诚实可能让你失去一段友谊。如果你没有提前决定哪一项排在前面，你就只能在事到临头时仓促抉择——而在那一刻，大多数人只会照着身边人的做法去做。伯吉斯把这种排序称为<strong>价值层级（hierarchy of values）</strong>，他认为无论是一家公司还是一个人，都需要建立自己的价值层级。</p>
+          <p>他的建议是：<strong>在用得上之前，就把顺序写下来</strong>。把那些你口口声声说最重要的东西拿出来，从第一名排到最后一名，这样当其中两项发生冲突时，你早就知道该让哪一项胜出。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在现实冲突发生之前，就先把你的核心价值观从高到低排好次序并写下来，避免临场随波逐流。</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="ch-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">回看过去真正满足过你的事</h2>
+        <span class="chapter-en">Look at What Has Satisfied You Before</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>卢克·伯吉斯在书中设计了一个练习，用来区分你多年来一直拥有的渴望，和最近才从别人那里沾染来的渴望。他称之为<strong>满足感故事（Fulfilment Stories）</strong>。</p>
+          <p>回想一次你把某件事做得很出色、并从中获得深深满足感的经历。它必须同时满足三个条件：</p>
+        </div>
+        <div class="concept-grid three-col">
+          <div class="concept-card">
+            <span class="concept-tag">条件 01</span>
+            <h3>亲自完成</h3>
+            <p>这件事是你自己亲手做成的。</p>
+          </div>
+          <div class="concept-card">
+            <span class="concept-tag">条件 02</span>
+            <h3>内在标准认可</h3>
+            <p>按照你自己的标准，你确信自己做得很好。</p>
+          </div>
+          <div class="concept-card">
+            <span class="concept-tag">条件 03</span>
+            <h3>满足感持久</h3>
+            <p>事后的满足感持续了很长时间，并非转瞬即逝。</p>
+          </div>
+        </div>
+        <div class="prose">
+          <p>从童年开始收集好几个这样的故事，把它们放在一起比较。你会发现，大多数故事里往往反复出现同一个内在动机——比如精通某项技能、探索未知的新领域，或者把一门学问吃透到能向别人讲明白。</p>
+          <p>伯吉斯用这个结果来区分两种欲望：<strong>浅层欲望（Thin desires）</strong>是从身边人那里抄来的，身边的人一换，它们就跟着变；<strong>深层欲望（Thick desires）</strong>则历经多年积淀，稳固留存。在你的故事里反复浮现的那个动机，就是深层欲望。伯吉斯的建议是：<strong>比起任何你最近才开始想要的东西，请更相信它。</strong></p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">从童年至今收集你的“满足感故事”，找出反复出现的深层动机，并让它压倒那些你最近才被种草的浅层欲望。</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" id="ch-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">你需要静默，才能看清自己真正想要什么</h2>
+        <span class="chapter-en">You Need Silence to Know What You Want</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>17 世纪，布莱兹·帕斯卡（Blaise Pascal）写道：人类所有的问题，都源于人无法独自安静地待在一个房间里。卢克·伯吉斯在书中引用了这句话，并在此基础上建立了一条准则。</p>
+          <p>他的论点是：人的大多数渴望都来自他人。一条信息流、一则广告或一次闲聊，本质上都是别人在向你展示他们渴望什么。只要这种外部输入持续不断，你就永远无法分辨：如果外界的声音停下来，究竟哪些渴望还会留下来。</p>
+          <p>伯吉斯的建议是进入<strong>深度静默（deep silence）</strong>。他指的是连续至少三天——没有手机、没有音乐、没有交谈，只有书本。他说，仅仅安静一个小时远远不够，因为你的大脑依然在沿着之前接收到的信息惯性运转。如果实在做不到连续三天，就抽出你能争取到的最长一段整块时间并严加保护；然后留意：在这段静默结束时，还有哪些渴望依然留在心里。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">定期给自己一段不看手机、不听音乐、不社交的“深度静默期”（理想为连续三天，或你能保护的最长时段），观察结束时依然留存的渴望。</p>
+      </div>
+    </section>
+
+    <!-- 5 Rules Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 5 条核心行动法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">点出你的模仿榜样</span><span class="r-desc">盘点正在追求的目标，写下让你产生渴望的榜样——包括那些你最不愿承认自己在模仿的人。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">远离不健康的近距榜样</span><span class="r-desc">区分“名人国”与“新生国”；对让你嫉妒的身边人果断取关、停止打听，不再以他为参照做决定。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">提前排定价值层级</span><span class="r-desc">仅仅罗列价值观远远不够，必须在冲突发生前就把它们从高到低排好次序并写下来。</span></li>
+        <li><span class="r-num">04</span><span class="r-topic">信任深层欲望</span><span class="r-desc">用“满足感故事”提炼反复出现的内在动机，永远比最近才冒出来的浅层欲望更值得信任。</span></li>
+        <li><span class="r-num">05</span><span class="r-topic">保护深度静默时段</span><span class="r-desc">切断信息流与交谈，给自己连续几天（或尽可能长）的静默时间，只留下静默之后仍未消散的渴望。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（6 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HX5DsicXwAA2WXe.jpg" alt="Wanting 书籍封面" loading="lazy">
+          <figcaption>图 1：《Wanting》书籍封面</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HX5DvAbWoAAr53L.jpg" alt="You Learned Your Wants From Other People" loading="lazy">
+          <figcaption>图 2：01 You Learned Your Wants From Other People</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HX5Dvk7XcAArPX7.jpg" alt="You Envy People Close to You, Not Celebrities" loading="lazy">
+          <figcaption>图 3：02 You Envy People Close to You, Not Celebrities</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HX5DwcEWwAACu6l.jpg" alt="Put Your Values in Order" loading="lazy">
+          <figcaption>图 4：03 Put Your Values in Order</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/05_HX5Dw-8W0AAM7PA.jpg" alt="Look at What Has Satisfied You Before" loading="lazy">
+          <figcaption>图 5：04 Look at What Has Satisfied You Before</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/06_HX5DxkLXkAACF9G.jpg" alt="You Need Silence to Know What You Want" loading="lazy">
+          <figcaption>图 6：05 You Need Silence to Know What You Want</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）对《Wanting: The Power of Mimetic Desire in Everyday Life》的图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

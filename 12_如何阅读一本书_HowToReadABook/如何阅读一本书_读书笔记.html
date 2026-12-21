@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>如何阅读一本书：《How to Read a Book》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chapter-body.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .term-badge {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: var(--highlight-fill);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .term-badge em {
+      font-style: italic;
+      color: var(--accent-red);
+      font-weight: 700;
+    }
+
+    /* Diagram Figure */
+    .diagram-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 14px 12px;
+      text-align: center;
+      margin: 0;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 140px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回 BookNote 图文笔记书架</a>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HYPTOvLXEAIhwaU.jpg" alt="How to Read a Book 书籍封面：The Classic Guide to Intelligent Reading">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>如何阅读一本书：《How to Read a Book》</h1>
+        <p class="hero-subtitle">
+          <em>How to Read a Book: The Classic Guide to Intelligent Reading</em><br>
+          莫提默·艾德勒的 9 条经典阅读法则：从检视略读、吃透关键术语，到主动提问、主题阅读与批注占有
+        </p>
+        <div class="hero-meta">
+          <span>原著作者：Mortimer J. Adler（莫提默·艾德勒） &amp; Charles Van Doren（查尔斯·范多伦）</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2129569044009238556" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-12-06</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#ch-01"><span class="num">01</span> 遇到难点别停下</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 找出作者的特殊用词</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 精读前先检视全书</a></li>
+        <li><a href="#ch-04"><span class="num">04</span> 弄清书的类别</a></li>
+        <li><a href="#ch-05"><span class="num">05</span> 先理解再评判</a></li>
+        <li><a href="#ch-06"><span class="num">06</span> 抓住核心命题句</a></li>
+        <li><a href="#ch-07"><span class="num">07</span> 向书提出四个问题</a></li>
+        <li><a href="#ch-08"><span class="num">08</span> 读主题而非单本书</a></li>
+        <li><a href="#ch-09"><span class="num">09</span> 在页边做笔记</a></li>
+        <li><a href="#summary"><span class="num">★</span> 9 条阅读法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">遇到难点不要停下来</h2>
+        <span class="chapter-en">Read Without Stopping for Hard Parts</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <span class="term-badge">核心概念：<em>superficial reading</em>（浅阅读 / 不间断通读）</span>
+          <p>对于第一次啃一本难书，莫提默·艾德勒定下了一条反直觉的规矩：<strong>一口气从头读到尾</strong>。不要停下来查不认识的生词，也不要为了理清某段让你困惑的文字而中断阅读——直接越过障碍继续往前读。</p>
+          <p>原因在于，书的后面章节往往会解释前面章节的内容。如果你在每一页难懂的地方都停下来翻词典、看脚注，就会丢掉整本书更宏大的论证脉络，最终死盯住单个字词，却失去了对全书结构的把握。</p>
+          <p>当你拿起一本艰深的哲学著作时，人的本能是想把第一页彻底弄懂再翻到第二页。结果往往是，读到第十页就彻底放弃了。</p>
+          <p>艾德勒把这种不中断的第一遍通读称为<strong>浅阅读（superficial reading）</strong>。他的建议是：坦然接受自己在第一遍读难书时只能领会一小部分，先把整本书读完，再去尝试攻克其中的任何单个部分。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">头一遍读难书时不要停下查词或死磕段落；坦然接受只懂一部分，先通读全书，再回头攻克细节。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">找出作者赋予特殊含义的词</h2>
+        <span class="chapter-en">Find the Words the Author Uses Specially</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <span class="term-badge">核心概念：<em>coming to terms</em>（与作者达成词义共识）</span>
+          <p>大多数读者都默认，只要自己知道某个词的词典释义，就明白作者想表达什么。但莫提默·艾德勒发现，任何非虚构书籍中最重要的词汇，通常都被作者用在了某种<strong>特殊而受限的意义</strong>上。</p>
+          <p>作者在构建一套论证时，不得不把日常语言加以延伸，以承载新的思想。例如，当经济学家使用“财富（wealth）”一词时，他们指的并不是一个人拥有的全部东西，而是对资本的某种精确度量。如果你按日常生活中的习惯去理解这个词，你和作者实际上在进行两场完全不同的对话。</p>
+          <p>艾德勒指出，读者必须定位这些关键枢纽词，并弄清楚作者究竟如何界定它们。他把这种与作者在词义上对齐的过程称为<strong>达成共识（coming to terms）</strong>。</p>
+          <p>他的建议是：留意那些给你造成理解困扰的词，借助上下文句子推导出作者的精确定义，而不是带着自己先入为主的假设去读。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">标出那些反复出现或令你困惑的关键词，通过上下文推导作者的专有定义，与作者在词义上达成共识。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">精读前先检视全书</h2>
+        <span class="chapter-en">Inspect a Book Before You Read It</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <span class="term-badge">核心概念：<em>systematic skimming</em>（有系统的略读）</span>
+          <p>买来一本新书后，读者通常直接翻到第一章就开始读。莫提默·艾德勒认为这是错误的打开方式。他推荐先用一套方法来勘察全书，在投入深度阅读之前，先摸清这本书的<strong>骨架</strong>。</p>
+          <p>他把这种初步查验称为<strong>有系统的略读（systematic skimming）</strong>。首先，研究书名页和序言，抓住全书主题；接着，审视目录，看清论证的整体结构；然后，查阅索引中出现频率最高的词条，这能告诉你作者最看重的核心概念；最后，顺手翻阅，在看起来最关键的章节里挑一两段读一读。</p>
+          <p>这个过程会迅速揭示你手里拿的究竟是一本什么书，以及它是否值得你投入更多注意力。</p>
+          <p>艾德勒的建议是：让每一本新书都先经过这轮快速检视——这样一来，如果你决定认真精读它，从一开始就清楚作者要把你带向何方。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 220" role="img" aria-label="有系统的略读四步法：书名页与序言、目录结构、索引高频词、关键章节试读">
+            <defs>
+              <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink)"/>
+              </marker>
+            </defs>
+            <rect x="34" y="14" width="272" height="34" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="52" y="36" font-size="12.5" font-weight="700" fill="var(--accent-red)">01</text>
+            <text x="76" y="36" font-size="13" font-weight="600" fill="var(--ink)">书名页 &amp; 序言 → 抓住主题</text>
+
+            <line x1="170" y1="48" x2="170" y2="62" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+
+            <rect x="34" y="64" width="272" height="34" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="52" y="86" font-size="12.5" font-weight="700" fill="var(--accent-red)">02</text>
+            <text x="76" y="86" font-size="13" font-weight="600" fill="var(--ink)">审视目录 → 看清论证骨架</text>
+
+            <line x1="170" y1="98" x2="170" y2="112" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+
+            <rect x="34" y="114" width="272" height="34" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="52" y="136" font-size="12.5" font-weight="700" fill="var(--accent-red)">03</text>
+            <text x="76" y="136" font-size="13" font-weight="600" fill="var(--ink)">查阅索引 → 锁定高频核心词</text>
+
+            <line x1="170" y1="148" x2="170" y2="162" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+
+            <rect x="34" y="164" width="272" height="38" rx="6" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.4"/>
+            <text x="52" y="188" font-size="12.5" font-weight="700" fill="var(--accent-red)">04</text>
+            <text x="76" y="188" font-size="13" font-weight="700" fill="var(--ink)">关键章节试读 → 判断是否值得精读</text>
+          </svg>
+          <figcaption class="diagram-caption">系统略读（Systematic Skimming）四步法</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">不要直接从第一章开读；先花几分钟检视书名页、序言、目录、索引与关键段落，摸清全书骨架再决定是否深读。</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="ch-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">先弄清手里的书属于哪一类</h2>
+        <span class="chapter-en">Know Which Kind of Book You Hold</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <span class="term-badge">核心概念：<em>pigeonholing a book</em>（给书归类）</span>
+          <p>你读一本数学教科书的方式，和读一本二战史的方式截然不同。你知道前者要求你紧跟严密的逻辑证明，后者则要求你权衡历史证据——<strong>学科性质决定了你的阅读方式</strong>。</p>
+          <p>莫提默·艾德勒指出，在更微妙的分类上，读者常常会失手。比如一本关于政治的书，可能是解释国家如何运转的<strong>理论性著作（theoretical work）</strong>，也可能是教你如何竞选公职的<strong>实用性著作（practical work）</strong>。理论性书籍提供知识，实用性书籍提供行动规则。如果你带着寻找纯粹理论的心态去读一本实用书，就会误判它是一本失败的作品。</p>
+          <p>艾德勒说，在开始阅读之前必须先给作品分类，他把这种初步归类称为<strong>给书归类（pigeonholing a book）</strong>。</p>
+          <p>给读者的行动指令是：立刻检视书名与序言，明确作者提供的究竟是哪一类知识，并据此调整自己的阅读预期。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">动眼精读前，先通过书名和序言判断这是理论书还是实用书，并用匹配的预期与读法去对待它。</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" id="ch-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">在评判之前，先读懂论证</h2>
+        <span class="chapter-en">Understand the Argument Before You Judge It</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <span class="term-badge">核心概念：<em>suspending judgement</em>（暂缓评判）</span>
+          <p>和作者抬杠的冲动，往往在你还在读前几章时就冒出来了。当作者抛出一个冒犯你的前提，你的第一反应就是立刻排斥它，并开始四处挑刺。</p>
+          <p>莫提默·艾德勒指出，如果在看到结论之前就急着攻击某个论点，你其实是在<strong>和空气搏斗</strong>——你反驳的观点，说不定正是作者自己铺垫出来准备拆解的靶子。他为一切文本阅读立下一条铁律：<strong>“在你能够说出‘我同意’、‘我不同意’或‘我暂缓评判’之前，你必须先能够说出‘我读懂了’。”</strong></p>
+          <p>艾德勒坚持认为，在你能够像作者本人一样清晰地复述其论点之前，你还没有赢得批评它的资格。你必须刻意练习<strong>暂缓评判（suspending judgement）</strong>。</p>
+          <p>他的建议是：先做一个抱有善意与同理心的倾听者，主动压下心头的反驳冲动，直到你把作者试图构建的整套论证结构完整描绘出来为止。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">先做善意的倾听者，暂缓反驳；在你能准确复述作者的完整论证之前，不要急于赞成或批评。</p>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="chapter" id="ch-06">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">找出构成论证的核心句子</h2>
+        <span class="chapter-en">Find the Sentences That Form the Argument</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <span class="term-badge">核心概念：<em>propositions</em>（主旨 / 核心命题）</span>
+          <p>每一本非虚构书籍里都包含大量“脚手架”。书里绝大多数句子都是用来解释、举例或过渡的——它们只是让阅读更顺畅的辅助材料。</p>
+          <p>莫提默·艾德勒严格区分了这些表层句子与它们所承载的核心主张。藏在轶事和案例之下的，才是作者真正希望你接受的知识或观点声明。如果你把所有听起来有趣的句子都划上高亮，最后只会得到一堆杂乱的次要细节，反而漏掉了全书的结构核心。</p>
+          <p>艾德勒把这些奠基性的核心主张称为<strong>命题（propositions）</strong>。它们通常是读起来最费劲的句子，因为作者逻辑链条中最沉重的部分全压在它们身上。</p>
+          <p>他的明确指令是：在每一章里搜寻出那寥寥几句真正宣示作者核心观点的句子，把它们从周围仅起装饰作用的文字中剥离出来。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">别只划“听起来有趣”的金句与故事；在每一章里找出承载作者核心逻辑的那几句主旨命题。</p>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="chapter" id="ch-07">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2 class="chapter-title">对每一本非虚构书提出四个问题</h2>
+        <span class="chapter-en">Ask Four Questions of Every Nonfiction Book</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <span class="term-badge">核心概念：<em>demanding reader</em>（有自我要求的读者）</span>
+          <p>人们普遍把阅读视为被动接收信息的过程——作者讲，你只管听。莫提默·艾德勒彻底否定了这种看法。他发现，最好的阅读是高度投入的脑力活动，更像一场<strong>严厉的质询</strong>，而不是一场安静的讲座。</p>
+          <p>被动的读者任由文字从眼前流过，下周就忘得一干二净；主动的读者则会不断向文本发问。为了让自己保持清醒和专注，你必须带着明确的问题去面对书本。艾德勒称这样的人为<strong>有自我要求的读者（demanding reader）</strong>。</p>
+          <p>你必须追问的<strong>四个核心问题</strong>是：<strong>（1）这本书整体在谈什么？（2）作者细部说了什么，怎么说的？（3）这本书说得有道理吗？（4）这本书跟你有什么关系？</strong></p>
+          <p>艾德勒的建议是：边读边把这四个问题的答案写下来，把一本书当作一道需要破解的难题，而不是一个用来消遣的故事。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 220" role="img" aria-label="主动阅读的四个核心问题：整体谈什么、细部怎么说、是否有道理、与我何干">
+            <rect x="20" y="14" width="142" height="86" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="34" y="38" font-size="12" font-weight="700" fill="var(--accent-red)">Q1 · 整体</text>
+            <text x="34" y="60" font-size="13.5" font-weight="700" fill="var(--ink)">全书在谈什么？</text>
+            <text x="34" y="80" font-size="11.5" fill="var(--text-muted)">What is it about?</text>
+
+            <rect x="178" y="14" width="142" height="86" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="192" y="38" font-size="12" font-weight="700" fill="var(--accent-red)">Q2 · 细部</text>
+            <text x="192" y="60" font-size="13.5" font-weight="700" fill="var(--ink)">具体怎么论证？</text>
+            <text x="192" y="80" font-size="11.5" fill="var(--text-muted)">What is said in detail?</text>
+
+            <rect x="20" y="116" width="142" height="86" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="34" y="140" font-size="12" font-weight="700" fill="var(--accent-red)">Q3 · 真伪</text>
+            <text x="34" y="162" font-size="13.5" font-weight="700" fill="var(--ink)">它说得对吗？</text>
+            <text x="34" y="182" font-size="11.5" fill="var(--text-muted)">Is it true?</text>
+
+            <rect x="178" y="116" width="142" height="86" rx="8" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.4"/>
+            <text x="192" y="140" font-size="12" font-weight="700" fill="var(--accent-red)">Q4 · 意义</text>
+            <text x="192" y="162" font-size="13.5" font-weight="700" fill="var(--ink)">跟我有什么关系？</text>
+            <text x="192" y="182" font-size="11.5" fill="var(--text-muted)">What of it?</text>
+          </svg>
+          <figcaption class="diagram-caption">有自我要求的读者必问的四个问题</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">边读边写下这四个问题的答案：整体谈什么、细部怎么说、说得对不对、对我意味着什么。</p>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="chapter" id="ch-08">
+      <div class="chapter-header">
+        <span class="chapter-num">08</span>
+        <h2 class="chapter-title">围绕主题阅读，而不只读一本书</h2>
+        <span class="chapter-en">Read the Subject Rather Than the Book</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <span class="term-badge">核心概念：<em>syntopical reading</em>（主题阅读）</span>
+          <p>当你需要理解“正义”或“经济学”这类复杂议题时，只读一本权威著作是远远不够的。莫提默·艾德勒提出了一套围绕同一主题共读多本书的方法，去发掘<strong>任何单本书都无法独自承载的真相</strong>。</p>
+          <p>他把这种最高阶的阅读称为<strong>主题阅读（syntopical reading）</strong>。首先，找出与你所关心主题相关的书单；不要把它们逐本从头读到尾，而是通过检视阅读，只定位到回应你问题的特定段落；接着，建立一套中立的词汇体系，把每位作者的术语都翻译成你自己的语言；最后，拟定一组核心问题，观察不同作者各自如何作答。</p>
+          <p>通过这种方式，你等于迫使各位作者坐在一起展开对话。你描绘出的是整个议题的争议版图，而不是盲从某一个人的观点。</p>
+          <p>艾德勒的建议是：别再把任何单本书当作大议题的最终权威，而是把多本书当作工具，借此构建你自己独立的认知。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 205" role="img" aria-label="主题阅读示意图：多本相关书籍经由中立词汇与核心问题汇聚成独立认知">
+            <defs>
+              <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-red)"/>
+              </marker>
+            </defs>
+            <rect x="20" y="18" width="84" height="36" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="62" y="41" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">作者 A</text>
+
+            <rect x="128" y="18" width="84" height="36" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="170" y="41" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">作者 B</text>
+
+            <rect x="236" y="18" width="84" height="36" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="278" y="41" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">作者 C</text>
+
+            <line x1="62" y1="54" x2="144" y2="92" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+            <line x1="170" y1="54" x2="170" y2="90" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+            <line x1="278" y1="54" x2="196" y2="92" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+
+            <rect x="46" y="94" width="248" height="36" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+            <text x="170" y="117" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)">中立词汇 + 统一问题 → 促成作者对话</text>
+
+            <line x1="170" y1="130" x2="170" y2="152" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+            <rect x="56" y="154" width="228" height="38" rx="6" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.5"/>
+            <text x="170" y="178" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent-red)">构建你自己的独立认知</text>
+          </svg>
+          <figcaption class="diagram-caption">主题阅读（Syntopical Reading）：让群书为你所用</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">面对复杂大议题，不要把单本书奉为终极权威；围绕核心问题交叉比对多本书，绘出争议版图并形成独立判断。</p>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="chapter" id="ch-09">
+      <div class="chapter-header">
+        <span class="chapter-num">09</span>
+        <h2 class="chapter-title">在页边空白处写笔记，才能真正拥有一本书</h2>
+        <span class="chapter-en">Write in the Margins to Own a Book</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <span class="term-badge">核心概念：<em>making a book your own</em>（让书真正属于你）</span>
+          <p>当你买下一件艺术品或一件衣服，付完钱它就归你了。实体书也一样，但书里的思想并非如此。花钱买书只赋予了你对纸张的产权，而不是对概念的所有权。</p>
+          <p>莫提默·艾德勒观察到，真正拥有一种思想需要<strong>身体力行的参与</strong>。如果你把手插在口袋里看书，思想只会从短期记忆里一闪而过，随即消失。要把知识内化，你必须在文本上留下自己的痕迹。仅仅划线高亮还远远不够；你必须在页边空白处与作者辩论，并在书末的空白页上总结各章大意。</p>
+          <p>艾德勒把这种主动批注称为<strong>让书真正属于你（making a book your own）</strong>。这正是“租借信息”与“真正占有信息”的分水岭。</p>
+          <p>给读者的行动指令是：手握一支笔去读书，把书当作一块实体工作台，把你自己的思考与反应直接记录在作者的文字旁边。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">读书时手不离笔，把书当作工作台：在页边与作者对话、在书末总结章节，从“租借信息”走向“真正占有”。</p>
+      </div>
+    </section>
+
+    <!-- 9 Rules Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 9 条核心阅读法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">遇到难点别停下</span><span class="r-desc">第一遍读难书时一口气通读全书，不查词、不死磕单段，先抓整体结构。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">吃透特殊用词</span><span class="r-desc">留意令你困惑的关键词，结合上下文推导作者的专有定义，与作者达成共识。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">精读前先检视</span><span class="r-desc">按“书名页与序言 → 目录 → 索引 → 关键段落”系统略读，摸清骨架再深读。</span></li>
+        <li><span class="r-num">04</span><span class="r-topic">先给书归类</span><span class="r-desc">开读前区分理论性著作与实用性著作，根据书籍类别调整阅读预期。</span></li>
+        <li><span class="r-num">05</span><span class="r-topic">先理解再评判</span><span class="r-desc">压下反驳冲动，直到你能像作者一样清晰复述其论证，才谈同意或批评。</span></li>
+        <li><span class="r-num">06</span><span class="r-topic">抓住核心命题</span><span class="r-desc">把支撑逻辑的少数核心命题句，从大量举例、过渡与装饰性文字中剥离出来。</span></li>
+        <li><span class="r-num">07</span><span class="r-topic">提出四个问题</span><span class="r-desc">边读边写下答案：整体谈什么、细部怎么说、说得对不对、与我有什么关系。</span></li>
+        <li><span class="r-num">08</span><span class="r-topic">围绕主题共读</span><span class="r-desc">大议题不迷信单本书；用中立词汇与统一问题让多位作者对话，建立独立认知。</span></li>
+        <li><span class="r-num">09</span><span class="r-topic">在页边写笔记</span><span class="r-desc">握笔阅读，在页边批注辩论、在书末总结章节，把买来的纸张变成真正拥有的思想。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（10 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HYPTOvLXEAIhwaU.jpg" alt="How to Read a Book 书籍封面" loading="lazy">
+          <figcaption>图 1：How to Read a Book 书籍封面</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HYPTdYkX0AArKSq.jpg" alt="01 Read Without Stopping for Hard Parts" loading="lazy">
+          <figcaption>图 2：01 Read Without Stopping for Hard Parts</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HYPTd1CXAAEkMB1.jpg" alt="02 Find the Words the Author Uses Specially" loading="lazy">
+          <figcaption>图 3：02 Find the Words the Author Uses Specially</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HYPTeRUW8AAq5Kg.jpg" alt="03 Inspect a Book Before You Read It" loading="lazy">
+          <figcaption>图 4：03 Inspect a Book Before You Read It</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/05_HYPTeuVW4AApHzy.jpg" alt="04 Know Which Kind of Book You Hold" loading="lazy">
+          <figcaption>图 5：04 Know Which Kind of Book You Hold</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/06_HYPTfLtWMAAwb5A.jpg" alt="05 Understand the Argument Before You Judge It" loading="lazy">
+          <figcaption>图 6：05 Understand the Argument Before You Judge It</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/07_HYPTfo9XMAAO6q_.jpg" alt="06 Find the Sentences That Form the Argument" loading="lazy">
+          <figcaption>图 7：06 Find the Sentences That Form the Argument</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/08_HYPTgE7XcAAT4d-.jpg" alt="07 Ask Four Questions of Every Nonfiction Book" loading="lazy">
+          <figcaption>图 8：07 Ask Four Questions of Every Nonfiction Book</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/09_HYPTgknXoAAqcnv.jpg" alt="08 Read the Subject Rather Than the Book" loading="lazy">
+          <figcaption>图 9：08 Read the Subject Rather Than the Book</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/10_HYPThApW4AALLgz.jpg" alt="09 Write in the Margins to Own a Book" loading="lazy">
+          <figcaption>图 10：09 Write in the Margins to Own a Book</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）对《How to Read a Book: The Classic Guide to Intelligent Reading》的图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>
