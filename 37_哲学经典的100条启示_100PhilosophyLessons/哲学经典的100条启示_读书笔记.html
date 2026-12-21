@@ -1,0 +1,2109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>哲学经典的 100 条启示（17 部传世名著精读）：BookNote 图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; accent-color: var(--accent-red); }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover { color: var(--accent-red); text-decoration: underline; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 165px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 29px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a { color: var(--accent-red); text-decoration: none; }
+    .hero-meta a:hover { text-decoration: underline; }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover { background: var(--accent-red); color: #ffffff; }
+    .toc-list a:hover .num { color: #ffffff; }
+
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 30px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .topic-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--accent-red);
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .book-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .book-meta strong { color: var(--text); font-weight: 600; }
+
+    .diff-wrap { display: inline-flex; align-items: center; gap: 4px; }
+    .diff-dots { display: inline-flex; gap: 3px; vertical-align: middle; }
+    .diff-dots .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: 1.2px solid var(--accent-red);
+      display: inline-block;
+    }
+    .diff-dots .dot.filled { background: var(--accent-red); }
+
+    .rule-box {
+      margin: 0 0 20px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--accent-red);
+      margin-bottom: 5px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      line-height: 1.68;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .lesson-card {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lesson-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .lesson-idx {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--accent-red);
+      color: #ffffff;
+      font-family: var(--font-serif);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .lesson-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .lesson-en {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-top: 2px;
+    }
+
+    .global-tag {
+      margin-left: auto;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .lesson-body {
+      margin: 0;
+      font-size: 14.2px;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    .lesson-diag {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 12.2px;
+      color: var(--text-muted);
+    }
+
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker { display: none; }
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+    details.originals[open] summary::after { content: "收起原图 ▴"; }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img { width: 100%; height: auto; display: block; }
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero-cover { margin: 0 auto; width: 145px; }
+      .hero-meta { justify-content: center; }
+      .chapter { padding: 20px 16px; }
+      .chapter-en { display: none; }
+      .lessons-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回 BookNote 书架</a>
+
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HaAYgpfWQAAZiqG.jpg" alt="哲学经典的 100 条启示封面">
+      <div>
+        <div class="hero-kicker">BookNote · 哲学全览 · 17 部经典</div>
+        <h1>哲学经典的 100 条启示</h1>
+        <p class="hero-subtitle">100 Lessons from the Best Philosophy Books —— 从塞涅卡、老子、孔子到斯宾诺莎、康德、萨特、尼采与加缪，横跨东西方两千五百年思想史的 17 部传世名著精读。</p>
+        <div class="hero-meta">
+          <span><strong>篇幅</strong>：17 部经典 · 100 条法则</span>
+          <span><strong>原图</strong>：17 张高清信息图</span>
+          <span><strong>发布日期</strong>：2026-12-21</span>
+          <span><strong>出处</strong>：<a href="https://x.com/BookNoteApp/status/2134789695154610223" target="_blank" rel="noopener">BookNote 原帖 ↗</a></span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="快速目录">
+      <div class="toc-title">17 部哲学经典目录（共 100 条启示）</div>
+      <ul class="toc-list">
+        <li><a href="#book-01"><span class="num">01</span>道德书简</a></li>
+        <li><a href="#book-02"><span class="num">02</span>幸福之路</a></li>
+        <li><a href="#book-03"><span class="num">03</span>人的境况</a></li>
+        <li><a href="#book-04"><span class="num">04</span>道德经</a></li>
+        <li><a href="#book-05"><span class="num">05</span>伦理学</a></li>
+        <li><a href="#book-06"><span class="num">06</span>哲学的慰藉</a></li>
+        <li><a href="#book-07"><span class="num">07</span>道德形而上学奠基</a></li>
+        <li><a href="#book-08"><span class="num">08</span>存在主义是一种人道主义</a></li>
+        <li><a href="#book-09"><span class="num">09</span>思想录</a></li>
+        <li><a href="#book-10"><span class="num">10</span>苏格拉底的最后日子</a></li>
+        <li><a href="#book-11"><span class="num">11</span>快乐的艺术</a></li>
+        <li><a href="#book-12"><span class="num">12</span>正义论</a></li>
+        <li><a href="#book-13"><span class="num">13</span>论语</a></li>
+        <li><a href="#book-14"><span class="num">14</span>恐惧与颤栗</a></li>
+        <li><a href="#book-15"><span class="num">15</span>人生的智慧</a></li>
+        <li><a href="#book-16"><span class="num">16</span>偶像的黄昏</a></li>
+        <li><a href="#book-17"><span class="num">17</span>西西弗神话</a></li>
+        <li><a href="#originals"><span class="num">★</span>17 张原图对照</a></li>
+      </ul>
+    </nav>
+
+    <section class="chapter" id="book-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">《道德书简》</h2>
+        <span class="topic-pill">斯多葛主义</span>
+        <span class="chapter-en">Letters from a Stoic</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：塞涅卡（Seneca）</span>
+        <span><strong>年代</strong>：约公元 65 年</span>
+        <span><strong>篇幅</strong>：352 页 · 约 7 小时 · 42 封书信</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 2/5" aria-label="阅读难度 2/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">一封封探讨如何过好一生的短简，每封都围绕一个日常困境展开。给出的答案始终是斯多葛式的习惯：冷静地看清事物的本来面目，只把精力投入到自己能够掌控的事情上。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">贪求更多的人才是贫穷的</h3>
+              <div class="lesson-en">Poor Is the One Who Wants More</div>
+            </div>
+            <span class="global-tag">#001</span>
+          </div>
+          <p class="lesson-body">贫穷衡量的不是你拥有多少，而是你渴望多少。为自己定下“足够”的界限，停止盘算别人拥有什么。</p>
+          <div class="lesson-diag">图示对比：你拥有的 vs. 你渴求的（渴求远大于拥有）</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">精读少数几位大师</h3>
+              <div class="lesson-en">Read a Few Writers Deeply</div>
+            </div>
+            <span class="global-tag">#002</span>
+          </div>
+          <p class="lesson-body">同时泛读太多作者往往留不下什么，因为没有哪个思想停留得够久、足以生根。选几位伟大的作者反复重读，直到他们的思想真正成为你的。</p>
+          <div class="lesson-diag">图示对比：精读少数大师（沉淀深厚）vs. 泛读众多作者（碎片零散）</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">提前演练你所恐惧的事</h3>
+              <div class="lesson-en">Rehearse the Thing You Fear</div>
+            </div>
+            <span class="global-tag">#003</span>
+          </div>
+          <p class="lesson-body">从未亲身检验过的恐惧，看起来总比真实情况庞大得多。试着在一段时间里过得比平时更简朴，亲眼看看自己依然拥有多少。</p>
+          <div class="lesson-diag">图示变化：尝试前的高估恐惧 → 尝试后的大幅回落</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">事情显得难，是因为我们不敢开始</h3>
+              <div class="lesson-en">Things Feel Hard Because We Don&#x27;t Dare</div>
+            </div>
+            <span class="global-tag">#004</span>
+          </div>
+          <p class="lesson-body">大多数任务看起来艰难，不是因为它们本身难，而是因为你尚未动手。在真正尝试之前，先搁置你对难度的评判。</p>
+          <div class="lesson-diag">图示变化：远观时庞大的任务 → 走近后不断缩小</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">旅行治不好你内心的病</h3>
+              <div class="lesson-en">Travel Will Not Fix What Is Inside You</div>
+            </div>
+            <span class="global-tag">#005</span>
+          </div>
+          <p class="lesson-body">换一个地方无法治愈焦躁的心，因为你会把自己的心一同带去。直接面对焦躁本身，而不是寄望于寻找下一个远方。</p>
+          <div class="lesson-diag">图示对比：里程不断攀升 vs. 心境曲线纹丝不动</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">与能让你变好的人同行</h3>
+              <div class="lesson-en">Spend Time With People Who Improve You</div>
+            </div>
+            <span class="global-tag">#006</span>
+          </div>
+          <p class="lesson-body">你相处的人对习惯的塑造，远比你察觉的更深。多与能让你变得更好的人、以及你能帮助其变好的人为伴。</p>
+          <div class="lesson-diag">图示分叉：益友（向上） / 独处（持平） / 庸众（向下）</div>
+        </article>
+      </div>
+    </section>
+    <section class="chapter" id="book-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">《幸福之路》</h2>
+        <span class="topic-pill">幸福</span>
+        <span class="chapter-en">The Conquest of Happiness</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：伯特兰·罗素（Bertrand Russell）</span>
+        <span><strong>年代</strong>：1930 年首版</span>
+        <span><strong>篇幅</strong>：224 页 · 约 5 小时 · 17 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 2/5" aria-label="阅读难度 2/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">绝大多数日常的不快乐，并非源于厄运，而是源于几种糟糕的思维习惯。本书逐一指认这些习惯，并给出用快乐习惯取而代之的实用方法。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">快乐的人更少围着自己打转</h3>
+              <div class="lesson-en">Happy People Think About Themselves Less</div>
+            </div>
+            <span class="global-tag">#007</span>
+          </div>
+          <p class="lesson-body">每当你察觉注意力又回到自己的缺点与烦恼上时，刻意把它转向身外的某件事。</p>
+          <div class="lesson-diag">图示交叉：自我关注度下降，生活愉悦度随之上升</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">学会忍受无聊</h3>
+              <div class="lesson-en">Learn to Put Up With Being Bored</div>
+            </div>
+            <span class="global-tag">#008</span>
+          </div>
+          <p class="lesson-body">把安静、重复的日子当作任何严肃事业的必经部分，不要一感到无聊就急着寻找新鲜刺激。</p>
+          <div class="lesson-diag">图示曲线：越靠刺激逃避无聊，所需刺激量呈指数级递增</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">你的工作没你想的那么重要</h3>
+              <div class="lesson-en">Your Work Is Less Important Than You Think</div>
+            </div>
+            <span class="global-tag">#009</span>
+          </div>
+          <p class="lesson-body">面对让你发怵的任务，冷静算一算结果究竟有多不重要，允许自己少背一点“必须完美”的包袱。</p>
+          <div class="lesson-diag">图示对比：内心感觉的重要性 → 现实中的真实分量</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">别人没你以为的那么在意你</h3>
+              <div class="lesson-en">Other People Think About You Less Than You Do</div>
+            </div>
+            <span class="global-tag">#010</span>
+          </div>
+          <p class="lesson-body">不要高估自己的分量，也不要指望别人像你自己那样对你充满兴趣。</p>
+          <div class="lesson-diag">图示环形：人们脑中想的是自己（绝大部分），想到你只占极小一块</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">兴趣越广，幸福的机会越多</h3>
+              <div class="lesson-en">More Interests Mean More Chances to Be Happy</div>
+            </div>
+            <span class="global-tag">#011</span>
+          </div>
+          <p class="lesson-body">趁顺境时培养多种兴趣爱好，这样任何单一领域的失意，都无法夺走你全部的热爱。</p>
+          <div class="lesson-diag">图示方块：5 项兴趣中失去 1 项，仍有 4 项托底</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">处理小麻烦时，把愤怒留在门外</h3>
+              <div class="lesson-en">Deal With Small Troubles Without Getting Angry</div>
+            </div>
+            <span class="global-tag">#012</span>
+          </div>
+          <p class="lesson-body">采取能解决问题的具体步骤即可，不必把宝贵精力浪费在生气上。</p>
+          <div class="lesson-diag">图示对比：解决问题耗能（极短）vs. 生气内耗（极长）</div>
+        </article>
+      </div>
+    </section>
+    <section class="chapter" id="book-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">《人的境况》</h2>
+        <span class="topic-pill">政治哲学</span>
+        <span class="chapter-en">The Human Condition</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：汉娜·阿伦特（Hannah Arendt）</span>
+        <span><strong>年代</strong>：1958 年首版</span>
+        <span><strong>篇幅</strong>：380 页 · 约 8 小时 · 6 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 5/5" aria-label="阅读难度 5/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">积极生活由三件截然不同的事构成：维持生存的“劳动”、建造持久世界的“工作”、发生在人与人之间的“行动”。现代社会却把劳动捧得高于另外两者。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">劳动、工作与行动是三件不同的事</h3>
+              <div class="lesson-en">Labour, Work and Action Are Different Things</div>
+            </div>
+            <span class="global-tag">#013</span>
+          </div>
+          <p class="lesson-body">劳动满足日复一日的生存需求；工作造出比制造者更长久的器物；行动是你与他人共同言说和开创的事。</p>
+          <div class="lesson-diag">图示三环：劳动 / 工作 / 行动构成完整的积极生活</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">一份工作不是人生的全部</h3>
+              <div class="lesson-en">A Job Is Not the Whole of a Life</div>
+            </div>
+            <span class="global-tag">#014</span>
+          </div>
+          <p class="lesson-body">只围绕谋生搭建的人生，一旦工作结束就会骤然空虚。在工作之外，去创造留得下来的作品，并参与公共生活。</p>
+          <div class="lesson-diag">图示条形：只剩劳动的人生，在职业结束那一刻归零</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">每个人都是一个新的开端</h3>
+              <div class="lesson-en">Every Person Is a New Beginning</div>
+            </div>
+            <span class="global-tag">#015</span>
+          </div>
+          <p class="lesson-body">每个人都能开启前所未有的事物，人类事务从不是预先注定的。不要把别人对你的预期当成既定命运。</p>
+          <div class="lesson-diag">图示曲线：打破平直的“既定预期”，开启跃升的新起点</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">宽恕，是为了让人能够重新行动</h3>
+              <div class="lesson-en">Forgive So That People Can Act Again</div>
+            </div>
+            <span class="global-tag">#016</span>
+          </div>
+          <p class="lesson-body">没有人能撤回已经做过的事。若没有宽恕，一次过错就会将人永远钉死在原地。学会宽恕，让自己与他人都获得重新行动的自由。</p>
+          <div class="lesson-diag">图示对比：不宽恕（重负恒定）vs. 宽恕（重负逐渐消解）</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">承诺让不确定的未来有了一块基石</h3>
+              <div class="lesson-en">A Promise Makes the Future Dependable</div>
+            </div>
+            <span class="global-tag">#017</span>
+          </div>
+          <p class="lesson-body">没人能预知他人明天会做什么。承诺让未来的某一部分变得确定，因此要慎作承诺，一旦许诺便悉数兑现。</p>
+          <div class="lesson-diag">图示网格：12 格未知未来中，承诺锚定其中 3 格确定性</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">旁人往往比你更看清真实的你</h3>
+              <div class="lesson-en">Others See Who You Are Better Than You Do</div>
+            </div>
+            <span class="global-tag">#018</span>
+          </div>
+          <p class="lesson-body">你是什么样的人，显露在你的言行之中，旁观者往往看得比你自己更清楚。当别人坦诚告诉你他们看到了什么时，认真倾听。</p>
+          <div class="lesson-diag">图示对比：他人眼中的你（更完整）vs. 自我视角（较局限）</div>
+        </article>
+      </div>
+    </section>
+    <section class="chapter" id="book-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">《道德经》</h2>
+        <span class="topic-pill">道家</span>
+        <span class="chapter-en">Tao Te Ching</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：老子（Lao Tzu）</span>
+        <span><strong>年代</strong>：公元前 4 世纪</span>
+        <span><strong>篇幅</strong>：144 页 · 约 3 小时 · 81 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 2/5" aria-label="阅读难度 2/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">一部由 81 首哲理诗组成的处世与领导之书。它教导我们：柔弱顺应之物比坚硬强梁者更持久，而最好的作为，往往是少做、少硬推。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">最有用的部分，往往是“空”的部分</h3>
+              <div class="lesson-en">The Useful Part Is Often the Empty Part</div>
+            </div>
+            <span class="global-tag">#019</span>
+          </div>
+          <p class="lesson-body">器物之用多半来自中空之处，而非实体本身。在日程里主动留白，不要把每一小时都塞满。</p>
+          <div class="lesson-diag">图示同心环：外圈是实体，真正起作用的是中间的“空”</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">图难于其易，趁早解决小问题</h3>
+              <div class="lesson-en">Do Hard Things While They Are Still Easy</div>
+            </div>
+            <span class="global-tag">#020</span>
+          </div>
+          <p class="lesson-body">天下难事必作于易，天下大事必作于细。在问题尚小的时候就动手处理，别等它滚成棘手的雪球。</p>
+          <div class="lesson-diag">图示指数曲线：放任不管的问题，从小隐患迅速膨胀至失控</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">千里之行，始于足下</h3>
+              <div class="lesson-en">A Long Journey Starts With One Step</div>
+            </div>
+            <span class="global-tag">#021</span>
+          </div>
+          <p class="lesson-body">一切宏大之物都从微末长成。别再反复丈量终点还有多远，先迈出第一步。</p>
+          <div class="lesson-diag">图示阶梯：由“第一步”拾级而上，最终走完整个旅程</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">柔韧之物比僵硬之物更长久</h3>
+              <div class="lesson-en">Soft Things Outlast Hard Ones</div>
+            </div>
+            <span class="global-tag">#022</span>
+          </div>
+          <p class="lesson-body">坚硬僵直者遇压则折，柔软有弹性者随势弯曲而存续。能顺势化解时就让一步，不必对每股力量都硬碰硬。</p>
+          <div class="lesson-diag">图示对比：柔韧曲线在压力下平稳延续 vs. 僵硬曲线骤然折断</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">自知与自胜，远胜于知人与胜人</h3>
+              <div class="lesson-en">Knowing Yourself Beats Knowing Others</div>
+            </div>
+            <span class="global-tag">#023</span>
+          </div>
+          <p class="lesson-body">知人者智，自知者明；胜人者有力，自胜者强。真正的力量始于修炼自己，就从这里下手。</p>
+          <div class="lesson-diag">图示对比：驾驭他人 vs. 驾驭自己（后者所需力量大得多）</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">功遂身退，做完就停手</h3>
+              <div class="lesson-en">Stop When the Work Is Done</div>
+            </div>
+            <span class="global-tag">#024</span>
+          </div>
+          <p class="lesson-body">事情已经做到恰到好处却仍继续加码，反而会毁掉已有的成果。完成工作后，退后一步，放手让它运转。</p>
+          <div class="lesson-diag">图示抛物线：在“恰到好处”处登顶，过度用力后反而下滑</div>
+        </article>
+      </div>
+    </section>
+    <section class="chapter" id="book-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">《伦理学》</h2>
+        <span class="topic-pill">情绪</span>
+        <span class="chapter-en">Ethics</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：巴鲁赫·斯宾诺莎（Baruch Spinoza）</span>
+        <span><strong>年代</strong>：1677 年首版</span>
+        <span><strong>篇幅</strong>：208 页 · 约 4 小时 · 5 部分</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 5/5" aria-label="阅读难度 5/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">像几何学著作一样以定义与证明步步推演。它把每一种情绪都视为有因可循的自然现象，并主张：理解情绪背后的成因，是人类唯一真正的自由。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">看清情绪的成因，它就会松开对你的控制</h3>
+              <div class="lesson-en">Understand a Feeling and It Loses Its Grip</div>
+            </div>
+            <span class="global-tag">#025</span>
+          </div>
+          <p class="lesson-body">当情绪的根源藏在暗处时，它对你的支配力最强。一旦你看清它的来龙去脉，它就不再能摆布你。试着把每次强烈情绪都追溯到源头。</p>
+          <div class="lesson-diag">图示阶跃：未经审视的高强度情绪 → 彻底理解后大幅回落</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">只有更强的情感，才能战胜一种情感</h3>
+              <div class="lesson-en">Only a Stronger Feeling Beats a Feeling</div>
+            </div>
+            <span class="global-tag">#026</span>
+          </div>
+          <p class="lesson-body">光凭理智知道某个欲望不好，根本拦不住它；只有一股反向且更强烈的情感才能克制它。去壮大你希望胜出的那种情感。</p>
+          <div class="lesson-diag">图示对比：仅靠“知道不好”（短）vs. 培养更强的情感（长）</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">有欲望不等于自由</h3>
+              <div class="lesson-en">You Are Not Free Just Because You Want Things</div>
+            </div>
+            <span class="global-tag">#027</span>
+          </div>
+          <p class="lesson-body">你清楚自己想要什么，却极少知道是什么让你产生这个念头，于是误以为自己自由。真正的自由，始于看清欲望背后的驱动因。</p>
+          <div class="lesson-diag">图示同心圆：你察觉到的念头只是中心小点，外围是庞大的隐性成因</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">沉思生命，而非沉思死亡</h3>
+              <div class="lesson-en">Think About Life, Not About Death</div>
+            </div>
+            <span class="global-tag">#028</span>
+          </div>
+          <p class="lesson-body">整日琢磨死亡并不会让人更有智慧。智慧关乎如何活着，把注意力放在你当下仍能做的事情上。</p>
+          <div class="lesson-diag">图示环形：自由心智几乎全部投向“生”，极少耗在“死”</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">仇恨被回击只会疯长</h3>
+              <div class="lesson-en">Hatred Grows When It Is Returned</div>
+            </div>
+            <span class="global-tag">#029</span>
+          </div>
+          <p class="lesson-body">以恨报恨只会让怨毒加倍，而以善意回应却可能令其消融。面对他人的敌意，用善意而不是怨恨去化解。</p>
+          <div class="lesson-diag">图示分叉：以恨回击（不断攀升）vs. 以善回应（逐步消退）</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">喜悦是行动能力的提升</h3>
+              <div class="lesson-en">Joy Is a Rise in Your Power to Act</div>
+            </div>
+            <span class="global-tag">#030</span>
+          </div>
+          <p class="lesson-body">喜悦是你感到自身行动力增强时的体验，悲伤则是行动力萎缩时的体验。主动寻找那些能让你更有力量去行动的人与事。</p>
+          <div class="lesson-diag">图示阶梯：从悲伤到喜悦，本质是行动能力的逐级跃升</div>
+        </article>
+      </div>
+    </section>
+    <section class="chapter" id="book-06">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">《哲学的慰藉》</h2>
+        <span class="topic-pill">命运</span>
+        <span class="chapter-en">The Consolation of Philosophy</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：波爱修斯（Boethius）</span>
+        <span><strong>年代</strong>：约公元 524 年</span>
+        <span><strong>篇幅</strong>：192 页 · 约 4 小时 · 5 卷</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 3/5" aria-label="阅读难度 3/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">写成一场失意者与“哲学女神”之间的对话，帮他走出绝望。核心论点是：命运随时可以收回它赐予的一切外物，却永远触碰不到你内在拥有的东西。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">好运从来只是暂借，不是永有</h3>
+              <div class="lesson-en">Fortune Was Never Yours to Keep</div>
+            </div>
+            <span class="global-tag">#031</span>
+          </div>
+          <p class="lesson-body">运气给你的每一样东西，它随时都有权收回，因为那本就是暂借之物。坦然享受好运，但不要指望永远留住它。</p>
+          <div class="lesson-diag">图示波浪：人生命运始终在高峰与低谷之间起伏</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">逆境才会显出真正的朋友</h3>
+              <div class="lesson-en">Bad Luck Shows You Your Real Friends</div>
+            </div>
+            <span class="global-tag">#032</span>
+          </div>
+          <p class="lesson-body">顺境掩盖了谁是真朋友，逆境则会把他们筛选出来。把低谷当成一次看清谁会留下的机会。</p>
+          <div class="lesson-diag">图示同心圆：所有朋友（大圆）中，历经损失仍留下的真友（内圆）</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">只有你内在的东西，才真正属于你</h3>
+              <div class="lesson-en">Only What Is Inside You Is Truly Yours</div>
+            </div>
+            <span class="global-tag">#033</span>
+          </div>
+          <p class="lesson-body">身外之物皆可被夺走，唯独你的头脑与品格无人能抢。把精力投入到任何人都拿不走的地方。</p>
+          <div class="lesson-diag">图示方块：外在财产（3 格可被夺走）vs. 你自己（1 格不可剥夺）</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">所有人追逐的，其实是同一件事</h3>
+              <div class="lesson-en">Everyone Is After the Same Thing</div>
+            </div>
+            <span class="global-tag">#034</span>
+          </div>
+          <p class="lesson-body">人们看似追逐各异的目标，底层渴望的其实都是同一件事：幸福。每个单一目标只提供幸福的一角，要去追寻完整的幸福。</p>
+          <div class="lesson-diag">图示饼图：5 个不同目标只是通往同一幸福整体的 5 块拼图</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">作恶者其实比表面更虚弱</h3>
+              <div class="lesson-en">The Wicked Are Weaker Than They Look</div>
+            </div>
+            <span class="global-tag">#035</span>
+          </div>
+          <p class="lesson-body">行恶之人永远得不到他们真正想要的东西——幸福。他们的得势只是看似有力量，完全不必羡慕。</p>
+          <div class="lesson-diag">图示对比：表面上的权势（空心长条）vs. 真实拥有（实心短条）</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">处境有多糟，取决于你如何评判它</h3>
+              <div class="lesson-en">Your Situation Is As Bad as You Judge It</div>
+            </div>
+            <span class="global-tag">#036</span>
+          </div>
+          <p class="lesson-body">没有哪种境遇天生悲惨，除非你判定它悲惨；任何处境都能被平静承受。在试图改变损失之前，先改变你对它的评判。</p>
+          <div class="lesson-diag">图示分叉：同一次损失，三种评判引向“平静 / 顺从 / 绝望”</div>
+        </article>
+      </div>
+    </section>
+    <section class="chapter" id="book-07">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2 class="chapter-title">《道德形而上学奠基》</h2>
+        <span class="topic-pill">责任</span>
+        <span class="chapter-en">Groundwork for the Metaphysics of Morals</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：伊曼努尔·康德（Immanuel Kant）</span>
+        <span><strong>年代</strong>：1785 年首版</span>
+        <span><strong>篇幅</strong>：144 页 · 约 3 小时 · 3 节</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 5/5" aria-label="阅读难度 5/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">道德责任源于一条任何人都可用理性检验的准则：只按你愿意成为普遍法则的方式行动，且永远不要把人仅仅当作工具。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">唯有善良意志是无条件为善的</h3>
+              <div class="lesson-en">Only a Good Will Is Good Without Limit</div>
+            </div>
+            <span class="global-tag">#037</span>
+          </div>
+          <p class="lesson-body">你拥有的每一种才华与优势，都既可行善也可作恶。唯独“善良意志”——坚定地想做正确之事的意愿——在任何情况下都是善的，哪怕最终未能如愿也不减其价值。先审视动机，再看结果。</p>
+          <div class="lesson-diag">图示柱状：众多品质中，唯有善良意志始终触及“恒善”基线</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">出于错误动机做正确的事，没有道德价值</h3>
+              <div class="lesson-en">Doing Right for the Wrong Reason Is Not Enough</div>
+            </div>
+            <span class="global-tag">#038</span>
+          </div>
+          <p class="lesson-body">一件外表看起来正确的事，仍可能毫无道德价值；赋予它价值的是背后的理由。如果只是为了获利或省事才做，那不算道德。因为它是对的，所以去做。</p>
+          <div class="lesson-diag">图示对比：同一行为，“为利益而做”与“因正确而做”价值迥异</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">只按人人皆可遵循的准则行动</h3>
+              <div class="lesson-en">Act Only on Rules Everyone Could Follow</div>
+            </div>
+            <span class="global-tag">#039</span>
+          </div>
+          <p class="lesson-body">行动前，把你的理由推广成一条普遍法则，设想每个人都按它行事。如果这条法则会导致自相矛盾，或你自己都不愿活在这样的世界里，那这件事就是错的。</p>
+          <div class="lesson-diag">图示网格：12 格全满——想象每个人都按你的规则生活</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">永远不要把人仅仅当作工具</h3>
+              <div class="lesson-en">Never Treat a Person Only as a Tool</div>
+            </div>
+            <span class="global-tag">#040</span>
+          </div>
+          <p class="lesson-body">包括你自己在内，每个人都有其自身价值。你可以需要他人协助，但绝不可把任何人仅仅当成实现目标的手段，必须始终把对方当作“目的本身”来尊重。</p>
+          <div class="lesson-diag">图示分段：手段与目的不可割裂，对待他人必须始终尊重其目的性</div>
+        </article>
+      </div>
+    </section>
+    <section class="chapter" id="book-08">
+      <div class="chapter-header">
+        <span class="chapter-num">08</span>
+        <h2 class="chapter-title">《存在主义是一种人道主义》</h2>
+        <span class="topic-pill">存在主义</span>
+        <span class="chapter-en">Existentialism Is a Humanism</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：让-保罗·萨特（Jean-Paul Sartre）</span>
+        <span><strong>年代</strong>：1946 年首版</span>
+        <span><strong>篇幅</strong>：128 页 · 约 3 小时 · 1 篇讲演</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 3/5" aria-label="阅读难度 3/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">人并非带着固定本性或预设使命降生。你通过自己的每一次选择塑造自己，并对每一个选择负起全部责任。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">存在先于本质：先活着，再定义自己</h3>
+              <div class="lesson-en">You Exist First and Decide What You Are Later</div>
+            </div>
+            <span class="global-tag">#041</span>
+          </div>
+          <p class="lesson-body">工具在被造出来之前就设计好了用途，但人不是：你先存在，再通过自己选择去做的事来定义自己是谁。</p>
+          <div class="lesson-diag">图示阶梯：从“出生”一步步通过选择走向“自我塑造”</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">你就是你行动的总和</h3>
+              <div class="lesson-en">You Are Nothing More Than What You Do</div>
+            </div>
+            <span class="global-tag">#042</span>
+          </div>
+          <p class="lesson-body">你计划过什么、梦想过什么，在化为行动之前都作不得数。你就是你实际做过的一切的总和，用行动评判自己。</p>
+          <div class="lesson-diag">图示对比：计划过什么（空心）vs. 实际做了什么（实心 = 真正的你）</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">为自己选择，就是在为全人类选择</h3>
+              <div class="lesson-en">Choosing for Yourself Means Choosing for Everyone</div>
+            </div>
+            <span class="global-tag">#043</span>
+          </div>
+          <p class="lesson-body">你做出的每一个选择，都在宣告你认为“人应该是什么样”。行动时，仿佛全人类都在看着并准备效仿你。</p>
+          <div class="lesson-diag">图示同心圆：中心的“你”的每一次选择，都波及外圈的“所有人”</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">不选择，本身也是一种选择</h3>
+              <div class="lesson-en">Not Choosing Is Also a Choice</div>
+            </div>
+            <span class="global-tag">#044</span>
+          </div>
+          <p class="lesson-body">你无法跳出选择之外。哪怕你拒绝做决定，你也已经做出了“拒绝决定”的决定，并且同样要为此负责。</p>
+          <div class="lesson-diag">图示三环：行动 / 等待 / 拒绝——每一项都是选择</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">选谁给你建议，本身就是你的决定</h3>
+              <div class="lesson-en">Asking for Advice Is Already Choosing</div>
+            </div>
+            <span class="global-tag">#045</span>
+          </div>
+          <p class="lesson-body">当你挑选某个人来征求意见时，你心里多半早已知道对方会说什么。坦诚承认：挑中这位顾问的那一刻，你其实已经做了决定。</p>
+          <div class="lesson-diag">图示阶跃：选定顾问之前（尚待决定）→ 选定顾问之后（其实已定）</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">别等结果有保证才行动</h3>
+              <div class="lesson-en">Act Without Waiting for Guarantees</div>
+            </div>
+            <span class="global-tag">#046</span>
+          </div>
+          <p class="lesson-body">你唯一能指望的，只有取决于你自身意志的那部分。基于它立刻行动，不要干等结果被彻底保证。</p>
+          <div class="lesson-diag">图示环形：你能掌控的仅是“自身意志”一小块，其余皆不受控</div>
+        </article>
+      </div>
+    </section>
+    <section class="chapter" id="book-09">
+      <div class="chapter-header">
+        <span class="chapter-num">09</span>
+        <h2 class="chapter-title">《思想录》</h2>
+        <span class="topic-pill">人性</span>
+        <span class="chapter-en">Pensées</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：布莱兹·帕斯卡（Blaise Pascal）</span>
+        <span><strong>年代</strong>：1670 年首版</span>
+        <span><strong>篇幅</strong>：340 页 · 约 7 小时 · 28 束手稿</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 3/5" aria-label="阅读难度 3/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">关于人类心智的犀利断想。它指出：人总在逃避安静，用无穷消遣填满生活以回避直面自己；而单靠理性，无法回答人生最重要的问题。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">学会独自安静地待在房间里</h3>
+              <div class="lesson-en">Learn to Sit Quietly in a Room</div>
+            </div>
+            <span class="global-tag">#047</span>
+          </div>
+          <p class="lesson-body">人生大半的不幸，源于不知道如何安静地独处。练习在无事可做时静静坐着，直到“静止”不再让你感到不安。</p>
+          <div class="lesson-diag">图示曲线：独处一小时内，“想立刻起身找事做”的冲动不断飙升</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">我们要的是追逐，而非猎物本身</h3>
+              <div class="lesson-en">We Want the Chase, Not the Prize</div>
+            </div>
+            <span class="global-tag">#048</span>
+          </div>
+          <p class="lesson-body">人们往往更迷恋追逐的过程而不是奖品，因为忙碌能让人不去面对自己。留意自己什么时候只是想保持忙碌，而非真想要那个结果。</p>
+          <div class="lesson-diag">图示对比：追逐的快感（长条）vs. 奖品本身（极短）</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">人如芦苇般脆弱，却因会思考而高贵</h3>
+              <div class="lesson-en">You Are Weak, but You Can Think</div>
+            </div>
+            <span class="global-tag">#049</span>
+          </div>
+          <p class="lesson-body">你很脆弱，宇宙轻易就能碾碎你；但你知道这一点，宇宙却一无所知。人的全部尊严，就在于好好思考。</p>
+          <div class="lesson-diag">图示同心圆：浩瀚宇宙中的微尘，因“会思考的你”而闪耀</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">心有理性所不知的理由</h3>
+              <div class="lesson-en">The Heart Has Reasons Reason Cannot Know</div>
+            </div>
+            <span class="global-tag">#050</span>
+          </div>
+          <p class="lesson-body">有些真理你不是靠逻辑推演得知，而是凭内心体认。不要仅仅因为无法证明，就轻视一份深切的笃信。</p>
+          <div class="lesson-diag">图示分段：理性认知 + 内心体认，二者缺一不可</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">权衡你所赌上的得与失</h3>
+              <div class="lesson-en">Weigh What You Could Gain and Lose</div>
+            </div>
+            <span class="global-tag">#051</span>
+          </div>
+          <p class="lesson-body">当胜算不明朗时，去衡量赌注的大小。为了换取极大回报的可能，冒一点小损失的风险是值得的。</p>
+          <div class="lesson-diag">图示对比：极小的向下风险（失之甚微）vs. 巨大的向上收益（得之甚丰）</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">想象力常常凌驾于理性之上</h3>
+              <div class="lesson-en">Imagination Can Overrule Reason</div>
+            </div>
+            <span class="global-tag">#052</span>
+          </div>
+          <p class="lesson-body">想象力可以轻易压倒理性明知正确的判断，而且通常都是想象力胜出。千万别在恐惧情绪中做决定。</p>
+          <div class="lesson-diag">图示交叉：当危险显得逼近，想象力曲线迅速反超平直的理性线</div>
+        </article>
+      </div>
+    </section>
+    <section class="chapter" id="book-10">
+      <div class="chapter-header">
+        <span class="chapter-num">10</span>
+        <h2 class="chapter-title">《苏格拉底的最后日子》</h2>
+        <span class="topic-pill">良知</span>
+        <span class="chapter-en">The Last Days of Socrates</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：柏拉图（Plato）</span>
+        <span><strong>年代</strong>：公元前 399 年后</span>
+        <span><strong>篇幅</strong>：256 页 · 约 5 小时 · 4 篇对话录</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 3/5" aria-label="阅读难度 3/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">四篇记录苏格拉底受审与赴死的短篇对话。它们共同论证：好的人生意味着不断审视自己的信念、无论遭遇什么都绝不作恶，并把照料灵魂放在首位。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">智者深知自己所知甚微</h3>
+              <div class="lesson-en">The Wise Know How Little They Know</div>
+            </div>
+            <span class="global-tag">#053</span>
+          </div>
+          <p class="lesson-body">真正的智慧始于知道知识的边界。不懂就不要装懂，不确定时坦然承认不知道。</p>
+          <div class="lesson-diag">图示同心圆：已知只是中心小点，外围是无垠的未知</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">拷问你自以为知道的一切</h3>
+              <div class="lesson-en">Question What You Think You Know</div>
+            </div>
+            <span class="global-tag">#054</span>
+          </div>
+          <p class="lesson-body">未经审视的人生不值得过。逐一追问你的信念建立在什么基础上，只保留那些经得起推敲的。</p>
+          <div class="lesson-diag">图示筛选：5 个原有信念中，经受追问后仅 1 个幸存</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">不必恐惧无人知晓的死亡</h3>
+              <div class="lesson-en">Do Not Fear What No One Knows</div>
+            </div>
+            <span class="global-tag">#055</span>
+          </div>
+          <p class="lesson-body">恐惧死亡，等于假装知道无人知晓之事。死亡要么是一场无梦的长眠，要么是迁往他处，两者皆无明显可惧之处。</p>
+          <div class="lesson-diag">图示二分：无梦的长眠 vs. 去往另一处所在</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">绝不以恶报恶</h3>
+              <div class="lesson-en">Never Return a Wrong for a Wrong</div>
+            </div>
+            <span class="global-tag">#056</span>
+          </div>
+          <p class="lesson-body">报复性施加的伤害依然是伤害。哪怕对方先伤害了你，也绝不做错事，去寻找不制造新伤害的回应方式。</p>
+          <div class="lesson-diag">图示分叉：以恶报恶（伤害升级）vs. 止于自己（伤害消解）</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">听从懂行之人，而非盲从大众</h3>
+              <div class="lesson-en">Listen to the One Who Knows, Not the Crowd</div>
+            </div>
+            <span class="global-tag">#057</span>
+          </div>
+          <p class="lesson-body">在是非对错的问题上，赞同人数再多也证明不了什么。听从真正理解问题的人，而不是人云亦云的大众。</p>
+          <div class="lesson-diag">图示对比：喧嚣的多数人（大空块）vs. 真正懂行的 1 人（实心块）</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">先照料灵魂，再谈财富与名声</h3>
+              <div class="lesson-en">Care for Your Soul Before Your Wealth</div>
+            </div>
+            <span class="global-tag">#058</span>
+          </div>
+          <p class="lesson-body">大多数人把精力倾注在金钱和声望上，却几乎不管自己灵魂的状态。把品格修养放在第一，财富次之。</p>
+          <div class="lesson-diag">图示环形：常人将绝大部分精力投入名利，留给灵魂的仅剩一角</div>
+        </article>
+      </div>
+    </section>
+    <section class="chapter" id="book-11">
+      <div class="chapter-header">
+        <span class="chapter-num">11</span>
+        <h2 class="chapter-title">《快乐的艺术》</h2>
+        <span class="topic-pill">快乐</span>
+        <span class="chapter-en">The Art of Happiness</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：伊壁鸠鲁（Epicurus）</span>
+        <span><strong>年代</strong>：约公元前 300 年</span>
+        <span><strong>篇幅</strong>：272 页 · 约 6 小时 · 3 封书信</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 2/5" aria-label="阅读难度 2/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">人生的目标是快乐，但不是世人以为的纵欲。这里的快乐指的是身体无痛、心灵无忧，它来自少欲与清醒思考。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">死亡与我们无关</h3>
+              <div class="lesson-en">Death Is Nothing to Us</div>
+            </div>
+            <span class="global-tag">#059</span>
+          </div>
+          <p class="lesson-body">当我们存在时，死亡尚未来临；当死亡来临时，我们已经不再存在。死亡里没有任何值得害怕的东西，放下这份恐惧。</p>
+          <div class="lesson-diag">图示二分：“你”与“死亡”永不交集</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">把欲望分为三类</h3>
+              <div class="lesson-en">Sort Your Desires Into Three Kinds</div>
+            </div>
+            <span class="global-tag">#060</span>
+          </div>
+          <p class="lesson-body">欲望分三种：自然且必要的、自然但非必要的、空洞虚妄的。满足第一种，节制地享用第二种，果断舍弃第三种。</p>
+          <div class="lesson-diag">图示环形：必要欲望 / 自然欲望 / 空洞欲望三层划分</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">饥饿时，粗茶淡饭已是至味</h3>
+              <div class="lesson-en">A Plain Meal Is Pleasure Enough</div>
+            </div>
+            <span class="global-tag">#061</span>
+          </div>
+          <p class="lesson-body">真正饥饿时，一顿朴素的饭菜带来的愉悦不亚于盛宴。习惯简朴生活，往后每一份奢华都会是惊喜，而非刚需。</p>
+          <div class="lesson-diag">图示对比：饥饿状态下，朴素餐食与盛宴的愉悦度等长</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">友谊是智慧赐予的最大礼物</h3>
+              <div class="lesson-en">Friendship Is the Greatest Gift of Wisdom</div>
+            </div>
+            <span class="global-tag">#062</span>
+          </div>
+          <p class="lesson-body">在智慧为幸福人生带来的一切之中，友谊的分量远远胜过其他。在朋友身上倾注的心血，应当胜过任何身外财产。</p>
+          <div class="lesson-diag">图示泡泡：代表“友谊”的巨圆远超其余所有身外之物</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">剧痛短暂，久痛轻微</h3>
+              <div class="lesson-en">Strong Pain Is Short, Long Pain Is Mild</div>
+            </div>
+            <span class="global-tag">#063</span>
+          </div>
+          <p class="lesson-body">剧烈的痛苦不会持久，持续很久的痛苦往往温和。无论哪一种皆可承受，不必在痛苦到来前提前恐惧。</p>
+          <div class="lesson-diag">图示曲线：高而短的剧痛尖峰 vs. 低而平缓的持久轻痛</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">别因贪求未得之物，糟蹋已拥有的幸福</h3>
+              <div class="lesson-en">Do Not Spoil What You Have by Wanting More</div>
+            </div>
+            <span class="global-tag">#064</span>
+          </div>
+          <p class="lesson-body">你此刻拥有的一切，都曾是你梦寐以求的。别因为惦记缺少的东西而毁掉当下，常回想自己当初有多渴望拥有它们。</p>
+          <div class="lesson-diag">图示阶跃：渴望期的高估值 → 到手后的迅速贬值</div>
+        </article>
+      </div>
+    </section>
+    <section class="chapter" id="book-12">
+      <div class="chapter-header">
+        <span class="chapter-num">12</span>
+        <h2 class="chapter-title">《正义论》</h2>
+        <span class="topic-pill">公平</span>
+        <span class="chapter-en">A Theory of Justice</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：约翰·罗尔斯（John Rawls）</span>
+        <span><strong>年代</strong>：1971 年首版</span>
+        <span><strong>篇幅</strong>：560 页 · 约 12 小时 · 9 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 5/5" aria-label="阅读难度 5/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">公平的社会规则，是你在不知道自己会出生在哪个阶层之前就愿意选择的规则。在这种方式下，人们会把平等自由放首位，并只在改善最弱势者处境时才允许不平等。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">在“无知之幕”后选择规则</h3>
+              <div class="lesson-en">Choose the Rules Before You Know Your Place</div>
+            </div>
+            <span class="global-tag">#065</span>
+          </div>
+          <p class="lesson-body">想象你在完全不知道自己将身处社会何种位置时制定规则。在“无知之幕”背后选出的规则，才是真正公平的。</p>
+          <div class="lesson-diag">图示网格：12 个社会位置里，你可能是其中任意一个</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">用最差位置的兜底水平来评判社会</h3>
+              <div class="lesson-en">Judge a Society by Its Worst Place</div>
+            </div>
+            <span class="global-tag">#066</span>
+          </div>
+          <p class="lesson-body">既然你有可能落在最底层，评判制度好坏就看最差处境有多糟。选择那个“底线最高”的安排。</p>
+          <div class="lesson-diag">图示区间：社会 B 的底层下限明显高于社会 A</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">只有当差距惠及底层时，不平等才是公平的</h3>
+              <div class="lesson-en">A Gap Is Fair Only if It Helps the Bottom</div>
+            </div>
+            <span class="global-tag">#067</span>
+          </div>
+          <p class="lesson-body">允许部分人赚得更多，前提是这种差距也能让处境最差的人比原本过得更好。用这条标准检验每一种不平等。</p>
+          <div class="lesson-diag">图示双线：顶层与底层共同抬升，才是公平的差距</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">基本自由优先于金钱</h3>
+              <div class="lesson-en">Liberty Comes Before Money</div>
+            </div>
+            <span class="global-tag">#068</span>
+          </div>
+          <p class="lesson-body">每个公民平等享有的基本自由排在第一位，哪怕换取更多财富能让多数人受益，也不能拿基本自由做交易。</p>
+          <div class="lesson-diag">图示排序：第 1 位“自由”严格高于第 2 位“财富”</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">任何整体总和都不能凌驾于个体之上</h3>
+              <div class="lesson-en">No Total Can Override a Person</div>
+            </div>
+            <span class="global-tag">#069</span>
+          </div>
+          <p class="lesson-body">一味追求“总幸福最大化”可能为了多数人而牺牲少数人。每个人都有不可侵犯的权利，连整个社会的福祉也不能将其碾压。</p>
+          <div class="lesson-diag">图示环形：单独个体拥有受保护边界，不被整体吞没</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">用笃定的直觉反复校准一般原则</h3>
+              <div class="lesson-en">Test Principles Against Your Firm Judgments</div>
+            </div>
+            <span class="global-tag">#070</span>
+          </div>
+          <p class="lesson-body">把你信奉的一般原则拿去和最笃定的具体判断对照，双向微调直至严丝合缝——这就是“反思平衡”。</p>
+          <div class="lesson-diag">图示收敛：一般原则与具体判断双向靠拢，最终达成契合</div>
+        </article>
+      </div>
+    </section>
+    <section class="chapter" id="book-13">
+      <div class="chapter-header">
+        <span class="chapter-num">13</span>
+        <h2 class="chapter-title">《论语》</h2>
+        <span class="topic-pill">品格</span>
+        <span class="chapter-en">The Analects</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：孔子（Confucius）</span>
+        <span><strong>年代</strong>：公元前 479 年后编纂</span>
+        <span><strong>篇幅</strong>：256 页 · 约 5 小时 · 20 篇</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 2/5" aria-label="阅读难度 2/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">一部关于如何修成良善品格的箴言录。书中认为品格并非天生，而是靠持续学习与日日改过一点点修出来的。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">己所不欲，勿施于人</h3>
+              <div class="lesson-en">Don&#x27;t Do to Others What You Would Not Want</div>
+            </div>
+            <span class="global-tag">#071</span>
+          </div>
+          <p class="lesson-body">有一个词可以终身行之，那就是“恕”（推己及人）：自己不愿承受的事，不要强加给别人。</p>
+          <div class="lesson-diag">图示等长双条：施于己者 = 施于人者</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">学而不思则罔，思而不学则殆</h3>
+              <div class="lesson-en">Learning Without Thinking Leaves You Lost</div>
+            </div>
+            <span class="global-tag">#072</span>
+          </div>
+          <p class="lesson-body">只读书不思考会陷入迷茫，只空想不学习则易走入歧途。每次读完之后，停下来想清楚它究竟意味着什么。</p>
+          <div class="lesson-diag">图示分段：学习与思考各占一半，相辅相成</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">不患人之不己知，患不知人也</h3>
+              <div class="lesson-en">Worry Less About Being Known by Others</div>
+            </div>
+            <span class="global-tag">#073</span>
+          </div>
+          <p class="lesson-body">不要担忧别人不了解、不赏识自己，真正该担忧的是自己没有看懂别人、赏识别人。</p>
+          <div class="lesson-diag">图示同心圆：“被人了解”只是小点，“了解他人”才是大圆</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">品格是用一生修出来的</h3>
+              <div class="lesson-en">Character Is Built Over a Whole Life</div>
+            </div>
+            <span class="global-tag">#074</span>
+          </div>
+          <p class="lesson-body">好品格不可能一步到位，而是在漫长一生中慢慢长成的。在每个年纪都保持学习，别过早觉得自己已经修完。</p>
+          <div class="lesson-diag">图示阶梯：从少年到暮年，品格随岁月持续攀升</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">过则勿惮改，知错立刻就改</h3>
+              <div class="lesson-en">Correct a Mistake Without Delay</div>
+            </div>
+            <span class="global-tag">#075</span>
+          </div>
+          <p class="lesson-body">真正的过错，是犯了错却不改正。一旦看清自己错了，立刻坦然修正，不必羞于承认。</p>
+          <div class="lesson-diag">图示阶跃：犯错的高点 → 立刻修正后回归平稳</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">君子求诸己，出问题先找自身原因</h3>
+              <div class="lesson-en">Look for the Fault in Yourself First</div>
+            </div>
+            <span class="global-tag">#076</span>
+          </div>
+          <p class="lesson-body">事情出了岔子，品格高尚的人先从自己身上找原因，格局狭小的人则忙着怪罪他人。先审视自己那一份责任。</p>
+          <div class="lesson-diag">图示圆点：大圆是反躬自省（自己），极小点才是苛责他人</div>
+        </article>
+      </div>
+    </section>
+    <section class="chapter" id="book-14">
+      <div class="chapter-header">
+        <span class="chapter-num">14</span>
+        <h2 class="chapter-title">《恐惧与颤栗》</h2>
+        <span class="topic-pill">信仰</span>
+        <span class="chapter-en">Fear and Trembling</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：索伦·克尔凯郭尔（Søren Kierkegaard）</span>
+        <span><strong>年代</strong>：1843 年首版</span>
+        <span><strong>篇幅</strong>：176 页 · 约 4 小时 · 3 个难题</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 4/5" aria-label="阅读难度 4/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">真正的信仰远比口头谈论者想的艰难得多：它意味着彻底放手自己所爱的一切，同时却仍笃信会失而复得，并独自做出旁人无法理解的抉择。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">放弃并不等同于信仰</h3>
+              <div class="lesson-en">Giving Something Up Is Not the Same as Faith</div>
+            </div>
+            <span class="global-tag">#077</span>
+          </div>
+          <p class="lesson-body">放手所爱并与失去达成和解，那叫“顺从”；而信仰是在彻底放手之后，依然笃信它会重新归来。</p>
+          <div class="lesson-diag">图示曲线：先彻底放下，随后跃升回“失而复得”</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">每一代人都必须从头开始</h3>
+              <div class="lesson-en">Every Generation Starts From the Beginning</div>
+            </div>
+            <span class="global-tag">#078</span>
+          </div>
+          <p class="lesson-body">最关乎人性的东西，上一代无法直接传给下一代。每个人都得从零开始，别指望现成继承勇气或信仰。</p>
+          <div class="lesson-diag">图示锯齿波：每代人学会之后，下一代仍需归零重来</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">赞美信仰很容易，活出信仰极难</h3>
+              <div class="lesson-en">Admiring Faith Is Easy, Living It Is Not</div>
+            </div>
+            <span class="global-tag">#079</span>
+          </div>
+          <p class="lesson-body">歌颂信仰不花任何成本，践行信仰却要付出巨大代价。别把欣赏一件难事，误当成自己已经准备好去做它。</p>
+          <div class="lesson-diag">图示对比：口头赞美（长条）vs. 亲身践行（极短）</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">最重大的选择往往无法向人解释</h3>
+              <div class="lesson-en">The Biggest Choices Cannot Be Explained</div>
+            </div>
+            <span class="global-tag">#080</span>
+          </div>
+          <p class="lesson-body">某些最深层的决定，建立在他人无法共享也无法理解的理由之上。接受你有时必须独自做出这样的抉择。</p>
+          <div class="lesson-diag">图示环形：能说得出口的仅占一小角，绝大多数难以言说</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">有些更高的责任位于常规规则之上</h3>
+              <div class="lesson-en">Some Duties Sit Above the Rules</div>
+            </div>
+            <span class="global-tag">#081</span>
+          </div>
+          <p class="lesson-body">信仰有时会要求一种高于普遍道德规范的责任；否则信仰就只是普通的“做个好人”。想清楚你把哪份责任排在最高处。</p>
+          <div class="lesson-diag">图示同心圆：常规道德规则之内，存在更高层级的个人使命</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">随年龄增长，慢慢重读古老的故事</h3>
+              <div class="lesson-en">Return to the Old Stories Slowly</div>
+            </div>
+            <span class="global-tag">#082</span>
+          </div>
+          <p class="lesson-body">一个伟大的故事，年轻时读来觉得浅显，年纪渐长反而觉得深不可测。常回去重读，别以为自己早就读懂了。</p>
+          <div class="lesson-diag">图示交叉：随着阅历增长，“以为懂了”下降，“敬畏惊奇”上升</div>
+        </article>
+      </div>
+    </section>
+    <section class="chapter" id="book-15">
+      <div class="chapter-header">
+        <span class="chapter-num">15</span>
+        <h2 class="chapter-title">《人生的智慧》</h2>
+        <span class="topic-pill">知足</span>
+        <span class="chapter-en">The Wisdom of Life</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：阿图尔·叔本华（Arthur Schopenhauer）</span>
+        <span><strong>年代</strong>：1851 年首版</span>
+        <span><strong>篇幅</strong>：96 页 · 约 2 小时 · 4 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 3/5" aria-label="阅读难度 3/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">一本短小精悍的实用幸福指南。它将“你是谁”（健康、性格、头脑）排在“你拥有什么”与“别人怎么看你”之上无数倍。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">选择能发挥你最强能力的工作</h3>
+              <div class="lesson-en">Choose Work That Uses Your Strongest Ability</div>
+            </div>
+            <span class="global-tag">#083</span>
+          </div>
+          <p class="lesson-body">叔本华给职业选择的准则非常直接：挑选那种能最大限度动用你最擅长能力的工作。</p>
+          <div class="lesson-diag">图示对比：发挥最强项（实心长条）vs. 其余事务（空心短条）</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">好心情不需要理由</h3>
+              <div class="lesson-en">Cheerfulness Does Not Need a Reason</div>
+            </div>
+            <span class="global-tag">#084</span>
+          </div>
+          <p class="lesson-body">只要愉快的心情来了，就直接迎进门，不必先盘问自己“有没有资格开心”。金钱成功像支票，好心情本身才是现金。</p>
+          <div class="lesson-diag">图示对比：金钱与成功 = 支票；愉悦心境 = 现钞</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">绝不要拿健康去换任何东西</h3>
+              <div class="lesson-en">Never Trade Your Health for Anything Else</div>
+            </div>
+            <span class="global-tag">#085</span>
+          </div>
+          <p class="lesson-body">拥有健康时，几乎万物皆可带来乐趣；失去健康后，一切都索然无味，连绝佳的头脑与性情也要大打折扣。</p>
+          <div class="lesson-diag">图示环形：90%——人生九成的幸福建立在健康之上</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">知足与否，取决于你的期望值</h3>
+              <div class="lesson-en">Contentment Depends on What You Expect</div>
+            </div>
+            <span class="global-tag">#086</span>
+          </div>
+          <p class="lesson-body">叔本华把满足感看作一个分数：你得到的 ÷ 你期望得到的。从来没想过要去奢求的东西，根本不会让人感到匮乏。</p>
+          <div class="lesson-diag">图示双线：“已拥有”高于“所期望”时，内心自然知足</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">把储蓄当成抵御厄运的城墙</h3>
+              <div class="lesson-en">Treat Your Savings as Protection</div>
+            </div>
+            <span class="global-tag">#087</span>
+          </div>
+          <p class="lesson-body">攒下来的钱是抵御突发不幸的防护墙，而不是拿去把眼前每一样享乐都买单的通行证。</p>
+          <div class="lesson-diag">图示曲线：不去轻易动用的储蓄，日积月累筑起抗风险高墙</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">你过度在意别人的看法了</h3>
+              <div class="lesson-en">You Worry Too Much About What People Think</div>
+            </div>
+            <span class="global-tag">#088</span>
+          </div>
+          <p class="lesson-body">只有当别人的评价确实指出了你身上值得改正的问题时，才让它影响你；其余杂音一概忽略。</p>
+          <div class="lesson-diag">图示方块：5 种外界评价里，值得行动的仅占 1 格</div>
+        </article>
+      </div>
+    </section>
+    <section class="chapter" id="book-16">
+      <div class="chapter-header">
+        <span class="chapter-num">16</span>
+        <h2 class="chapter-title">《偶像的黄昏》</h2>
+        <span class="topic-pill">价值</span>
+        <span class="chapter-en">Twilight of the Idols</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：弗里德里希·尼采（Friedrich Nietzsche）</span>
+        <span><strong>年代</strong>：1889 年首版</span>
+        <span><strong>篇幅</strong>：176 页 · 约 4 小时 · 10 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 4/5" aria-label="阅读难度 4/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">用哲学之锤敲击人们习以为常却从未质疑的信念与思维惯性，看哪些会应声崩塌；同时给出关于观察、判断与专注力的朴素建议。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">有了一个“为什么”，几乎能忍受任何“怎么样”</h3>
+              <div class="lesson-en">A Reason Makes Almost Any Hardship Bearable</div>
+            </div>
+            <span class="global-tag">#089</span>
+          </div>
+          <p class="lesson-body">只要拥有属于自己的理由，人几乎能承受任何处境；真正让人崩溃的，是毫无意义的苦难。</p>
+          <div class="lesson-diag">图示对比：心中有“为什么”（耐受力极强）vs. 缺乏理由（极脆弱）</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">事情正在发生时，别急着自我审视</h3>
+              <div class="lesson-en">Stop Watching Yourself While Things Happen</div>
+            </div>
+            <span class="global-tag">#090</span>
+          </div>
+          <p class="lesson-body">亲历一件事时，停止在一旁抽离地审视自己；全身心投入进去，让它的意义在事后自然浮现。</p>
+          <div class="lesson-diag">图示曲线：发生当下意义模糊 → 事后回望清晰升起</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">遇到刺激，不要立刻反应</h3>
+              <div class="lesson-en">Do Not React the Moment Something Happens</div>
+            </div>
+            <span class="global-tag">#091</span>
+          </div>
+          <p class="lesson-body">学会观察的第一步，是对扑面而来的刺激不立即回击；第二步，是刻意延迟你的评判。</p>
+          <div class="lesson-diag">图示序列：先克制环顾（7 个小步），再出手行动（1 个大步）</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">先问清楚：是习惯造就了结果，还是天性造就了习惯</h3>
+              <div class="lesson-en">Ask Whether the Habit Caused the Result</div>
+            </div>
+            <span class="global-tag">#092</span>
+          </div>
+          <p class="lesson-body">照搬任何成功者的习惯前先问一句：是这个习惯成就了他们，还是他们的天性本来就让这个习惯毫不费力？</p>
+          <div class="lesson-diag">图示因果：“自身天性”同时指向“结果”与“习惯”，别把相关当因果</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">最先冒出来的解释，往往只是让你舒服的解释</h3>
+              <div class="lesson-en">The First Explanation Is the Comfortable One</div>
+            </div>
+            <span class="global-tag">#093</span>
+          </div>
+          <p class="lesson-body">第一个把陌生事物拉回熟悉框架的解释，会让人感觉很安心，人们便把这种“舒服感”错当成了“正确”的证据。</p>
+          <div class="lesson-diag">图示递减：最先出现的熟悉解释（庞大）→ 逐步逼近真实原因</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">主动决定哪些事“你不需要知道”</h3>
+              <div class="lesson-en">Decide What You Do Not Need to Know</div>
+            </div>
+            <span class="global-tag">#094</span>
+          </div>
+          <p class="lesson-body">有意识地决定自己不追哪些热点、不读哪些内容、不对哪些事发表意见，把注意力留给真正重要的少数事物。</p>
+          <div class="lesson-diag">图示网格：14 格信息流中，只把注意力投向 4 格核心事项</div>
+        </article>
+      </div>
+    </section>
+    <section class="chapter" id="book-17">
+      <div class="chapter-header">
+        <span class="chapter-num">17</span>
+        <h2 class="chapter-title">《西西弗神话》</h2>
+        <span class="topic-pill">荒诞主义</span>
+        <span class="chapter-en">The Myth of Sisyphus</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：阿尔贝·加缪（Albert Camus）</span>
+        <span><strong>年代</strong>：1942 年首版</span>
+        <span><strong>篇幅</strong>：192 页 · 约 4 小时 · 4 部分</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 4/5" aria-label="阅读难度 4/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">生命并没有外界预先颁发的现成意义，对这一点的觉察就是“荒诞”。答案不是绝望，而是反抗：睁大眼睛直面荒诞，并尽可能充分地活下去。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">哲学的首要问题，是生命是否值得过</h3>
+              <div class="lesson-en">The First Question Is Whether Life Is Worth Living</div>
+            </div>
+            <span class="global-tag">#095</span>
+          </div>
+          <p class="lesson-body">生命究竟值不值得活，是哲学里唯一真正严肃的根本问题。在追问其他一切之前，先为自己回答这个问题。</p>
+          <div class="lesson-diag">图示柱状：“生命是否值得过”远超其余一切次要问题</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">荒诞，是你与世界之间的那道鸿沟</h3>
+              <div class="lesson-en">The Absurd Is the Gap Between You and the World</div>
+            </div>
+            <span class="global-tag">#096</span>
+          </div>
+          <p class="lesson-body">你渴望世界给出合理解释，世界却报以沉默。这两者碰撞产生的落差就是“荒诞”，学会与它共处。</p>
+          <div class="lesson-diag">图示间距：“我们的追问”与“世界的沉默”之间的永恒落差</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">不要逃进虚幻的希望里</h3>
+              <div class="lesson-en">Do Not Escape Into Hope</div>
+            </div>
+            <span class="global-tag">#097</span>
+          </div>
+          <p class="lesson-body">指望未来某天会有人替你把荒诞彻底解释清楚，其实是一种变相逃避。只凭你确知为真的东西活下去。</p>
+          <div class="lesson-diag">图示三叉路：面对荒诞的三种选择——反抗 / 盲目信仰跳跃 / 毁灭</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">追求活得更充分，而非执着于“最好”</h3>
+              <div class="lesson-en">Live More, Not Better</div>
+            </div>
+            <span class="global-tag">#098</span>
+          </div>
+          <p class="lesson-body">既然没有什么赋予人生终极标准，重要的就不是活得“最正确”，而是活得“最充分”——把清醒的注意力投向尽可能丰富的生命体验。</p>
+          <div class="lesson-diag">图示加速曲线：不断累积清醒体验的密度与广度</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">以反抗、自由与激情回应荒诞</h3>
+              <div class="lesson-en">Answer the Absurd by Living Fully</div>
+            </div>
+            <span class="global-tag">#099</span>
+          </div>
+          <p class="lesson-body">直面荒诞会催生三种生活态度：反抗（绝不屈服）、自由（卸下虚妄束缚）与激情（全情投入当下）。</p>
+          <div class="lesson-diag">图示三环：反抗 / 自由 / 激情</div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">我们必须想象西西弗是幸福的</h3>
+              <div class="lesson-en">One Must Imagine Sisyphus Happy</div>
+            </div>
+            <span class="global-tag">#100</span>
+          </div>
+          <p class="lesson-body">一件永无止境的任务依然可以充满意义。向山顶攀登的奋斗本身就足以充实人心——从投入的努力中获得满足，而不是只盯着终点。</p>
+          <div class="lesson-diag">图示锯齿坡：一次次推石上山又滚落，意义就在反复攀登的过程之中</div>
+        </article>
+      </div>
+    </section>
+
+    <details class="originals" id="originals">
+      <summary>原帖高清英文信息图（17 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HaAYgpfWQAAZiqG.jpg" alt="BookNote 原图 01/17：《道德书简》" loading="lazy">
+          <figcaption>图 01：《道德书简》 · Letters from a Stoic（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HaAYhJUXkAEH_eB.jpg" alt="BookNote 原图 02/17：《幸福之路》" loading="lazy">
+          <figcaption>图 02：《幸福之路》 · The Conquest of Happiness（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HaAYhmvXkAAMcMB.jpg" alt="BookNote 原图 03/17：《人的境况》" loading="lazy">
+          <figcaption>图 03：《人的境况》 · The Human Condition（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HaAYiCnXQAA9ivg.jpg" alt="BookNote 原图 04/17：《道德经》" loading="lazy">
+          <figcaption>图 04：《道德经》 · Tao Te Ching（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/05_HaAYieeWEAAwOQ6.jpg" alt="BookNote 原图 05/17：《伦理学》" loading="lazy">
+          <figcaption>图 05：《伦理学》 · Ethics（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/06_HaAYi7AXYAEuf-y.jpg" alt="BookNote 原图 06/17：《哲学的慰藉》" loading="lazy">
+          <figcaption>图 06：《哲学的慰藉》 · The Consolation of Philosophy（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/07_HaAYjZRWwAAHePG.jpg" alt="BookNote 原图 07/17：《道德形而上学奠基》" loading="lazy">
+          <figcaption>图 07：《道德形而上学奠基》 · Groundwork for the Metaphysics of Morals（4 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/08_HaAYj2JWIAAfHkj.jpg" alt="BookNote 原图 08/17：《存在主义是一种人道主义》" loading="lazy">
+          <figcaption>图 08：《存在主义是一种人道主义》 · Existentialism Is a Humanism（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/09_HaAYkUyWIAItN7l.jpg" alt="BookNote 原图 09/17：《思想录》" loading="lazy">
+          <figcaption>图 09：《思想录》 · Pensées（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/10_HaAYkwYXUAEcRql.jpg" alt="BookNote 原图 10/17：《苏格拉底的最后日子》" loading="lazy">
+          <figcaption>图 10：《苏格拉底的最后日子》 · The Last Days of Socrates（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/11_HaAYlNIW8AAB0Ox.jpg" alt="BookNote 原图 11/17：《快乐的艺术》" loading="lazy">
+          <figcaption>图 11：《快乐的艺术》 · The Art of Happiness（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/12_HaAYl4EXQAECVlw.jpg" alt="BookNote 原图 12/17：《正义论》" loading="lazy">
+          <figcaption>图 12：《正义论》 · A Theory of Justice（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/13_HaAYmU0XQAA7Fah.jpg" alt="BookNote 原图 13/17：《论语》" loading="lazy">
+          <figcaption>图 13：《论语》 · The Analects（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/14_HaAYmwUWwAEdcJU.jpg" alt="BookNote 原图 14/17：《恐惧与颤栗》" loading="lazy">
+          <figcaption>图 14：《恐惧与颤栗》 · Fear and Trembling（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/15_HaAYnNBXwAAPZ0_.jpg" alt="BookNote 原图 15/17：《人生的智慧》" loading="lazy">
+          <figcaption>图 15：《人生的智慧》 · The Wisdom of Life（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/16_HaAYnwPXUAAA-yN.jpg" alt="BookNote 原图 16/17：《偶像的黄昏》" loading="lazy">
+          <figcaption>图 16：《偶像的黄昏》 · Twilight of the Idols（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/17_HaAYoMjWMAA3dQ_.jpg" alt="BookNote 原图 17/17：《西西弗神话》" loading="lazy">
+          <figcaption>图 17：《西西弗神话》 · The Myth of Sisyphus（6 条）</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）《100 Lessons from the Best Philosophy Books》17 页信息图全集 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>
