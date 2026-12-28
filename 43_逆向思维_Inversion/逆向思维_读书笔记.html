@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>如何用逆向思维，停止犯愚蠢的错误：BookNote 图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Intro Lead */
+    .intro-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-red);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+
+    .intro-card p {
+      margin: 0 0 12px;
+      text-align: justify;
+    }
+
+    .intro-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Diagram Figure */
+    .diagram-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 14px 12px;
+      text-align: center;
+      margin: 0;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 145px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回 BookNote 图文笔记书架</a>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HaAGMEMXwAAeZL-.jpg" alt="How to Use Inversion to Stop Making Stupid Mistakes 首页">
+      <div>
+        <div class="hero-kicker">BookNote 专题指南 · 中文整理版</div>
+        <h1>如何用逆向思维，停止犯愚蠢的错误</h1>
+        <p class="hero-subtitle">
+          <em>How to Use Inversion to Stop Making Stupid Mistakes</em><br>
+          反过来想，总是反过来想：与其苦苦寻找制胜妙招，不如先识别并消除那些注定导致失败的低级错误
+        </p>
+        <div class="hero-meta">
+          <span>主题：决策思维模型 · 逆向思维（Inversion）</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2136454417234763796" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-12-25</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Intro -->
+    <section class="intro-card" aria-label="导言">
+      <p>大多数人想把事情做得更好时，总是去寻找精妙的招数：研究最好的投资标的、完美的晨间作息，或者顶尖高手使用的独门技巧，指望靠它彻底改变结果。然而，真正拖住他们后腿的，往往只是反复出现的几个低级错误——比如透支还没到手的钱、开工太晚，或者答应了本该拒绝的事。</p>
+      <p>有一个简单的方法能在错误让你付出代价之前先揪出它们：不要问“如何才能成功”，而是问<strong>“做什么会让我注定失败”</strong>，然后确保自己一件也不做。这就是<strong>逆向思维（inversion）</strong>。数学家<strong>卡尔·雅可比（Carl Jacobi）</strong>常对学生说一句名言：“反过来想，总是反过来想（invert, always invert）。”本指南将展示如何把它用在你的计划、金钱、工作与日常习惯上。</p>
+    </section>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航（共 15 节）</p>
+      <ul class="toc-list">
+        <li><a href="#ch-01"><span class="num">01</span> 比赛多是输掉的</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 问怎样才会失败</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 列出所有故障点</a></li>
+        <li><a href="#ch-04"><span class="num">04</span> 假装它已经失败</a></li>
+        <li><a href="#ch-05"><span class="num">05</span> 从终点倒推规划</a></li>
+        <li><a href="#ch-06"><span class="num">06</span> 先做减法再加法</a></li>
+        <li><a href="#ch-07"><span class="num">07</span> 提前决定不做什么</a></li>
+        <li><a href="#ch-08"><span class="num">08</span> 让错误无法发生</a></li>
+        <li><a href="#ch-09"><span class="num">09</span> 防漏步检查清单</a></li>
+        <li><a href="#ch-10"><span class="num">10</span> 向他人失败学习</a></li>
+        <li><a href="#ch-11"><span class="num">11</span> 问怎样才会亏钱</a></li>
+        <li><a href="#ch-12"><span class="num">12</span> 把险兆当成警报</a></li>
+        <li><a href="#ch-13"><span class="num">13</span> 请别人来挑毛病</a></li>
+        <li><a href="#ch-14"><span class="num">14</span> 何时不该用逆向</a></li>
+        <li><a href="#ch-15"><span class="num">15</span> 看不见的预防回报</a></li>
+        <li><a href="#summary"><span class="num">★</span> 15 条法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">大多数比赛是输掉的，而非赢下的</h2>
+        <span class="chapter-en">Most Games Are Lost, Not Won</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>在几乎所有事情上，领先都有两种方式：要么做到别人望尘莫及的卓越，要么仅仅比其他人<strong>少犯错</strong>。顶尖专家往往靠第一种方式取胜；其余大多数人则是败给了自己。这意味着对大多数人而言，在绝大多数时候，<strong>避免失误的回报远高于追求惊艳</strong>。</p>
+          <p>工程师<strong>西蒙·拉莫（Simon Ramo）</strong>在网球场上验证了这一点。他没有像往常一样记比分，而是统计每一分是如何结束的。在专业网球赛中，大约 <strong>80%</strong> 的得分是靠打出对手接不到的好球<strong>主动赢下</strong>的；而在普通俱乐部业余网球赛中，大约 <strong>80%</strong> 的得分是靠下网、出界或双误<strong>失误送掉</strong>的。最终赢球的业余选手往往不是球技最炫的那个，而是把球稳稳留在场内、等对手犯错的那个人。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="网球得分方式对比：专业选手80%主动赢下，业余选手80%失误输掉">
+            <text x="20" y="22" font-size="11.5" font-weight="600" fill="var(--text-muted)">每一分如何结束</text>
+            <!-- Experts -->
+            <text x="20" y="48" font-size="13" font-weight="700" fill="var(--ink)">专业选手</text>
+            <text x="258" y="48" text-anchor="end" font-size="13" font-weight="700" fill="var(--accent-red)">80% 主动赢下</text>
+            <rect x="20" y="55" width="240" height="22" fill="var(--accent-red)"/>
+            <rect x="260" y="55" width="60" height="22" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2"/>
+
+            <!-- Amateurs -->
+            <text x="20" y="102" font-size="13" font-weight="700" fill="var(--ink)">业余选手</text>
+            <text x="320" y="102" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">80% 失误输掉</text>
+            <rect x="20" y="109" width="60" height="22" fill="var(--accent-red)"/>
+            <rect x="80" y="109" width="240" height="22" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.2"/>
+
+            <!-- Legend -->
+            <rect x="20" y="144" width="12" height="10" fill="var(--accent-red)"/>
+            <text x="38" y="153" font-size="11.5" fill="var(--text-muted)">主动赢下</text>
+            <rect x="108" y="144" width="12" height="10" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1"/>
+            <text x="126" y="153" font-size="11.5" fill="var(--text-muted)">失误输掉</text>
+          </svg>
+          <figcaption class="diagram-caption">西蒙·拉莫的网球统计：业余赛场拼的是谁少犯错</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在任何你并非专家的领域里，先致力于减少失误，再去追求精妙绝伦的招数。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">问问自己怎样才会失败</h2>
+        <span class="chapter-en">Ask How You Would Fail</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>“我该如何成功？”其实是个很难答好的问题。浮现出来的答案往往空泛模糊，比如“更努力工作”或“更有条理”，很难真正落地。“做什么会让我注定失败？”则容易得多，因为通往失败的路径具体而鲜活。<strong>把问题倒过来问</strong>，正是逆向思维最核心的基本动作。投资大师<strong>查理·芒格（Charlie Munger）</strong>就曾做过一整场毕业演讲，主题不是如何过上幸福人生，而是如何保证自己过得悲惨。</p>
+          <p>具体做法是：在纸的顶部把你的目标反着写。如果目标是存钱，就写<strong>“确保自己年底身无分文”</strong>。然后尽可能快、不加评判地列出所有能让你达成这个糟糕结果的方法，至少写满 10 条。显而易见的条目会排在前面，真正有用的往往在靠后的位置——当你写完泛泛而谈的想法、开始写到自己的真实习惯时。最后，逐条检查并标出<strong>你现在就已经在做的事</strong>（哪怕只是偶尔）。标出来的条目就是你的行动计划，而停掉它们不需要学习任何新技能。常见误区是列出“别人做错了什么”——记住，每一行都必须关于<strong>你自己的行为</strong>，否则清单毫无用处。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 135" role="img" aria-label="10条失败方式清单，其中4条已标记为正在做">
+            <text x="20" y="24" font-size="11.5" font-weight="600" fill="var(--text-muted)">你的失败清单（10 条）</text>
+            <!-- 10 bars, 4 highlighted in red -->
+            <g transform="translate(20, 40)">
+              <rect x="0" y="0" width="22" height="44" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+              <rect x="30" y="0" width="22" height="44" fill="var(--accent-red)"/>
+              <rect x="60" y="0" width="22" height="44" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+              <rect x="90" y="0" width="22" height="44" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+              <rect x="120" y="0" width="22" height="44" fill="var(--accent-red)"/>
+              <rect x="150" y="0" width="22" height="44" fill="var(--accent-red)"/>
+              <rect x="180" y="0" width="22" height="44" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+              <rect x="210" y="0" width="22" height="44" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+              <rect x="240" y="0" width="22" height="44" fill="var(--accent-red)"/>
+              <rect x="270" y="0" width="22" height="44" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+            </g>
+            <text x="20" y="114" font-size="13" font-weight="700" fill="var(--ink)">10 条失败方式</text>
+            <text x="312" y="114" text-anchor="end" font-size="13" font-weight="700" fill="var(--accent-red)">已在做 4 条（优先停掉）</text>
+          </svg>
+          <figcaption class="diagram-caption">从“注定失败清单”中圈出已在做的习惯，立刻动手停掉</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">写下哪些做法会让你注定失败，然后检查其中哪些你已经在做了，先把那些停掉。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">列出所有可能出故障的地方</h2>
+        <span class="chapter-en">List Every Way It Can Break</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>设计机器的工程师不会等机器造出来才看它会怎么坏。在制造之前，他们会列出每一个可能出故障的部件，并对每一项追问两个问题：<strong>发生的可能性有多大？一旦发生，破坏力有多严重？</strong>将两个答案相乘，就得到每个故障的风险得分。这种<strong>故障清单（failure list）</strong>用在人生与工作计划上同样有效，而且几乎每次都会揭示同一个规律：绝大部分风险集中在其中一两项——而且往往是之前没人操心的那两项。</p>
+          <p>这份清单必须写得足够长、足够坦诚，要把那些枯燥、尴尬甚至看似不太可能的情况也写进去。给每一项按 1 到 5 分评估“可能性”和“严重度”，再把两者相乘。一项可能性 3 分、严重度 5 分（总分 <strong>15</strong>）的风险，必须排在可能性 4 分、严重度 2 分（总分 <strong>8</strong>）之前处理——即便后者感觉更容易发生。优先解决最高分的隐患，至于分数很低的小风险，坦然接受即可。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 205" role="img" aria-label="5x5风险评分矩阵：可能性乘以严重度，3x5=15分优先于4x2=8分">
+            <text x="24" y="18" font-size="11.5" font-weight="600" fill="var(--text-muted)">风险矩阵评分（可能性 × 严重度）</text>
+            <!-- Grid 5x5 -->
+            <g transform="translate(66, 28)">
+              <!-- High risk highlight zone -->
+              <rect x="112" y="0" width="112" height="56" fill="var(--highlight-fill)"/>
+              <!-- Outer border & grid lines -->
+              <rect x="0" y="0" width="200" height="140" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+              <g stroke="var(--border)" stroke-width="1">
+                <line x1="40" y1="0" x2="40" y2="140"/><line x1="80" y1="0" x2="80" y2="140"/><line x1="120" y1="0" x2="120" y2="140"/><line x1="160" y1="0" x2="160" y2="140"/>
+                <line x1="0" y1="28" x2="200" y2="28"/><line x1="0" y1="56" x2="200" y2="56"/><line x1="0" y1="84" x2="200" y2="84"/><line x1="0" y1="112" x2="200" y2="112"/>
+              </g>
+              <!-- Y labels -->
+              <text x="-12" y="18" text-anchor="end" font-size="11.5" fill="var(--ink)">5</text>
+              <text x="-12" y="46" text-anchor="end" font-size="11.5" fill="var(--ink)">4</text>
+              <text x="-12" y="74" text-anchor="end" font-size="11.5" fill="var(--ink)">3</text>
+              <text x="-12" y="102" text-anchor="end" font-size="11.5" fill="var(--ink)">2</text>
+              <text x="-12" y="130" text-anchor="end" font-size="11.5" fill="var(--ink)">1</text>
+              <!-- X labels -->
+              <text x="20" y="156" text-anchor="middle" font-size="11.5" fill="var(--ink)">1</text>
+              <text x="60" y="156" text-anchor="middle" font-size="11.5" fill="var(--ink)">2</text>
+              <text x="100" y="156" text-anchor="middle" font-size="11.5" fill="var(--ink)">3</text>
+              <text x="140" y="156" text-anchor="middle" font-size="11.5" fill="var(--ink)">4</text>
+              <text x="180" y="156" text-anchor="middle" font-size="11.5" fill="var(--ink)">5</text>
+              <!-- Data points -->
+              <g fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6">
+                <circle cx="20" cy="42" r="4.5"/>
+                <circle cx="20" cy="70" r="4.5"/>
+                <circle cx="60" cy="70" r="4.5"/>
+                <circle cx="20" cy="98" r="4.5"/>
+                <circle cx="60" cy="98" r="4.5"/>
+                <circle cx="100" cy="98" r="4.5"/>
+                <circle cx="60" cy="126" r="4.5"/>
+                <circle cx="100" cy="126" r="4.5"/>
+                <circle cx="180" cy="126" r="4.5"/>
+              </g>
+              <!-- Highlighted: (3,5) = 15 -->
+              <line x1="106" y1="14" x2="210" y2="14" stroke="var(--accent-red)" stroke-width="1.5" stroke-dasharray="3 2"/>
+              <circle cx="100" cy="14" r="6.5" fill="var(--accent-red)" stroke="var(--surface)" stroke-width="1.5"/>
+              <text x="216" y="18" font-size="14" font-weight="700" fill="var(--accent-red)">15</text>
+              <!-- Highlighted: (4,2) = 8 -->
+              <line x1="146" y1="98" x2="210" y2="98" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="3 2"/>
+              <circle cx="140" cy="98" r="5" fill="var(--ink)"/>
+              <text x="216" y="102" font-size="13.5" font-weight="700" fill="var(--ink)">8</text>
+            </g>
+            <!-- Axis titles -->
+            <text x="26" y="100" text-anchor="middle" font-size="11.5" fill="var(--text-muted)" transform="rotate(-90 26 100)">严重程度</text>
+            <text x="166" y="200" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">发生可能性</text>
+          </svg>
+          <figcaption class="diagram-caption">优先处理“可能性 × 严重度”得分最高的致命项</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在启动重大计划前，列出所有可能出错的方式，逐项按“可能性”和“严重度”打分相乘，优先处理得分最高的项目。</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="ch-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">假装它已经失败了</h2>
+        <span class="chapter-en">Imagine It Has Already Failed</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>项目开始前问“可能会出什么问题？”，虽然能让人谨慎一点，却很少能逼出具体答案——因为大家都盼着事情顺利，没人愿意当扫兴的乌鸦嘴。更有效的做法，是告诉自己<strong>项目已经彻底失败了</strong>，然后再问“为什么”。解释一件已经发生的事，比猜测一件可能发生的事容易得多，所以原因会涌现得更快、也更具体。心理学家<strong>加里·克莱因（Gary Klein）</strong>称之为<strong>事前验尸（premortem）</strong>——在一切出事之前先做一次事后复盘。</p>
+          <p>选定一个结果尘埃落定的日期（比如一年后），在纸顶写下：<strong>“现在已经到了这一天，计划惨败了。”</strong>给自己十分钟，用<strong>过去时</strong>写下每一条失败原因，仿佛在复述已经发生的历史——过去时很重要，它迫使你描述具体成因，而不是泛泛表达担忧。如果是团队合作，每人必须先独立写完再发言，避免嗓门最大或职级最高的人左右大家。随后逐一决定：现在就修、持续盯防，还是坦然接受。大多数人做完一次就束之高阁，所以务必把清单放在项目过半时能再次看到的地方。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 135" role="img" aria-label="事前验尸回望时间轴：从12个月后回看今天，标出途中可能的失误节点">
+            <defs>
+              <marker id="arrow-red-left" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-red)"/>
+              </marker>
+            </defs>
+            <text x="20" y="22" font-size="11.5" font-weight="600" fill="var(--text-muted)">站在未来回望今天</text>
+            <!-- Timeline base -->
+            <line x1="28" y1="92" x2="312" y2="92" stroke="var(--ink)" stroke-width="1.8"/>
+            <!-- Ticks -->
+            <line x1="28" y1="92" x2="28" y2="99" stroke="var(--ink)" stroke-width="1.5"/>
+            <line x1="170" y1="92" x2="170" y2="99" stroke="var(--ink)" stroke-width="1.5"/>
+            <line x1="306" y1="92" x2="306" y2="99" stroke="var(--ink)" stroke-width="1.5"/>
+            <!-- End failure marker -->
+            <rect x="292" y="72" width="18" height="20" fill="var(--accent-red)"/>
+            <!-- Looking back dashed arrow -->
+            <line x1="292" y1="44" x2="54" y2="44" stroke="var(--accent-red)" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow-red-left)"/>
+            <!-- Cause pins -->
+            <g stroke="var(--ink)" stroke-width="1.4">
+              <line x1="86" y1="92" x2="86" y2="66"/><circle cx="86" cy="66" r="3.5" fill="var(--ink)"/>
+              <line x1="142" y1="92" x2="142" y2="56"/><circle cx="142" cy="56" r="3.5" fill="var(--ink)"/>
+              <line x1="198" y1="92" x2="198" y2="72"/><circle cx="198" cy="72" r="3.5" fill="var(--ink)"/>
+              <line x1="240" y1="92" x2="240" y2="60"/><circle cx="240" cy="60" r="3.5" fill="var(--ink)"/>
+              <line x1="274" y1="92" x2="274" y2="52"/><circle cx="274" cy="52" r="3.5" fill="var(--accent-red)"/>
+            </g>
+            <!-- Labels -->
+            <text x="28" y="116" text-anchor="middle" font-size="12" fill="var(--ink)">今天</text>
+            <text x="170" y="116" text-anchor="middle" font-size="12" fill="var(--text-muted)">6 个月</text>
+            <text x="296" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">12 个月（惨败）</text>
+          </svg>
+          <figcaption class="diagram-caption">用“过去时”回溯原因，能逼出最具体、最犀利的隐患</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在行动之前，想象一年后计划已经惨败，写下所有导致失败的原因，然后把能提前修复的都修掉。</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" id="ch-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">从终点倒推规划</h2>
+        <span class="chapter-en">Work Back From the Finish</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>大多数人习惯顺着时间做计划：从今天开始一步步往后加，结果截止日期显得遥遥无期，最棘手的环节全被拖到最后。<strong>倒推规划（working backwards）</strong>恰恰相反：从最终成果和截止日期出发，追问“在这之前紧接着必须完成什么？在那之前呢？”，一路倒推回今天。数学家攻克难题时用的也是同一招，因为终点往往比起点更能看清路径。</p>
+          <p>把最终结果和截止日期写在纸的最右侧；往左写下紧邻它的最后一步以及所需时长；继续一步步向左写，直到回到今天。把所有步骤的时长加总——<strong>如果总时长超出了你现有的时间，你现在就能发现</strong>，趁早提前开工或缩减目标，而不必等到最后一周手忙脚乱。尤其要留意依赖他人的环节（审批、物流交付、证件办理等）：这些步骤靠你拼命加班也无法提速，偏偏又最容易被拖到太晚。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="从第13周终点倒推至今天，发现时间溢出至-2周">
+            <text x="24" y="20" font-size="11.5" font-weight="600" fill="var(--text-muted)">从终点向左倒推排期</text>
+            <!-- Chart area -->
+            <g transform="translate(36, 36)">
+              <!-- Axis -->
+              <line x1="0" y1="92" x2="276" y2="92" stroke="var(--ink)" stroke-width="1.6"/>
+              <!-- Today dashed vertical line at x=40 -->
+              <line x1="40" y1="0" x2="40" y2="92" stroke="var(--accent-red)" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <!-- Overflow label -->
+              <text x="20" y="10" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">-2 周</text>
+              <!-- Bars from right to left -->
+              <rect x="212" y="10" width="64" height="18" fill="var(--accent-red)"/>
+              <rect x="130" y="32" width="82" height="18" fill="var(--ink)" opacity="0.82"/>
+              <rect x="64" y="54" width="66" height="18" fill="var(--ink)" opacity="0.58"/>
+              <rect x="4" y="72" width="60" height="18" fill="var(--highlight-yellow)" stroke="var(--accent-red)" stroke-width="1.3"/>
+              <!-- Labels -->
+              <text x="0" y="110" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">0</text>
+              <text x="40" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">今天</text>
+              <text x="256" y="110" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">第 13 周（终点）</text>
+            </g>
+          </svg>
+          <figcaption class="diagram-caption">倒推若越过“今天”，说明工期不足，需立刻提前或缩减范围</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">从最终结果及其截止日期开始，逐一追问“在这之前必须完成什么”，一路倒推回今天。</p>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="chapter" id="ch-06">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">先做减法，再做加法</h2>
+        <span class="chapter-en">Take Something Away First</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>当事情不顺利时，人们几乎本能地想靠“加点什么”来解决：装一个新软件、多立一条规矩、多开一场会，或再接一项承诺。每一项新增看似很小，但都需要时间和精力去维护，积少成多只会越来越沉重。<strong>做减法（taking something away）</strong>成本更低，往往效果也更好——更少的承诺会给真正重要的事腾出时间，更少的规则也更容易遵守。</p>
+          <p>但除非刻意追问，人们很少想到做减法。在采取任何补救措施之前，先把你目前围绕目标在做的所有事列出来：承诺、工具、习惯和规则。在每一项旁边诚实写下：<strong>“如果明天就停掉它，会发生什么？”</strong>凡是答案是“没什么影响”的，立刻停掉。不过要小心筛选：人们往往容易砍掉自己喜欢的事，却保留没人质疑过的陈旧义务。做减法还有一个加法永远没有的优势：<strong>你每去掉一件事，就同时去掉了它可能出错的所有隐患；而每增加一件事，都会带来新的故障点。</strong></p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="12个月承诺数量对比：只加不减攀升至9项，一进一出维持在3项">
+            <text x="24" y="20" font-size="11.5" font-weight="600" fill="var(--text-muted)">承诺与任务数量变化</text>
+            <g transform="translate(26, 30)">
+              <!-- Axis -->
+              <line x1="0" y1="108" x2="264" y2="108" stroke="var(--ink)" stroke-width="1.5"/>
+              <!-- Area between only adding and one-out-for-one-in -->
+              <polygon points="44,82 44,68 88,68 88,54 132,54 132,42 176,42 176,28 220,28 220,16 264,16 264,82" fill="var(--highlight-fill)"/>
+              <!-- Only adding staircase -->
+              <polyline points="0,82 44,82 44,68 88,68 88,54 132,54 132,42 176,42 176,28 220,28 220,16 264,16" fill="none" stroke="var(--accent-red)" stroke-width="2.4"/>
+              <text x="96" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">只加不减</text>
+              <text x="274" y="20" font-size="14" font-weight="700" fill="var(--accent-red)">9</text>
+              <!-- One out for one in -->
+              <line x1="0" y1="82" x2="264" y2="82" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="4 3"/>
+              <text x="150" y="99" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">一进一出（保持精简）</text>
+              <text x="274" y="86" font-size="14" font-weight="700" fill="var(--ink)">3</text>
+              <!-- X labels -->
+              <text x="14" y="124" font-size="11.5" fill="var(--text-muted)">第 1 月</text>
+              <text x="252" y="124" text-anchor="end" font-size="11.5" fill="var(--text-muted)">第 12 月</text>
+            </g>
+          </svg>
+          <figcaption class="diagram-caption">每删掉一件无用之事，就同时删掉了它带来的故障风险</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在打算通过“增加什么”来解决问题之前，先问问自己可以“去掉什么”。</p>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="chapter" id="ch-07">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2 class="chapter-title">提前决定你不做什么</h2>
+        <span class="chapter-en">Decide What You Will Not Do</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>大多数愚蠢的错误，都是在<strong>临场那一刻</strong>犯下的——那时你正疲惫、仓促、受宠若惊或心存诱惑。在这种状态下，人会把每次处境都当成全新情况重新权衡，结果往往是当下的冲动占了上风。而在头脑冷静时<strong>提前立下的拒绝规则</strong>则完全不同：它一次性替未来所有类似情形做好了决定，轮到那一刻时根本无需纠结。</p>
+          <p>想找到属于你的拒绝清单，不妨回顾过去几年最糟糕的决定：让你后悔花掉的钱、勉强答应后心生怨怼的事、发出去就追悔莫及的消息。找出它们的共同点——比如发生的时间段、当时的情绪、场合或涉及的人。然后写下一条简单直白、无需动脑就能照办的规则（例如<strong>“超过 $100 的东西，绝不在第一天看到时下单”</strong>）。整份清单控制在<strong>五条以内</strong>，太长的拒绝清单和其他清单一样会被遗忘。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 135" role="img" aria-label="决策次数对比：临场决定需要做30次，提前立规则只需做1次">
+            <text x="20" y="22" font-size="11.5" font-weight="600" fill="var(--text-muted)">消耗意志力的决策次数</text>
+            <!-- Horizontal guide lines -->
+            <line x1="20" y1="42" x2="320" y2="42" stroke="var(--border)" stroke-width="1"/>
+            <line x1="20" y1="84" x2="320" y2="84" stroke="var(--border)" stroke-width="1"/>
+            <!-- 6 groups of 5 tallies = 30 -->
+            <g stroke="var(--ink)" stroke-width="1.6" transform="translate(24, 48)">
+              <g transform="translate(0,0)"><line x1="0" y1="0" x2="0" y2="30"/><line x1="6" y1="0" x2="6" y2="30"/><line x1="12" y1="0" x2="12" y2="30"/><line x1="18" y1="0" x2="18" y2="30"/><line x1="-3" y1="26" x2="21" y2="4"/></g>
+              <g transform="translate(34,0)"><line x1="0" y1="0" x2="0" y2="30"/><line x1="6" y1="0" x2="6" y2="30"/><line x1="12" y1="0" x2="12" y2="30"/><line x1="18" y1="0" x2="18" y2="30"/><line x1="-3" y1="26" x2="21" y2="4"/></g>
+              <g transform="translate(68,0)"><line x1="0" y1="0" x2="0" y2="30"/><line x1="6" y1="0" x2="6" y2="30"/><line x1="12" y1="0" x2="12" y2="30"/><line x1="18" y1="0" x2="18" y2="30"/><line x1="-3" y1="26" x2="21" y2="4"/></g>
+              <g transform="translate(102,0)"><line x1="0" y1="0" x2="0" y2="30"/><line x1="6" y1="0" x2="6" y2="30"/><line x1="12" y1="0" x2="12" y2="30"/><line x1="18" y1="0" x2="18" y2="30"/><line x1="-3" y1="26" x2="21" y2="4"/></g>
+              <g transform="translate(136,0)"><line x1="0" y1="0" x2="0" y2="30"/><line x1="6" y1="0" x2="6" y2="30"/><line x1="12" y1="0" x2="12" y2="30"/><line x1="18" y1="0" x2="18" y2="30"/><line x1="-3" y1="26" x2="21" y2="4"/></g>
+              <g transform="translate(170,0)"><line x1="0" y1="0" x2="0" y2="30"/><line x1="6" y1="0" x2="6" y2="30"/><line x1="12" y1="0" x2="12" y2="30"/><line x1="18" y1="0" x2="18" y2="30"/><line x1="-3" y1="26" x2="21" y2="4"/></g>
+            </g>
+            <!-- Divider -->
+            <line x1="234" y1="34" x2="234" y2="92" stroke="var(--text-muted)" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <!-- Single red bar -->
+            <rect x="275" y="48" width="5" height="30" fill="var(--accent-red)"/>
+            <!-- Bottom text -->
+            <text x="120" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">30 次临场挣扎</text>
+            <text x="278" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">1 条提前规则</text>
+          </svg>
+          <figcaption class="diagram-caption">一条事前定下的底线，替你省去几十次临场消耗</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在头脑冷静时写下一份简短的“绝不做清单”，不要留到临场再去决定。</p>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="chapter" id="ch-08">
+      <div class="chapter-header">
+        <span class="chapter-num">08</span>
+        <h2 class="chapter-title">让错误变得不可能发生</h2>
+        <span class="chapter-en">Make the Mistake Impossible</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>当人们第二次犯同样的错时，通常会向自己发誓“下次一定更小心”。这在精力充沛的日子里管用，但在忙碌疲惫的日子里必然失灵——而错误偏偏就发生在那些日子里。更强有力的修复方式，是<strong>改变机制与环境（change the setup）</strong>，让错误根本无法发生，或一发生就立刻被拦住。丰田把这种理念融入工厂，称为<strong>防呆设计（poka-yoke）</strong>。</p>
+          <p>当同一个错误再次发生时，别只给自己写个提醒。问问是什么样的机制放任它发生，然后选择你能做到的最强方案：<strong>最强的一招</strong>是彻底移除这个步骤（例如把定期账单设为自动扣款，根本无从遗忘）；<strong>次优方案</strong>是让错误动作难以做出，或让正确动作绝不可能错过（例如把常忘带的东西放在绝不会忘带的物品旁边）；<strong>最弱的一招</strong>才是定闹钟或贴便签，因为过几周你就会习以为常地忽略它。偏偏大多数人都止步于最弱的一招，然后惊讶于错误卷土重来。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 150" role="img" aria-label="修复方案有效性排行：移除步骤最强，提高出错难度次之，设提醒最弱">
+            <text x="20" y="22" font-size="11.5" font-weight="600" fill="var(--text-muted)">修复方案强度排行（由强到弱）</text>
+            <!-- Vertical axis -->
+            <line x1="112" y1="36" x2="112" y2="136" stroke="var(--ink)" stroke-width="1.5"/>
+            <!-- Bar 1: step removed -->
+            <text x="104" y="57" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--accent-red)">移除该步骤</text>
+            <rect x="112" y="42" width="196" height="22" fill="var(--accent-red)"/>
+            <!-- Bar 2: hard to do -->
+            <text x="104" y="90" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--ink)">增加出错难度</text>
+            <rect x="112" y="75" width="132" height="22" fill="var(--ink)" opacity="0.72"/>
+            <!-- Bar 3: reminder -->
+            <text x="104" y="123" text-anchor="end" font-size="12.5" fill="var(--text-muted)">闹钟 / 备忘</text>
+            <rect x="112" y="108" width="66" height="22" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1.2"/>
+          </svg>
+          <figcaption class="diagram-caption">靠意志力“下次小心”不如靠机制“防呆”</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">当你第二次犯同一个错误时，不要再发誓“下次小心”，而是改变机制与环境，让这个错误无法再次发生。</p>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="chapter" id="ch-09">
+      <div class="chapter-header">
+        <span class="chapter-num">09</span>
+        <h2 class="chapter-title">用检查清单兜住容易跳过的步骤</h2>
+        <span class="chapter-en">A Checklist for the Steps People Skip</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>专家很少因为不懂怎么做而失败，他们失败往往是因为在忙碌的一天里，<strong>跳过了一个自己烂熟于心的简单步骤</strong>。一项工作的步骤越多，漏掉一步的概率就越大：即使每一步做对的概率高达 98%，一项 20 步的任务全部零失误完成的概率也只有大约三分之二（<strong>67%</strong>）。一份开工前浏览的简短<strong>检查清单（checklist）</strong>，就能兜住这些被跳过的步骤。</p>
+          <p>1935 年，美国陆军对波音制造的一架新型飞机进行试飞。起飞片刻后，飞机便急剧爬升、失速坠毁，两名飞行员遇难。事后查明，原因仅仅是首席试飞员起飞前忘记解除停机时固定尾翼的机械锁。没人认为他需要更多飞行训练；相反，试飞员们编写了一份简短的起降前核对表。这架飞机后来成为了著名的 B-17，而检查清单从此成为航空业的标准配置。</p>
+          <p>好用的检查清单必须<strong>简短</strong>：只收录那些“容易忘、漏了代价又大”的关键步骤，而不是把整份工作事无巨细都写进去；并且要在固定节点（比如出门前、发出重要文件前）拿出来核对。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 175" role="img" aria-label="步骤数增加导致全部做对概率下降曲线：每步98%正确率时，20步全部做对仅67%">
+            <text x="24" y="18" font-size="11.5" font-weight="600" fill="var(--text-muted)">每步 98% 正确率下的“全部零失误率”</text>
+            <g transform="translate(48, 30)">
+              <!-- Grid lines -->
+              <line x1="0" y1="0" x2="256" y2="0" stroke="var(--border)" stroke-width="1"/>
+              <line x1="0" y1="54" x2="256" y2="54" stroke="var(--border)" stroke-width="1"/>
+              <!-- Filled area under decay curve -->
+              <path d="M 0 0 Q 128 38, 256 60 L 256 108 L 0 108 Z" fill="var(--highlight-fill)"/>
+              <!-- Curve -->
+              <path d="M 0 0 Q 128 38, 256 60" fill="none" stroke="var(--ink)" stroke-width="2.2"/>
+              <!-- Axes -->
+              <line x1="0" y1="0" x2="0" y2="108" stroke="var(--ink)" stroke-width="1.5"/>
+              <line x1="0" y1="108" x2="256" y2="108" stroke="var(--ink)" stroke-width="1.5"/>
+              <!-- Highlight at 20 steps (x=128, y=36) -->
+              <line x1="128" y1="36" x2="128" y2="108" stroke="var(--accent-red)" stroke-width="2.2"/>
+              <circle cx="128" cy="36" r="4.5" fill="var(--accent-red)"/>
+              <text x="136" y="28" font-size="14" font-weight="700" fill="var(--accent-red)">67%</text>
+              <!-- Y labels -->
+              <text x="-8" y="5" text-anchor="end" font-size="11" fill="var(--text-muted)">100%</text>
+              <text x="-8" y="58" text-anchor="end" font-size="11" fill="var(--text-muted)">50%</text>
+              <text x="-8" y="112" text-anchor="end" font-size="11" fill="var(--text-muted)">0%</text>
+              <!-- X labels -->
+              <text x="0" y="124" text-anchor="middle" font-size="11" fill="var(--text-muted)">1</text>
+              <text x="64" y="124" text-anchor="middle" font-size="11" fill="var(--text-muted)">10</text>
+              <text x="128" y="124" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">20</text>
+              <text x="192" y="124" text-anchor="middle" font-size="11" fill="var(--text-muted)">30</text>
+              <text x="256" y="124" text-anchor="middle" font-size="11" fill="var(--text-muted)">40</text>
+              <text x="128" y="140" text-anchor="middle" font-size="11.5" font-style="italic" fill="var(--text-muted)">步骤数</text>
+            </g>
+          </svg>
+          <figcaption class="diagram-caption">步骤一多，即便每步高达 98% 准确率，整体也极易漏项</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">凡是漏掉一步就会惹出大麻烦的工作，把关键步骤写成一份简短清单，无论多熟练，每次开工前都照着读一遍。</p>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="chapter" id="ch-10">
+      <div class="chapter-header">
+        <span class="chapter-num">10</span>
+        <h2 class="chapter-title">向他人的失败学习</h2>
+        <span class="chapter-en">Learn Where Others Went Wrong</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>成功的故事总是声势浩大，而失败的故事总是悄无声息。做成了的人会去演讲、写书分享经验，而许多尝试过同样事情却失败了的人只会默默离场。于是后来者一味模仿赢家，却从未听过是什么让其他人沉船。然而，那些试过并放弃的人，恰恰最清楚你即将踩进哪些坑，而且通常很乐意告诉你。<strong>向他人的失败学习</strong>，花一个下午就能省掉几年的弯路。</p>
+          <p>有句老笑话说，一位农夫希望知道自己人生终点会在哪里，那样他就一辈子不去那个地方。听起来像句蠢话，但用在任何你想开启的事情上都是绝妙策略：找到那些试过同类事情却停下来的人，问他们两个问题——<strong>究竟哪里出了问题？以及他们最希望自己在开始前就知道什么？</strong>留心那些被反复提及的原因，因为那里正是像你这样的人最容易栽跟头的地方。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="幸存者偏差示意：50个尝试者中只有4个仍在坚持并被听见，46个已放弃却鲜为人知">
+            <text x="20" y="20" font-size="11.5" font-weight="600" fill="var(--text-muted)">你能听到谁的声音（幸存者偏差）</text>
+            <!-- 5 rows x 10 cols = 50 blocks, 4 highlighted in red -->
+            <g transform="translate(20, 32)">
+              <!-- Row 0 -->
+              <rect x="0" y="0" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="30" y="0" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="60" y="0" width="24" height="14" fill="var(--accent-red)"/>
+              <rect x="90" y="0" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="120" y="0" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="150" y="0" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="180" y="0" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="210" y="0" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="240" y="0" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="270" y="0" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <!-- Row 1 -->
+              <rect x="0" y="20" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="30" y="20" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="60" y="20" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="90" y="20" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="120" y="20" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="150" y="20" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="180" y="20" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="210" y="20" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="240" y="20" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="270" y="20" width="24" height="14" fill="var(--accent-red)"/>
+              <!-- Row 2 -->
+              <rect x="0" y="40" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="30" y="40" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="60" y="40" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="90" y="40" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="120" y="40" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="150" y="40" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="180" y="40" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="210" y="40" width="24" height="14" fill="var(--accent-red)"/>
+              <rect x="240" y="40" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="270" y="40" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <!-- Row 3 -->
+              <rect x="0" y="60" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="30" y="60" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="60" y="60" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="90" y="60" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="120" y="60" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="150" y="60" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="180" y="60" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="210" y="60" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="240" y="60" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="270" y="60" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <!-- Row 4 -->
+              <rect x="0" y="80" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="30" y="80" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="60" y="80" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="90" y="80" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="120" y="80" width="24" height="14" fill="var(--accent-red)"/>
+              <rect x="150" y="80" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="180" y="80" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="210" y="80" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="240" y="80" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+              <rect x="270" y="80" width="24" height="14" fill="var(--surface)" stroke="var(--border)"/>
+            </g>
+            <!-- Legend -->
+            <rect x="20" y="142" width="14" height="10" fill="var(--accent-red)"/>
+            <text x="40" y="151" font-size="11.5" font-weight="600" fill="var(--accent-red)">仍在坚持（少数发声者）</text>
+            <rect x="184" y="142" width="14" height="10" fill="var(--surface)" stroke="var(--border)"/>
+            <text x="204" y="151" font-size="11.5" fill="var(--text-muted)">已经放弃（沉默多数）</text>
+          </svg>
+          <figcaption class="diagram-caption">别只听台上的赢家，去问问沉默退场的人踩了什么坑</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在开始一件事之前，找到那些尝试过同样事情但最终放弃的人，问问他们究竟哪里出了问题。</p>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="chapter" id="ch-11">
+      <div class="chapter-header">
+        <span class="chapter-num">11</span>
+        <h2 class="chapter-title">问问自己怎样才会亏钱</h2>
+        <span class="chapter-en">Ask How You Would Lose Money</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>大多数普通投资者亏钱，并不是因为没挑中大牛股，而是败在几个<strong>完全可以预见的错误</strong>上：年复一年支付高昂的管理费、在大涨之后追高买入、在大跌之后恐慌割肉，以及因为每天盯盘而频繁交易。这些都不是运气不好，而是完全可以避免的失误。</p>
+          <p>这样的小错误会不断滚雪球。如果市场年化回报是 <strong>7%</strong>，手续费扣掉 <strong>1%</strong>，追涨杀跌的择时失误再扣掉 <strong>1%</strong>，你实际到手的就只剩 <strong>5%</strong>。30 年下来，$10,000 按 7% 复利能长到约 <strong>$76,000</strong>，按 5% 却只有约 <strong>$43,000</strong>。仅仅是避开这两个低级错误，不需要任何高超的选股技巧，就值大约 <strong>$33,000</strong>。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 175" role="img" aria-label="投资收益瀑布图：市场7%减去费率1%减去择时1%等于实际到手5%">
+            <text x="24" y="20" font-size="11.5" font-weight="600" fill="var(--text-muted)">一年的投资收益去哪了</text>
+            <!-- Baseline -->
+            <line x1="22" y1="142" x2="318" y2="142" stroke="var(--ink)" stroke-width="1.5"/>
+            <!-- Market 7% (height 98) -->
+            <rect x="34" y="44" width="54" height="98" fill="var(--ink)"/>
+            <text x="61" y="36" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">7%</text>
+            <text x="61" y="160" text-anchor="middle" font-size="12" fill="var(--text-muted)">市场回报</text>
+            <!-- Dashed connector -->
+            <line x1="88" y1="44" x2="108" y2="44" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="2 2"/>
+            <!-- Fees -1% (height 14) -->
+            <rect x="108" y="44" width="54" height="14" fill="var(--highlight-yellow)" stroke="var(--accent-red)" stroke-width="1.3"/>
+            <text x="135" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">-1%</text>
+            <text x="135" y="160" text-anchor="middle" font-size="12" fill="var(--text-muted)">费率损耗</text>
+            <!-- Dashed connector -->
+            <line x1="162" y1="58" x2="182" y2="58" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="2 2"/>
+            <!-- Timing -1% (height 14) -->
+            <rect x="182" y="58" width="54" height="14" fill="var(--highlight-yellow)" stroke="var(--accent-red)" stroke-width="1.3"/>
+            <text x="209" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">-1%</text>
+            <text x="209" y="160" text-anchor="middle" font-size="12" fill="var(--text-muted)">择时失误</text>
+            <!-- Dashed connector -->
+            <line x1="236" y1="72" x2="256" y2="72" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="2 2"/>
+            <!-- You keep 5% (height 70) -->
+            <rect x="256" y="72" width="54" height="70" fill="var(--accent-red)"/>
+            <text x="283" y="64" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent-red)">5%</text>
+            <text x="283" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">实际到手</text>
+          </svg>
+          <figcaption class="diagram-caption">30 年复利下，避开费率与择时失误能多赚 3.3 万美元</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">写下普通投资者亏钱的常见方式，然后把你的账户设置成很难犯这些错——比如开启每月自动定投、删掉手机上的交易软件。</p>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="chapter" id="ch-12">
+      <div class="chapter-header">
+        <span class="chapter-num">12</span>
+        <h2 class="chapter-title">把险些出错当成警报</h2>
+        <span class="chapter-en">Treat Near Misses as Warnings</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>大多数严重失误之前，都曾出现过更小的<strong>险兆（near miss）</strong>：差一天就逾期的账单、半夜踩点交上的任务、最后一秒才猛然想起的步骤。因为最终没出事，人们往往长舒一口气就翻篇了。但一次险兆本质上是<strong>免费送上门的失败样本</strong>——它背后的成因和真正酿成大祸的成因一模一样，只是这一次你运气好；下一次运气未必站在你这边。许多国家的飞行员都必须上报险兆，正是为了在酿成事故前修好根源。</p>
+          <p>每当某件事差点出岔子，当天就写下一小段笔记：差点发生了什么、是什么拦住了它、如果运气用完会付出什么代价。接着，<strong>像它真的发生了一样</strong>去追查根源，并用最强有力的机制修好它。务必当场记录，因为险兆恰恰因为“没有造成损失”，过几天就会被大脑忘得一干二净。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 155" role="img" aria-label="水面之上1次真正失败，水面之下隐藏着30次险些出错">
+            <text x="24" y="22" font-size="11.5" font-weight="600" fill="var(--text-muted)">水面之上与水面之下</text>
+            <!-- Waterline -->
+            <line x1="24" y1="68" x2="316" y2="68" stroke="var(--ink)" stroke-width="1.8"/>
+            <!-- 1 failure above -->
+            <rect x="108" y="44" width="60" height="24" fill="var(--accent-red)"/>
+            <text x="184" y="61" font-size="13.5" font-weight="700" fill="var(--accent-red)">1 次真正失败</text>
+            <!-- 30 near misses below (3 rows x 10 small bars) -->
+            <g fill="var(--ink)" opacity="0.55" transform="translate(108, 76)">
+              <!-- Row 1 -->
+              <rect x="0" y="0" width="4" height="16"/><rect x="6" y="0" width="4" height="16"/><rect x="12" y="0" width="4" height="16"/><rect x="18" y="0" width="4" height="16"/><rect x="24" y="0" width="4" height="16"/><rect x="30" y="0" width="4" height="16"/><rect x="36" y="0" width="4" height="16"/><rect x="42" y="0" width="4" height="16"/><rect x="48" y="0" width="4" height="16"/><rect x="54" y="0" width="4" height="16"/>
+              <!-- Row 2 -->
+              <rect x="0" y="20" width="4" height="16"/><rect x="6" y="20" width="4" height="16"/><rect x="12" y="20" width="4" height="16"/><rect x="18" y="20" width="4" height="16"/><rect x="24" y="20" width="4" height="16"/><rect x="30" y="20" width="4" height="16"/><rect x="36" y="20" width="4" height="16"/><rect x="42" y="20" width="4" height="16"/><rect x="48" y="20" width="4" height="16"/><rect x="54" y="20" width="4" height="16"/>
+              <!-- Row 3 -->
+              <rect x="0" y="40" width="4" height="16"/><rect x="6" y="40" width="4" height="16"/><rect x="12" y="40" width="4" height="16"/><rect x="18" y="40" width="4" height="16"/><rect x="24" y="40" width="4" height="16"/><rect x="30" y="40" width="4" height="16"/><rect x="36" y="40" width="4" height="16"/><rect x="42" y="40" width="4" height="16"/><rect x="48" y="40" width="4" height="16"/><rect x="54" y="40" width="4" height="16"/>
+            </g>
+            <text x="184" y="108" font-size="13.5" font-weight="700" fill="var(--ink)">30 次险些出错</text>
+          </svg>
+          <figcaption class="diagram-caption">险兆是免费送上门的预警，别等运气耗尽才动手修</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">每当某件事险些出岔子时，当天就写下差点发生什么以及原因，然后像它真的发生了一样彻底修复根源。</p>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="chapter" id="ch-13">
+      <div class="chapter-header">
+        <span class="chapter-num">13</span>
+        <h2 class="chapter-title">请别人来挑毛病</h2>
+        <span class="chapter-en">Ask Someone to Find the Holes</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>你永远是最不擅长给自己的计划找漏洞的人。因为你心里清楚自己本来想表达什么，大脑会自动脑补填平逻辑缺口，而且你打心底希望计划能成。旁观者看到的，只有纸面上真正存在的东西。请别人专门寻找<strong>你的计划可能失败的所有方式</strong>，就是借用第二双眼睛做逆向思维——往往十分钟就能揪出你几周都没发现的漏洞。</p>
+          <p><strong>怎么问，决定了你能听到什么。</strong>如果你问“你觉得怎么样？”，大多数人只会说些客套话。你应该只问一件事：<strong>这个计划可能会以哪些方式失败？</strong>挑一个懂行、与你的决定没有利益纠葛、最好平时就常和你持不同意见的人。对方开口时，只管埋头记录，<strong>绝不解释、绝不辩护</strong>——因为一旦你开始辩解，对方就会闭嘴不再说真话。事后独自把对方的意见分成三类：立刻修复的、持续留意的、以及你不同意的，再逐一拍板。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="发现漏洞比例对比：自己只能发现30%，旁观者能发现80%">
+            <text x="24" y="20" font-size="11.5" font-weight="600" fill="var(--text-muted)">发现的漏洞比例</text>
+            <!-- Left pie: 30% -->
+            <text x="95" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">30%</text>
+            <circle cx="95" cy="92" r="40" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+            <!-- 30% sector (108 deg from top: sin 108=0.951, cos 108=-0.309 -> x=95+38=133, y=92+12.4=104.4) -->
+            <path d="M 95 92 L 95 52 A 40 40 0 0 1 133 104.4 Z" fill="var(--ink)"/>
+            <text x="95" y="152" text-anchor="middle" font-size="12.5" font-style="italic" fill="var(--text-muted)">你自己</text>
+
+            <!-- Right pie: 80% -->
+            <text x="245" y="42" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-red)">80%</text>
+            <circle cx="245" cy="92" r="40" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+            <!-- 80% sector (288 deg from top: x=245-38=207, y=92-12.4=79.6, large-arc=1) -->
+            <path d="M 245 92 L 245 52 A 40 40 0 1 1 207 79.6 Z" fill="var(--accent-red)"/>
+            <text x="245" y="152" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">无利益牵扯的旁观者</text>
+          </svg>
+          <figcaption class="diagram-caption">问对方“哪里会失败”并闭嘴记录，十分钟胜过闭门造车几周</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">把你的计划交给一个没有利益牵扯的人，只请对方找出它可能失败的所有方式；边听边记，绝不辩解。</p>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="chapter" id="ch-14">
+      <div class="chapter-header">
+        <span class="chapter-num">14</span>
+        <h2 class="chapter-title">何时逆向思维是错误的工具</h2>
+        <span class="chapter-en">When Inversion Is the Wrong Tool</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>逆向思维需要耗费时间，而把所有可能出错的事情列出来，有时会沦为“永远不开始”的借口。对于那些<strong>代价低廉且容易撤回（cheap and easy to undo）</strong>的决定，逆向思维反而是错误的工具。如果犯了错损失不大、一天之内就能改回来，直接动手试一试不仅更快，而且能教会你更多。</p>
+          <p>此外，逆向思维本身也无法为你创造新东西。避开错误可以帮你扫清障碍，但你终究还得在空地上建起真正有价值的东西——一家避开了所有错误的公司，依然需要做出顾客真正想买的产品。当你把愚蠢的错误都清理干净后，精妙的招数才会重新发挥决定性作用，那时才是去寻找妙招的时候。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="何时使用逆向思维二维象限图：犯错代价高且难以反悔时用逆向思维，代价低且容易反悔时直接去试">
+            <text x="24" y="18" font-size="11.5" font-weight="600" fill="var(--text-muted)">何时使用逆向思维</text>
+            <g transform="translate(64, 30)">
+              <!-- Lower-left "just try" region -->
+              <rect x="0" y="0" width="176" height="122" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+              <!-- Upper-right "invert" region -->
+              <path d="M 38 0 L 176 0 L 176 96 C 110 88, 58 58, 38 0 Z" fill="var(--highlight-fill)"/>
+              <!-- Boundary curve -->
+              <path d="M 38 0 C 58 58, 110 88, 176 96" fill="none" stroke="var(--accent-red)" stroke-width="2.4"/>
+              <!-- Axes -->
+              <line x1="0" y1="0" x2="0" y2="122" stroke="var(--ink)" stroke-width="1.6"/>
+              <line x1="0" y1="122" x2="176" y2="122" stroke="var(--ink)" stroke-width="1.6"/>
+              <!-- Region labels -->
+              <text x="186" y="24" font-size="13" font-weight="700" fill="var(--accent-red)">用逆向思维</text>
+              <text x="186" y="114" font-size="13" font-weight="700" fill="var(--ink)">直接去试</text>
+              <!-- Axis endpoints -->
+              <text x="-8" y="10" text-anchor="end" font-size="11.5" fill="var(--ink)">难</text>
+              <text x="-8" y="122" text-anchor="end" font-size="11.5" fill="var(--ink)">易</text>
+              <text x="6" y="138" font-size="11.5" fill="var(--ink)">低</text>
+              <text x="170" y="138" text-anchor="end" font-size="11.5" fill="var(--ink)">高</text>
+            </g>
+            <text x="22" y="92" text-anchor="middle" font-size="11.5" fill="var(--text-muted)" transform="rotate(-90 22 92)">反悔难度</text>
+            <text x="152" y="182" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">犯错代价</text>
+          </svg>
+          <figcaption class="diagram-caption">只对“不可逆的高代价决策”动用逆向思维，小事直接试错</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">当犯错代价高昂或难以挽回时，使用逆向思维；当代价低廉且容易撤回时，直接动手去试。</p>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="chapter" id="ch-15">
+      <div class="chapter-header">
+        <span class="chapter-num">15</span>
+        <h2 class="chapter-title">没有人会看见未曾发生的灾难</h2>
+        <span class="chapter-en">Nobody Sees the Disaster That Did Not Happen</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>当逆向思维真正奏效时，什么都不会发生：原本可能泡汤的计划顺利推进了，滞纳金从未出现，不合适的人从未被招进来。你提前预防掉的问题不会留下任何痕迹，所以没人会为此感谢你；过了一阵子，连你自己都会开始怀疑当初费那么大劲到底值不值。这正是人们放弃逆向思维的最主要原因：<strong>它的回报是看不见的（the reward is invisible）</strong>。</p>
+          <p>扑灭一场危机的人总能万众瞩目，而默默确保危机从未发生的人通常无人问津。让自己心里有数的办法，是<strong>亲手记下一份账</strong>：写下你预防了什么问题、在什么时候、原本会造成多大损失。一年后再回头翻看，这份清单会清清楚楚告诉你，你成功躲过了多少本该熬过去的大麻烦。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="被注意到的危机与被预防的灾难对比：被看见的只是小圆，被预防的灾难是巨大的同心圆">
+            <text x="24" y="20" font-size="11.5" font-weight="600" fill="var(--text-muted)">什么会被注意到</text>
+            <!-- Small solid concentric circle: seen -->
+            <g transform="translate(82, 92)">
+              <circle cx="0" cy="0" r="18" fill="var(--ink)"/>
+              <circle cx="0" cy="0" r="13" fill="none" stroke="var(--surface)" stroke-width="1"/>
+              <circle cx="0" cy="0" r="8" fill="none" stroke="var(--surface)" stroke-width="1"/>
+              <circle cx="0" cy="0" r="3" fill="none" stroke="var(--surface)" stroke-width="1"/>
+              <text x="0" y="38" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">被看见的危机</text>
+            </g>
+            <!-- Large dashed concentric circle: prevented -->
+            <g transform="translate(226, 84)">
+              <circle cx="0" cy="0" r="54" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.6" stroke-dasharray="4 3"/>
+              <circle cx="0" cy="0" r="42" fill="none" stroke="var(--accent-red)" stroke-width="0.9" opacity="0.65"/>
+              <circle cx="0" cy="0" r="30" fill="none" stroke="var(--accent-red)" stroke-width="0.9" opacity="0.65"/>
+              <circle cx="0" cy="0" r="18" fill="none" stroke="var(--accent-red)" stroke-width="0.9" opacity="0.65"/>
+              <circle cx="0" cy="0" r="7" fill="none" stroke="var(--accent-red)" stroke-width="0.9" opacity="0.65"/>
+              <text x="0" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">被提前预防的灾难</text>
+            </g>
+          </svg>
+          <figcaption class="diagram-caption">善战者无赫赫之功：自己记下预防账，才能坚持做对的事</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">把你提前预防掉的问题记录下来，因为除了你自己没人会注意到它们，然后继续做好那些默默防患于未然的功课。</p>
+      </div>
+    </section>
+
+    <!-- Summary Rules -->
+    <section class="summary-card" id="summary">
+      <h2>★ 15 条逆向思维核心行动法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">比赛多是输掉的</span><span class="r-desc">在非专家领域，先致力于减少失误，再去追求精妙绝伦的招数。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">问怎样才会失败</span><span class="r-desc">写下让你注定失败的做法，圈出已经在做的，先把那些停掉。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">列出所有故障点</span><span class="r-desc">大计划前列出所有出错方式，按“可能性 × 严重度”打分，优先解决高分项。</span></li>
+        <li><span class="r-num">04</span><span class="r-topic">假装它已经失败</span><span class="r-desc">想象一年后计划已经惨败，用过去时写下全部原因，把能提前修的都修掉。</span></li>
+        <li><span class="r-num">05</span><span class="r-topic">从终点倒推规划</span><span class="r-desc">从最终结果和截止日出发，逐一追问前一步必须完成什么，倒推回今天。</span></li>
+        <li><span class="r-num">06</span><span class="r-topic">先做减法再加法</span><span class="r-desc">想靠“增加什么”来修补问题之前，先问问自己可以“去掉什么”。</span></li>
+        <li><span class="r-num">07</span><span class="r-topic">提前决定不做什么</span><span class="r-desc">趁头脑冷静写下一份简短的“绝不做清单”，不要留到临场再决定。</span></li>
+        <li><span class="r-num">08</span><span class="r-topic">让错误无法发生</span><span class="r-desc">第二次犯同一个错时，别再发誓“下次小心”，而是改机制让它不可能再发生。</span></li>
+        <li><span class="r-num">09</span><span class="r-topic">防漏步检查清单</span><span class="r-desc">漏一步就会惹大麻烦的工作，把关键步骤写成短清单，无论多熟练开工前必读。</span></li>
+        <li><span class="r-num">10</span><span class="r-topic">向他人失败学习</span><span class="r-desc">开工前找到试过同样事情却放弃的人，问问他们究竟哪里出了问题。</span></li>
+        <li><span class="r-num">11</span><span class="r-topic">问怎样才会亏钱</span><span class="r-desc">列出普通投资者亏钱的常见方式，把账户设成很难犯错（如自动定投、删交易 App）。</span></li>
+        <li><span class="r-num">12</span><span class="r-topic">把险兆当成警报</span><span class="r-desc">某事险些出岔子时，当天写下经过与原因，像它真的发生一样修好根源。</span></li>
+        <li><span class="r-num">13</span><span class="r-topic">请别人来挑毛病</span><span class="r-desc">把计划交给无利益牵扯的人，只请对方找所有失败可能；边听边记，绝不辩解。</span></li>
+        <li><span class="r-num">14</span><span class="r-topic">何时不该用逆向</span><span class="r-desc">犯错代价高、难反悔时用逆向思维；代价低、易撤回时直接动手去试。</span></li>
+        <li><span class="r-num">15</span><span class="r-topic">看不见的预防回报</span><span class="r-desc">记下你预防掉的问题与原本代价，因为别人看不见，然后继续默默做好防患功课。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（8 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HaAGMEMXwAAeZL-.jpg" alt="Inversion 第 1 页" loading="lazy">
+          <figcaption>第 1 页：导言 / 01 Most Games Are Lost, Not Won / 02 引入</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HaAGMyhWoAAVsV2.jpg" alt="Inversion 第 2 页" loading="lazy">
+          <figcaption>第 2 页：02 Ask How You Would Fail / 03 List Every Way It Can Break / 04 引入</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HaAGNONXQAAYw1T.jpg" alt="Inversion 第 3 页" loading="lazy">
+          <figcaption>第 3 页：04 Imagine It Has Already Failed / 05 Work Back From the Finish / 06 引入</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HaAGNp_XoAAEG-r.jpg" alt="Inversion 第 4 页" loading="lazy">
+          <figcaption>第 4 页：06 Take Something Away First / 07 Decide What You Will Not Do / 08 引入</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/05_HaAGOHeWQAAkRxp.jpg" alt="Inversion 第 5 页" loading="lazy">
+          <figcaption>第 5 页：08 Make the Mistake Impossible / 09 A Checklist for the Steps People Skip / 10 引入</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/06_HaAGOkgWAAAktMv.jpg" alt="Inversion 第 6 页" loading="lazy">
+          <figcaption>第 6 页：10 Learn Where Others Went Wrong / 11 Ask How You Would Lose Money / 12 引入</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/07_HaAGPCbWMAATuqL.jpg" alt="Inversion 第 7 页" loading="lazy">
+          <figcaption>第 7 页：12 Treat Near Misses as Warnings / 13 Ask Someone to Find the Holes / 14 引入</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/08_HaAGPgDWYAEAkNR.jpg" alt="Inversion 第 8 页" loading="lazy">
+          <figcaption>第 8 页：14 When Inversion Is the Wrong Tool / 15 Nobody Sees the Disaster That Did Not Happen</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）《How to Use Inversion to Stop Making Stupid Mistakes》图文指南 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

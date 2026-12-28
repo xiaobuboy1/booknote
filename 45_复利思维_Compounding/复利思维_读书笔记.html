@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>复利思维：《How to Use Compounding to Retire Early》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chapter-body.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Diagram Figure */
+    .diagram-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 14px 12px;
+      text-align: center;
+      margin: 0;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 140px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回 BookNote 图文笔记书架</a>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HaAG2DHWUAA7we-.jpg" alt="How to Use Compounding to Retire Early 首页">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>复利思维：如何用复利实现提前退休</h1>
+        <p class="hero-subtitle">
+          <em>How to Use Compounding to Retire Early</em><br>
+          真正决定你何时能停止工作、什么在暗中反向复利、多少钱才算真正足够，以及熬过退休头十年的 15 条硬核量化法则
+        </p>
+        <div class="hero-meta">
+          <span>核心假设：扣除通胀后年化真实回报 5%（接近全球股市长期均值）</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2137179191279808861" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-12-27</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#intro"><span class="num">导</span> 导言</a></li>
+        <li><a href="#ch-01"><span class="num">01</span> 收入会消去</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 交叉点与翻倍</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 临近终点大跌</a></li>
+        <li><a href="#ch-04"><span class="num">04</span> 平均非复利</a></li>
+        <li><a href="#ch-05"><span class="num">05</span> 费率对比支出</a></li>
+        <li><a href="#ch-06"><span class="num">06</span> 税收吞噬通胀</a></li>
+        <li><a href="#ch-07"><span class="num">07</span> 4% 法则真相</a></li>
+        <li><a href="#ch-08"><span class="num">08</span> 提取率杠杆</a></li>
+        <li><a href="#ch-09"><span class="num">09</span> 过渡桥与永续池</a></li>
+        <li><a href="#ch-10"><span class="num">10</span> 有终点的债务</a></li>
+        <li><a href="#ch-11"><span class="num">11</span> 小收入抵大存款</a></li>
+        <li><a href="#ch-12"><span class="num">12</span> 永久开支双倍痛</a></li>
+        <li><a href="#ch-13"><span class="num">13</span> 别去瞎折腾</a></li>
+        <li><a href="#ch-14"><span class="num">14</span> 再多干一年</a></li>
+        <li><a href="#ch-15"><span class="num">15</span> 退休头十年</a></li>
+        <li><a href="#summary"><span class="num">★</span> 15 条法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- Intro -->
+    <section class="chapter" id="intro">
+      <div class="chapter-header">
+        <span class="chapter-num">导言</span>
+        <h2 class="chapter-title">普通复利表不会告诉你的提前退休真相</h2>
+        <span class="chapter-en">Introduction</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>大多数懂一点复利的人，都能算出每月存 1,000 美元三十年后会变成多少钱。但很少有人说得清：自己究竟什么时候能停止工作？什么因素会把退休日期推迟好几年？或者攒下的钱能不能撑过五十年而不是三十年？这些才是真正决定提前退休的问题，而常见的复利图表一个也回答不了。</p>
+          <p><strong>复利（Compounding）</strong>在计划的两端都在起作用：攒钱时它让资产滚大，停工后它决定资产能否撑到最后。本指南将拆解真正决定停工日期的变量、那些在暗中反向复利吞噬财富的因素、多少钱才算真正足够，以及如何安然度过停工后的最初几年。<strong>文中所有数字均假设扣除通胀后的年化真实回报为 5%</strong>，接近全球股市的长期历史平均水平。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">收入会从方程中消去</h2>
+        <span class="chapter-en">Income Drops Out of the Equation</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p><strong>储蓄率（saving rate）</strong>——即税后收入中你存下来的比例——同时在计划的两端发力。它既决定了资产池增长的速度，也决定了这个池子需要多大：因为你没存下来的那部分就是你的生活开支，而退休目标正是年开支的倍数。正因如此，<strong>收入绝对值会从方程中消去</strong>。只要你存下收入的一半，无论你每月到手 3,000 美元还是 9,000 美元，都只需要大约 <strong>19 年</strong>就能攒够年开支的 30 倍。只存 10% 需要超过 50 年，而存下 70% 则只需约 10 年。</p>
+          <p>储蓄率还决定了投资回报率有多重要。当你只存 10% 时，4% 与 6% 的回报差距会拉开约 <strong>14 年</strong>的工作年限，因为几乎全靠投资增长来凑数；但当你存下 50% 时，同样的回报差距只差约 <strong>两年半</strong>。所以请从自己的储蓄率算起：取一个正常年份，用全年储蓄额除以全年税后收入——这个数字对退休日期的决定力，远胜于市场表现。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 175" role="img" aria-label="不同储蓄率对应的退休年限：储蓄率 10% 需超 50 年，50% 需 19 年，70% 需约 10 年；储蓄率越低，回报率波动区间越宽">
+            <!-- Spread band (4% to 6% return) -->
+            <path d="M 48 24 C 95 62, 160 88, 306 122 L 306 130 C 160 100, 95 82, 48 56 Z" fill="var(--highlight-fill)"/>
+            <!-- Axes -->
+            <line x1="42" y1="142" x2="314" y2="142" stroke="var(--ink)" stroke-width="1.5"/>
+            <!-- Y labels -->
+            <text x="34" y="34" text-anchor="end" font-size="11" fill="var(--text-muted)">60</text>
+            <text x="34" y="70" text-anchor="end" font-size="11" fill="var(--text-muted)">40</text>
+            <text x="34" y="106" text-anchor="end" font-size="11" fill="var(--text-muted)">20</text>
+            <text x="34" y="142" text-anchor="end" font-size="11" fill="var(--text-muted)">0</text>
+            <!-- Main 5% curve -->
+            <path d="M 48 40 C 95 72, 160 94, 306 126" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-dasharray="5 3"/>
+            <!-- 50% -> 19 yrs marker -->
+            <circle cx="204" cy="107" r="4.5" fill="var(--accent-red)"/>
+            <line x1="204" y1="84" x2="204" y2="101" stroke="var(--accent-red)" stroke-width="1.6"/>
+            <text x="204" y="78" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">19 年</text>
+            <!-- X labels -->
+            <text x="48" y="160" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">10%</text>
+            <text x="126" y="160" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">30%</text>
+            <text x="204" y="160" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">50%</text>
+            <text x="282" y="160" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">70%</text>
+          </svg>
+          <figcaption class="diagram-caption">不同储蓄率对应的停工年限（Years to stop, by share saved）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在追求更高投资回报之前，先提高你的储蓄率。它能把退休日期大幅提前，而且是你自己真正能掌控的部分。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">交叉点年份就是资金翻倍的时间</h2>
+        <span class="chapter-en">The Crossover Year Is the Doubling Time</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>每一项储蓄计划都会迎来一个节点：当年投资产生的增长超过你当年新存入的本金。无论你每月存多少钱，这个<strong>交叉点（crossover）</strong>到来的年份，恰好等于一笔单笔资金翻倍所需的时间。道理纯粹是算术：当总资产等于“年储蓄额 ÷ 收益率”时，年收益正好追平年储蓄，而定投计划达到这个规模的时刻，正好与单笔资金翻倍的年份完全一致。按 5% 年化回报计算大约是 <strong>14 年</strong>，7% 约 <strong>10 年</strong>，3% 约 <strong>23 年</strong>。每月存 300 美元还是 3,000 美元只会改变最终金额，不会改变这个年份。</p>
+          <p>提前退休计划通常在跨过交叉点后没几年就结束了。如果你存下收入的一半，大约 19 年后就能停工，而届时资产池里仍有约 <strong>62%</strong> 是你自己存进去的本金。在 40 年的漫长计划里，复利挑大梁；但在 19 年的短周期计划里，<strong>你自己的储蓄才是主力</strong>。这指明了加速的方向：在短期计划的头十年里，提高储蓄率比追求更高收益率管用得多，因为早期盘子还小，收益率根本施展不开。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 175" role="img" aria-label="每年新增储蓄与投资增长对比：第 14 年时投资增长追平当年储蓄">
+            <!-- Legend -->
+            <rect x="26" y="18" width="10" height="10" fill="var(--ink)"/>
+            <text x="42" y="27" font-size="11.5" fill="var(--ink)">当年储蓄本金</text>
+            <rect x="130" y="18" width="10" height="10" fill="var(--accent-red)"/>
+            <text x="146" y="27" font-size="11.5" fill="var(--accent-red)">当年投资增长</text>
+            <!-- Baseline -->
+            <line x1="24" y1="146" x2="318" y2="146" stroke="var(--ink)" stroke-width="1.4"/>
+            <!-- 20 stacked bars: saved constant h=38, growth exponential up to h=66 -->
+            <g fill="var(--ink)">
+              <rect x="28" y="108" width="9" height="38"/><rect x="42" y="108" width="9" height="38"/><rect x="56" y="108" width="9" height="38"/><rect x="70" y="108" width="9" height="38"/><rect x="84" y="108" width="9" height="38"/>
+              <rect x="98" y="108" width="9" height="38"/><rect x="112" y="108" width="9" height="38"/><rect x="126" y="108" width="9" height="38"/><rect x="140" y="108" width="9" height="38"/><rect x="154" y="108" width="9" height="38"/>
+              <rect x="168" y="108" width="9" height="38"/><rect x="182" y="108" width="9" height="38"/><rect x="196" y="108" width="9" height="38"/><rect x="210" y="108" width="9" height="38"/><rect x="224" y="108" width="9" height="38"/>
+              <rect x="238" y="108" width="9" height="38"/><rect x="252" y="108" width="9" height="38"/><rect x="266" y="108" width="9" height="38"/><rect x="280" y="108" width="9" height="38"/><rect x="294" y="108" width="9" height="38"/>
+            </g>
+            <g fill="var(--accent-red)" opacity="0.85">
+              <rect x="28" y="106" width="9" height="2"/><rect x="42" y="104" width="9" height="4"/><rect x="56" y="102" width="9" height="6"/><rect x="70" y="100" width="9" height="8"/><rect x="84" y="97" width="9" height="11"/>
+              <rect x="98" y="94" width="9" height="14"/><rect x="112" y="91" width="9" height="17"/><rect x="126" y="88" width="9" height="20"/><rect x="140" y="85" width="9" height="23"/><rect x="154" y="81" width="9" height="27"/>
+              <rect x="168" y="77" width="9" height="31"/><rect x="182" y="73" width="9" height="35"/><rect x="196" y="69" width="9" height="39"/><rect x="210" y="64" width="9" height="44"/><rect x="224" y="59" width="9" height="49"/>
+              <rect x="238" y="54" width="9" height="54"/><rect x="252" y="48" width="9" height="60"/><rect x="266" y="42" width="9" height="66"/><rect x="280" y="36" width="9" height="72"/><rect x="294" y="29" width="9" height="79"/>
+            </g>
+            <!-- Crossover annotation at year 14 (x=214) -->
+            <line x1="214" y1="36" x2="214" y2="62" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <text x="214" y="30" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">第 14 年交叉</text>
+            <!-- X labels -->
+            <text x="32" y="162" text-anchor="middle" font-size="11" fill="var(--text-muted)">1</text>
+            <text x="158" y="162" text-anchor="middle" font-size="11" fill="var(--text-muted)">10</text>
+            <text x="298" y="162" text-anchor="middle" font-size="11" fill="var(--text-muted)">20 年</text>
+          </svg>
+          <figcaption class="diagram-caption">每年存入本金 vs 当年投资增长（Saved and grown, each year）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">如果你打算提前退休，别指望投资增长替你弥补少存的钱。在短周期计划里，绝大部分资金都得靠你自己存出来。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">临近终点的一次大跌会耽误数年</h2>
+        <span class="chapter-en">A Fall Near the Finish Costs Years</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>大多数人只在退休之后才担心<strong>回报顺序风险（sequence risk）</strong>——即糟糕的回报在不合时宜的年份袭来。其实，在攒钱阶段它同样威力巨大。市场大跌打击的是你<strong>已经投入市场的存量资金</strong>：在最初几年，盘子很小；而在最后几年，里面装着你几乎全部的身家。</p>
+          <p>在一个原定 19 年达标的计划中，如果第 2 年遭遇一次 <strong>30% 的暴跌</strong>，终点只会被推迟约<strong>半年</strong>，因为当时投入的钱很少，且后面还有大把时间修复。但如果同样幅度的一次暴跌发生在第 16 年，终点会被硬生生推迟约<strong>三年半</strong>。跌幅一模一样，改变的只是它击中的本金体量以及剩下的时间。离目标越近，一次大跌消耗的年数越多，提前想好应对预案就越重要。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 175" role="img" aria-label="不同年份遭遇 30% 大跌所增加的工作年数：第 2 年仅增加半年，第 16 年增加三年半">
+            <!-- Baseline -->
+            <line x1="36" y1="142" x2="314" y2="142" stroke="var(--ink)" stroke-width="1.5"/>
+            <!-- Y labels (0 to 4 years, 26px per year) -->
+            <text x="28" y="145" text-anchor="end" font-size="11" fill="var(--text-muted)">0</text>
+            <text x="28" y="119" text-anchor="end" font-size="11" fill="var(--text-muted)">1</text>
+            <text x="28" y="93" text-anchor="end" font-size="11" fill="var(--text-muted)">2</text>
+            <text x="28" y="67" text-anchor="end" font-size="11" fill="var(--text-muted)">3</text>
+            <text x="28" y="41" text-anchor="end" font-size="11" fill="var(--text-muted)">4年</text>
+            <!-- 18 rising bars -->
+            <g fill="var(--text-muted)" opacity="0.45">
+              <rect x="42" y="135" width="9" height="7"/><rect x="57" y="128" width="9" height="14"/><rect x="72" y="121" width="9" height="21"/><rect x="87" y="114" width="9" height="28"/>
+              <rect x="102" y="107" width="9" height="35"/><rect x="117" y="101" width="9" height="41"/><rect x="132" y="95" width="9" height="47"/><rect x="147" y="89" width="9" height="53"/>
+              <rect x="162" y="83" width="9" height="59"/><rect x="177" y="77" width="9" height="65"/><rect x="192" y="72" width="9" height="70"/><rect x="207" y="67" width="9" height="75"/>
+              <rect x="222" y="62" width="9" height="80"/><rect x="237" y="57" width="9" height="85"/><rect x="252" y="52" width="9" height="90"/><rect x="267" y="48" width="9" height="94"/>
+              <rect x="282" y="44" width="9" height="98"/><rect x="297" y="40" width="9" height="102"/>
+            </g>
+            <!-- Highlight year 2 (+0.5) and year 16 (+3.5) -->
+            <rect x="57" y="128" width="9" height="14" fill="var(--ink)"/>
+            <text x="61" y="121" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">+½ 年</text>
+            <rect x="267" y="48" width="9" height="94" fill="var(--accent-red)"/>
+            <text x="271" y="38" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">+3½ 年</text>
+            <!-- X labels -->
+            <text x="46" y="160" text-anchor="middle" font-size="11" fill="var(--text-muted)">第 1 年</text>
+            <text x="181" y="160" text-anchor="middle" font-size="11" fill="var(--text-muted)">第 10 年</text>
+            <text x="301" y="160" text-anchor="middle" font-size="11" fill="var(--text-muted)">第 18 年</text>
+          </svg>
+          <figcaption class="diagram-caption">不同年份遭遇 30% 大跌导致多干的年数（Years added by a 30% fall）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">把退休日期当成一个年份区间而非单个精确年份，并做好心理准备：攒钱的最后几年风险最大。</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="ch-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">平均回报率并不是你实际拿到手的</h2>
+        <span class="chapter-en">The Average Return Is Not What You Get</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>长期宣传的收益率往往是<strong>算术平均数</strong>：把每年的收益率加起来除以年数。但你的钱并不是按这个速率增长的。它真正遵循的是<strong>复利回报率（compound return）</strong>——即能产生同样最终结果的稳定年化增长率。只要存在波动，复利回报率就必然低于平均回报率；波动越大，两者差距越悬殊。</p>
+          <p>看两年就能明白：先涨 <strong>25%</strong>、再跌 <strong>15%</strong>，算术平均是 <strong>5%</strong>。但 100 美元先变成 125 美元，再跌 15% 后只剩 <strong>106.25 美元</strong>——两年下来实际复利年化只有约 <strong>3.1%</strong>，而不是 5%。亏损永远需要更大比例的上涨才能填平，因此哪怕平均数好看，每一次剧烈波动都在损耗真实增长。要把平均回报换算成可用于规划的复利回报，可以减去“年化波动率平方的一半”：例如平均回报 7%、年波动 18%，实际复利大约只有 <strong>5.4%</strong>。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 175" role="img" aria-label="每年 +25% 与 -15% 交替波动：算术平均为 5%，但实际复利年化仅为 3.1%">
+            <!-- Zero baseline -->
+            <line x1="36" y1="98" x2="292" y2="98" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="28" y="34" text-anchor="end" font-size="11" fill="var(--text-muted)">+25%</text>
+            <text x="28" y="102" text-anchor="end" font-size="11" fill="var(--text-muted)">0</text>
+            <text x="28" y="146" text-anchor="end" font-size="11" fill="var(--text-muted)">−15%</text>
+            <!-- Alternating +25 (h=68) / -15 (h=41) bars -->
+            <g fill="var(--highlight-fill)" stroke="var(--border)" stroke-width="1">
+              <rect x="46" y="30" width="18" height="68"/><rect x="96" y="30" width="18" height="68"/><rect x="146" y="30" width="18" height="68"/><rect x="196" y="30" width="18" height="68"/><rect x="246" y="30" width="18" height="68"/>
+            </g>
+            <g fill="var(--text-muted)" opacity="0.55">
+              <rect x="71" y="98" width="18" height="41"/><rect x="121" y="98" width="18" height="41"/><rect x="171" y="98" width="18" height="41"/><rect x="221" y="98" width="18" height="41"/><rect x="271" y="98" width="18" height="41"/>
+            </g>
+            <!-- 5% average line (y=84) -->
+            <line x1="38" y1="84" x2="294" y2="84" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <text x="298" y="86" font-size="11.5" font-weight="600" fill="var(--ink)">5% 均值</text>
+            <!-- 3.1% compound line (y=90) -->
+            <line x1="38" y1="91" x2="294" y2="91" stroke="var(--accent-red)" stroke-width="2.4"/>
+            <text x="298" y="99" font-size="11.5" font-weight="700" fill="var(--accent-red)">3.1% 复利</text>
+          </svg>
+          <figcaption class="diagram-caption">逐年收益波动 vs 实际复利（Each year's return, and what compounds）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">永远用复利回报率做规划。每当你看到一个以“平均值”呈现的收益率，默认钱实际涨得比它更慢。</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" id="ch-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">用提取比例来衡量费率，而不是用收益率</h2>
+        <span class="chapter-en">Judge Fees Against What You Withdraw</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p><strong>年度管理费（yearly fee）</strong>是按整个资产池收取的，因此人们习惯拿它去跟收益率比——在 5% 或 7% 的收益面前，1% 的费率看起来不算多。但一旦停止工作，这个参照系就彻底错了。这笔费用是从你赖以生活的同一个资产池里扣的，而你每年只从池子里提取很小一部分。</p>
+          <p>如果你计划每年提取资产的 <strong>3.3%</strong>（即 30 倍开支的目标），那么 <strong>1%</strong> 的年费就会拿走你可支配开支的<strong>将近三分之一（30%）</strong>——放在 120 万美元的资产上，相当于从每年 4 万美元生活费里直接扣掉 <strong>1.2 万美元</strong>！即使是 <strong>0.5%</strong> 的费率，也会吃掉约 <strong>15%</strong> 的生活费。拿它跟收益率比，它像个微小的零头；拿它跟你的生活开支比，它是你一年里最大的一笔账单之一。请把基金费率、投顾费等所有年度费用加总，拿去和你的计划提取率做对比。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 125" role="img" aria-label="管理费占退休可支配支出的比例：1% 费率吃掉 30%，0.5% 费率吃掉 15%">
+            <!-- Row 1: 1% -> 30% -->
+            <text x="52" y="44" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--ink)">1% 年费</text>
+            <rect x="64" y="28" width="216" height="22" rx="3" fill="var(--highlight-fill)" stroke="var(--border)" stroke-width="1"/>
+            <rect x="64" y="28" width="65" height="22" rx="3" fill="var(--accent-red)"/>
+            <text x="290" y="44" font-size="13.5" font-weight="700" fill="var(--accent-red)">30%</text>
+            <!-- Row 2: 0.5% -> 15% -->
+            <text x="52" y="90" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--ink)">0.5% 年费</text>
+            <rect x="64" y="74" width="216" height="22" rx="3" fill="var(--highlight-fill)" stroke="var(--border)" stroke-width="1"/>
+            <rect x="64" y="74" width="32" height="22" rx="3" fill="var(--ink)"/>
+            <text x="290" y="90" font-size="13.5" font-weight="700" fill="var(--ink)">15%</text>
+          </svg>
+          <figcaption class="diagram-caption">费用吞噬的退休支出占比（Share of spending taken by the fee）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">用每一笔年度费率除以你计划的年提取率——算出来的数字，就是这笔费用将从你生活费里拿走的比例。</p>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="chapter" id="ch-06">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">税收会落在包含通胀在内的全部收益上</h2>
+        <span class="chapter-en">Tax Falls on Gains That Are Partly Inflation</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>每一笔投资收益里，都有一部分只是在勉强追平物价上涨，但税务通常是对<strong>全部名义收益</strong>征收的。结果就是，税收从你扣除通胀后的<strong>真实回报（real return）</strong>里拿走的比例，远比税率本身看起来高得多。</p>
+          <p>举个例子：假设股市名义年回报 <strong>7%</strong>，通胀率 <strong>2.5%</strong>，每年对收益征收 <strong>25%</strong> 的税。税前真实回报约为 <strong>4.4%</strong>，税后真实回报却跌到只剩约 <strong>2.7%</strong>——这意味着看似 25% 的税率，实际上拿走了将近 <strong>40%（39%）</strong>的真实增长！如果把同样的税率推迟到卖出时一次性缴纳，25 年后你能多留住大约<strong>五分之一</strong>的财富，因为原本每年要交出去的税款可以继续留在市场里复利滚存。比较两种持有方式时，请只比较“税后且扣除通胀后”剩下多少，因为那才是你真正能花掉的增长。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="税收占真实增长的比例环形图：25% 名义税率拿走了 39% 的真实增长，仅留存 61%">
+            <!-- Donut: r=48, C ≈ 301.59; 39% = 117.62, 61% = 183.97 -->
+            <circle cx="114" cy="84" r="48" fill="none" stroke="var(--ink)" stroke-width="22"/>
+            <circle cx="114" cy="84" r="48" fill="none" stroke="var(--accent-red)" stroke-width="22"
+                    stroke-dasharray="117.62 183.97" transform="rotate(-90 114 84)"/>
+            <text x="114" y="89" text-anchor="middle" font-size="18" font-weight="700" fill="var(--accent-red)">39%</text>
+            <!-- Legend -->
+            <rect x="198" y="56" width="14" height="14" rx="2" fill="var(--accent-red)"/>
+            <text x="220" y="68" font-size="13" font-weight="700" fill="var(--accent-red)">税收拿走（39%）</text>
+            <rect x="198" y="92" width="14" height="14" rx="2" fill="var(--ink)"/>
+            <text x="220" y="104" font-size="13" font-weight="600" fill="var(--ink)">实际留存（61%）</text>
+          </svg>
+          <figcaption class="diagram-caption">税收吞噬的真实增长比例（Share of real growth taken by tax）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在法律允许的范围内，尽量让收益递延纳税直到卖出；比较任何投资，只看税后且扣除通胀后的真实回报。</p>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="chapter" id="ch-07">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2 class="chapter-title">“4% 法则”究竟检验了什么</h2>
+        <span class="chapter-en">What the 4% Rule Actually Tested</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>大多数提前退休计划都押在一个数字上：第一年提取总资产的 4%，之后每年随通胀微调金额，钱就永远花不完。很有必要弄清<strong>4% 法则（4% rule）</strong>的来历，因为它其实是在一个非常窄的样本里测出来的。</p>
+          <p>1994 年，理财规划师威廉·本根（William Bengen）回测了 1926 年起的美国市场数据，发现一个股债各半的投资组合，按 4% 提取至少都能撑过 <strong>30 年</strong>——哪怕退休在历史上最糟糕的熊市前夕。但请注意前提：这只是<strong>一个国家</strong>（而且是二十世纪全球表现最好的股市之一）、<strong>30 年</strong>退休期、且<strong>未扣除任何费率</strong>的结果。2010 年，学者韦德·普福（Wade Pfau）用同样的方法回测了 <strong>17 个国家</strong>逾百年的历史，结果 4% 法则只在其中 <strong>4 个国家</strong>成立。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 135" role="img" aria-label="17 个国家历史回测中，4% 法则能撑过 30 年的国家仅占 4 个">
+            <!-- 17 country blocks (row 1: 9 blocks, row 2: 8 blocks) -->
+            <!-- 4 passed (red) -->
+            <g fill="var(--accent-red)">
+              <rect x="24" y="34" width="20" height="20" rx="3"/>
+              <rect x="52" y="34" width="20" height="20" rx="3"/>
+              <rect x="80" y="34" width="20" height="20" rx="3"/>
+              <rect x="108" y="34" width="20" height="20" rx="3"/>
+            </g>
+            <!-- 13 failed (muted) -->
+            <g fill="var(--text-muted)" opacity="0.35">
+              <rect x="136" y="34" width="20" height="20" rx="3"/>
+              <rect x="164" y="34" width="20" height="20" rx="3"/>
+              <rect x="192" y="34" width="20" height="20" rx="3"/>
+              <rect x="220" y="34" width="20" height="20" rx="3"/>
+              <rect x="248" y="34" width="20" height="20" rx="3"/>
+              <rect x="24" y="64" width="20" height="20" rx="3"/>
+              <rect x="52" y="64" width="20" height="20" rx="3"/>
+              <rect x="80" y="64" width="20" height="20" rx="3"/>
+              <rect x="108" y="64" width="20" height="20" rx="3"/>
+              <rect x="136" y="64" width="20" height="20" rx="3"/>
+              <rect x="164" y="64" width="20" height="20" rx="3"/>
+              <rect x="192" y="64" width="20" height="20" rx="3"/>
+              <rect x="220" y="64" width="20" height="20" rx="3"/>
+            </g>
+            <!-- Big callout -->
+            <text x="304" y="60" text-anchor="middle" font-size="26" font-weight="700" fill="var(--accent-red)">4</text>
+            <text x="304" y="80" text-anchor="middle" font-size="12" fill="var(--text-muted)">/ 17 国</text>
+            <text x="24" y="112" font-size="11.5" fill="var(--text-muted)">历史回测中 4% 提取率能撑过 30 年的国家</text>
+          </svg>
+          <figcaption class="diagram-caption">17 国百年回测结果（Countries where 4% lasted 30 years）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">把 4% 当成“单个国家、30 年周期”的特定结论。如果你的钱需要撑得比 30 年更久，请调低计划提取率。</p>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="chapter" id="ch-08">
+      <div class="chapter-header">
+        <span class="chapter-num">08</span>
+        <h2 class="chapter-title">提取率对退休日期的影响最大</h2>
+        <span class="chapter-en">The Withdrawal Rate Moves the Date Most</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>你计划每年从资产里提取的比例——即<strong>提取率（withdrawal rate）</strong>——直接决定了目标金额，而目标金额决定了退休日期。每差半个百分点都很关键：如果存下收入的一半，按 <strong>3%</strong> 提取规划需要工作约 <strong>20 年</strong>，而按 <strong>4%</strong> 规划只需要约 <strong>16 年</strong>。整个计划里，很少有其他选择能一次性把退休日期挪动整整四年。</p>
+          <p>之所以固定提取率必须定得很低，是因为它假设无论市场跌成什么样，你都雷打不动地花同样的钱，因此必须靠自己扛过史上最惨的熊市。但如果你愿意在市场糟糕的年份主动削减开支，提取率就不用独自硬扛极端情况，你的初始提取率就可以设得更高。设定时，先看钱要撑多久（美国历史数据支持 30 年用 4%，更长退休期需要更低），再决定你在差年份能压缩多少开支——这份<strong>支出弹性</strong>，正是让你能从更高提取率起步的唯一法宝。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="不同提取率对应的工作年限：3% 需 20 年，3.5% 需 18 年，4% 需 16 年，5% 需 14 年">
+            <!-- 3% -> 20 -->
+            <text x="54" y="38" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--ink)">3%</text>
+            <rect x="64" y="24" width="220" height="18" rx="2" fill="var(--ink)"/>
+            <text x="292" y="38" font-size="12.5" font-weight="700" fill="var(--ink)">20 年</text>
+            <!-- 3.5% -> 18 -->
+            <text x="54" y="72" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--ink)">3.5%</text>
+            <rect x="64" y="58" width="198" height="18" rx="2" fill="var(--ink)" opacity="0.85"/>
+            <text x="270" y="72" font-size="12.5" font-weight="700" fill="var(--ink)">18 年</text>
+            <!-- 4% -> 16 -->
+            <text x="54" y="106" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--accent-red)">4%</text>
+            <rect x="64" y="92" width="176" height="18" rx="2" fill="var(--accent-red)"/>
+            <text x="248" y="106" font-size="12.5" font-weight="700" fill="var(--accent-red)">16 年</text>
+            <!-- 5% -> 14 -->
+            <text x="54" y="140" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--text-muted)">5%</text>
+            <rect x="64" y="126" width="154" height="18" rx="2" fill="var(--text-muted)" opacity="0.65"/>
+            <text x="226" y="140" font-size="12.5" font-weight="700" fill="var(--text-muted)">14 年</text>
+          </svg>
+          <figcaption class="diagram-caption">不同提取率下的所需工作年限（Years of work, by withdrawal rate）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">提前决定在市场糟糕的年份你愿意削减多少开支，然后用这份弹性所允许的更高提取率来做规划。</p>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="chapter" id="ch-09">
+      <div class="chapter-header">
+        <span class="chapter-num">09</span>
+        <h2 class="chapter-title">两笔资金池：过渡桥与永续池</h2>
+        <span class="chapter-en">Two Pots: The Bridge and the Rest</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>晚年才会开始发放的养老金能大幅降低你所需的退休存款，但它只从领取年龄起生效。只按“一个大资金池”来规划会忽略这一点。更好的做法是拆成两笔资金：一笔<strong>过渡桥（bridge）</strong>，用来支付从退休到领养老金之间的年份，花完即止；另一笔<strong>永续池（lasting pot）</strong>，用来覆盖养老金永远无法覆盖的那部分开支，需要持续终生。</p>
+          <p>举个例子：每年花 <strong>4 万美元</strong>，67 岁起有每年 <strong>1.6 万美元</strong>的养老金，打算 45 岁停工。养老金永远覆盖不了的那 <strong>2.4 万美元</strong>需要永续池，按 30 倍算即 <strong>72 万美元</strong>；另外的 1.6 万美元只需撑过 45 到 67 岁这 22 年，放在跑赢通胀约 1% 的稳健资产里，只需约 <strong>31.5 万美元</strong>。两者合计约 <strong>103 万美元</strong>，比单一资金池的 120 万美元少了近 17 万。自己算账的方法很简单：用年支出减去养老金，余数乘以 30 得到永续池；再把养老金乘以距离领取的年数，扣除约十分之一作为稳健收益折减，就是你的过渡桥。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 175" role="img" aria-label="45 至 90 岁每年 4 万美元支出的资金来源：下方 2.4 万全程由永续池支付，上方 1.6 万在 45-67 岁由过渡桥支付，67-90 岁由养老金支付">
+            <!-- Legend -->
+            <rect x="26" y="16" width="10" height="10" fill="var(--ink)"/>
+            <text x="40" y="25" font-size="11" fill="var(--ink)">永续池</text>
+            <rect x="96" y="16" width="10" height="10" fill="var(--accent-red)"/>
+            <text x="110" y="25" font-size="11" fill="var(--accent-red)">过渡桥</text>
+            <rect x="166" y="16" width="10" height="10" fill="var(--highlight-yellow)" stroke="var(--border)" stroke-width="1"/>
+            <text x="180" y="25" font-size="11" fill="var(--ink)">养老金</text>
+            <!-- Y labels -->
+            <text x="42" y="48" text-anchor="end" font-size="11" fill="var(--text-muted)">$40k</text>
+            <text x="42" y="88" text-anchor="end" font-size="11" fill="var(--text-muted)">$24k</text>
+            <!-- Chart area: x=50..310 (260px for 45..90 => 45 yrs; 67 is at x=50 + 22/45*260 = 177) -->
+            <!-- Top left: Bridge (45..67, $24k..$40k) -->
+            <rect x="50" y="42" width="127" height="42" fill="var(--accent-red)" opacity="0.88"/>
+            <text x="113" y="67" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">过渡桥 ($16k/年)</text>
+            <!-- Top right: Pension (67..90, $24k..$40k) -->
+            <rect x="177" y="42" width="133" height="42" fill="var(--highlight-yellow)" stroke="var(--border)" stroke-width="1"/>
+            <text x="243" y="67" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">养老金 ($16k/年)</text>
+            <!-- Bottom: Lasting pot (45..90, $0..$24k) -->
+            <rect x="50" y="84" width="260" height="62" fill="var(--ink)"/>
+            <text x="180" y="119" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">永续池 ($24k/年 · 持续终生)</text>
+            <!-- X axis & ticks -->
+            <line x1="50" y1="146" x2="310" y2="146" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="50" y="164" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">45 岁</text>
+            <text x="177" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">67 岁</text>
+            <text x="310" y="164" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">90 岁</text>
+          </svg>
+          <figcaption class="diagram-caption">各年龄段谁来支付这 4 万美元（Who pays the $40,000, by age）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">把领取养老金之前和之后的年份分开规划。只有养老金永远覆盖不了的那部分开支，才需要一个永续资金池。</p>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="chapter" id="ch-10">
+      <div class="chapter-header">
+        <span class="chapter-num">10</span>
+        <h2 class="chapter-title">有终点的债务</h2>
+        <span class="chapter-en">Debts With an End Date</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>“30 倍年支出”的目标公式暗含一个前提：每一项开支都会持续终生，并且随物价上涨。大多数生活费确实如此，但<strong>房贷月供（mortgage）</strong>两样都不占——它会在一个明确的日期还清，而且在物价上涨时通常保持固定不变。把房贷月供也乘以 30，等于白白算进了几十年根本不会发生的还款。</p>
+          <p>假设你的年支出为 <strong>4.8 万美元</strong>，其中 <strong>1.44 万美元</strong>是利率 4%、还剩 12 年的房贷。如果把全部支出乘以 30，目标高达 <strong>144 万美元</strong>。但实际上，房贷只需准备剩余的未还本金——大约 <strong>13.7 万美元</strong>。把另外 3.36 万美元日常开支乘以 30，再加上这笔剩余本金，总目标仅需约 <strong>115 万美元</strong>，足足少了近 <strong>30 万美元</strong>！请逐项检查你的开支，把所有有明确结束日期的费用标出来，从“乘以 30”的基数里剔除，改为直接加上停工那天还剩多少未付余额。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 175" role="img" aria-label="含房贷的退休目标瀑布图：全部支出 30 倍为 144 万美元，减去房贷 30 倍 43 万，加上剩余本金 14 万，最终目标 115 万美元">
+            <text x="316" y="24" text-anchor="end" font-size="11" fill="var(--text-muted)">单位：百万美元 ($M)</text>
+            <!-- Baseline -->
+            <line x1="22" y1="146" x2="318" y2="146" stroke="var(--ink)" stroke-width="1.5"/>
+            <!-- Bar 1: 1.44M (h=104, y=42) -->
+            <rect x="34" y="42" width="50" height="104" fill="var(--ink)"/>
+            <text x="59" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">1.44</text>
+            <text x="59" y="164" text-anchor="middle" font-size="11" fill="var(--text-muted)">30×全部</text>
+            <!-- Bar 2: -0.43M (y=42..73, h=31) -->
+            <rect x="108" y="42" width="50" height="31" fill="var(--text-muted)" opacity="0.45"/>
+            <line x1="84" y1="42" x2="108" y2="42" stroke="var(--border)" stroke-dasharray="3 2"/>
+            <text x="133" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)">−0.43</text>
+            <text x="133" y="164" text-anchor="middle" font-size="11" fill="var(--text-muted)">剔除月供</text>
+            <!-- Bar 3: +0.14M (y=63..73, h=10) -->
+            <rect x="182" y="63" width="50" height="10" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="1"/>
+            <line x1="158" y1="73" x2="182" y2="73" stroke="var(--border)" stroke-dasharray="3 2"/>
+            <text x="207" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">+0.14</text>
+            <text x="207" y="164" text-anchor="middle" font-size="11" fill="var(--text-muted)">剩余本金</text>
+            <!-- Bar 4: 1.15M (h=83, y=63) -->
+            <rect x="256" y="63" width="50" height="83" fill="var(--accent-red)"/>
+            <line x1="232" y1="63" x2="256" y2="63" stroke="var(--border)" stroke-dasharray="3 2"/>
+            <text x="281" y="55" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">1.15</text>
+            <text x="281" y="164" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-red)">实际目标</text>
+          </svg>
+          <figcaption class="diagram-caption">剔除有终点房贷后的目标缩减（Target with a mortgage）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">只对会持续终生的开支乘以 30；对于任何有终点的债务，直接按剩余未还本金计入目标。</p>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="chapter" id="ch-11">
+      <div class="chapter-header">
+        <span class="chapter-num">11</span>
+        <h2 class="chapter-title">一笔小额收入能抵得上一大笔存款</h2>
+        <span class="chapter-en">A Small Income Replaces a Large Pot</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>在 30 倍的目标下，停工后你每年还能赚到的每 <strong>1,000 美元</strong>，都能让你的目标存款直降 <strong>30,000 美元</strong>。这使得一份适度的<strong>兼职收入（part-time income）</strong>的真实价值远超表面数字：做自己喜欢的事每年赚 <strong>1.2 万美元</strong>，起到的作用等同于 <strong>36 万美元</strong>的储蓄！给任何可持续的副业或兼职收入估值的方法很简单：用年收入除以你的计划提取率（约 3.3% 时即乘以 30）。</p>
+          <p>这笔收入还能保护你的资产池。在市场暴跌的年份，它可以覆盖你很大一部分生活开支，让你不必在股价低迷时割肉换钱。这使它成为抵御停工最初几年（资产池最脆弱时期）遭遇熊市的最佳防线之一。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="每格代表 1,000 美元：12 格年兼职收入（1.2 万美元）等于 360 格储蓄本金（36 万美元）">
+            <text x="170" y="20" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">每 1 小格 = $1,000</text>
+            <!-- Left: 3x4 = 12 squares ($12k) -->
+            <g fill="var(--accent-red)">
+              <rect x="44" y="102" width="7" height="7"/><rect x="53" y="102" width="7" height="7"/><rect x="62" y="102" width="7" height="7"/>
+              <rect x="44" y="111" width="7" height="7"/><rect x="53" y="111" width="7" height="7"/><rect x="62" y="111" width="7" height="7"/>
+              <rect x="44" y="120" width="7" height="7"/><rect x="53" y="120" width="7" height="7"/><rect x="62" y="120" width="7" height="7"/>
+              <rect x="44" y="129" width="7" height="7"/><rect x="53" y="129" width="7" height="7"/><rect x="62" y="129" width="7" height="7"/>
+            </g>
+            <text x="56" y="154" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">$12k / 年</text>
+            <!-- Equals sign -->
+            <text x="108" y="104" text-anchor="middle" font-size="22" font-weight="700" fill="var(--ink)">=</text>
+            <!-- Right: big grid representing 360 squares ($360k) via pattern -->
+            <defs>
+              <pattern id="grid-360" width="7" height="6" patternUnits="userSpaceOnUse">
+                <rect x="0.5" y="0.5" width="5.5" height="4.5" fill="var(--ink)" opacity="0.62"/>
+              </pattern>
+            </defs>
+            <rect x="142" y="34" width="140" height="102" fill="url(#grid-360)"/>
+            <text x="212" y="154" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">$360k 存款</text>
+          </svg>
+          <figcaption class="diagram-caption">1.2 万美元年兼职收入 = 36 万美元储蓄（One square is $1,000）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在计划彻底停止工作之前，先算一算一份小额收入能帮你砍掉多少存款目标，以及能省下多少年全职工作。</p>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="chapter" id="ch-12">
+      <div class="chapter-header">
+        <span class="chapter-num">12</span>
+        <h2 class="chapter-title">一项永久性开支会带来双重打击</h2>
+        <span class="chapter-en">A Permanent Cost Costs Twice</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>一项背上就长期延续的开支，会从<strong>两个方向</strong>推迟你的退休日期：一方面它抬高了目标金额，因为停工后资产池每年都得替它买单；另一方面它压低了你现在的储蓄额，因为这笔钱本来是可以存下来的。一项每月 <strong>100 美元的固定开支（recurring cost）</strong>，会在 30 倍目标上额外增加 <strong>36,000 美元</strong>，同时每年还从你的储蓄里抽走 1,200 美元。而同样金额的一次性消费，这两样都不会长期触发。</p>
+          <p>当你存下收入的一半时，只要让日常开支永久性上涨 <strong>10%</strong>，退休日期就会被推迟约 <strong>2.5 年</strong>（上涨 20% 则推迟 <strong>5.3 年</strong>）。这种膨胀往往不是源于某个惊天决定，而是来自一个个看似“完全负担得起”的小额周期性订阅和升级，经年累月叠加上去并一直延续到退休后。因此，背上任何一项固定开支前，请先按年费的 <strong>30 倍</strong>给它定价，而对一次性消费则可以宽容得多。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="支出永久上涨对退休年限的推迟：+5% 推迟 1.2 年，+10% 推迟 2.5 年，+15% 推迟 3.8 年，+20% 推迟 5.3 年">
+            <!-- Baseline axis 15 to 25 (x=76 to 296, 22px per year; base 19 yrs => x=164) -->
+            <line x1="76" y1="138" x2="296" y2="138" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="76" y="156" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">15 年</text>
+            <text x="186" y="156" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">20 年</text>
+            <text x="296" y="156" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">25 年</text>
+            <!-- +5% -> +1.2 (x=164 to 190) -->
+            <text x="58" y="36" text-anchor="end" font-size="12" fill="var(--ink)">+5%</text>
+            <line x1="164" y1="32" x2="190" y2="32" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 2"/>
+            <rect x="159" y="27" width="10" height="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <rect x="185" y="27" width="10" height="10" fill="var(--ink)"/>
+            <text x="202" y="36" font-size="12" font-weight="700" fill="var(--ink)">+1.2 年</text>
+            <!-- +10% -> +2.5 (x=164 to 219) -->
+            <text x="58" y="64" text-anchor="end" font-size="12" fill="var(--ink)">+10%</text>
+            <line x1="164" y1="60" x2="219" y2="60" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 2"/>
+            <rect x="159" y="55" width="10" height="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <rect x="214" y="55" width="10" height="10" fill="var(--ink)"/>
+            <text x="231" y="64" font-size="12" font-weight="700" fill="var(--ink)">+2.5 年</text>
+            <!-- +15% -> +3.8 (x=164 to 248) -->
+            <text x="58" y="92" text-anchor="end" font-size="12" fill="var(--ink)">+15%</text>
+            <line x1="164" y1="88" x2="248" y2="88" stroke="var(--accent-red)" stroke-width="2" stroke-dasharray="3 2"/>
+            <rect x="159" y="83" width="10" height="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <rect x="243" y="83" width="10" height="10" fill="var(--accent-red)"/>
+            <text x="260" y="92" font-size="12" font-weight="700" fill="var(--accent-red)">+3.8 年</text>
+            <!-- +20% -> +5.3 (x=164 to 281) -->
+            <text x="58" y="120" text-anchor="end" font-size="12" font-weight="700" fill="var(--accent-red)">+20%</text>
+            <line x1="164" y1="116" x2="281" y2="116" stroke="var(--accent-red)" stroke-width="2.2" stroke-dasharray="3 2"/>
+            <rect x="159" y="111" width="10" height="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <rect x="276" y="111" width="10" height="10" fill="var(--accent-red)"/>
+            <text x="293" y="120" font-size="12" font-weight="700" fill="var(--accent-red)">+5.3 年</text>
+          </svg>
+          <figcaption class="diagram-caption">支出永久增加后的退休推迟年数（Years to stop, when spending rises）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在背上任何一项周期性固定开支之前，先把它一年的费用乘以 30——这不仅是你必须多攒的目标，还会同时抽走你原本的储蓄。</p>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="chapter" id="ch-13">
+      <div class="chapter-header">
+        <span class="chapter-num">13</span>
+        <h2 class="chapter-title">别去瞎折腾</h2>
+        <span class="chapter-en">Leave It Alone</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>平均而言，投资者实际赚到的钱总是少于他们所持有的基金本身。无论有没有人盯盘，基金照常产生回报；投资者之所以错失一部分收益，是因为他们总爱在上涨后加仓、在下跌后割肉。计划本身没有问题，真正让他们付出代价的是<strong>择时（timing）</strong>。</p>
+          <p>这种行为损耗在提前退休计划里比在长周期计划里更致命，因为短周期计划没有那么多额外年份去弥补一次糟糕的决定。在暴跌时恐慌卖出、等反弹后再买回，短短几个月就能抹掉你数年的辛苦储蓄。解决办法是把“择时权”从自己手里拿走：<strong>在发薪日自动划扣储蓄</strong>，并在市场风平浪静时就立下铁律——下跌时绝不卖出。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 175" role="img" aria-label="暴跌中坚守 vs 割肉后再买回：坚守者回到 100，割肉后追高买回只剩 70">
+            <!-- Legend -->
+            <rect x="44" y="16" width="10" height="10" fill="var(--ink)"/>
+            <text x="60" y="25" font-size="11.5" fill="var(--ink)">始终坚守</text>
+            <rect x="148" y="16" width="10" height="10" fill="var(--accent-red)"/>
+            <text x="164" y="25" font-size="11.5" fill="var(--accent-red)">割肉后再买回</text>
+            <!-- Baseline -->
+            <line x1="24" y1="146" x2="316" y2="146" stroke="var(--ink)" stroke-width="1.5"/>
+            <!-- Before: 100 vs 100 (h=90) -->
+            <rect x="40" y="56" width="28" height="90" fill="var(--ink)"/>
+            <rect x="74" y="56" width="28" height="90" fill="var(--text-muted)" opacity="0.5"/>
+            <text x="71" y="164" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">大跌前</text>
+            <!-- Fall: 70 vs 70 (h=63) -->
+            <rect x="136" y="83" width="28" height="63" fill="var(--ink)"/>
+            <rect x="170" y="83" width="28" height="63" fill="var(--text-muted)" opacity="0.5"/>
+            <text x="167" y="164" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">大跌中</text>
+            <!-- After: 100 vs 70 -->
+            <rect x="232" y="56" width="28" height="90" fill="var(--ink)"/>
+            <text x="246" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">100</text>
+            <rect x="266" y="83" width="28" height="63" fill="var(--accent-red)"/>
+            <text x="280" y="75" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">70</text>
+            <text x="263" y="164" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">反弹后</text>
+          </svg>
+          <figcaption class="diagram-caption">暴跌时割肉再买回的永久折损（A fall, sold and bought back）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">设置自动定投储蓄，并在下一次暴跌来临之前就决定好：下跌期间绝不卖出。</p>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="chapter" id="ch-14">
+      <div class="chapter-header">
+        <span class="chapter-num">14</span>
+        <h2 class="chapter-title">“再多干一年”的红利与陷阱</h2>
+        <span class="chapter-en">One More Year</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>在临近计划终点时，多工作一年的含金量远胜于起步时的任何一年：资金池既多了一年新储蓄，又多了一年近乎满额本金的复利增长，同时需要供养的退休期还缩短了一年。达到 30 倍开支意味着初始提取率约 <strong>3.3%</strong>；多干一年就能降到约 <strong>3.1%</strong>，多干两年就能降到约 <strong>2.8%</strong>。很少有办法能用这么短的时间买到如此高的安全边际。</p>
+          <p>但正是这个事实设下了一个陷阱：既然每多干一年都会让计划更安全，你就永远有理由“再多干一年”，结果很多人在钱早就够用之后依然停不下来。破解之道是<strong>在触及目标之前</strong>，就明确写下什么情况才会让你延期退休（例如攒钱最后两年遭遇大熊市）；如果那些情况没有发生，就按原计划准时停工。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 155" role="img" aria-label="多工作年限对提取率的降低：按期退休 3.3%，多干 1 年降至 3.1%，多干 2 年降至 2.8%">
+            <!-- Baseline -->
+            <line x1="36" y1="128" x2="304" y2="128" stroke="var(--ink)" stroke-width="1.5"/>
+            <!-- Step path -->
+            <polyline points="42,48 124,48 124,74 206,74 206,100 294,100" fill="none" stroke="var(--accent-red)" stroke-width="3" stroke-dasharray="5 3"/>
+            <!-- Value labels -->
+            <text x="83" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">3.3%</text>
+            <text x="165" y="64" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">3.1%</text>
+            <text x="250" y="90" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent-red)">2.8%</text>
+            <!-- X labels -->
+            <text x="83" y="146" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">按期退休</text>
+            <text x="165" y="146" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">+1 年</text>
+            <text x="250" y="146" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">+2 年</text>
+          </svg>
+          <figcaption class="diagram-caption">多干一两年的提取率降幅（Withdrawal rate, by extra years worked）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在达到目标之前，先白纸黑字写下什么条件才会让你多干一年。如果这些条件都没触发，就按原计划准时退休。</p>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="chapter" id="ch-15">
+      <div class="chapter-header">
+        <span class="chapter-num">15</span>
+        <h2 class="chapter-title">停工后的头十年最为关键</h2>
+        <span class="chapter-en">The First Ten Years After You Stop</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>一旦停止工作、开始提款生活，<strong>回报出现的先后顺序</strong>就比攒钱阶段重要得多。刚开始退休就遇上熊市，会逼着你在股票便宜时卖股换取生活费；这部分资金在市场反弹前就已经永久抽离了，资金池只能从更小的基数上艰难爬坡。而同样的大跌若发生在三十年退休期的末尾，几乎无关痛痒，因为资产池那时早已完成了绝大部分使命。</p>
+          <p>以 <strong>120 万美元</strong>起盘、每年支出 <strong>4 万美元</strong>为例：完全相同的 30 年回报序列（年化复利同样约 5%），结局却天差地别。如果 <strong>−20% 和 −15%</strong> 的连续大跌出现在<strong>头两年</strong>，资产池两年后就缩水到约 <strong>75.5 万美元</strong>，30 年后仅剩约 <strong>140 万美元</strong>；如果同样的大跌出现在<strong>最后两年</strong>，30 年后资产竟高达约 <strong>310 万美元</strong>。同样的回报、同样的开销，仅仅顺序颠倒，最终财富就相差一倍以上。正因如此，退休后的头十年最需要保护：把几年的生活费放在股市之外，就能从容熬过早期大跌，而不必在谷底割肉。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 175" role="img" aria-label="相同 30 年回报、相反顺序的资产轨迹：大跌在末尾最终留存 310 万美元，大跌在开头最终仅剩 140 万美元">
+            <!-- Axes -->
+            <line x1="44" y1="146" x2="290" y2="146" stroke="var(--ink)" stroke-width="1.5"/>
+            <!-- Y labels -->
+            <text x="38" y="30" text-anchor="end" font-size="11" fill="var(--text-muted)">$5M</text>
+            <text x="38" y="76" text-anchor="end" font-size="11" fill="var(--text-muted)">$3M</text>
+            <text x="38" y="122" text-anchor="end" font-size="11" fill="var(--text-muted)">$1M</text>
+            <text x="38" y="148" text-anchor="end" font-size="11" fill="var(--text-muted)">0</text>
+            <!-- Upper trajectory (falls at end -> $3.1M) -->
+            <path d="M 46 118 Q 160 100, 266 36 L 284 74" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-dasharray="4 2"/>
+            <circle cx="284" cy="74" r="4.5" fill="var(--ink)"/>
+            <text x="292" y="78" font-size="12" font-weight="700" fill="var(--ink)">$3.1M</text>
+            <!-- Lower trajectory (falls at start -> $1.4M) -->
+            <path d="M 46 118 L 62 128 Q 165 125, 284 114" fill="none" stroke="var(--accent-red)" stroke-width="2.6"/>
+            <circle cx="284" cy="114" r="4.5" fill="var(--accent-red)"/>
+            <text x="292" y="118" font-size="12" font-weight="700" fill="var(--accent-red)">$1.4M</text>
+            <!-- X labels -->
+            <text x="46" y="164" text-anchor="middle" font-size="11" fill="var(--text-muted)">0</text>
+            <text x="125" y="164" text-anchor="middle" font-size="11" fill="var(--text-muted)">10</text>
+            <text x="205" y="164" text-anchor="middle" font-size="11" fill="var(--text-muted)">20</text>
+            <text x="284" y="164" text-anchor="middle" font-size="11" fill="var(--text-muted)">30 年</text>
+          </svg>
+          <figcaption class="diagram-caption">相同回报、相反顺序的资产分化（Same returns, opposite order）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">退休停工时，把几年的生活费放在股市之外，确保糟糕的开局永远不会逼你在低价卖出股票。</p>
+      </div>
+    </section>
+
+    <!-- 15 Rules Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 复利提前退休 15 条核心法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">收入会消去</span><span class="r-desc">在追求更高收益前先提高储蓄率——它对退休日期的推动更大，且完全受你掌控。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">交叉点与翻倍</span><span class="r-desc">短期提前退休别指望复利弥补少存的钱，绝大部分本金得靠你自己存出来。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">临近终点大跌</span><span class="r-desc">把退休日期视为年份区间而非单一年份，攒钱的最后几年风险最大。</span></li>
+        <li><span class="r-num">04</span><span class="r-topic">平均非复利</span><span class="r-desc">永远用复利回报率做规划；凡见“平均收益率”，默认实际增长更慢。</span></li>
+        <li><span class="r-num">05</span><span class="r-topic">费率对比支出</span><span class="r-desc">用年度费率除以计划提取率，得出的才是费用吞噬你生活费的真实比例。</span></li>
+        <li><span class="r-num">06</span><span class="r-topic">税收吞噬通胀</span><span class="r-desc">依法尽量递延纳税至卖出时，比较投资只看税后且扣通胀后的真实回报。</span></li>
+        <li><span class="r-num">07</span><span class="r-topic">4% 法则真相</span><span class="r-desc">4% 只是单一国家 30 年周期的结论；钱要撑得更久，就必须调低提取率。</span></li>
+        <li><span class="r-num">08</span><span class="r-topic">提取率杠杆</span><span class="r-desc">提前定好熊市里愿意削减多少开支，用这份弹性去换取更高的初始提取率。</span></li>
+        <li><span class="r-num">09</span><span class="r-topic">过渡桥与永续池</span><span class="r-desc">分开规划领养老金前后；只有养老金覆盖不了的部分才需要永续池。</span></li>
+        <li><span class="r-num">10</span><span class="r-topic">有终点的债务</span><span class="r-desc">只对终生开支乘以 30；有终点的债务直接按剩余未还本金计入目标。</span></li>
+        <li><span class="r-num">11</span><span class="r-topic">小收入抵大存款</span><span class="r-desc">彻底停工前，先算算一份小额兼职收入能砍掉多少存款目标和工作年限。</span></li>
+        <li><span class="r-num">12</span><span class="r-topic">永久开支双倍痛</span><span class="r-desc">新增任何固定周期开支前先乘以 30——它既抬高目标，又挤占当下储蓄。</span></li>
+        <li><span class="r-num">13</span><span class="r-topic">别去瞎折腾</span><span class="r-desc">设置自动定投，并在下一次大跌前就立下铁律：下跌期间绝不卖出。</span></li>
+        <li><span class="r-num">14</span><span class="r-topic">再多干一年</span><span class="r-desc">达标前写清多干一年的触发条件；若未触发，就按原计划准时退休。</span></li>
+        <li><span class="r-num">15</span><span class="r-topic">退休头十年</span><span class="r-desc">停工时把几年生活费留在股市之外，绝不让糟糕开局逼你低位割肉。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（8 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HaAG2DHWUAA7we-.jpg" alt="How to Use Compounding to Retire Early Page 1" loading="lazy">
+          <figcaption>第 1 页：导言 / 01 收入会消去 / 02 交叉点（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HaAG2dEXcAAwkjx.jpg" alt="How to Use Compounding to Retire Early Page 2" loading="lazy">
+          <figcaption>第 2 页：02 交叉点（下） / 03 临近终点大跌</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HaAG24OXgAA5zfs.jpg" alt="How to Use Compounding to Retire Early Page 3" loading="lazy">
+          <figcaption>第 3 页：04 平均非复利 / 05 费率对比支出 / 06 税收（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HaAG3TMXIAAi51D.jpg" alt="How to Use Compounding to Retire Early Page 4" loading="lazy">
+          <figcaption>第 4 页：06 税收（下） / 07 4% 法则真相 / 08 提取率（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/05_HaAG3ueXsAAzh83.jpg" alt="How to Use Compounding to Retire Early Page 5" loading="lazy">
+          <figcaption>第 5 页：08 提取率（下） / 09 过渡桥与永续池 / 10 有终点的债务（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/06_HaAG4LOWwAAUHDr.jpg" alt="How to Use Compounding to Retire Early Page 6" loading="lazy">
+          <figcaption>第 6 页：10 有终点的债务（下） / 11 小收入抵大存款 / 12 永久开支（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/07_HaAG4l_WQAAdZck.jpg" alt="How to Use Compounding to Retire Early Page 7" loading="lazy">
+          <figcaption>第 7 页：12 永久开支（下） / 13 别去瞎折腾 / 14 再多干一年（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/08_HaAG5CZWoAAawd1.jpg" alt="How to Use Compounding to Retire Early Page 8" loading="lazy">
+          <figcaption>第 8 页：14 再多干一年（下） / 15 退休头十年</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）《How to Use Compounding to Retire Early》图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>巴菲特宝典：《The Almanack of Warren Buffett》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chapter-body.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Diagram Figure */
+    .diagram-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 14px 12px;
+      text-align: center;
+      margin: 0;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 140px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回 BookNote 图文笔记书架</a>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HZ-4-IWWUAA7BiW.jpg" alt="The Almanack of Warren Buffett 首页">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>巴菲特宝典：普通人也能践行的 15 条投资与处世法则</h1>
+        <p class="hero-subtitle">
+          <em>The Almanack of Warren Buffett</em><br>
+          执掌伯克希尔·哈撒韦六十年（1965–2024 年化回报 19.9% vs 标普 500 的 10.4%），凝练自巴菲特致股东信的 15 条朴素原则：耐心、诚实与知止
+        </p>
+        <div class="hero-meta">
+          <span>核心人物：Warren Buffett（沃伦·巴菲特）</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2136816801308881142" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-12-26</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#intro"><span class="num">导</span> 导言</a></li>
+        <li><a href="#ch-01"><span class="num">01</span> 价格与价值</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 能力圈</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 安全边际</a></li>
+        <li><a href="#ch-04"><span class="num">04</span> 不必每次出手</a></li>
+        <li><a href="#ch-05"><span class="num">05</span> 合理价买好企业</a></li>
+        <li><a href="#ch-06"><span class="num">06</span> 寻找护城河</a></li>
+        <li><a href="#ch-07"><span class="num">07</span> 逆向而行</a></li>
+        <li><a href="#ch-08"><span class="num">08</span> 别赌必需之物</a></li>
+        <li><a href="#ch-09"><span class="num">09</span> 为逆境留现金</a></li>
+        <li><a href="#ch-10"><span class="num">10</span> 持有数十年</a></li>
+        <li><a href="#ch-11"><span class="num">11</span> 买指数基金</a></li>
+        <li><a href="#ch-12"><span class="num">12</span> 先投资自己</a></li>
+        <li><a href="#ch-13"><span class="num">13</span> 书面认错</a></li>
+        <li><a href="#ch-14"><span class="num">14</span> 头版测试</a></li>
+        <li><a href="#ch-15"><span class="num">15</span> 与可信者同行</a></li>
+        <li><a href="#summary"><span class="num">★</span> 15 条法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- Intro -->
+    <section class="chapter" id="intro">
+      <div class="chapter-header">
+        <span class="chapter-num">导言</span>
+        <h2 class="chapter-title">为什么巴菲特的规则适用于每一个工薪族</h2>
+        <span class="chapter-en">Introduction</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>大多数人认为，要把钱打理好，必须具备极强的数字天赋、内幕消息或者极好的运气。于是他们要么彻底远离投资，要么盲目追高——看见什么最近在涨就买什么，祈祷它继续涨下去。</p>
+          <p>执掌伯克希尔·哈撒韦（Berkshire Hathaway）六十年的<strong>沃伦·巴菲特（Warren Buffett）</strong>却坚信恰恰相反。从 <strong>1965 年到 2024 年</strong>，伯克希尔的股价年均上涨 <strong>19.9%</strong>，而代表美国 500 家最大企业的<strong>标普 500 指数（S&amp;P 500）</strong>同期年均涨幅为 <strong>10.4%</strong>。然而，他在历年致股东信中反复强调的法则却简短而直白——大多数都关乎<strong>耐心、诚实以及清楚自己不知道什么</strong>，而且对任何领薪水过日子的普通人都同样适用。本宝典正是从中提炼出的十五条核心法则。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">价格是你付出的，价值是你得到的</h2>
+        <span class="chapter-en">Price Is What You Pay, Value Is What You Get</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>一件东西的<strong>价格（price）</strong>，是人们今天愿意为它支付的金额；而它的<strong>价值（value）</strong>，是你在持有它的漫长岁月里，它真正能带给你的回报。价格会随着市场情绪、流行风向以及同一时刻有多少人争抢而剧烈波动，因此价格与价值往往会相去甚远。高价并不能证明某样东西优质，下跌也并不能说明它糟糕。巴菲特在 2008 年的致股东信中引用了导师本杰明·格雷厄姆（Benjamin Graham）的名言：“价格是你付出的，价值是你得到的。”</p>
+          <p>设想有人正考虑买下一套标价 <strong>30 万美元</strong>的公寓作为投资。这个片区的房价年年上涨，这也是大多数买家出手的理由。但她忽略了涨幅预期，转而计算这套公寓实际能赚多少钱：月租金约 1,300 美元，即每年 15,600 美元；扣除税费、保险和维修后，净剩约 <strong>10,500 美元</strong>。这相当于房价的 <strong>3.5%</strong>——把如此大一笔钱锁在这里，回报实在太低。房子本身没问题，只是价格太高了，于是她决定继续寻找。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 130" role="img" aria-label="公寓年净收益占总价比例：每年 10,500 美元，仅占 300,000 美元总价的 3.5%">
+            <text x="20" y="34" font-size="22" font-weight="700" fill="var(--accent-red)">3.5%</text>
+            <text x="320" y="34" text-anchor="end" font-size="12" fill="var(--text-muted)">总价 $300,000</text>
+            <!-- Full bar -->
+            <rect x="20" y="46" width="300" height="28" rx="3" fill="var(--highlight-fill)" stroke="var(--border)" stroke-width="1"/>
+            <!-- 3.5% slice -->
+            <rect x="20" y="46" width="11" height="28" rx="2" fill="var(--accent-red)"/>
+            <!-- Pointer -->
+            <line x1="25" y1="76" x2="25" y2="94" stroke="var(--accent-red)" stroke-width="1.5"/>
+            <text x="20" y="110" font-size="12" font-weight="600" fill="var(--ink)">年净租金 $10,500</text>
+          </svg>
+          <figcaption class="diagram-caption">这套公寓实际赚到的回报（What the flat earns）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在购买任何大额资产之前，先抛开价格独立算清它对你的真实价值，并且只在价格远低于价值时才出手。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">待在你真正懂的领域之内</h2>
+        <span class="chapter-en">Stay Inside What You Understand</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>每个人都有自己非常了解的领域，也有几乎一无所知的领域。巴菲特把你真正懂的领域称为<strong>能力圈（circle of competence）</strong>。他在 1996 年的致股东信中写道：能力圈有多大并不太重要，但<strong>清楚它的边界在哪里</strong>却至关重要。在圈内，你能分辨好交易和坏交易；出了圈，你只是在瞎猜，甚至连自己什么时候猜错了都无从得知。</p>
+          <p>以一位在医院病房工作了十五年的护士为例。她清楚医院依赖哪些医疗器械供应商、医护人员信任哪些产品、又每天抱怨哪些产品。这些一线认知让她对这些公司的判断力胜过大多数专业投资者。与此同时，她的同事们都在抢购一种一年涨了三倍的新数字货币。她完全解释不清这东西的价值从何而来，也就无法判断它到底是便宜还是严重高估。于是她果断放弃，把钱投在自己真正懂的地方。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 320 185" role="img" aria-label="能力圈示意图：圈内是你了解的机会，圈外是未知的问号">
+            <!-- Circle of competence -->
+            <circle cx="122" cy="94" r="66" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="2"/>
+            <!-- Known dots inside -->
+            <circle cx="96" cy="70" r="5" fill="var(--ink)"/>
+            <circle cx="130" cy="58" r="5" fill="var(--ink)"/>
+            <circle cx="158" cy="68" r="5" fill="var(--ink)"/>
+            <circle cx="114" cy="96" r="5" fill="var(--accent-red)"/>
+            <circle cx="152" cy="98" r="5" fill="var(--ink)"/>
+            <circle cx="92" cy="116" r="5" fill="var(--ink)"/>
+            <circle cx="136" cy="126" r="5" fill="var(--ink)"/>
+            <circle cx="118" cy="142" r="5" fill="var(--ink)"/>
+            <text x="122" y="176" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">能力圈内（懂的领域）</text>
+            <!-- Unknown outside -->
+            <circle cx="256" cy="74" r="14" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="256" y="79" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-red)">?</text>
+            <text x="256" y="106" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">圈外未知</text>
+          </svg>
+          <figcaption class="diagram-caption">守住能力圈边界（Inside the circle）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">诚实面对自己真正懂什么，绝不在能力圈之外投资——无论别人在圈外看起来暴富得有多快。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">留出安全边际</h2>
+        <span class="chapter-en">Leave a Margin of Safety</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>每一次估值都难免有误差，因为没人能预知未来。应对之道不是试图算得更精确，而是为犯错留出余地。格雷厄姆把这份余地称为<strong>安全边际（margin of safety）</strong>：只在价格远低于你的估值时才买入，这样即使你犯了大错也不会伤筋动骨。巴菲特常用建桥来比喻：建一座桥时，你会让它能承重 30,000 磅，但只允许 10,000 磅的卡车通过。</p>
+          <p>假设你研究了一家小公司，估算每股价值约 <strong>50 美元</strong>。如果你在 <strong>48 美元</strong>买入，而你的估值高估了 10%，实际只值 45 美元，你就亏了 3 美元。但如果你耐心等到价格跌到 <strong>30 美元</strong>再买，哪怕你的估值高估了整整三分之一，实际价值仍有约 33 美元，依然高于你的买价。第二种买法不需要你“算得准”，只需要你“别错得太离谱”。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="同一估值 50 美元下的两种买价对比：48 美元买入实际值 45 美元亏 3 美元，30 美元买入实际值 33 美元赚 3 美元">
+            <!-- Legend -->
+            <circle cx="32" cy="22" r="4.5" fill="var(--ink)"/>
+            <text x="42" y="26" font-size="11.5" fill="var(--ink)">买入价</text>
+            <circle cx="102" cy="22" r="4.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+            <text x="112" y="26" font-size="11.5" fill="var(--ink)">实际价值</text>
+            <!-- $50 estimate dashed line -->
+            <line x1="252" y1="32" x2="252" y2="128" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <text x="252" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">估值 $50</text>
+            <!-- Row 1: paid $48 (x=243), worth $45 (x=230) -> -$3 -->
+            <line x1="230" y1="62" x2="243" y2="62" stroke="var(--accent-red)" stroke-width="2.2"/>
+            <circle cx="243" cy="62" r="5.5" fill="var(--ink)"/>
+            <circle cx="230" cy="62" r="5.5" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="2"/>
+            <text x="292" y="66" font-size="13" font-weight="700" fill="var(--accent-red)">−$3</text>
+            <!-- Row 2: paid $30 (x=162), worth $33 (x=176) -> +$3 -->
+            <line x1="162" y1="100" x2="176" y2="100" stroke="var(--ink)" stroke-width="2.2"/>
+            <circle cx="162" cy="100" r="5.5" fill="var(--ink)"/>
+            <circle cx="176" cy="100" r="5.5" fill="var(--highlight-yellow)" stroke="var(--ink)" stroke-width="2"/>
+            <text x="292" y="104" font-size="13" font-weight="700" fill="var(--ink)">+$3</text>
+            <!-- Axis -->
+            <line x1="27" y1="128" x2="306" y2="128" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="2 2"/>
+            <text x="27" y="148" text-anchor="middle" font-size="11" fill="var(--text-muted)">$0</text>
+            <text x="72" y="148" text-anchor="middle" font-size="11" fill="var(--text-muted)">$10</text>
+            <text x="117" y="148" text-anchor="middle" font-size="11" fill="var(--text-muted)">$20</text>
+            <text x="162" y="148" text-anchor="middle" font-size="11" fill="var(--text-muted)">$30</text>
+            <text x="207" y="148" text-anchor="middle" font-size="11" fill="var(--text-muted)">$40</text>
+            <text x="252" y="148" text-anchor="middle" font-size="11" fill="var(--text-muted)">$50</text>
+            <text x="297" y="148" text-anchor="middle" font-size="11" fill="var(--text-muted)">$60</text>
+          </svg>
+          <figcaption class="diagram-caption">同一份估值，两种买价的容错率（Two prices, one estimate）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">只在价格足够低于估值时才买入，确保即便你的估算严重偏高，这笔投资依然安全。</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="ch-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">不必对每个机会都出手</h2>
+        <span class="chapter-en">You Do Not Have to Act on Every Chance</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>在棒球比赛里，击球手如果放过太多好球就会被判出局。巴菲特很喜欢指出，投资里没有这条规则：你可以眼睁睁放过几百个机会而不受任何惩罚，只对极少数你<strong>彻底看懂且明显便宜</strong>的球挥棒。他曾告诉商学院学生，如果每个人一辈子只有一张<strong>二十个打孔位</strong>的投资卡片、每做一次投资就打掉一个孔，他们最终都会更富有——因为次数如此稀缺，他们会对每一次出手深思熟虑。</p>
+          <p>设想一个人每天晚上盯盘、几乎每周都要买卖点什么，一年下来要做大约 <strong>50 次</strong>决策。每一次都要付手续费，有些还要交税，而且每次思考的时间不超过一两个小时。相比之下，一年只做 <strong>2 次</strong>决策的人，可以为每一次投入数月时间去读财报、理解生意、耐心等待合理的价格。他们几乎不花交易成本，且每一次出手都经过了充分验证。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 145" role="img" aria-label="一年内的决策次数对比：50 次浅尝辄止的小决策 vs 2 次深度研究的大决策">
+            <!-- 50 small squares (10x5) -->
+            <g fill="var(--text-muted)" opacity="0.72">
+              <rect x="24" y="24" width="9" height="9"/><rect x="37" y="24" width="9" height="9"/><rect x="50" y="24" width="9" height="9"/><rect x="63" y="24" width="9" height="9"/><rect x="76" y="24" width="9" height="9"/>
+              <rect x="89" y="24" width="9" height="9"/><rect x="102" y="24" width="9" height="9"/><rect x="115" y="24" width="9" height="9"/><rect x="128" y="24" width="9" height="9"/><rect x="141" y="24" width="9" height="9"/>
+              <rect x="24" y="38" width="9" height="9"/><rect x="37" y="38" width="9" height="9"/><rect x="50" y="38" width="9" height="9"/><rect x="63" y="38" width="9" height="9"/><rect x="76" y="38" width="9" height="9"/>
+              <rect x="89" y="38" width="9" height="9"/><rect x="102" y="38" width="9" height="9"/><rect x="115" y="38" width="9" height="9"/><rect x="128" y="38" width="9" height="9"/><rect x="141" y="38" width="9" height="9"/>
+              <rect x="24" y="52" width="9" height="9"/><rect x="37" y="52" width="9" height="9"/><rect x="50" y="52" width="9" height="9"/><rect x="63" y="52" width="9" height="9"/><rect x="76" y="52" width="9" height="9"/>
+              <rect x="89" y="52" width="9" height="9"/><rect x="102" y="52" width="9" height="9"/><rect x="115" y="52" width="9" height="9"/><rect x="128" y="52" width="9" height="9"/><rect x="141" y="52" width="9" height="9"/>
+              <rect x="24" y="66" width="9" height="9"/><rect x="37" y="66" width="9" height="9"/><rect x="50" y="66" width="9" height="9"/><rect x="63" y="66" width="9" height="9"/><rect x="76" y="66" width="9" height="9"/>
+              <rect x="89" y="66" width="9" height="9"/><rect x="102" y="66" width="9" height="9"/><rect x="115" y="66" width="9" height="9"/><rect x="128" y="66" width="9" height="9"/><rect x="141" y="66" width="9" height="9"/>
+              <rect x="24" y="80" width="9" height="9"/><rect x="37" y="80" width="9" height="9"/><rect x="50" y="80" width="9" height="9"/><rect x="63" y="80" width="9" height="9"/><rect x="76" y="80" width="9" height="9"/>
+              <rect x="89" y="80" width="9" height="9"/><rect x="102" y="80" width="9" height="9"/><rect x="115" y="80" width="9" height="9"/><rect x="128" y="80" width="9" height="9"/><rect x="141" y="80" width="9" height="9"/>
+            </g>
+            <text x="24" y="114" font-size="16" font-weight="700" fill="var(--ink)">50 次</text>
+            <text x="24" y="132" font-size="11.5" fill="var(--text-muted)">每次思考仅一两小时</text>
+            <!-- 2 large deep blocks -->
+            <rect x="192" y="24" width="56" height="65" rx="3" fill="var(--accent-red)"/>
+            <rect x="256" y="24" width="56" height="65" rx="3" fill="var(--accent-red)"/>
+            <text x="192" y="114" font-size="16" font-weight="700" fill="var(--accent-red)">2 次</text>
+            <text x="192" y="132" font-size="11.5" fill="var(--text-muted)">每次深研数月</text>
+          </svg>
+          <figcaption class="diagram-caption">一年内的决策数量与深度（Decisions in a year）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">少做决策，但每一个都做到极致审慎。错过一个机会不会让你损失一分钱，所以请耐心等待你真正笃定的那一个。</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" id="ch-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">以合理的价格买入伟大的企业</h2>
+        <span class="chapter-en">Pay a Fair Price for a Great Business</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>格雷厄姆曾教导说，只要股票足够便宜，哪怕背后的企业很平庸也可以买。问题在于，平庸的企业往往会一直平庸，买便宜的那点优势很快就会消耗殆尽。而一家伟大的企业——顾客忠诚、拥有提价能力——利润会年复一年地增长，因此值得为它付出更高的价格。巴菲特在 1989 年的致股东信中写道：<strong>以合理的价格买入一家卓越的公司（a wonderful company），远胜过以极便宜的价格买入一家平庸的公司。</strong></p>
+          <p>假设有人想买一家咖啡馆，面前有两个选择。第一家售价 <strong>6 万美元</strong>，年赚 <strong>1 万美元</strong>，但附近新开的连锁店正在抢走客源，利润每年下滑约十分之一。第二家售价 <strong>15 万美元</strong>，年赚 <strong>2 万美元</strong>，且利润每年增长约 8%。第一年看起来便宜的那家更划算，回报率约 17%，高于另一家的 13%。但五年后，便宜咖啡馆年利润跌至约 <strong>5,900 美元</strong>（不到买价的十分之一），而优质咖啡馆年利润涨到了约 <strong>29,400 美元</strong>（接近买价的五分之一）。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 175" role="img" aria-label="两家咖啡馆五年利润对比：优质咖啡馆从 20,000 美元增长到 29,400 美元，便宜咖啡馆从 10,000 美元跌至 5,900 美元">
+            <!-- Vertical guides -->
+            <line x1="92" y1="26" x2="92" y2="142" stroke="var(--border)" stroke-width="1.2"/>
+            <line x1="248" y1="26" x2="248" y2="142" stroke="var(--border)" stroke-width="1.2"/>
+            <!-- Great café line -->
+            <line x1="92" y1="72" x2="248" y2="34" stroke="var(--accent-red)" stroke-width="2.6" stroke-dasharray="4 3"/>
+            <circle cx="92" cy="72" r="5" fill="var(--accent-red)"/>
+            <circle cx="248" cy="34" r="5" fill="var(--accent-red)"/>
+            <text x="82" y="76" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--accent-red)">$20,000</text>
+            <text x="258" y="38" text-anchor="start" font-size="12.5" font-weight="700" fill="var(--accent-red)">$29,400</text>
+            <text x="170" y="42" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--accent-red)">优质咖啡馆（+8%/年）</text>
+            <!-- Cheap café line -->
+            <line x1="92" y1="108" x2="248" y2="126" stroke="var(--text-muted)" stroke-width="2.2" stroke-dasharray="4 3"/>
+            <circle cx="92" cy="108" r="5" fill="var(--text-muted)"/>
+            <circle cx="248" cy="126" r="5" fill="var(--text-muted)"/>
+            <text x="82" y="112" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--text-muted)">$10,000</text>
+            <text x="258" y="130" text-anchor="start" font-size="12.5" font-weight="600" fill="var(--text-muted)">$5,900</text>
+            <text x="170" y="132" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">便宜咖啡馆（−10%/年）</text>
+            <!-- Year labels -->
+            <text x="92" y="162" text-anchor="middle" font-size="12" fill="var(--text-muted)">第 1 年</text>
+            <text x="248" y="162" text-anchor="middle" font-size="12" fill="var(--text-muted)">第 5 年</text>
+          </svg>
+          <figcaption class="diagram-caption">两家咖啡馆五年后的盈利走势（Two cafés）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">凡是打算长期持有的资产，宁愿以合理价格买入最好的那一个，也不要贪便宜买入糟糕的那一个。</p>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="chapter" id="ch-06">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">寻找护城河</h2>
+        <span class="chapter-en">Look for a Moat</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>一门利润丰厚的生意，必然会吸引竞争对手来分一杯羹。保护这门生意的壁垒，就是巴菲特所说的<strong>护城河（moat）</strong>——如同城堡周围的护城河，即使对手拼命进攻，也无法轻易抢走它的顾客。护城河可以是人们信赖的品牌、无人能及的低成本，或者是让顾客觉得“换一家既麻烦又耗时”的高转换成本。没有护城河的企业必须为每一笔订单贴身肉搏，利润迟早会被竞争吞噬殆尽。</p>
+          <p>想想繁华街边一家卖手机充电器的小店：它可能头一两年赚得不错，但任何人都能在隔壁开一家一模一样的店，从同一批供应商进货，再便宜几块钱卖出去。没有任何东西保护它。再对比一位照看了同一批家庭二十年的牙医：患者不会每次补牙都货比三家找更便宜的，因为他们信任眼前这位医生。街对面新开一家牙科诊所，几乎动摇不了他的生意。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 155" role="img" aria-label="二十年利润对比：无护城河的充电器店利润迅速萎缩，有信任护城河的牙医利润稳步增长">
+            <!-- Shop ribbon -->
+            <text x="16" y="48" font-size="12.5" font-weight="600" fill="var(--text-muted)">充电器店</text>
+            <path d="M 84 26 L 108 26 C 122 26, 132 54, 154 56 L 312 58 L 312 64 L 84 64 Z" fill="var(--text-muted)" opacity="0.6"/>
+            <!-- Dentist ribbon -->
+            <text x="16" y="106" font-size="12.5" font-weight="700" fill="var(--accent-red)">家庭牙医</text>
+            <path d="M 84 90 L 312 82 L 312 118 L 84 118 Z" fill="var(--accent-red)"/>
+            <!-- Axis -->
+            <line x1="84" y1="128" x2="312" y2="128" stroke="var(--border)" stroke-width="1.2"/>
+            <text x="84" y="145" text-anchor="start" font-size="11.5" fill="var(--text-muted)">第 1 年</text>
+            <text x="312" y="145" text-anchor="end" font-size="11.5" fill="var(--text-muted)">第 20 年</text>
+          </svg>
+          <figcaption class="diagram-caption">二十年间的利润持久度对比（Profit over twenty years）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在投资或创办一门生意之前，先问自己：十年后，凭什么阻止竞争对手抢走它的客户？如果没有答案，这份利润就不会长久。</p>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="chapter" id="ch-07">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2 class="chapter-title">别人贪婪时恐惧，别人恐惧时贪婪</h2>
+        <span class="chapter-en">Be Fearful When Others Are Greedy</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>价格随着人群的情绪起伏：人人亢奋时，价格远远冲破企业的真实价值；人人恐慌时，价格又远远跌穿真实价值。巴菲特在 1986 年致股东信中首次写下这条准则——<strong>在别人贪婪时恐惧，在别人恐惧时贪婪</strong>。最难的地方在于<strong>逆情绪而动</strong>：这意味着在周围人都在赚钱时按兵不动，在所有人都在亏钱时果断买入。</p>
+          <p>设想一位坚持多年每月定投 <strong>200 美元</strong>买指数基金的投资者。突然市场崩盘，基金暴跌 <strong>30%</strong>，新闻铺天盖地都在渲染情况还会更糟。每一根神经都在催促他停止定投、赶紧割肉。但指数里的公司基本还是几个月前那批公司，而现在每一笔 200 美元能买到的份额比崩盘前多了 <strong>43%</strong>（超过四成）。那些最令人恐惧的月份，恰恰是每月定投发挥最大威力的时候。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 180" role="img" aria-label="暴跌期间每月定投 200 美元：价格下跌 30%，每月买到的份额增加 43%">
+            <!-- Price line -->
+            <text x="20" y="24" font-size="11.5" fill="var(--text-muted)">基金价格</text>
+            <path d="M 20 34 L 166 34 L 166 64 L 316 64" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 3"/>
+            <text x="176" y="56" font-size="12" font-weight="700" fill="var(--accent-red)">−30%</text>
+            <!-- Shares bought label -->
+            <text x="20" y="102" font-size="11.5" fill="var(--text-muted)">每月买到的份额</text>
+            <text x="316" y="82" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--accent-red)">+43%</text>
+            <!-- Bars before crash (6 bars, height 42) -->
+            <g fill="var(--text-muted)" opacity="0.55">
+              <rect x="24" y="116" width="16" height="42" rx="2"/>
+              <rect x="48" y="116" width="16" height="42" rx="2"/>
+              <rect x="72" y="116" width="16" height="42" rx="2"/>
+              <rect x="96" y="116" width="16" height="42" rx="2"/>
+              <rect x="120" y="116" width="16" height="42" rx="2"/>
+              <rect x="144" y="116" width="16" height="42" rx="2"/>
+            </g>
+            <!-- Bars during crash (6 bars, height 60) -->
+            <g fill="var(--accent-red)">
+              <rect x="174" y="98" width="16" height="60" rx="2"/>
+              <rect x="198" y="98" width="16" height="60" rx="2"/>
+              <rect x="222" y="98" width="16" height="60" rx="2"/>
+              <rect x="246" y="98" width="16" height="60" rx="2"/>
+              <rect x="270" y="98" width="16" height="60" rx="2"/>
+              <rect x="294" y="98" width="16" height="60" rx="2"/>
+            </g>
+            <line x1="20" y1="158" x2="316" y2="158" stroke="var(--ink)" stroke-width="1.4"/>
+          </svg>
+          <figcaption class="diagram-caption">穿越崩盘的每月 200 美元定投（$200 a month through a crash）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">当周围每个人都对价格感到兴奋时，要加倍警惕；当所有人都在恐慌时，最用力去寻找便宜货。</p>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="chapter" id="ch-08">
+      <div class="chapter-header">
+        <span class="chapter-num">08</span>
+        <h2 class="chapter-title">绝不拿必需之物去博非必需之利</h2>
+        <span class="chapter-en">Never Risk What You Need for What You Do Not</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>有些亏损你能缓过来，有些亏损则会让你彻底出局。借钱投资在放大收益的同时，也会成倍放大亏损，还会把原本只是暂时的价格下跌，变成永无翻身之日的永久损失。巴菲特谈到 1998 年倒闭的一家著名对冲基金（由华尔街最聪明的一群人掌管）时说：为了赚取他们原本没有、也并不需要的钱，他们拿自己已经拥有且必需的钱去冒险——无论他们有多聪明，这都是<strong>极其愚蠢的</strong>。</p>
+          <p>假设有人全款拥有一套价值 <strong>40 万美元</strong>的房子，于是抵押贷款 <strong>20 万美元</strong>去买股票，指望每年赚 10%。如果顺利，一年多赚 2 万美元。可一旦经济衰退来临，股票暴跌 <strong>40%</strong>，市值缩水到 <strong>12 万美元</strong>，但他欠银行的依然是整整 <strong>20 万美元</strong>。如果他在衰退中同时丢了工作（这非常常见），还不上月供，连原本已经全款到手的房子都可能保不住。区区一年 2 万美元的额外收益，根本不值得冒这个险。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 155" role="img" aria-label="股票市值与负债对比：原本 20 万美元股票跌去 40% 剩 12 万美元，但欠款依然是 20 万美元">
+            <!-- Owed dashed line -->
+            <line x1="22" y1="42" x2="318" y2="42" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="316" y="34" text-anchor="end" font-size="11.5" fill="var(--text-muted)">仍欠银行 $200k</text>
+            <!-- Initial bar $200k -->
+            <rect x="34" y="42" width="66" height="86" fill="var(--ink)"/>
+            <text x="67" y="34" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">$200k</text>
+            <!-- Drop -40% -->
+            <rect x="137" y="42" width="66" height="34" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.4" stroke-dasharray="3 2"/>
+            <text x="170" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">−40%</text>
+            <!-- Remaining bar $120k -->
+            <rect x="240" y="76" width="66" height="52" fill="var(--accent-red)"/>
+            <text x="273" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">$120k</text>
+            <!-- Baseline -->
+            <line x1="22" y1="128" x2="318" y2="128" stroke="var(--ink)" stroke-width="1.5"/>
+          </svg>
+          <figcaption class="diagram-caption">贷款炒股的市值缺口（Shares against the loan）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">永远不要为了你并不真正需要的收益，去拿你输不起的东西冒险——比如你的住房，或维持生计的钱。</p>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="chapter" id="ch-09">
+      <div class="chapter-header">
+        <span class="chapter-num">09</span>
+        <h2 class="chapter-title">为艰难时刻保留现金</h2>
+        <span class="chapter-en">Keep Cash for Bad Times</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>现金收益微薄，因此留着一大笔现金看起来像是一种浪费。但在市场崩盘时，现金是唯一账面写着多少就依然值多少的东西。手头没有现金的人会在最糟糕的时刻被迫割肉，而手握现金的人正好可以接手这些被迫抛售的资产。巴菲特始终保持<strong>庞大的现金储备</strong>，并向伯克希尔股东承诺，公司账上的现金永远不会低于 300 亿美元。</p>
+          <p>想象一个人把每一分闲钱都投进了股市，一点应急存款都不留。就在市场暴跌 <strong>25%</strong> 的同一个月，他的车坏了，修车费要 <strong>3,000 美元</strong>。他别无选择，只能在最惨的价格卖股票凑钱：他卖掉的这 3,000 美元股票，一年前还值 <strong>4,000 美元</strong>。如果他手头留了三个月生活费的现金，修车不过是件烦心事，股票完全可以安然等待反弹。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="被迫割肉示意图：原本值 4,000 美元的股票暴跌 25% 后在 3,000 美元低点被迫卖出">
+            <!-- Top reference -->
+            <line x1="34" y1="38" x2="278" y2="38" stroke="var(--border)" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <!-- Falling jagged path -->
+            <polyline points="34,38 56,30 80,44 106,36 132,58 158,66 184,54 208,86 232,82 260,118" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-dasharray="3 3"/>
+            <!-- Start & end markers -->
+            <circle cx="34" cy="38" r="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+            <text x="34" y="24" text-anchor="start" font-size="13" font-weight="700" fill="var(--ink)">$4,000</text>
+            <circle cx="260" cy="118" r="6" fill="var(--accent-red)"/>
+            <text x="260" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">$3,000（被迫卖出）</text>
+            <!-- -25% bracket -->
+            <path d="M 282 38 L 290 38 L 290 118 L 282 118" fill="none" stroke="var(--accent-red)" stroke-width="1.6"/>
+            <text x="296" y="83" font-size="12.5" font-weight="700" fill="var(--accent-red)">−25%</text>
+          </svg>
+          <figcaption class="diagram-caption">没有现金缓冲导致的被迫抛售（The forced sale）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">保留足够多的现金，确保任何崩盘都无法逼你卖出；再多留一点，好让你在别人被迫抛售时有钱抄底。</p>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="chapter" id="ch-10">
+      <div class="chapter-header">
+        <span class="chapter-num">10</span>
+        <h2 class="chapter-title">把卓越的资产持有数十年</h2>
+        <span class="chapter-en">Hold Great Things for Decades</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>卖出资产伴随着容易被忽视的代价：税费、佣金，以及最致命的一点——你可能再也找不到同样优质的替代品。能够利滚利的复利增长需要时间，而且绝大部分收益都出现在<strong>最后阶段</strong>。为了“落袋为安”而过早卖出一项优质投资，往往意味着放弃了它绝大部分的回报。巴菲特在 1988 年致股东信中谈及由杰出管理者掌舵的卓越企业时说道：“<strong>我们最喜欢的持有期限是永远。</strong>”</p>
+          <p>假设有人把 <strong>1 万美元</strong>投入一项年化增长 <strong>10%</strong> 的资产。十年后它变成约 <strong>2.6 万美元</strong>，收益看起来已经足够丰厚、让人想落袋为安。二十年后它涨到约 <strong>6.7 万美元</strong>，三十年后则高达约 <strong>17.4 万美元</strong>。最终金额中超过一半（+$10.7 万）是在最后十年才产生的。那个在第十年为了“安全”而卖出的人，并没有锁定利润——他放弃了绝大部分利润。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 175" role="img" aria-label="1万美元以10%年化增长30年：起点1万，第10年2.6万，第20年6.7万，第30年17.4万，最后十年贡献10.7万">
+            <!-- Baseline -->
+            <line x1="22" y1="146" x2="318" y2="146" stroke="var(--ink)" stroke-width="1.5"/>
+            <!-- Start: $10k (h=7) -->
+            <rect x="34" y="139" width="52" height="7" fill="var(--ink)"/>
+            <text x="60" y="131" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">$10k</text>
+            <text x="60" y="164" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">起点</text>
+            <!-- Year 10: $26k (h=17) -->
+            <rect x="106" y="129" width="52" height="17" fill="var(--ink)"/>
+            <text x="132" y="121" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">$26k</text>
+            <text x="132" y="164" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">第 10 年</text>
+            <!-- Year 20: $67k (h=44) -->
+            <rect x="178" y="102" width="52" height="44" fill="var(--ink)"/>
+            <text x="204" y="94" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">$67k</text>
+            <text x="204" y="164" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">第 20 年</text>
+            <!-- Year 30: $174k (total h=114: bottom 44 ink + top 70 accent) -->
+            <rect x="250" y="102" width="52" height="44" fill="var(--ink)"/>
+            <rect x="250" y="32" width="52" height="70" fill="var(--accent-red)"/>
+            <text x="276" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">$174k</text>
+            <text x="242" y="72" text-anchor="end" font-size="12" font-weight="700" fill="var(--accent-red)">+$107k</text>
+            <text x="276" y="164" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">第 30 年</text>
+          </svg>
+          <figcaption class="diagram-caption">1 万美元按年化 10% 复利 30 年（$10,000 at 10% a year）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">当你持有真正卓越的资产时，不要仅仅因为它涨了就卖掉；只有在企业本身变差时才卖出。</p>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="chapter" id="ch-11">
+      <div class="chapter-header">
+        <span class="chapter-num">11</span>
+        <h2 class="chapter-title">大多数人应该买指数基金</h2>
+        <span class="chapter-en">Most People Should Buy the Index</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p><strong>指数基金（index fund）</strong>会按比例买下标普 500 等成分股列表里的每一家公司，并只收取极低的管理费。职业基金经理们试图跑赢它，并为此收取高得多的费用。巴菲特几十年来反复指出，一旦扣除这些费用，大多数专业经理人都会跑输指数基金，因此绝大多数人直接买指数基金反而更好。他在 2013 年致股东信中写道，留给妻子的遗产应当 <strong>90% 投入极低费率的标普 500 指数基金</strong>，<strong>10% 投入短期国债</strong>。</p>
+          <p>管理费看起来微不足道，但它同样会复利增长。假设有人把 <strong>10 万美元</strong>投资三十年，市场年化回报 <strong>7%</strong>。在几乎零费率的基金里，这笔钱会滚到约 <strong>76.1 万美元</strong>；而在每年收 <strong>1.5%</strong> 费率的基金里，净年化回报变成 5.5%，最终只剩约 <strong>49.8 万美元</strong>。这笔听起来像四舍五入误差的小费率，悄悄吞掉了约 <strong>26.3 万美元</strong>——接近最终财富的三分之一。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 170" role="img" aria-label="1.5% 年费在 30 年里的复利代价：零费率可达 76.1 万美元，1.5% 费率仅剩 49.8 万美元，差额 26.3 万美元">
+            <!-- Fee loss shaded area -->
+            <path d="M 30 130 Q 150 112, 248 34 L 248 80 Q 150 118, 30 130 Z" fill="var(--highlight-fill)"/>
+            <!-- Upper curve: $761k -->
+            <path d="M 30 130 Q 150 112, 248 34" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-dasharray="4 3"/>
+            <!-- Lower curve: $498k -->
+            <path d="M 30 130 Q 150 118, 248 80" fill="none" stroke="var(--accent-red)" stroke-width="2.4"/>
+            <!-- Bracket / labels -->
+            <line x1="254" y1="34" x2="254" y2="80" stroke="var(--accent-red)" stroke-width="1.6"/>
+            <text x="262" y="38" font-size="12.5" font-weight="700" fill="var(--ink)">$761k</text>
+            <text x="262" y="61" font-size="12.5" font-weight="700" fill="var(--accent-red)">−$263k</text>
+            <text x="262" y="84" font-size="12.5" font-weight="700" fill="var(--ink)">$498k</text>
+            <!-- Axis -->
+            <line x1="24" y1="142" x2="258" y2="142" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="2 2"/>
+            <text x="30" y="160" text-anchor="start" font-size="11.5" fill="var(--text-muted)">第 0 年</text>
+            <text x="248" y="160" text-anchor="end" font-size="11.5" fill="var(--text-muted)">第 30 年</text>
+          </svg>
+          <figcaption class="diagram-caption">1.5% 年费在三十年里吞噬的复利（The cost of a 1.5% fee）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">除非投资是你的全职工作，否则请把长期储蓄放进低成本指数基金里，然后安心放在那里。</p>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="chapter" id="ch-12">
+      <div class="chapter-header">
+        <span class="chapter-num">12</span>
+        <h2 class="chapter-title">首先投资你自己</h2>
+        <span class="chapter-en">Invest in Yourself First</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>对大多数人而言，最好的投资是投资自己的技能。技能无法被征税、不会被偷走，也不会因为通货膨胀而贬值。大多数人习惯把精力花在自己已经擅长的事情上，因为那样很有成就感，同时刻意回避让自己害怕的短板。但<strong>最弱的那项技能往往会锁死其他所有能力的上限</strong>。巴菲特曾告诉商学院学生：学会清晰地演讲与写作，能让他们的个人价值至少提升 <strong>50%</strong>。</p>
+          <p>设想一位业务能力极强的工程师，却一上台做汇报就大脑空白。她的好点子总是被更会表达的同事抢去功劳，需要带团队的晋升机会也总是与她擦肩而过。于是她报了一个演讲夜校，并且<strong>一次性预付了全部学费</strong>，防止自己在熬不过令人恐惧的第一周后悄悄退课。接着她主动争取每月在团队例会上做一次汇报。一年后，上台演讲依然令她感到不自在，但它再也不是拖垮她职业发展的短板了。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 155" role="img" aria-label="工程师的技能对比：专业工程能力远超门槛，演讲最初远低于门槛，刻意训练一年后跨过门槛">
+            <!-- Threshold dashed line -->
+            <line x1="216" y1="22" x2="216" y2="128" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <text x="216" y="16" text-anchor="middle" font-size="11" fill="var(--text-muted)">晋升门槛</text>
+            <!-- Left axis -->
+            <line x1="92" y1="22" x2="92" y2="128" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="2 2"/>
+            <!-- Engineering -->
+            <text x="84" y="46" text-anchor="end" font-size="12" fill="var(--ink)">工程能力</text>
+            <rect x="92" y="32" width="212" height="20" rx="2" fill="var(--ink)"/>
+            <!-- Speaking -->
+            <text x="84" y="80" text-anchor="end" font-size="12" fill="var(--text-muted)">演讲（最初）</text>
+            <rect x="92" y="66" width="54" height="20" rx="2" fill="var(--text-muted)" opacity="0.5"/>
+            <!-- A year on -->
+            <text x="84" y="114" text-anchor="end" font-size="12" font-weight="700" fill="var(--accent-red)">一年之后</text>
+            <rect x="92" y="100" width="144" height="20" rx="2" fill="var(--accent-red)"/>
+          </svg>
+          <figcaption class="diagram-caption">补齐最短板后的技能结构（Her skills）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">找出那个因为让你害怕而一直逃避的技能，花钱接受正规训练，并用一种难以轻易退缩的方式锁定承诺。</p>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="chapter" id="ch-13">
+      <div class="chapter-header">
+        <span class="chapter-num">13</span>
+        <h2 class="chapter-title">白纸黑字承认你的错误</h2>
+        <span class="chapter-en">Admit Your Mistakes in Writing</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>大多数人会悄悄忘掉自己的错误，或者找借口把它合理化。这样做心里好受些，但结果是什么都没学到，下次还会重蹈覆辙。把错误<strong>直白地写下来</strong>——记录它花了你多少钱、以及为什么会发生——就能把它变成在下一次重大决策前可以重读的教训。巴菲特甚至公开这么做：他在每年的致股东信里都会点名交代自己做错了什么、造成了多大损失。</p>
+          <p>想象有人在笔记本里专门留出一页记录理财失误，每条包含三部分：<strong>做了什么、亏了多少、当时为什么这么做</strong>。几年后，这页纸揭示了他在身处其中时从未察觉的规律：他最惨的五笔亏损里，有 <strong>3 笔</strong>是听了朋友推荐买的股票，另外 <strong>2 笔</strong>是在下跌时恐慌割肉。现在，每次做大决定前他都会先翻看这一页。当下一个“内幕推荐”传来时，清单早就替他写好了结局。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="最惨的五笔亏损来源环形图：3 笔来自听朋友推荐，2 笔来自恐慌抛售">
+            <!-- Donut chart: r=46, C ≈ 289.03; 3/5 = 173.42, 2/5 = 115.61 -->
+            <circle cx="110" cy="84" r="46" fill="none" stroke="var(--highlight-yellow)" stroke-width="22"/>
+            <circle cx="110" cy="84" r="46" fill="none" stroke="var(--accent-red)" stroke-width="22"
+                    stroke-dasharray="173.42 115.61" transform="rotate(-90 110 84)"/>
+            <text x="110" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">5 笔大亏</text>
+            <!-- Legend -->
+            <rect x="194" y="56" width="14" height="14" rx="2" fill="var(--accent-red)"/>
+            <text x="216" y="68" font-size="13" font-weight="700" fill="var(--ink)">3 笔 · 听信推荐</text>
+            <rect x="194" y="92" width="14" height="14" rx="2" fill="var(--highlight-yellow)" stroke="var(--border)" stroke-width="1"/>
+            <text x="216" y="104" font-size="13" font-weight="600" fill="var(--ink)">2 笔 · 恐慌割肉</text>
+          </svg>
+          <figcaption class="diagram-caption">最惨的五次亏损归因（Five worst losses）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">建立一份书面错误清单，记下每次失误的代价与原因，并在下一次重大决定前重读一遍。</p>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="chapter" id="ch-14">
+      <div class="chapter-header">
+        <span class="chapter-num">14</span>
+        <h2 class="chapter-title">头版测试</h2>
+        <span class="chapter-en">The Front-Page Test</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>职场里许多糟糕的决定都始于微小的捷径——看起来无伤大雅，因为“反正没人会发现”。巴菲特用来检验任何行为的标准很简单：想象这件事明天登上了<strong>本地报纸的头版（front page）</strong>，由一位犀利挑剔的记者执笔，并被你的配偶、孩子和朋友读到。如果你对此感到不自在，就别做。他深信，一家企业亏了钱还能赚回来，但声誉一旦毁掉就很难挽回。</p>
+          <p>设想一位销售人员距离决定季度奖金的业绩目标只差几千美元。一位客户已经答应下周签约，她完全可以把这笔订单提前几天记入本季度，而且没人会查。但若用大白话写成报道，标题就是：“女销售为拿奖金，虚报尚未成交的订单。”她绝不希望孩子读到关于自己的这句话——于是她宁愿放弃这季度的达标，等到真正成交时再入账。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 155" role="img" aria-label="头版测试决策流程图：登上明天头版是否坦然？坦然则去做，不安则停止">
+            <defs>
+              <marker id="arrow-ink-14" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink)"/>
+              </marker>
+              <marker id="arrow-red-14" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-red)"/>
+              </marker>
+            </defs>
+            <!-- Start dot -->
+            <circle cx="24" cy="78" r="5.5" fill="var(--ink)"/>
+            <line x1="30" y1="78" x2="72" y2="78" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrow-ink-14)"/>
+            <!-- Diamond -->
+            <polygon points="134,34 194,78 134,122 74,78" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+            <text x="134" y="74" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">登上明天</text>
+            <text x="134" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">头版？</text>
+            <!-- Top branch: fine -> go -->
+            <polyline points="164,56 226,56 226,42 250,42" fill="none" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrow-ink-14)"/>
+            <text x="218" y="34" text-anchor="end" font-size="11.5" fill="var(--text-muted)">坦然</text>
+            <rect x="254" y="26" width="64" height="32" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+            <text x="286" y="47" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">去做</text>
+            <!-- Bottom branch: not fine -> stop -->
+            <polyline points="164,100 226,100 226,114 250,114" fill="none" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arrow-red-14)"/>
+            <text x="218" y="132" text-anchor="end" font-size="11.5" fill="var(--accent-red)">不安</text>
+            <rect x="254" y="98" width="64" height="32" rx="4" fill="var(--accent-red)"/>
+            <text x="286" y="119" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">停止</text>
+          </svg>
+          <figcaption class="diagram-caption">用“明日头版”检验一切边界行为（The front-page test）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在工作中做任何让你拿不准的事之前，先想象它登上明天报纸头版并被家人读到。只要感到不安，就立刻停手。</p>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="chapter" id="ch-15">
+      <div class="chapter-header">
+        <span class="chapter-num">15</span>
+        <h2 class="chapter-title">只与值得信赖的人打交道</h2>
+        <span class="chapter-en">Deal With People You Trust</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>合同、律师和审计之所以存在，是因为人并不总是值得信任。它们能提供一定保护，但既拖慢效率又极其昂贵，而且没有任何合同能把一个不诚实的人变成诚实的人。巴菲特说，他看人只看三样东西：<strong>诚实正直（integrity）、聪明才智（intelligence）和充沛精力（energy）</strong>。如果缺了第一条，后两条反而会害了你——因为一个既聪明又勤奋却不诚实的人，破坏力远大于一个迟钝的人。</p>
+          <p>想象你要创办一家小公司，正在两位合伙人候选者之间抉择。第一位才华横溢、不知疲倦，但上一份工作是因为抢占同事功劳而离职，平时对你也并非句句属实。第二位没那么耀眼，但向来言出必行。跟第一位合作，每一项约定都得写进合同、反复核查，且这种提防永无止境；跟第二位合作，一次握手加一张简短便条就足够了，省下来的全部时间都可以真正投入到业务中。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 140" role="img" aria-label="两位合伙人对比：第一位诚实为空、聪明与精力满格；第二位诚实满格、聪明与精力半格">
+            <!-- Headers -->
+            <text x="148" y="28" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">诚实正直</text>
+            <text x="224" y="28" text-anchor="middle" font-size="12" fill="var(--ink)">聪明才智</text>
+            <text x="296" y="28" text-anchor="middle" font-size="12" fill="var(--ink)">充沛精力</text>
+            <line x1="20" y1="40" x2="322" y2="40" stroke="var(--border)" stroke-width="1.2" stroke-dasharray="2 2"/>
+            <!-- Row 1: first -->
+            <text x="24" y="74" font-size="12.5" font-weight="600" fill="var(--text-muted)">合伙人一</text>
+            <circle cx="148" cy="69" r="11" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+            <circle cx="224" cy="69" r="11" fill="var(--ink)"/>
+            <circle cx="296" cy="69" r="11" fill="var(--ink)"/>
+            <!-- Row 2: second -->
+            <text x="24" y="114" font-size="12.5" font-weight="700" fill="var(--ink)">合伙人二</text>
+            <circle cx="148" cy="109" r="11" fill="var(--accent-red)"/>
+            <!-- Half circles for intelligence & energy -->
+            <circle cx="224" cy="109" r="11" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+            <path d="M 224 98 A 11 11 0 0 1 224 120 Z" fill="var(--ink)"/>
+            <circle cx="296" cy="109" r="11" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+            <path d="M 296 98 A 11 11 0 0 1 296 120 Z" fill="var(--ink)"/>
+          </svg>
+          <figcaption class="diagram-caption">两位候选合伙人的特质对比（Two partners）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">把精力花在挑选诚实正直的合作伙伴上。没有任何合同能够完全保护你免受不诚实之人的伤害。</p>
+      </div>
+    </section>
+
+    <!-- 15 Rules Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 巴菲特 15 条核心法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">价格与价值</span><span class="r-desc">买任何大额资产前，先抛开价格独立算清价值，只在价格远低于价值时出手。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">守住能力圈</span><span class="r-desc">诚实面对自己真正懂什么，绝不在能力圈之外投资，无论别人在圈外赚得多快。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">安全边际</span><span class="r-desc">只在价格远低于估值时买入，确保即便估值严重偏高也依然安全。</span></li>
+        <li><span class="r-num">04</span><span class="r-topic">不必每次出手</span><span class="r-desc">少做决策，每个都深思熟虑；错过机会没有成本，只等笃定的那一击。</span></li>
+        <li><span class="r-num">05</span><span class="r-topic">合理价买好企业</span><span class="r-desc">长期持有时，宁愿合理价买最好的企业，也别贪便宜买平庸的企业。</span></li>
+        <li><span class="r-num">06</span><span class="r-topic">寻找护城河</span><span class="r-desc">投资或创业前先问十年后靠什么挡住对手；若无壁垒，利润必不长久。</span></li>
+        <li><span class="r-num">07</span><span class="r-topic">逆向而行</span><span class="r-desc">人人狂热时加倍谨慎，人人恐慌时最用力寻找便宜货。</span></li>
+        <li><span class="r-num">08</span><span class="r-topic">别赌必需之物</span><span class="r-desc">绝不拿输不起的东西（如住房、生活费）去博并不真正需要的额外收益。</span></li>
+        <li><span class="r-num">09</span><span class="r-topic">为逆境留现金</span><span class="r-desc">留足现金避免崩盘时被迫割肉，再多留一点以便在别人被迫抛售时买入。</span></li>
+        <li><span class="r-num">10</span><span class="r-topic">持有数十年</span><span class="r-desc">持有卓越资产时别因为涨了就卖；只在企业本身变差时才卖出。</span></li>
+        <li><span class="r-num">11</span><span class="r-topic">买指数基金</span><span class="r-desc">除非全职做投资，否则把长期储蓄放进低成本指数基金并安心持有。</span></li>
+        <li><span class="r-num">12</span><span class="r-topic">先投资自己</span><span class="r-desc">找出让你害怕而逃避的短板技能，付费接受正规训练且不留退路。</span></li>
+        <li><span class="r-num">13</span><span class="r-topic">书面认错</span><span class="r-desc">书面记录每次错误的代价与原因，在下次重大决策前重读一遍。</span></li>
+        <li><span class="r-num">14</span><span class="r-topic">头版测试</span><span class="r-desc">拿不准的事先想象它登上明天头版被家人读到；只要不安就立刻停止。</span></li>
+        <li><span class="r-num">15</span><span class="r-topic">与可信者同行</span><span class="r-desc">把精力花在挑选诚实正直的伙伴上，没有任何合同能防住不诚实的人。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（8 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HZ-4-IWWUAA7BiW.jpg" alt="The Almanack of Warren Buffett Page 1" loading="lazy">
+          <figcaption>第 1 页：导言 / 01 价格与价值 / 02 能力圈（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HZ-4-obWEAAQT2W.jpg" alt="The Almanack of Warren Buffett Page 2" loading="lazy">
+          <figcaption>第 2 页：02 能力圈（下） / 03 安全边际 / 04 不必每次出手（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HZ-4_HHXwAE2RLw.jpg" alt="The Almanack of Warren Buffett Page 3" loading="lazy">
+          <figcaption>第 3 页：04 不必每次出手（下） / 05 合理价买好企业 / 06 护城河（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HZ-4_kZWoAAGIIN.jpg" alt="The Almanack of Warren Buffett Page 4" loading="lazy">
+          <figcaption>第 4 页：06 护城河（下） / 07 逆向而行 / 08 别赌必需之物（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/05_HZ-5ABMXcAAhmAN.jpg" alt="The Almanack of Warren Buffett Page 5" loading="lazy">
+          <figcaption>第 5 页：08 别赌必需之物（下） / 09 留现金 / 10 持有数十年（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/06_HZ-5AdyWgAA3-91.jpg" alt="The Almanack of Warren Buffett Page 6" loading="lazy">
+          <figcaption>第 6 页：10 持有数十年（下） / 11 买指数基金 / 12 投资自己（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/07_HZ-5A8HXcAAoYQG.jpg" alt="The Almanack of Warren Buffett Page 7" loading="lazy">
+          <figcaption>第 7 页：12 投资自己（下） / 13 书面认错 / 14 头版测试（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/08_HZ-5BZXWwAAzTYa.jpg" alt="The Almanack of Warren Buffett Page 8" loading="lazy">
+          <figcaption>第 8 页：14 头版测试（下） / 15 与可信者同行</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）《The Almanack of Warren Buffett》图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

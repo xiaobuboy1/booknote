@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>查理·芒格：人类误判的 25 个原因</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Intro Card */
+    .intro-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-red);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 28px;
+    }
+
+    .intro-card h2 {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      color: var(--accent-red);
+    }
+
+    .intro-card p {
+      margin: 0 0 12px;
+      text-align: justify;
+    }
+
+    .intro-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-tag {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      background: var(--surface-muted);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chapter-body.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Diagram Figure */
+    .diagram-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 14px 12px;
+      text-align: center;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 148px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回 BookNote 图文笔记书架</a>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HaDEPrgWUAEeW2c.jpg" alt="Charlie Munger's 25 Causes of Human Misjudgment 封面图">
+      <div>
+        <div class="hero-kicker">BookNote 经典演说精读 · 中文整理版</div>
+        <h1>查理·芒格：人类误判的 25 个原因</h1>
+        <p class="hero-subtitle">
+          <em>Charlie Munger's 25 Causes of Human Misjudgment</em><br>
+          源自《穷查理宝典》（<em>Poor Charlie's Almanack</em>）：完整拆解 25 种人类心理倾向、作用机制与防身行动法则
+        </p>
+        <div class="hero-meta">
+          <span>思想原著：Charlie Munger（查理·芒格，1995 哈佛演讲 / 2005 修订版）</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2135729643013435525" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-12-23</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航（25 种心理倾向）</p>
+      <ul class="toc-list">
+        <li><a href="#ch-01"><span class="num">01</span> 奖惩超级反应</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 喜欢/热爱</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 讨厌/憎恨</a></li>
+        <li><a href="#ch-04"><span class="num">04</span> 避免怀疑</a></li>
+        <li><a href="#ch-05"><span class="num">05</span> 避免不一致</a></li>
+        <li><a href="#ch-06"><span class="num">06</span> 好奇心</a></li>
+        <li><a href="#ch-07"><span class="num">07</span> 康德式公平</a></li>
+        <li><a href="#ch-08"><span class="num">08</span> 艳羡/嫉妒</a></li>
+        <li><a href="#ch-09"><span class="num">09</span> 回馈倾向</a></li>
+        <li><a href="#ch-10"><span class="num">10</span> 简单联想</a></li>
+        <li><a href="#ch-11"><span class="num">11</span> 心理否认</a></li>
+        <li><a href="#ch-12"><span class="num">12</span> 自视过高</a></li>
+        <li><a href="#ch-13"><span class="num">13</span> 过度乐观</a></li>
+        <li><a href="#ch-14"><span class="num">14</span> 被剥夺超级反应</a></li>
+        <li><a href="#ch-15"><span class="num">15</span> 社会认同</a></li>
+        <li><a href="#ch-16"><span class="num">16</span> 对比错误反应</a></li>
+        <li><a href="#ch-17"><span class="num">17</span> 压力影响</a></li>
+        <li><a href="#ch-18"><span class="num">18</span> 易得性误判</a></li>
+        <li><a href="#ch-19"><span class="num">19</span> 不用就忘</a></li>
+        <li><a href="#ch-20"><span class="num">20</span> 化学物质影响</a></li>
+        <li><a href="#ch-21"><span class="num">21</span> 衰老影响</a></li>
+        <li><a href="#ch-22"><span class="num">22</span> 权威影响</a></li>
+        <li><a href="#ch-23"><span class="num">23</span> 废话倾向</a></li>
+        <li><a href="#ch-24"><span class="num">24</span> 重视理由</a></li>
+        <li><a href="#ch-25"><span class="num">25</span> Lollapalooza 效应</a></li>
+        <li><a href="#summary"><span class="num">★</span> 25 条防误判法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- Intro -->
+    <section class="intro-card" id="intro">
+      <h2>导言：为什么掌握了事实，依然会做出糟糕决策？</h2>
+      <p>大多数糟糕的决定，并不是由缺乏事实的人做出的，而是由<strong>事实就摆在眼前却依然判断失误</strong>的人做出的——因为他们大脑内部的某些力量把判断推离了正轨。这些推力深植于每个人心中，静悄悄地运转，身处其影响之下的人几乎从未察觉它们正在发挥作用。</p>
+      <p>沃伦·巴菲特在伯克希尔·哈撒韦相伴数十年的商业伙伴<strong>查理·芒格（Charlie Munger）</strong>，用大半生时间系统搜集了这些心理推力。他最早在 1995 年哈佛大学的一次演讲中阐述了它们，并于 2005 年将其重写为一份包含 <strong>25 种心理倾向（psychological tendencies）</strong>的清单，收录于《穷查理宝典》（<em>Poor Charlie's Almanack</em>）。芒格认为，只要能叫出这些倾向的名字，人们就能在它们作祟时及时识破。本指南严格按照芒格的顺序与命名逐一拆解这 25 种倾向，说明每一种倾向如何运作以及如何防范。</p>
+    </section>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">奖励与惩罚超级反应倾向</h2>
+        <span class="chapter-tag">激励机制</span>
+        <span class="chapter-en">Reward and Punishment Superresponse</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>人们对奖励和惩罚的反应，比几乎所有人预期的都要强烈得多。<strong>激励机制（Incentives）</strong>不仅改变人们的行为，甚至会改变人们的信念：一个拿钱去得出某个结论的人，最终往往会发自内心地相信那个结论。芒格说，他一辈子都认为自己比大多数人更懂激励的力量，但即便如此，他依然低估了它。</p>
+          <p>他很喜欢讲联邦快递（FedEx）的故事：当年联邦快递的夜班团队总是无法按时把包裹在飞机之间转运完毕，公司试遍了各种办法都无济于事。直到公司把<strong>按小时计薪</strong>改为<strong>按班次计薪</strong>——只要把飞机装完就可以立刻下班回家——延误问题瞬间消失了。</p>
+          <p><strong>如何防范：</strong>在评判一个人的建议或行为之前，先弄清楚他的报酬机制是什么。而当你为别人设定奖励时，确保你奖励的正是你真正想要的结果。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="联邦快递夜班计薪对比：按小时计薪时间越长赚越多，按班次计薪干完即走">
+            <text x="170" y="18" text-anchor="middle" font-size="11.5" font-weight="700" letter-spacing="0.06em" fill="var(--text-muted)">一夜工作的报酬（PAY FOR ONE NIGHT'S WORK）</text>
+            <!-- Shaded incentive wedge between 4h and 7h -->
+            <polygon points="116,104 292,50 292,104" fill="var(--highlight-fill)"/>
+            <!-- Baseline -->
+            <line x1="44" y1="150" x2="300" y2="150" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- By the shift (flat dashed line) -->
+            <line x1="56" y1="104" x2="292" y2="104" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="5 4"/>
+            <text x="292" y="122" text-anchor="end" font-size="12" font-weight="600" fill="var(--ink)">按班次计薪（by the shift）</text>
+            <!-- By the hour (rising solid line) -->
+            <line x1="56" y1="122" x2="292" y2="50" stroke="var(--accent-red)" stroke-width="2.4"/>
+            <text x="292" y="42" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--accent-red)">按小时计薪（by the hour）</text>
+            <!-- Dots on hourly line -->
+            <circle cx="56" cy="122" r="3.5" fill="var(--accent-red)"/>
+            <circle cx="116" cy="104" r="4" fill="var(--ink)"/>
+            <circle cx="175" cy="86" r="3.5" fill="var(--accent-red)"/>
+            <circle cx="234" cy="68" r="3.5" fill="var(--accent-red)"/>
+            <circle cx="292" cy="50" r="4" fill="var(--accent-red)"/>
+            <!-- X axis hour labels -->
+            <text x="56" y="170" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">3h</text>
+            <text x="116" y="170" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">4h</text>
+            <text x="175" y="170" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">5h</text>
+            <text x="234" y="170" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">6h</text>
+            <text x="292" y="170" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">7h</text>
+          </svg>
+          <figcaption class="diagram-caption">按小时计薪变相奖励拖延，按班次计薪直接奖励按时完工</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 防误判法则</span>
+        <p class="rule-text">在听从某人的建议之前，先问清楚：如果我答应了，他会怎么赚钱？如果他因你点头而赚得更多，就去找一个无论你怎么选都一分钱不赚的人征求第二意见。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">喜欢 / 热爱倾向</h2>
+        <span class="chapter-tag">偏袒所爱</span>
+        <span class="chapter-en">Liking/Loving</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>人类天生渴望爱与被爱，这种愿望会扭曲判断。当你<strong>喜欢</strong>某个人或某件事物时，你会本能地忽略他的缺点、顺从他的意愿，并偏爱与他有关的一切。同样的心理也会作用在你产生感情的观点、公司和私有物品上。这种效应在离你最亲近的人身上最强——而那恰恰是最需要诚实判断的地方。</p>
+          <p><strong>如何防范：</strong>把这件事当成陌生人做的来评判，并请一个与该人或该物毫无情感牵绊的旁观者说说他们看到了什么。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 防误判法则</span>
+        <p class="rule-text">当你喜欢的人做了一件你平时会批评的事，想象一下如果是陌生人做了完全相同的事，并按照你评判陌生人的标准去评判它。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">讨厌 / 憎恨倾向</h2>
+        <span class="chapter-tag">排斥所恶</span>
+        <span class="chapter-en">Disliking/Hating</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>这是上一条倾向的镜像。当你<strong>讨厌</strong>某个人时，你会忽略他的优点、扭曲与他有关的事实，甚至仅仅因为“话是他说的”就全盘否定他的观点。这种厌恶感还会蔓延到与他相关的一切事物上，正是它让家族世仇和国家宿怨绵延不绝。</p>
+          <p><strong>如何防范：</strong>把观点和提出观点的人分开评判。在你否决一个讨厌之人的论点前，先像他最出色的辩护者那样，把他的观点以最强的形式复述一遍；如果它依然站不住脚，再公正地否决它。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 防误判法则</span>
+        <p class="rule-text">在否决一个你讨厌的人提出的想法之前，先用自己的话、以它最有力辩护者的口吻把它阐述一遍；只有当它依然成立不了时，再予以否决。</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="ch-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">避免怀疑倾向</h2>
+        <span class="chapter-tag">急于做决定</span>
+        <span class="chapter-en">Doubt-Avoidance</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>怀疑是一种令人难受的状态，大脑天生倾向于通过尽快做出决定来摆脱它。芒格认为这对早期人类很有意义，因为在面对猛兽等危险时犹豫不决可能致命。但放到现代，它会导致人们<strong>过早拍板</strong>——尤其是在困惑或承压的时候，因为恰恰在那些时刻，怀疑的滋味最难熬。</p>
+          <p><strong>如何防范：</strong>留意你刚做出决定时涌上心头的那股“如释重负感”，面对重大决策时，把这种轻松感当成警报。反问自己：这个决定真的必须现在就做吗？如果不是，就设定一个更晚的截止日期，用中间的时间去补齐缺失的信息。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 防误判法则</span>
+        <p class="rule-text">当你因为迅速做出重大决定而感到如释重负时，问自己：如果等一等会出什么问题？如果不会出问题，就定一个更晚的日期再决定，并用这段时间查明你漏掉的信息。</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" id="ch-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">避免不一致性倾向</h2>
+        <span class="chapter-tag">拒绝改变想法</span>
+        <span class="chapter-en">Inconsistency-Avoidance</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>大脑为了节省能量，习惯紧抓已有的东西不放：旧习惯、旧结论、旧忠诚和旧承诺。它本能地抗拒<strong>改变想法</strong>，因此面对违背原有信念的新证据时，要么强行辩解掉，要么干脆视而不见。这种惯性在你公开大声宣称过某个结论后最为强烈，因为改变立场意味着当众承认自己错了。</p>
+          <p><strong>如何防范：</strong>不要急于在公开场合表态承诺，尤其是面对你刚接触的新领域。每当你遇到与自己信念相悖的事实，立刻把它写下来——因为这正是大脑最快“遗忘”的信息。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 防误判法则</span>
+        <p class="rule-text">专门维护一份“反驳我现有信念的事实清单”。每遇到一条新反证，趁大脑还没来得及把它圆过去之前，立刻记下来。</p>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="chapter" id="ch-06">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">好奇心倾向</h2>
+        <span class="chapter-tag">唯一有益的倾向</span>
+        <span class="chapter-en">Curiosity</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>并非芒格清单上的每一条都会把人引向歧途。<strong>好奇心（Curiosity）</strong>——那种想要弄清事物如何运转以及为何如此的冲动——恰好朝着与大多数误判倾向相反的方向发力。它促使人们不只满足于第一个答案，在离开学校很久之后依然持续学习，并敏锐地注意到那些与假设不符的细节。芒格相信，好奇心加上良好的教育，能极大减轻其他心理倾向造成的伤害；同时它把学习变成了乐趣而非苦差，这正是好奇的人能一直学下去的原因。</p>
+          <p><strong>如何善用：</strong>不断追问事物为什么会这样运转，并且广泛阅读自己专业领域之外的书籍——那里的人不会默认你习以为常的那些前提。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 防误判法则</span>
+        <p class="rule-text">当某件事奏效了、但你却不知道为什么奏效时，在再次依赖它之前，先把它背后的原因弄明白。</p>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="chapter" id="ch-07">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2 class="chapter-title">康德式公平倾向</h2>
+        <span class="chapter-tag">期待公平对待</span>
+        <span class="chapter-en">Kantian Fairness</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>哲学家伊曼努尔·康德（Immanuel Kant）主张：你只应按照你愿意所有人都遵循的准则去行动。芒格借用他的名字来命名人们心中普遍怀有的<strong>公平预期（expectation of fairness）</strong>：人们按照“如果人人都这么做就能行得通”的方式行事，也期待别人同样如此。当遭遇不公对待时，人们会爆发强烈反应，甚至不惜损害自身利益——只要觉得对方占了大便宜，人们宁可拒绝一笔原本能让自己变得更好的交易。</p>
+          <p><strong>如何防范：</strong>察觉自己是不是正在被“不公平感”左右决策，反问自己：如果不考虑公不公平，我会怎么选？同时也要预见到，当别人觉得你对他们不公时，他们同样会做出同样激烈的反击。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 防误判法则</span>
+        <p class="rule-text">当你因为觉得不公平而想拒绝一个提议时，问问自己：如果对方从中一无所获，你会接受这个条件吗？如果会，那拦住你的就只有“不公平感”本身。</p>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="chapter" id="ch-08">
+      <div class="chapter-header">
+        <span class="chapter-num">08</span>
+        <h2 class="chapter-title">艳羡 / 嫉妒倾向</h2>
+        <span class="chapter-tag">与他人攀比</span>
+        <span class="chapter-en">Envy/Jealousy</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p><strong>嫉妒（Envy）</strong>是人类最强烈的情感之一，而且矛头大多指向身边亲近的人——朋友、同事、亲戚，而不是遥不可及的巨富。它暗中驱动着大量不必要的消费与冒险。令芒格深感震撼的是：嫉妒造成如此巨大的破坏，人们却极少谈论它，几乎从不承认自己嫉妒，甚至连对自己都不承认。</p>
+          <p><strong>如何防范：</strong>把今天的自己与过去的自己比较，而不是与身边的人比较。当你突然想要一件以前根本不想要的东西时，检查一下是不是仅仅因为身边的某个人拥有了它。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 防误判法则</span>
+        <p class="rule-text">当你突然想要一样以前从未想要过的东西，问自己：如果你认识的人里谁都没有它，你还会想要吗？如果不会，那驱动你的是嫉妒，而不是需求。</p>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="chapter" id="ch-09">
+      <div class="chapter-header">
+        <span class="chapter-num">09</span>
+        <h2 class="chapter-title">回馈倾向</h2>
+        <span class="chapter-tag">礼尚往来与报复</span>
+        <span class="chapter-en">Reciprocation</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>人类有一种强烈的冲动，要回报自己收到的一切——既包括恩惠，也包括伤害。这在总体上促进了人类合作，但极易被人利用来对付你。一份小小的礼物就能制造出亏欠感，让你更容易答应随后而来的请求。<strong>回馈倾向（reciprocation）</strong>的牵引力通常在潜意识层面运作，所以当你屈服于它时，还会以为那是自己自由做出的选择。</p>
+          <p><strong>如何防范：</strong>把每一个请求都独立评判，假设之前从未有过任何恩惠。如果你的工作涉及采购，绝不接受供应商的礼物。而当别人伤害你时，反击之前先停一停，因为“以牙还牙”的冲动和“投桃报李”的冲动一样强烈。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 防误判法则</span>
+        <p class="rule-text">当一个曾送你礼物或帮过你忙的人向你提出请求时，想象那份礼物从未送出过，然后按照那种情况下的想法来回应这个请求。</p>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="chapter" id="ch-10">
+      <div class="chapter-header">
+        <span class="chapter-num">10</span>
+        <h2 class="chapter-title">受简单联想影响的倾向</h2>
+        <span class="chapter-tag">爱屋及乌与迁怒</span>
+        <span class="chapter-en">Influence-from-Mere-Association</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>人们会依据与某物恰好绑定在一起的东西来评判它，即便两者之间毫无实质关联。绝大多数广告都是这样运作的：把商品摆在人们本就喜欢的事物旁边，让那份好感自然“沾染”到商品上。<strong>简单联想（Association）</strong>也会让人讨厌带来坏消息的信使，还会让人以为过去奏效的方法在仅仅“看起来相似”的新场景下也同样管用。</p>
+          <p><strong>如何防范：</strong>把事物本身与包裹它的周边环境剥离开，问自己单独看它到底怎么样。面对坏消息时要格外警惕：如果你对报信的人大发雷霆，他们以后就不会再告诉你坏消息，于是出了问题你永远是最后一个知道的人。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 防误判法则</span>
+        <p class="rule-text">当有人给你带来坏消息时，在回应消息本身之前先向他表示感谢。如果你冲他发火，人们就会停止向你汇报，你终将成为最后一个知情的人。</p>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="chapter" id="ch-11">
+      <div class="chapter-header">
+        <span class="chapter-num">11</span>
+        <h2 class="chapter-title">简单的、避免痛苦的心理否认</h2>
+        <span class="chapter-tag">回避残酷事实</span>
+        <span class="chapter-en">Simple, Pain-Avoiding Psychological Denial</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>当真相过于痛苦时，大脑会把它扭曲，直到自己能够承受为止。芒格发现，这种<strong>心理否认（denial）</strong>在爱情、死亡与成瘾这三个最难直面现实的领域破坏力最大。早在两千多年前，古希腊演说家德摩斯梯尼（Demosthenes）就说过：“人总是相信自己希望为真的事。”</p>
+          <p><strong>如何防范：</strong>在你最输不起的领域，要对自己持有的观点保持最高程度的怀疑。问自己：如果这个答案与我的任何私心期望都无关，我会相信什么？并且在身边至少保留一位在你不想听时依然敢对你说真话的人。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 防误判法则</span>
+        <p class="rule-text">在你最渴望得到某个特定答案的问题上，去问一个毫无利害关系的人他看到了什么。当他的看法与你的不同时，相信他的。</p>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="chapter" id="ch-12">
+      <div class="chapter-header">
+        <span class="chapter-num">12</span>
+        <h2 class="chapter-title">自视过高倾向</h2>
+        <span class="chapter-tag">高估自己</span>
+        <span class="chapter-en">Excessive Self-Regard</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>大多数人对自己的评价，以及对任何属于自己的东西的评价，都高于局外人的评价。在任何群体中，数学上只能有一半人处于中位数之上，然而绝大多数人都把自己划进那一半。同样的心理也让人们一旦拥有了某样东西，就立刻觉得它更值钱（禀赋效应）。这种<strong>自视过高（self-regard）</strong>感觉起来像自信，却会导致下注过大、犯错后死不承认。</p>
+          <p><strong>如何防范：</strong>强迫自己以旁观者的冷静眼光审视自己、家人与财产。用当时白纸黑字记录下来的真实结果来评估自己的过往表现，而不是凭记忆；并主动请诚实的人评价你的工作。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 185" role="img" aria-label="正态分布钟形曲线：任何群体中只有50%在中位数之上，50%在中位数之下">
+            <text x="170" y="18" text-anchor="middle" font-size="11.5" font-weight="700" letter-spacing="0.06em" fill="var(--text-muted)">群体真实分布（WHERE THE GROUP STANDS）</text>
+            <!-- Left half (below) -->
+            <path d="M 36 146 C 92 146, 120 46, 170 46 L 170 146 Z" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+            <!-- Right half (above) -->
+            <path d="M 170 46 C 220 46, 248 146, 304 146 L 170 146 Z" fill="var(--highlight-fill)"/>
+            <!-- Bell curve stroke -->
+            <path d="M 36 146 C 92 146, 120 46, 170 46 C 220 46, 248 146, 304 146" fill="none" stroke="var(--ink)" stroke-width="2.2"/>
+            <!-- Median vertical dashed line -->
+            <line x1="170" y1="36" x2="170" y2="146" stroke="var(--accent-red)" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <!-- Baseline -->
+            <line x1="30" y1="146" x2="310" y2="146" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Percentages -->
+            <text x="88" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">50%</text>
+            <text x="252" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-red)">50%</text>
+            <!-- Axis labels -->
+            <text x="58" y="168" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">中位数以下</text>
+            <text x="170" y="168" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--accent-red)">中位数</text>
+            <text x="282" y="168" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">中位数以上</text>
+          </svg>
+          <figcaption class="diagram-caption">数学上永远只有 50% 在中位数以上，但大多数人都觉得自己是其中之一</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 防误判法则</span>
+        <p class="rule-text">在评估自己擅长某件事到什么程度之前，先翻看当时书面记录的真实结果，而不是凭你的记忆。如果没有书面记录，从今天起开始记。</p>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="chapter" id="ch-13">
+      <div class="chapter-header">
+        <span class="chapter-num">13</span>
+        <h2 class="chapter-title">过度乐观倾向</h2>
+        <span class="chapter-tag">盲目期待最好结果</span>
+        <span class="chapter-en">Overoptimism</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>期待事情比实际情况进展得更顺利是人之常情。<strong>过度乐观（Overoptimism）</strong>在多步骤计划中最难察觉，因为单看每一步似乎都十拿九稳。芒格给出的解药是把简单的概率数学变成习惯：一个包含 5 个步骤的计划，哪怕每一步都有 <strong>90%</strong> 的成功率，整个计划顺利成功的概率也只有约 <strong>59%</strong>（0.9⁵ ≈ 0.59）。</p>
+          <p><strong>如何防范：</strong>把计划所依赖的每一步都写下来，给每一步一个诚实的成功概率，然后把它们全部相乘——按最终乘出来的总概率来做预案，而不是盯着看起来最稳妥的那一步。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="5步计划每步90%成功率，累计成功率从100%依次降至90%、81%、73%、66%、59%">
+            <text x="170" y="18" text-anchor="middle" font-size="11.5" font-weight="700" letter-spacing="0.06em" fill="var(--text-muted)">计划整体成功率（CHANCE THE PLAN WORKS）</text>
+            <!-- Baseline -->
+            <line x1="36" y1="154" x2="304" y2="154" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Vertical drop lines -->
+            <g stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3">
+              <line x1="48" y1="54" x2="48" y2="154"/>
+              <line x1="97" y1="64" x2="97" y2="154"/>
+              <line x1="146" y1="73" x2="146" y2="154"/>
+              <line x1="195" y1="81" x2="195" y2="154"/>
+              <line x1="244" y1="88" x2="244" y2="154"/>
+              <line x1="293" y1="95" x2="293" y2="154"/>
+            </g>
+            <!-- Connecting line -->
+            <polyline points="48,54 97,64 146,73 195,81 244,88 293,95" fill="none" stroke="var(--ink)" stroke-width="2.2"/>
+            <!-- Nodes -->
+            <circle cx="48" cy="54" r="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+            <circle cx="97" cy="64" r="5" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.8"/>
+            <circle cx="146" cy="73" r="5" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.8"/>
+            <circle cx="195" cy="81" r="5" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.8"/>
+            <circle cx="244" cy="88" r="5" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.8"/>
+            <circle cx="293" cy="95" r="6" fill="var(--accent-red)"/>
+            <!-- Value labels -->
+            <text x="48" y="42" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">100%</text>
+            <text x="97" y="52" text-anchor="middle" font-size="11.5" fill="var(--ink)">90%</text>
+            <text x="146" y="61" text-anchor="middle" font-size="11.5" fill="var(--ink)">81%</text>
+            <text x="195" y="69" text-anchor="middle" font-size="11.5" fill="var(--ink)">73%</text>
+            <text x="244" y="76" text-anchor="middle" font-size="11.5" fill="var(--ink)">66%</text>
+            <text x="293" y="81" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">59%</text>
+            <!-- Step labels -->
+            <text x="48" y="172" text-anchor="middle" font-size="11" fill="var(--text-muted)">起点</text>
+            <text x="97" y="172" text-anchor="middle" font-size="11" fill="var(--text-muted)">步 1</text>
+            <text x="146" y="172" text-anchor="middle" font-size="11" fill="var(--text-muted)">步 2</text>
+            <text x="195" y="172" text-anchor="middle" font-size="11" fill="var(--text-muted)">步 3</text>
+            <text x="244" y="172" text-anchor="middle" font-size="11" fill="var(--text-muted)">步 4</text>
+            <text x="293" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-red)">步 5</text>
+          </svg>
+          <figcaption class="diagram-caption">每步 90% 成功率，连续 5 步后整体成功率仅剩 59%</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 防误判法则</span>
+        <p class="rule-text">启动一个计划前，列出每一个必须成功的步骤，给每一步打一个百分制概率并全部相乘——那才是整个计划真正能成的概率。</p>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="chapter" id="ch-14">
+      <div class="chapter-header">
+        <span class="chapter-num">14</span>
+        <h2 class="chapter-title">被剥夺超级反应倾向</h2>
+        <span class="chapter-tag">对损失反应过度</span>
+        <span class="chapter-en">Deprival-Superreaction</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>人们对“失去某物”的反应，远比“得到同一样东西”强烈得多。在心理学实验中，一笔损失带来的痛苦，通常是同等收益带来愉悦感的<strong>大约两倍</strong>；而且当一件差点到手的东西被拿走时，反应同样剧烈。正是这种对<strong>损失的恐惧（fear of loss）</strong>，让人们死守早已失败的投资和计划迟迟不肯放手，一味幻想着“熬回本再走”。</p>
+          <p><strong>如何防范：</strong>站在此时此刻重新评估每一个决定。已经失去的东西无论你怎么选都拿不回来了，不应计入决策依据。在拍卖会、谈判等明知冲动会很强烈的场合，提前写下你的底线并严格遵守。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="损失厌恶对比：失去的痛苦强度(-2)是获得愉悦强度(+1)的两倍">
+            <text x="170" y="20" text-anchor="middle" font-size="11.5" font-weight="700" letter-spacing="0.06em" fill="var(--text-muted)">心理感受强度（HOW STRONGLY IT IS FELT）</text>
+            <!-- Zero vertical axis at x=196 -->
+            <line x1="196" y1="38" x2="196" y2="146" stroke="var(--ink)" stroke-width="1.8"/>
+            <!-- Gain +1 bar -->
+            <rect x="196" y="52" width="66" height="28" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="186" y="71" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--ink)">获得（gain）</text>
+            <text x="272" y="71" font-size="14" font-weight="700" fill="var(--ink)">+1</text>
+            <!-- Loss -2 bar -->
+            <rect x="64" y="102" width="132" height="28" fill="var(--accent-red)" opacity="0.88" stroke="var(--accent-red)" stroke-width="1.6"/>
+            <text x="206" y="121" font-size="12.5" font-weight="700" fill="var(--accent-red)">失去（loss）</text>
+            <text x="54" y="121" text-anchor="end" font-size="14" font-weight="700" fill="var(--accent-red)">−2</text>
+          </svg>
+          <figcaption class="diagram-caption">同等金额下，失去的痛苦约是获得快乐的两倍</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 防误判法则</span>
+        <p class="rule-text">走进拍卖场或谈判桌之前，先把你愿意支付的最高上限写下来。价格一到那个数字就立刻收手，不管你觉得自己离赢只差多近。</p>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="chapter" id="ch-15">
+      <div class="chapter-header">
+        <span class="chapter-num">15</span>
+        <h2 class="chapter-title">社会认同倾向</h2>
+        <span class="chapter-tag">从众效应</span>
+        <span class="chapter-en">Social-Proof</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>当人们不确定该做什么时，就会模仿身边人的做法——包括模仿大家“什么都不做”。<strong>社会认同（Social proof）</strong>在人们感到困惑或承受压力时威力最大，而那恰恰是最需要独立思考的时刻。因为每个人都在盯着别人看，整个群体完全可能集体犯错，而且每个人都从他人的镇定中获得了虚假的安全感。</p>
+          <p><strong>如何防范：</strong>当你周围所有人都在做同一件事时，查证一下到底有没有人真正核实过这样做是对的。当某件事明显不对时，率先站出来行动，别等别人先动。芒格还特别指出，不良风气也是靠社会认同蔓延的，因此必须在别人开始效仿之前及早制止。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 防误判法则</span>
+        <p class="rule-text">当你身边所有人都在做某件事时，随便问其中一个人：你怎么知道这是对的？如果没人真正核实过，就别把“大家都在做”当成理由。</p>
+      </div>
+    </section>
+
+    <!-- 16 -->
+    <section class="chapter" id="ch-16">
+      <div class="chapter-header">
+        <span class="chapter-num">16</span>
+        <h2 class="chapter-title">对比错误反应倾向</h2>
+        <span class="chapter-tag">凭对比做判断</span>
+        <span class="chapter-en">Contrast-Misreaction</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>人类的感官与大脑天生对“差异”敏感，对“绝对大小”迟钝。一个价格摆在更高的价格旁边，立刻就显得很便宜。<strong>对比效应（Contrast）</strong>还会掩盖缓慢的渐变：每个月 <strong>2%</strong> 的变化，相邻两个月之间微乎其微、难以察觉，但持续三年后，基数就会翻倍（达到 <strong>2.04 倍</strong>）。许多灾难都是这样一步步悄无声息地降临的，每一步都小得不足以触发警报。</p>
+          <p><strong>如何防范：</strong>拿固定的客观基准去衡量事物，而不是拿恰好摆在它旁边的东西去比。每隔一段时间，把现状和很久以前的起点做一次对比，而不仅仅和上个月对比。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="每月递增2%持续36个月，从1.00悄然翻倍至2.04">
+            <text x="170" y="18" text-anchor="middle" font-size="11.5" font-weight="700" letter-spacing="0.06em" fill="var(--text-muted)">每月 2% 持续 36 个月（2% A MONTH FOR 36 MONTHS）</text>
+            <!-- Reference horizontal dashed lines -->
+            <line x1="54" y1="54" x2="294" y2="54" stroke="var(--border)" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <line x1="54" y1="104" x2="294" y2="104" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <!-- Base region (0 to 1.00) -->
+            <rect x="54" y="104" width="240" height="50" fill="var(--highlight-fill)" opacity="0.4"/>
+            <!-- Compounding growth wedge (1.00 to 2.04) -->
+            <path d="M 54 104 Q 186 86, 294 52 L 294 104 Z" fill="var(--accent-red)" opacity="0.28"/>
+            <path d="M 54 104 Q 186 86, 294 52" fill="none" stroke="var(--accent-red)" stroke-width="2.4"/>
+            <!-- Baseline -->
+            <line x1="54" y1="154" x2="298" y2="154" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Y labels -->
+            <text x="46" y="58" text-anchor="end" font-size="12" font-weight="700" fill="var(--accent-red)">2.04</text>
+            <text x="46" y="108" text-anchor="end" font-size="12" font-weight="600" fill="var(--ink)">1.00</text>
+            <!-- X labels -->
+            <text x="54" y="172" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">0</text>
+            <text x="134" y="172" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">12</text>
+            <text x="214" y="172" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">24</text>
+            <text x="294" y="172" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">36 个月</text>
+          </svg>
+          <figcaption class="diagram-caption">温水煮青蛙：每月 2% 难以察觉，36 个月后已悄然翻倍</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 防误判法则</span>
+        <p class="rule-text">当一个价格看起来很便宜时，拿它和你看到它之前原本打算付的预算去比，而不是拿它旁边标着的那个高价去比。</p>
+      </div>
+    </section>
+
+    <!-- 17 -->
+    <section class="chapter" id="ch-17">
+      <div class="chapter-header">
+        <span class="chapter-num">17</span>
+        <h2 class="chapter-title">受压力影响的倾向</h2>
+        <span class="chapter-tag">高压下做决策</span>
+        <span class="chapter-en">Stress-Influence</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>突如其来的<strong>压力（stress）</strong>会改变人的思考方式。轻度压力能提高警觉、改善表现，但沉重压力会彻底摧毁判断力。不仅如此，压力还会放大其他所有误判倾向：重压之下，人们更容易盲从他人、更急于草率拍板以摆脱怀疑、也更倾向于服从任何看似掌权的人。这正是为什么许多最糟糕的决定都是在危机中做出的。</p>
+          <p><strong>如何防范：</strong>只要能等，绝不在重压之下做重大决定。对于可以预见的危机，在头脑冷静的时候提前想好应对方案并写下来，等危机真正来临时照着预案执行，而不是凭恐慌临场决定。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 防误判法则</span>
+        <p class="rule-text">现在就白纸黑字写下来：如果失去工作、健康或积蓄，你会怎么办。当危机真正降临时，照着写好的预案走，而不是在恐慌中做决定。</p>
+      </div>
+    </section>
+
+    <!-- 18 -->
+    <section class="chapter" id="ch-18">
+      <div class="chapter-header">
+        <span class="chapter-num">18</span>
+        <h2 class="chapter-title">错误衡量易得性倾向</h2>
+        <span class="chapter-tag">偏信脑中浮现的信息</span>
+        <span class="chapter-en">Availability-Misweighing</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>大脑会给那些最容易浮现在脑海中的信息赋予过高权重——也就是生动鲜活、刚刚发生、或就摆在眼前的东西。而那些枯燥、缓慢或不在视线范围内的事实，即便实际上重要得多，也往往被严重低估。芒格说得极其直白：<strong>一个想法并不会仅仅因为容易想起，就变得更有价值</strong>。</p>
+          <p><strong>如何防范：</strong>面对重要决策时使用<strong>检查清单（checklists）</strong>，让枯燥的要点和鲜活的要点获得同等关注；凡是能用数据清点的地方就别靠记忆；并且刻意去寻找那些不在眼前的事实，因为它们正是你最可能遗漏的关键。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 防误判法则</span>
+        <p class="rule-text">在做重要决定之前，列出一份包含所有关键因素的检查清单，逐项核对——这样你原本会遗忘的枯燥要素，就能得到和鲜活要素同等的重视。</p>
+      </div>
+    </section>
+
+    <!-- 19 -->
+    <section class="chapter" id="ch-19">
+      <div class="chapter-header">
+        <span class="chapter-num">19</span>
+        <h2 class="chapter-title">不用就忘倾向</h2>
+        <span class="chapter-tag">技能退化</span>
+        <span class="chapter-en">Use-It-or-Lose-It</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>技能一旦长期不用就会<strong>退化（fade）</strong>。这会带来双重伤害：你不仅失去了曾经掌握的本领，而且手里只剩下一小套熟悉的想法，不管合不合适都硬套到每个问题上。正如那句老话所说：“手里只有一把锤子的人，看什么问题都像钉子。”芒格警告，只懂一个领域的人会不知不觉掉进这个陷阱。</p>
+          <p><strong>如何防范：</strong>持续演练那些平时用得少、但关键时刻很有用的技能；学习多个学科的核心大观念，让你的工具箱里不止一件工具；并且把重要技能练到炉火纯青——因为练到纯熟的技能退化得比一知半解的技能慢得多。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 防误判法则</span>
+        <p class="rule-text">列出一份“未来会用到但平时很少用”的技能清单，按固定周期定期演练，不要等到急用时才临时抱佛脚。</p>
+      </div>
+    </section>
+
+    <!-- 20 -->
+    <section class="chapter" id="ch-20">
+      <div class="chapter-header">
+        <span class="chapter-num">20</span>
+        <h2 class="chapter-title">化学物质错误影响倾向</h2>
+        <span class="chapter-tag">酒精与药物</span>
+        <span class="chapter-en">Drug-Misinfluence</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>芒格对这一条只写了几行字，因为<strong>酒精和药物（alcohol and drugs）</strong>对判断力的破坏早已人尽皆知。真正让它格外危险的，是它与“心理否认”的联动：受伤害最深的人往往是最后一个意识到问题的人，因为大脑在成瘾领域最擅长掩盖痛苦的真相。</p>
+          <p><strong>如何防范：</strong>绝不在饮酒或受其他精神活性物质影响时做重要决定。如果身边亲近的人对你的饮酒或用药习惯表示担忧，相信他们的判断而不是你自己的——因为你的判断正处于否认心理的遮蔽之下。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 防误判法则</span>
+        <p class="rule-text">如果你最亲近的人说你喝得太多了，请相信他们而不是相信自己——因为酒精最擅长蒙蔽的人正是你自己。</p>
+      </div>
+    </section>
+
+    <!-- 21 -->
+    <section class="chapter" id="ch-21">
+      <div class="chapter-header">
+        <span class="chapter-num">21</span>
+        <h2 class="chapter-title">衰老错误影响倾向</h2>
+        <span class="chapter-tag">年龄增长</span>
+        <span class="chapter-en">Senescence-Misinfluence</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>随着<strong>年龄增长（age）</strong>，大脑会慢慢丧失一部分机能。学习复杂新技能的能力最先衰退，而长期反复操练的老本领则保持得稳固得多。每个人的衰退速度各不相同。芒格相信，终身保持思考与学习、并乐在其中，能够有效延缓衰退——尽管没有任何办法能完全阻止它。</p>
+          <p><strong>如何防范：</strong>随着年岁增长，有意识地坚持学习，尤其是涉足自己陌生的领域。同时在身边留住那些敢于直言的人，让他们在你的判断力开始滑坡时及时提醒你——因为你自己是最难察觉这一点的。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 防误判法则</span>
+        <p class="rule-text">找一位你信任的人，提前拜托他在你的判断力开始下滑时直白地告诉你。当他真的这么说时，相信他——因为你永远是最后一个察觉的人。</p>
+      </div>
+    </section>
+
+    <!-- 22 -->
+    <section class="chapter" id="ch-22">
+      <div class="chapter-header">
+        <span class="chapter-num">22</span>
+        <h2 class="chapter-title">权威错误影响倾向</h2>
+        <span class="chapter-tag">盲从权威</span>
+        <span class="chapter-en">Authority-Misinfluence</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>人类天生倾向于追随领导者，甚至在领导明显犯错时也照跟不误。一个头衔、一身制服或一副自信的神态，往往就足以让人服从。<strong>权威（Authority）</strong>会逐级放大错误：当最高层的人判断失误，或下属领会错了意图，这个错误就会一路贯彻到底，因为下面没人敢提出质疑。</p>
+          <p><strong>如何防范：</strong>根据指令的内容本身来评判它，而不是看发号施令的人是谁。而当你自己是掌权者时，给下属提供真正安全、畅通的质疑渠道，并在他们提出质疑时由衷感谢——因为他们往往比你更早发现错误。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 防误判法则</span>
+        <p class="rule-text">当你被要求做一件看起来不对劲的事时，问自己：如果下达同样指令的是一个陌生人，我会怎么做？如果你会拒绝陌生人，那就请质疑这道指令。</p>
+      </div>
+    </section>
+
+    <!-- 23 -->
+    <section class="chapter" id="ch-23">
+      <div class="chapter-header">
+        <span class="chapter-num">23</span>
+        <h2 class="chapter-title">废话倾向</h2>
+        <span class="chapter-tag">空谈误事</span>
+        <span class="chapter-en">Twaddle</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>人类会制造海量的无实质内容言论——比如对一无所知的事情高谈阔论，或是冗长却言之无物的解释。芒格把这叫做<strong>废话（twaddle）</strong>，他认为废话最大的危害，在于妨碍那些真正埋头干正事的人。</p>
+          <p><strong>如何防范：</strong>把重要决策权牢牢掌握在真正懂行的人手里，把只会空谈的人请出会议室。每当有人言之凿凿地抛出断言时，追问支撑它的事实依据；而当你自己不懂某件事时，坦承不知，少说为妙。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 防误判法则</span>
+        <p class="rule-text">当有人信心十足地抛出一个断言，追问他这基于哪些事实。如果他说不出任何事实，就把他的话从你的决策中彻底剔除。</p>
+      </div>
+    </section>
+
+    <!-- 24 -->
+    <section class="chapter" id="ch-24">
+      <div class="chapter-header">
+        <span class="chapter-num">24</span>
+        <h2 class="chapter-title">重视理由倾向</h2>
+        <span class="chapter-tag">只要给个理由就买账</span>
+        <span class="chapter-en">Reason-Respecting</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>当一个请求或指令附带了理由时，人们的接受意愿会高得多。这本身是有益的，因为人们在理解“为什么”之后学得更快、干得更好。但这种心理习惯如此强大，以至于哪怕是一个<strong>站不住脚甚至毫无意义的理由</strong>，都能显著提高人们的顺从度，从而极易被人利用。</p>
+          <p><strong>如何防范：</strong>审视别人给你的每一个理由——尤其是对方想从你身上有所图时——问问自己：这是真正的实质理由，还是仅仅听起来像理由的空话？反过来，当你要求别人做事时，请给出真实的理由，因为这会让他们把工作做得更好、更用心。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 防误判法则</span>
+        <p class="rule-text">当别人为请求给出一个理由时，检查一下它是否提供了任何新信息。“因为我必须这样做”毫无新信息；“因为那笔订单取消了”才算真理由。</p>
+      </div>
+    </section>
+
+    <!-- 25 -->
+    <section class="chapter" id="ch-25">
+      <div class="chapter-header">
+        <span class="chapter-num">25</span>
+        <h2 class="chapter-title">Lollapalooza 效应</h2>
+        <span class="chapter-tag">多种倾向叠加共振</span>
+        <span class="chapter-en">Lollapalooza</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>上述心理倾向极少单独出场。当好几种倾向朝同一个方向同时发力时，产生的结果绝不是“稍微强一点”，而是<strong>极端而剧烈的后果</strong>。芒格把这种叠加共振称为 <strong>Lollapalooza 效应</strong>，他认为邪教洗脑以及人类历史上许多最惨重的决策失误，背后都是它在作祟。</p>
+          <p>最经典的案例是 1961 年耶鲁大学的<strong>斯坦利·米尔格拉姆（Stanley Milgram）电击实验</strong>：普通男性受试者被要求每当陌生人答错题时就施加电击，每次递增一档，分 30 级从 15 伏一直升到 450 伏。那位陌生人其实是演员，电击也是假的，但受试者并不知情。结果 <strong>40 名</strong>受试者中，有 <strong>26 人</strong>一路按到了最高档的 <strong>450 伏</strong>。芒格指出，单靠“服从权威”并不足以解释这一结果：电压是小步递增的（对比效应）、每一步都顺着前一步的惯性走下去（避免不一致），而且他们被告知这是为了科学（重视理由）。</p>
+          <p><strong>如何防范：</strong>当某种处境强烈地把你推向某个方向时，拿出这份 25 条清单逐一清点：到底有几种心理倾向正在朝同一方向发力？发现的条数越多，你就越应该放慢脚步。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="米尔格拉姆实验结果：40名受试者中有26人一直加压到450伏">
+            <text x="170" y="18" text-anchor="middle" font-size="11.5" font-weight="700" letter-spacing="0.06em" fill="var(--text-muted)">一路加压至 450 伏的受试者（WENT TO 450 VOLTS）</text>
+            <!-- 10x4 grid: 40 squares, 26 filled red, 14 unfilled -->
+            <g transform="translate(32, 34)">
+              <!-- Row 1: 10 filled (1..10) -->
+              <g fill="var(--accent-red)" stroke="var(--accent-red)" stroke-width="1">
+                <rect x="0" y="0" width="22" height="22" rx="2"/><rect x="28" y="0" width="22" height="22" rx="2"/><rect x="56" y="0" width="22" height="22" rx="2"/><rect x="84" y="0" width="22" height="22" rx="2"/><rect x="112" y="0" width="22" height="22" rx="2"/>
+                <rect x="140" y="0" width="22" height="22" rx="2"/><rect x="168" y="0" width="22" height="22" rx="2"/><rect x="196" y="0" width="22" height="22" rx="2"/><rect x="224" y="0" width="22" height="22" rx="2"/><rect x="252" y="0" width="22" height="22" rx="2"/>
+                <!-- Row 2: 10 filled (11..20) -->
+                <rect x="0" y="28" width="22" height="22" rx="2"/><rect x="28" y="28" width="22" height="22" rx="2"/><rect x="56" y="28" width="22" height="22" rx="2"/><rect x="84" y="28" width="22" height="22" rx="2"/><rect x="112" y="28" width="22" height="22" rx="2"/>
+                <rect x="140" y="28" width="22" height="22" rx="2"/><rect x="168" y="28" width="22" height="22" rx="2"/><rect x="196" y="28" width="22" height="22" rx="2"/><rect x="224" y="28" width="22" height="22" rx="2"/><rect x="252" y="28" width="22" height="22" rx="2"/>
+                <!-- Row 3: 6 filled (21..26) -->
+                <rect x="0" y="56" width="22" height="22" rx="2"/><rect x="28" y="56" width="22" height="22" rx="2"/><rect x="56" y="56" width="22" height="22" rx="2"/><rect x="84" y="56" width="22" height="22" rx="2"/><rect x="112" y="56" width="22" height="22" rx="2"/>
+                <rect x="140" y="56" width="22" height="22" rx="2"/>
+              </g>
+              <!-- Remaining 14 unfilled (27..40) -->
+              <g fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2" opacity="0.65">
+                <rect x="168" y="56" width="22" height="22" rx="2"/><rect x="196" y="56" width="22" height="22" rx="2"/><rect x="224" y="56" width="22" height="22" rx="2"/><rect x="252" y="56" width="22" height="22" rx="2"/>
+                <rect x="0" y="84" width="22" height="22" rx="2"/><rect x="28" y="84" width="22" height="22" rx="2"/><rect x="56" y="84" width="22" height="22" rx="2"/><rect x="84" y="84" width="22" height="22" rx="2"/><rect x="112" y="84" width="22" height="22" rx="2"/>
+                <rect x="140" y="84" width="22" height="22" rx="2"/><rect x="168" y="84" width="22" height="22" rx="2"/><rect x="196" y="84" width="22" height="22" rx="2"/><rect x="224" y="84" width="22" height="22" rx="2"/><rect x="252" y="84" width="22" height="22" rx="2"/>
+              </g>
+            </g>
+            <text x="170" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-red)">26 / 40（65%）</text>
+          </svg>
+          <figcaption class="diagram-caption">多种倾向叠加时，65% 的普通人被推向了 450 伏极限</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 防误判法则</span>
+        <p class="rule-text">当你感到有一股强大力量把你拉向某个选择时，把另外 24 条倾向逐一过一遍，数一数有几条正朝同一方向推你。如果超过好几条，立刻推迟决定，并请局外人给出意见。</p>
+      </div>
+    </section>
+
+    <!-- 25 Rules Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 查理·芒格 25 条防误判行动法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">奖惩超级反应</span><span class="r-desc">听从建议前先查对方的利益机制；若他因你点头而赚钱，找无利益冲突者求第二意见。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">喜欢 / 热爱</span><span class="r-desc">所爱之人做了你会批评的事，想象成陌生人所为，按同样标准评判。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">讨厌 / 憎恨</span><span class="r-desc">否决讨厌之人的观点前，先以最强辩护者的口吻复述一遍，仍站不住再否决。</span></li>
+        <li><span class="r-num">04</span><span class="r-topic">避免怀疑</span><span class="r-desc">迅速拍板后的如释重负感是警报；若等待无害，推迟决定日期并补齐信息。</span></li>
+        <li><span class="r-num">05</span><span class="r-topic">避免不一致</span><span class="r-desc">维护书面“反证清单”，每遇到违背信念的新事实立刻记下，防大脑辩解忘却。</span></li>
+        <li><span class="r-num">06</span><span class="r-topic">好奇心</span><span class="r-desc">某件事奏效却不知为何时，在再次依赖它之前先弄清背后的原理。</span></li>
+        <li><span class="r-num">07</span><span class="r-topic">康德式公平</span><span class="r-desc">因觉得不公想拒绝提议时，问“若对方一无所获我是否接受”，剥离情绪干扰。</span></li>
+        <li><span class="r-num">08</span><span class="r-topic">艳羡 / 嫉妒</span><span class="r-desc">突然想要以前不想要的东西，问“如果熟人都没有我还要吗”——不是需求就是嫉妒。</span></li>
+        <li><span class="r-num">09</span><span class="r-topic">回馈倾向</span><span class="r-desc">面对送过礼或帮过忙的人的请求，假设那份恩惠从未发生过来独立决策。</span></li>
+        <li><span class="r-num">10</span><span class="r-topic">简单联想</span><span class="r-desc">有人报坏消息时先致谢再谈事；冲报信者发火只会让你最后才知情。</span></li>
+        <li><span class="r-num">11</span><span class="r-topic">心理否认</span><span class="r-desc">在你最渴望某个答案的问题上，问毫无利害关系的人；意见分歧时相信他。</span></li>
+        <li><span class="r-num">12</span><span class="r-topic">自视过高</span><span class="r-desc">评估自身水平要看当时的书面记录而非记忆；没有记录就从今天起开始记。</span></li>
+        <li><span class="r-num">13</span><span class="r-topic">过度乐观</span><span class="r-desc">列出计划的每个关键步骤并估出概率相乘，那才是整体成功的真实概率。</span></li>
+        <li><span class="r-num">14</span><span class="r-topic">被剥夺超级反应</span><span class="r-desc">拍卖或谈判前写下最高出价上限，一到数字就立刻收手，不论离赢多近。</span></li>
+        <li><span class="r-num">15</span><span class="r-topic">社会认同</span><span class="r-desc">大家都在做某事时问清有没有人真正核实过；若没人查证，别把从众当理由。</span></li>
+        <li><span class="r-num">16</span><span class="r-topic">对比错误反应</span><span class="r-desc">觉得便宜时，拿它和原本预算比，而不是和旁边标着的高价锚点比。</span></li>
+        <li><span class="r-num">17</span><span class="r-topic">压力影响</span><span class="r-desc">冷静时提前写好失业、生病或亏损预案，危机来临时按预案执行而非恐慌拍板。</span></li>
+        <li><span class="r-num">18</span><span class="r-topic">易得性误判</span><span class="r-desc">重要决策前写检查清单并逐项核对，让枯燥要素与鲜活要素获得同等重视。</span></li>
+        <li><span class="r-num">19</span><span class="r-topic">不用就忘</span><span class="r-desc">列出重要但少用的技能，按固定计划定期演练，别等急用时才发现生疏。</span></li>
+        <li><span class="r-num">20</span><span class="r-topic">化学物质影响</span><span class="r-desc">若最亲近的人提醒你喝多了，相信他们而非自己——酒精最会蒙蔽当事人。</span></li>
+        <li><span class="r-num">21</span><span class="r-topic">衰老影响</span><span class="r-desc">拜托信任的人在自己判断力滑坡时直言相告，并在那时选择相信他们。</span></li>
+        <li><span class="r-num">22</span><span class="r-topic">权威影响</span><span class="r-desc">接到可疑指令时，想象如果是陌生人下令你会不会拒绝；若会拒绝就提出质疑。</span></li>
+        <li><span class="r-num">23</span><span class="r-topic">废话倾向</span><span class="r-desc">面对自信的断言追问支撑事实；说不出事实的空谈直接剔除出决策之外。</span></li>
+        <li><span class="r-num">24</span><span class="r-topic">重视理由</span><span class="r-desc">检验对方给的理由是否提供了实质新信息，警惕听起来像理由的空话。</span></li>
+        <li><span class="r-num">25</span><span class="r-topic">Lollapalooza 效应</span><span class="r-desc">感到强烈推力时对照其余 24 条清点叠加数；若多条共振，推迟决策并咨询局外人。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（8 页，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HaDEPrgWUAEeW2c.jpg" alt="Charlie Munger's 25 Causes 第 1 页" loading="lazy">
+          <figcaption>第 1 页：导言 &amp; 01 Reward and Punishment Superresponse</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HaDEQHGWsAEy9DT.jpg" alt="Charlie Munger's 25 Causes 第 2 页" loading="lazy">
+          <figcaption>第 2 页：01 计薪图 / 02 Liking / 03 Disliking / 04 Doubt-Avoidance / 05 Inconsistency-Avoidance</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HaDEQoEWwAA6pFE.jpg" alt="Charlie Munger's 25 Causes 第 3 页" loading="lazy">
+          <figcaption>第 3 页：06 Curiosity / 07 Kantian Fairness / 08 Envy / 09 Reciprocation</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HaDERHTXAAAEiZH.jpg" alt="Charlie Munger's 25 Causes 第 4 页" loading="lazy">
+          <figcaption>第 4 页：09 续 / 10 Mere-Association / 11 Psychological Denial / 12 Excessive Self-Regard</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/05_HaDERjmWAAAZm63.jpg" alt="Charlie Munger's 25 Causes 第 5 页" loading="lazy">
+          <figcaption>第 5 页：12 续 / 13 Overoptimism / 14 Deprival-Superreaction / 15 Social-Proof</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/06_HaDESBKXIAAgWrJ.jpg" alt="Charlie Munger's 25 Causes 第 6 页" loading="lazy">
+          <figcaption>第 6 页：15 续 / 16 Contrast-Misreaction / 17 Stress-Influence / 18 Availability-Misweighing</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/07_HaDEScRXMAANocu.jpg" alt="Charlie Munger's 25 Causes 第 7 页" loading="lazy">
+          <figcaption>第 7 页：19 Use-It-or-Lose-It / 20 Drug-Misinfluence / 21 Senescence / 22 Authority-Misinfluence</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/08_HaDES4HWMAA09dp.jpg" alt="Charlie Munger's 25 Causes 第 8 页" loading="lazy">
+          <figcaption>第 8 页：23 Twaddle / 24 Reason-Respecting / 25 Lollapalooza</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）《Charlie Munger's 25 Causes of Human Misjudgment》图文指南 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>
