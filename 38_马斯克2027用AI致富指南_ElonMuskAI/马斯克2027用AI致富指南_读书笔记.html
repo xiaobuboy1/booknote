@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>马斯克 2027 用 AI 致富指南：第一性原理思维图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chapter-body.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Numbered Action Steps */
+    .step-list {
+      list-style: none;
+      margin: 14px 0 16px;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .step-list li {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      border-left: 3px solid var(--accent-red);
+      font-size: 15px;
+    }
+
+    .step-list .step-idx {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+      font-size: 15px;
+    }
+
+    /* Structured Tables */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 16px;
+      font-size: 14.5px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: color-mix(in srgb, var(--highlight-fill) 75%, var(--surface-muted));
+      font-weight: 700;
+      color: var(--text);
+      font-family: var(--font-serif);
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table td:first-child {
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .data-table td.num-col {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+      width: 68px;
+      text-align: center;
+    }
+
+    /* Copyable Prompt Box */
+    .prompt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin: 16px 0 18px;
+    }
+
+    .prompt-box {
+      background: var(--surface-muted);
+      border: 1.5px solid var(--rule-line);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .prompt-box-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 10px;
+    }
+
+    .prompt-box pre {
+      margin: 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    .prompt-box code {
+      font-family: inherit;
+    }
+
+    /* Diagram Figure */
+    .diagram-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 14px 12px;
+      text-align: center;
+      margin: 0;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Sources & Disclaimer Box */
+    .sources-box {
+      margin-top: 20px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .sources-box p {
+      margin: 0 0 8px;
+    }
+
+    .sources-box p:last-child {
+      margin-bottom: 0;
+      font-style: italic;
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 140px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body,
+      .prompt-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .data-table td:first-child {
+        white-space: normal;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic,
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回 BookNote 图文笔记书架</a>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_Hafb_bubUAAJ7WE.jpg" alt="Elon Musk on How to Get Rich with AI in 2027 封面页">
+      <div>
+        <div class="hero-kicker">AI 财富与思维指南 · 中文整理版</div>
+        <h1>马斯克 2027 用 AI 致富指南：第一性原理思维</h1>
+        <p class="hero-subtitle">
+          <em>Elon Musk on How to Get Rich with AI in 2027: First Principles Thinking</em><br>
+          拆解 2027 年 AI 黄金窗口：从第一性原理财富公式、五扇财富之门、“白痴指数”与 10 倍思维，到可复制的 Grok 提示词与 7 天启动计划
+        </p>
+        <div class="hero-meta">
+          <span>原帖作者：<a href="https://x.com/0xcodard/status/2136918523050127428" target="_blank" rel="noopener">@0xcodard（X 帖子）</a></span>
+          <span>发布时间：2026-12-26</span>
+          <span>篇幅：全 10 页 · 序言 + 19 个章节 · 18 条行动法则</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#ch-00"><span class="num">00</span> 序言：白手起家</a></li>
+        <li><a href="#ch-01"><span class="num">01</span> 2027 窗口期</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 速度制胜</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 第一性原理公式</a></li>
+        <li><a href="#ch-04"><span class="num">04</span> 五扇财富之门</a></li>
+        <li><a href="#ch-05"><span class="num">05</span> 门 1：AI 技能溢价</a></li>
+        <li><a href="#ch-06"><span class="num">06</span> 门 2：卖结果而非时间</a></li>
+        <li><a href="#ch-07"><span class="num">07</span> 门 3：零代码做应用</a></li>
+        <li><a href="#ch-08"><span class="num">08</span> 门 4：打造受众资产</a></li>
+        <li><a href="#ch-09"><span class="num">09</span> 门 5：长期持有资产</a></li>
+        <li><a href="#ch-10"><span class="num">10</span> 马斯克“白痴指数”</a></li>
+        <li><a href="#ch-11"><span class="num">11</span> 10 倍思维</a></li>
+        <li><a href="#ch-12"><span class="num">12</span> 抢跑优势</a></li>
+        <li><a href="#ch-13"><span class="num">13</span> 警惕虚假暴富</a></li>
+        <li><a href="#ch-14"><span class="num">14</span> 2027 技能栈</a></li>
+        <li><a href="#ch-15"><span class="num">15</span> Grok 专属提示词</a></li>
+        <li><a href="#ch-16"><span class="num">16</span> 2027 全年计划</a></li>
+        <li><a href="#ch-17"><span class="num">17</span> 你的前 7 天</a></li>
+        <li><a href="#ch-18"><span class="num">18</span> 未来走向预测</a></li>
+        <li><a href="#ch-19"><span class="num">19</span> 最后一件事</a></li>
+        <li><a href="#summary"><span class="num">★</span> 18 条法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 10 张英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- 00 Prologue -->
+    <section class="chapter" id="ch-00">
+      <div class="chapter-header">
+        <span class="chapter-num">00</span>
+        <h2 class="chapter-title">序言：他用一台电脑白手起家，而你手里有 AI</h2>
+        <span class="chapter-en">First Principles Thinking</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>1989 年，17 岁的埃隆·马斯克带着大约 <strong>2,000 美元</strong>、一个背包和一箱书来到加拿大。当时他薪水最高的工作，是穿着防化服在木材厂的锅炉里铲出滚烫的淤泥，时薪 18 美元。大多数工友干不了几天就辞职了。</p>
+          <p>他靠自己读完大学，毕业时背负着约 <strong>10 万美元</strong>的学生贷款。24 岁时，他和弟弟用一台电脑创办了一家公司。他们睡在办公室里，去基督教青年会（YMCA）洗澡。</p>
+          <p>27 岁时，他卖掉了那家公司，套现 <strong>2,200 万美元</strong>。那时他没有任何 AI 工具。而今天，你拥有了他当年从未拥有过的东西：就在你手机里的 AI，它能帮你写作、写代码、做设计和做调研。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 360 120" role="img" aria-label="马斯克创业时间轴：17岁2000美元，24岁负债10万美元，27岁2200万美元，2027年轮到你了">
+            <line x1="42" y1="54" x2="318" y2="54" stroke="var(--ink)" stroke-width="2"/>
+            <!-- Node 1 -->
+            <circle cx="42" cy="54" r="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+            <text x="42" y="34" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">17 岁</text>
+            <text x="42" y="78" text-anchor="middle" font-size="11" fill="var(--text-muted)">$2,000</text>
+            <!-- Node 2 -->
+            <circle cx="134" cy="54" r="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+            <text x="134" y="34" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">24 岁</text>
+            <text x="134" y="78" text-anchor="middle" font-size="11" fill="var(--text-muted)">负债 $10 万</text>
+            <!-- Node 3 -->
+            <circle cx="226" cy="54" r="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+            <text x="226" y="34" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">27 岁</text>
+            <text x="226" y="78" text-anchor="middle" font-size="11" fill="var(--text-muted)">$2,200 万</text>
+            <!-- Node 4 -->
+            <circle cx="318" cy="54" r="8" fill="var(--accent-red)"/>
+            <text x="318" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">2027</text>
+            <text x="318" y="78" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">轮到你了</text>
+            <line x1="20" y1="100" x2="340" y2="100" stroke="var(--border)" stroke-width="1"/>
+          </svg>
+          <figcaption class="diagram-caption">当年他只靠一台电脑、没有 AI 就做到了（He did it with one computer and no AI）</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">为什么 2027 是黄金窗口期</h2>
+        <span class="chapter-en">Why 2027 Is the Window</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>用<strong>第一性原理</strong>来思考：致富的本质，是解决别人愿意花钱买单的问题。而 AI 正在让解决这些问题的成本断崖式下跌。谁先用上 AI，谁就能以更低的成本、更快的速度解决问题。</p>
+          <p>OpenAI 的山姆·奥尔特曼（Sam Altman）指出，使用同等水平 AI 的成本<strong>每年大约下降 10 倍</strong>。这意味着，去年需要花费 1,000 美元的工作，今年可能只需要约 100 美元。</p>
+          <p>但绝大多数人依然没有用起来。2026 年 8 月，盖洛普（Gallup）的调查发现，只有 <strong>16%</strong> 的美国职场人每天都在使用 AI。这个巨大的认知与行动落差，就是你的机会——工具已经极其便宜，但会善用工具的技能依然稀缺。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 360 135" role="img" aria-label="大多数职场人观望等待 vs 每天使用AI的16%">
+            <!-- Left box: most workers -->
+            <text x="92" y="24" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">大多数职场人（84%）</text>
+            <rect x="18" y="34" width="148" height="74" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <text x="92" y="65" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">观望与等待</text>
+            <text x="92" y="87" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">被动承受 AI 的冲击</text>
+            <!-- Right box: the 16% -->
+            <text x="268" y="24" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">那 16% 的先行者</text>
+            <rect x="194" y="34" width="148" height="74" rx="8" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="2.2"/>
+            <text x="268" y="65" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-red)">每天使用 AI</text>
+            <text x="268" y="87" text-anchor="middle" font-size="11.5" fill="var(--ink)">让 AI 为自己打工</text>
+          </svg>
+          <figcaption class="diagram-caption">成为那 16%，而不是另外 84%（Be in the 16%, not the 84%）</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">马斯克的思维方式：速度制胜</h2>
+        <span class="chapter-en">How Musk Thinks: Speed Wins</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>当马斯克想要建造一座巨型 AI 超级计算机时，行业里常规的回答是“大约需要两年”。他没有接受这个答案，而是追问：<strong>这件事本身到底需要什么？</strong></p>
+          <p>他的团队接管了孟菲斯一座空置工厂，自带包括特斯拉 Megapack 储能电池在内的电力设备，全天候日夜施工。马斯克写道：“从开工到完工，只用了 <strong>122 天</strong>。”随后，他们又在 <strong>92 天</strong>内将规模翻了一倍。</p>
+          <p>大多数关于“一件事要花多久”的所谓规则，不过是人们的惯性习惯。<strong>只有物理定律才是真正的限制</strong>，其余一切都可以质疑。把这种思维用在你的个人目标上：如果有人说做一门生意需要五年，问问为什么。有 AI 帮你做调研、写作和开发，许多时间表都可以大幅压缩。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 360 130" role="img" aria-label="常规周期约2年 vs Colossus超算122天">
+            <!-- Row 1 -->
+            <text x="16" y="42" font-size="12.5" font-weight="600" fill="var(--ink)">常规周期</text>
+            <rect x="86" y="24" width="188" height="26" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="284" y="42" font-size="12" fill="var(--text-muted)">约 2 年</text>
+            <!-- Row 2 -->
+            <text x="16" y="92" font-size="12.5" font-weight="700" fill="var(--accent-red)">Colossus</text>
+            <rect x="86" y="74" width="32" height="26" rx="4" fill="var(--highlight-yellow)" stroke="var(--accent-red)" stroke-width="2"/>
+            <text x="128" y="92" font-size="12.5" font-weight="700" fill="var(--accent-red)">122 天</text>
+          </svg>
+          <figcaption class="diagram-caption">同样的工程，仅花几分之一的时间（Same job, a fraction of the time）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">追问这件事本身真正需要什么，而不是别人通常要花多久。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">第一性原理财富公式</h2>
+        <span class="chapter-en">The First Principles Money Formula</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>把“致富”拆解到最基础的组成部分：别人为你付钱，买的是<strong>价值</strong>——解决一个问题、节省时间，或者帮他们赚到钱。你帮助的人越多，你赚得就越多。</p>
+          <p>AI 正在把“执行层（doing）”的成本打到极低。写作、写代码、设计和调研如今只需要过去几分之一的成本。于是，金钱自然流向了<strong>依然稀缺的部分</strong>：</p>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>被 AI 变廉价的部分（AI made cheap）</th>
+                <th>依然稀缺、报酬更高的部分（Still rare, pays more）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>撰写初稿（writing drafts）</td>
+                <td>知道该说什么（knowing what to say）</td>
+              </tr>
+              <tr>
+                <td>编写代码（writing code）</td>
+                <td>知道该造什么（knowing what to build）</td>
+              </tr>
+              <tr>
+                <td>信息调研（research）</td>
+                <td>做出正确决策（making the right call）</td>
+              </tr>
+              <tr>
+                <td>视觉设计（designs）</td>
+                <td>审美品味与信任（taste and trust）</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>普华永道（PwC）2026 年对超过 10 亿条招聘广告的研究发现：在那些因 AI 而提高专业要求的工作岗位上，岗位增速是其他岗位的 <strong>2 倍</strong>，且自 2021 年以来薪资增速高出 <strong>42%</strong>。</p>
+          <p>说白了：AI 不会让人变得毫无价值，反而会让<strong>善用 AI 的人变得更值钱</strong>。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">让 AI 去做廉价的部分，你去赚稀缺部分的钱。</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="ch-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">2027 年的五扇财富之门</h2>
+        <span class="chapter-en">The 5 Money Doors of 2027</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>任何人致富的路径其实就那么几种：靠一项技能拿更高的薪水、出售服务、出售产品、建立受众群体，或者持有会持续增值的资产。而 AI 让推开这五扇门中的每一扇都变得前所未有的容易。</p>
+          <p>你不需要同时推开五扇门。大多数人先从第一扇或第二扇门起步，赚到第一笔 AI 收入，然后再逐一打开下一扇门。</p>
+          <p><strong>每一扇门都会反哺其他门</strong>：技能帮你赢得客户，客户为你提供向受众分享的真实案例，受众会购买你的产品，而利润让你能够持有更多资产。马斯克走的就是这条路：他出售过自己的技能，打造过产品，在 X 上聚集了最庞大的受众，并把几乎全部身家都投入到持有自己的公司股权上。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 360 220" role="img" aria-label="2027五扇财富之门：技能、服务、产品、受众、所有权">
+            <!-- Door 1 -->
+            <rect x="16" y="10" width="328" height="34" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+            <text x="32" y="32" font-size="13" font-weight="700" fill="var(--accent-red)">1</text>
+            <text x="52" y="32" font-size="13.5" font-weight="700" fill="var(--ink)">技能（Skills）</text>
+            <text x="330" y="32" text-anchor="end" font-size="12" fill="var(--text-muted)">在职场拿到更高薪水</text>
+            <!-- Door 2 -->
+            <rect x="16" y="52" width="328" height="34" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+            <text x="32" y="74" font-size="13" font-weight="700" fill="var(--accent-red)">2</text>
+            <text x="52" y="74" font-size="13.5" font-weight="700" fill="var(--ink)">服务（Services）</text>
+            <text x="330" y="74" text-anchor="end" font-size="12" fill="var(--text-muted)">向企业出售可量化结果</text>
+            <!-- Door 3 -->
+            <rect x="16" y="94" width="328" height="34" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+            <text x="32" y="116" font-size="13" font-weight="700" fill="var(--accent-red)">3</text>
+            <text x="52" y="116" font-size="13.5" font-weight="700" fill="var(--ink)">产品（Products）</text>
+            <text x="330" y="116" text-anchor="end" font-size="12" fill="var(--text-muted)">零代码打造实用应用</text>
+            <!-- Door 4 -->
+            <rect x="16" y="136" width="328" height="34" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+            <text x="32" y="158" font-size="13" font-weight="700" fill="var(--accent-red)">4</text>
+            <text x="52" y="158" font-size="13.5" font-weight="700" fill="var(--ink)">受众（Audience）</text>
+            <text x="330" y="158" text-anchor="end" font-size="12" fill="var(--text-muted)">拥有持续的注意力资产</text>
+            <!-- Door 5 -->
+            <rect x="16" y="178" width="328" height="34" rx="6" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="2"/>
+            <text x="32" y="200" font-size="13" font-weight="700" fill="var(--accent-red)">5</text>
+            <text x="52" y="200" font-size="13.5" font-weight="700" fill="var(--accent-red)">所有权（Ownership）</text>
+            <text x="330" y="200" text-anchor="end" font-size="12" font-weight="600" fill="var(--ink)">拥有未来的一份股权/资产</text>
+          </svg>
+          <figcaption class="diagram-caption">五扇门，同一把钥匙：AI + 第一性原理（Five doors, one key）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">一次先推开一扇门，再用赚到的钱去打开下一扇门。</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" id="ch-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">门 1：靠 AI 技能拿到更高薪水</h2>
+        <span class="chapter-en">Door 1: Get Paid More for AI Skills</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>这是见效最快的一扇门。普华永道（PwC）《2026 年 AI 就业晴雨表》发现，具备 AI 技能的员工平均能获得 <strong>62% 的薪资溢价</strong>，高于一年前的 57%。</p>
+          <p>同一份研究显示，要求具备 AI 技能的岗位增长了 <strong>69%</strong>，而整体就业市场仅增长了 9%。企业正在高薪寻找能让 AI 真正产生效益的人。</p>
+          <p>如何成为这样的人：</p>
+          <ol class="step-list">
+            <li><span class="step-idx">1</span><span><strong>挑选工作中一个令人头疼的任务</strong>，让 AI 更快地完成它。</span></li>
+            <li><span class="step-idx">2</span><span><strong>量化结果</strong>：记录节省了多少小时、创造了多少收益。</span></li>
+            <li><span class="step-idx">3</span><span><strong>向老板展示成果</strong>，然后把方法教给你的团队。</span></li>
+            <li><span class="step-idx">4</span><span><strong>拿着实打实的证据</strong>，去争取更重要的职位或加薪。</span></li>
+          </ol>
+          <p>哪怕你一辈子不创业，仅靠这一扇门就足以在 2027 年彻底改变你的收入。它还能让你更难被替代，而且你在这里学到的一切，都会为另外四扇门提供动力。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">成为职场里那个让 AI 真正创造回报的人。</p>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="chapter" id="ch-06">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">门 2：出售结果，而非出售时间</h2>
+        <span class="chapter-en">Door 2: Sell Results, Not Hours</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>数以百万计的中小企业都需要 AI，但他们没有时间自己去学。这就是你的第二扇门：替他们做好，并按月收费。</p>
+          <p><strong>不要去推销“AI”本身，去卖他们本来就想要的结果：</strong></p>
+          <ol class="step-list">
+            <li><span class="step-idx">1</span><span><strong>每一条新客户线索</strong>在 5 分钟内得到回复。</span></li>
+            <li><span class="step-idx">2</span><span><strong>从一条视频出发</strong>，每月自动产出 30 条社媒内容。</span></li>
+            <li><span class="step-idx">3</span><span><strong>在他们睡觉时</strong>自动生成一份每周经营报告。</span></li>
+            <li><span class="step-idx">4</span><span><strong>礼貌地自动催收</strong>尚未结清的账单与发票。</span></li>
+          </ol>
+          <p>按这个结果对客户的价值来定价，而不是按你花了多少小时来定价。5 个客户每人每月 500 美元，就是月入 <strong>2,500 美元</strong>；20 个客户就是月入 <strong>10,000 美元</strong>。这些只是示例数字，但背后的算术极其简单。</p>
+          <p>第一个客户总是最难的。从你已经认识的人开始：朋友的小店、你的牙医、附近的健身房。提供一个小额付费试用，快速交付成果，然后请他们帮你转介绍。一个满意的客户，往往会带来下一个客户。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">企业买的从来不是工具，而是结果。</p>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="chapter" id="ch-07">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2 class="chapter-title">门 3：不用写代码也能开发应用</h2>
+        <span class="chapter-en">Door 3: Build Apps Without Code</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>现在你只需用大白话描述一个应用，AI 就能帮你搭建出第一版。2025 年，Maor Shlomo 把自己仅成立 6 个月的 AI 应用构建工具 <strong>Base44</strong>，以 <strong>8,000 万美元</strong>现金卖给了 Wix。</p>
+          <p>越来越多的人正在独自创业。Carta 的数据显示，一人创始人（solo founder）创办的新创公司占比，从 2019 年的 <strong>23.7%</strong> 上升到了 2025 年初的 <strong>36.3%</strong>，而 AI 正是重要推手。</p>
+          <p>从小处着手：找一件让某一群人感到烦躁的具体任务（例如家教老师记录课时），做出一个能解决它的最简应用。Shlomo 并非只是运气好——他是一名经验丰富的构建者，挑中了一个普遍痛点，快速上线，并公开分享自己的开发进度。你完全可以在更小的规模上复制这套配方。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 360 135" role="img" aria-label="Carta 数据：一人创始人新创公司占比从 2019 年 23.7% 升至 2025 年 36.3%">
+            <!-- 2019 -->
+            <text x="20" y="46" font-size="13" font-weight="600" fill="var(--ink)">2019</text>
+            <rect x="74" y="28" width="142" height="26" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="226" y="46" font-size="13" font-weight="600" fill="var(--text-muted)">23.7%</text>
+            <!-- 2025 -->
+            <text x="20" y="96" font-size="13" font-weight="700" fill="var(--accent-red)">2025</text>
+            <rect x="74" y="78" width="218" height="26" rx="4" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="2"/>
+            <text x="302" y="96" font-size="13" font-weight="700" fill="var(--accent-red)">36.3%</text>
+          </svg>
+          <figcaption class="diagram-caption">一人创始人新创公司占比变化（数据来源：Carta）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">找一个令人头疼的任务，做出解决它的最小应用。</p>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="chapter" id="ch-08">
+      <div class="chapter-header">
+        <span class="chapter-num">08</span>
+        <h2 class="chapter-title">门 4：打造自己的受众群体</h2>
+        <span class="chapter-en">Door 4: Build an Audience</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>在公司之外，马斯克最大的资产或许就是他的受众。他拥有 X 平台上粉丝最多的账号，随手发一条帖子就能搅动市场、发布新品、招募顶尖人才。</p>
+          <p>你并不需要几百万粉丝。<strong>在某一个细分话题上信任你的几千个人</strong>，其价值就可能超过一份高薪工作——因为你今后推出的每一个产品或服务，都有现成的买家在等着你。</p>
+          <p>AI 让这件事比以往任何时候都容易：</p>
+          <ol class="step-list">
+            <li><span class="step-idx">1</span><span><strong>选定一个主题</strong>，是你能持续聊上好几年的领域。</span></li>
+            <li><span class="step-idx">2</span><span><strong>用 AI 做调研和起草</strong>，然后融入你自己的表达与观点。</span></li>
+            <li><span class="step-idx">3</span><span><strong>每天发布内容</strong>，分享你正在学习的东西和正在构建的项目。</span></li>
+            <li><span class="step-idx">4</span><span><strong>把注意力转化为收入</strong>：提供服务、推出产品或开设课程。</span></li>
+          </ol>
+          <p>马斯克几乎每天都在分享自己正在造的东西，并且坚持了很多年。你也可以在自己的量级上这么做：展示你的作品、成果和经验教训。人们天生信任实干的构建者（builders）。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">注意力是一种资产，在你急需它之前就开始积累。</p>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="chapter" id="ch-09">
+      <div class="chapter-header">
+        <span class="chapter-num">09</span>
+        <h2 class="chapter-title">门 5：拥有未来的一份资产</h2>
+        <span class="chapter-en">Door 5: Own a Piece of the Future</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>马斯克不是靠领工资致富的，他是靠<strong>所有权（owning）</strong>致富的。他几乎所有的财富，都沉淀在他亲手创办并持有数十年的公司里。</p>
+          <p>同样的法则适用于任何资金量级。当 AI 帮你赚到更多钱时，不要让它们全部流进消费里。<strong>留出固定比例的结余</strong>，长期投入到你真正理解并相信的资产中。</p>
+          <p>不是赌博，也不是追逐热点炒作，而是年复一年稳健地积累所有权。<strong>收入为你买来时间，所有权为你买来自由。</strong></p>
+          <p>时间才是秘密配方。马斯克把他最大的赌注持有了 20 年以上。一笔持续复利增长数十年的钱，最终会远远超过你任何一年赚到的主动收入。先存好应急备用金，然后慢慢地、耐心地持有资产。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 360 115" role="img" aria-label="亿万富翁模式：用AI技能赚钱，存下固定比例，长期持有数十年">
+            <defs>
+              <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ink)"/>
+              </marker>
+            </defs>
+            <!-- Box 1 -->
+            <rect x="12" y="24" width="98" height="62" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="61" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">赚取</text>
+            <text x="61" y="70" text-anchor="middle" font-size="11" fill="var(--text-muted)">凭借 AI 技能</text>
+            <!-- Arrow 1 -->
+            <line x1="110" y1="55" x2="128" y2="55" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+            <!-- Box 2 -->
+            <rect x="131" y="24" width="98" height="62" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="180" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">储蓄</text>
+            <text x="180" y="70" text-anchor="middle" font-size="11" fill="var(--text-muted)">留存固定比例</text>
+            <!-- Arrow 2 -->
+            <line x1="229" y1="55" x2="247" y2="55" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrow-ink)"/>
+            <!-- Box 3 -->
+            <rect x="250" y="24" width="98" height="62" rx="8" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="2"/>
+            <text x="299" y="50" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-red)">持有</text>
+            <text x="299" y="70" text-anchor="middle" font-size="11" fill="var(--ink)">长期复利数十年</text>
+          </svg>
+          <figcaption class="diagram-caption">属于你当前量级的亿万富翁模式（The billionaire pattern, at your size）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">用 AI 赚钱，用耐心持有。</p>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="chapter" id="ch-10">
+      <div class="chapter-header">
+        <span class="chapter-num">10</span>
+        <h2 class="chapter-title">善用马斯克的“白痴指数”</h2>
+        <span class="chapter-en">Use Musk’s “Idiot Index”</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>马斯克用一个极简的指标来评判任何产品，他称之为<strong>“白痴指数（Idiot Index）”</strong>：<strong>成品售价 ÷ 原材料成本</strong>。如果这个比值大得离谱，就说明中间的流程一定存在极其愚蠢的低效。</p>
+          <p>2012 年，他就是这样分析电池的：当时电池组每千瓦时（kWh）售价高达约 <strong>600 美元</strong>，但构成电池的金属原材料在公开市场上买下来，成本仅约 <strong>80 美元</strong>——同样的金属，中间却有 7 倍的价差。</p>
+          <p>这个巨大的价差成了特斯拉的历史性机会。现在把它用到你的世界里：<strong>哪些地方，企业花在某项工作上的钱，是用 AI 完成真实成本的 10 倍以上？</strong>每一个巨大的价差，都是一门等着你去做的生意。去寻找这样的机会：AI 一天就能辅助搭好的 3,000 美元网站、AI 几分钟就能起草的 500 美元报告、如今只需几美分就能跑完的每小时 200 美元任务。定价低于旧价格，交付更快，你依然能赚得盆满钵满。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 360 130" role="img" aria-label="白痴指数对比：电池组600美元每千瓦时 vs 原材料约80美元，7倍价差">
+            <!-- Battery pack -->
+            <text x="16" y="44" font-size="12.5" font-weight="600" fill="var(--ink)">电池组成品</text>
+            <rect x="96" y="26" width="166" height="26" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="272" y="44" font-size="12" fill="var(--text-muted)">$600 / kWh</text>
+            <!-- Raw materials -->
+            <text x="16" y="94" font-size="12.5" font-weight="700" fill="var(--accent-red)">金属原材料</text>
+            <rect x="96" y="76" width="24" height="26" rx="4" fill="var(--highlight-yellow)" stroke="var(--accent-red)" stroke-width="2"/>
+            <text x="130" y="94" font-size="12.5" font-weight="700" fill="var(--accent-red)">约 $80（7 倍价差）</text>
+          </svg>
+          <figcaption class="diagram-caption">同样的金属，相差 7 倍的价格鸿沟（Same metals, a 7x price gap）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">找到人们花冤枉钱的地方，然后以更低的价格交付并依然大获全胜。</p>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="chapter" id="ch-11">
+      <div class="chapter-header">
+        <span class="chapter-num">11</span>
+        <h2 class="chapter-title">追求 10 倍，而不是 10%</h2>
+        <span class="chapter-en">Think 10x, Not 10%</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>马斯克从不问“怎么把这件事做得好一点点”，他问的是<strong>“怎么把它做得好上 10 倍”</strong>——可回收火箭、122 天建成超级计算机、由 AI 智能体运转的公司。</p>
+          <p>10% 的目标会让你继续沿用旧方法；而 <strong>10 倍的目标会逼着你寻找全新的方法</strong>。这正是 AI 发挥威力的地方。</p>
+          <p>这周问自己三个问题：</p>
+          <ol class="step-list">
+            <li><span class="step-idx">1</span><span>在同样的时间里，我怎样才能服务 <strong>10 倍多的客户</strong>？</span></li>
+            <li><span class="step-idx">2</span><span>如果 <strong>AI 承担了 90% 的工作</strong>，我会去打造什么？</span></li>
+            <li><span class="step-idx">3</span><span>凭着更好的交付结果，我能对什么收取 <strong>10 倍高的价格</strong>？</span></li>
+          </ol>
+          <p>你未必能真的做到 10 倍，但朝着 10 倍努力，也许能让你做到 3 倍——而 3 倍依然完胜 10%。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 360 135" role="img" aria-label="10%思维：更努力一点、旧工具小收益 vs 10倍思维：改变方法、新工具大跃迁">
+            <!-- Left -->
+            <text x="92" y="24" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">10% 思维</text>
+            <rect x="18" y="34" width="148" height="74" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/>
+            <text x="92" y="65" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">更拼命一点</text>
+            <text x="92" y="87" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">老工具，微小增量</text>
+            <!-- Right -->
+            <text x="268" y="24" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">10 倍思维</text>
+            <rect x="194" y="34" width="148" height="74" rx="8" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="2.2"/>
+            <text x="268" y="65" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-red)">彻底改变方法</text>
+            <text x="268" y="87" text-anchor="middle" font-size="11.5" fill="var(--ink)">新工具，跨越式跃迁</text>
+          </svg>
+          <figcaption class="diagram-caption">大目标倒逼更好的方法（Big goals force better methods）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">小目标留住旧习惯，大目标逼出新工具。</p>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="chapter" id="ch-12">
+      <div class="chapter-header">
+        <span class="chapter-num">12</span>
+        <h2 class="chapter-title">你的不公平优势：尽早入场</h2>
+        <span class="chapter-en">Your Unfair Advantage: Be Early</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>这是整份指南里最好的消息。盖洛普（Gallup）持续追踪美国职场中的 AI 使用情况。2026 年 8 月的数据显示，大多数职场人几乎还没怎么用 AI：只有 <strong>16%</strong> 的人每天都在使用，而用它来赚取额外收入的人更是凤毛麟角。只要你现在开始每天用 AI 赚钱，就已经领先了绝大多数人。</p>
+          <p>但人潮正在涌来。2023 年盖洛普刚开始调查时，只有 21% 的美国职场人哪怕偶尔会用 AI；如今这个比例已经超过一半。</p>
+          <p><strong>早期窗口总会关闭。</strong>一旦所有人都熟练掌握了 AI，轻松获胜的红利就会大幅缩水。行动的时刻就是现在——趁绝大多数人还在围观。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 360 165" role="img" aria-label="盖洛普2026年8月美国职场AI使用频率：一年几次53%，每周及以上32%，每天16%">
+            <!-- Row 1: 53% -->
+            <text x="16" y="40" font-size="12" fill="var(--ink)">一年用几次</text>
+            <rect x="96" y="23" width="200" height="24" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="306" y="40" font-size="12" font-weight="600" fill="var(--text-muted)">53%</text>
+            <!-- Row 2: 32% -->
+            <text x="16" y="84" font-size="12" fill="var(--ink)">每周及以上</text>
+            <rect x="96" y="67" width="121" height="24" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="227" y="84" font-size="12" font-weight="600" fill="var(--text-muted)">32%</text>
+            <!-- Row 3: 16% -->
+            <text x="16" y="128" font-size="12.5" font-weight="700" fill="var(--accent-red)">每天使用</text>
+            <rect x="96" y="111" width="60" height="24" rx="4" fill="var(--highlight-yellow)" stroke="var(--accent-red)" stroke-width="2"/>
+            <text x="166" y="128" font-size="12.5" font-weight="700" fill="var(--accent-red)">16%</text>
+          </svg>
+          <figcaption class="diagram-caption">美国职场人使用 AI 的频率（Gallup，2026 年 8 月）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">先行者拿走最大红利，后来者只能捡剩饭。</p>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="chapter" id="ch-13">
+      <div class="chapter-header">
+        <span class="chapter-num">13</span>
+        <h2 class="chapter-title">别掉进“虚假暴富”陷阱</h2>
+        <span class="chapter-en">Don’t Fall for Fake Riches</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>哪里有钱，哪里就有骗局。假冒的“马斯克 AI 交易平台”利用他的深度伪造（deepfake）视频，承诺轻松日赚斗金。监管机构已经多次发出警告——<strong>马斯克从未推出过此类平台</strong>。</p>
+          <p>遇到以下任何特征，立刻转身离开：</p>
+          <ol class="step-list">
+            <li><span class="step-idx">1</span><span>承诺<strong>保本高收益</strong>或“每日稳赚”。</span></li>
+            <li><span class="step-idx">2</span><span>用<strong>名人视频</strong>催促你注册。</span></li>
+            <li><span class="step-idx">3</span><span>宣称<strong>不用干活、不需要技能</strong>就能致富。</span></li>
+            <li><span class="step-idx">4</span><span>施压让你立刻用<strong>加密货币或转账</strong>付款。</span></li>
+          </ol>
+          <p>真正的 AI 财富来自真实价值：技能、服务、产品和耐心的长期持有。它比骗局许诺的要慢，但它是真的。</p>
+          <p>对所谓的“AI 搞钱课程”也要保持警惕。反问两个问题：学完之后我具体能做成什么？谁真的靠它做成过？如果他们只给你晒豪车和收益截图，捂紧你的钱包。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">如果一件事听起来像天上掉馅饼，那一定是别人在打你钱包的主意。</p>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="chapter" id="ch-14">
+      <div class="chapter-header">
+        <span class="chapter-num">14</span>
+        <h2 class="chapter-title">2027 年核心技能栈</h2>
+        <span class="chapter-en">The 2027 Skill Stack</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>你不需要计算机科学学位，你需要的是一组能够协同作战的简单技能栈：</p>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>核心技能（Skill）</th>
+                <th>为什么值钱（Why it pays）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>清晰下达指令（Clear instructions）</td>
+                <td>你的提问有多精准，AI 的产出就有多出色</td>
+              </tr>
+              <tr>
+                <td>智能体与自动化（Agents &amp; automation）</td>
+                <td>一个人就能跑通一整条业务工作流</td>
+              </tr>
+              <tr>
+                <td>销售与推广（Selling）</td>
+                <td>没人会为自己从未听说过的东西买单</td>
+              </tr>
+              <tr>
+                <td>深耕一个你懂的领域（One field you know）</td>
+                <td>“AI + 真实行业认知”完胜赤手空拳的纯 AI</td>
+              </tr>
+              <tr>
+                <td>判断力（Judgment）</td>
+                <td>审核与把关 AI 的产出，正是客户信任的来源</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>普华永道的研究发现，随着 AI 普及，判断力、创造力和领导力等人类技能变得比以往更值钱。<strong>AI 负责干活，你负责拍板。</strong></p>
+          <p>先从第一项技能开始：连续一个月，每天给 AI 布置一个真实任务，练习如何把要求说清楚——你要什么、给谁用、什么格式、有哪些限制条件。你会惊讶于产出质量提升得有多快。然后，每个月再叠加一项新技能。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">学会指挥 AI，而不是和 AI 硬碰硬竞争。</p>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="chapter" id="ch-15">
+      <div class="chapter-header">
+        <span class="chapter-num">15</span>
+        <h2 class="chapter-title">把这段提示词直接粘贴进 Grok</h2>
+        <span class="chapter-en">Paste This Into Grok</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>把下面这段提示词复制到 Grok 或你常用的任何 AI 中，用第一性原理定制属于你自己的 2027 致富计划：</p>
+
+          <div class="prompt-grid">
+            <div class="prompt-box">
+              <span class="prompt-box-label">中文可复制提示词</span>
+              <pre><code>请担任我 2027 年的财富教练。我的技能是 [填写你的技能]，每周能投入 [小时数] 小时，启动资金为 [金额]。
+
+请运用第一性原理，列出今年我用 AI 赚钱的 5 种方式，并按“最快赚到第一笔收入”的速度排序。挑出最适合我的那一种并解释原因。
+
+在我所处的领域里，找出一个“白痴指数”缺口——也就是人们目前支付的价格远高于用 AI 完成真实成本的地方。
+
+为我制定一份包含每月目标的 12 个月计划，以及本周要执行的前 7 个具体行动。请坦诚指出其中的风险。</code></pre>
+            </div>
+            <div class="prompt-box">
+              <span class="prompt-box-label">Original Copy-Paste Prompt (EN)</span>
+              <pre><code>Act as my wealth coach for 2027. My skills are [skills], I have [hours] hours a week and [amount] to start. Using first principles: list the 5 ways I could earn money with AI this year, ranked by how fast I could get my first income. Pick the best one and explain why. Find one “idiot index” gap in my field, where people pay far more than the work costs with AI. Give me a 12-month plan with monthly goals, and the first 7 actions for this week. Be honest about risks.</code></pre>
+            </div>
+          </div>
+
+          <p>每个月带上你的真实进展重新跑一遍这段提示词——随着你不断学习，你的计划会变得越来越精准锋利。</p>
+          <p>接着追问两个后续问题：</p>
+          <ol class="step-list">
+            <li><span class="step-idx">Q1</span><span><strong>“什么因素可能会卡住我？每一个该如何解决？”</strong>（What could stop me, and how do I fix each one?）</span></li>
+            <li><span class="step-idx">Q2</span><span><strong>“我这个领域里最顶尖的人，会采取哪些不一样的做法？”</strong>（What would the best person in my field do differently?）</span></li>
+          </ol>
+          <p>把得到的答案直接写进你的日程表，变成具体待办任务，而不要只是停留在脑海里的想法。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">用 AI 做规划，用双手去启动。</p>
+      </div>
+    </section>
+
+    <!-- 16 -->
+    <section class="chapter" id="ch-16">
+      <div class="chapter-header">
+        <span class="chapter-num">16</span>
+        <h2 class="chapter-title">你的 2027 全年财富计划</h2>
+        <span class="chapter-en">Your 2027 Money Plan</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>致富不是靠某一次孤注一掷的大动作，而是靠四个季度稳扎稳打、层层叠加的推进：</p>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>时间阶段（When）</th>
+                <th>核心目标（Goal）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1–3 月（Jan–Mar）</td>
+                <td>每天使用 AI，赚到你靠 AI 获得的第一美元</td>
+              </tr>
+              <tr>
+                <td>4–6 月（Apr–Jun）</td>
+                <td>拿下 5 位付费客户，或上线 1 款小而精的产品</td>
+              </tr>
+              <tr>
+                <td>7–9 月（Jul–Sep）</td>
+                <td>用智能体（Agents）自动化你的工作流，并提高定价</td>
+              </tr>
+              <tr>
+                <td>10–12 月（Oct–Dec）</td>
+                <td>扩大你的受众群体，开始每个月定投/持有优质资产</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>每个季度都建立在上一季度的基石之上：<strong>技能带来收入 → 收入沉淀出系统 → 系统为你赢回时间 → 时间与金钱让你能够打造并持有更多资产。</strong></p>
+          <p>每个月追踪三个核心数字：<strong>你用 AI 赚了多少钱、你帮助了多少人、你把多少钱投入到了资产所有权中</strong>。只要这三个数字都在上涨，哪怕感觉很慢，你也已经在变富的路上。</p>
+          <p>在每个季度的第一天复盘计划：保留有效的做法，砍掉无效的动作，并把下一阶段的目标再稍微调高一点。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">扎实叠加四个好季度，2027 年就足以改变你的人生。</p>
+      </div>
+    </section>
+
+    <!-- 17 -->
+    <section class="chapter" id="ch-17">
+      <div class="chapter-header">
+        <span class="chapter-num">17</span>
+        <h2 class="chapter-title">你的前 7 天启动清单</h2>
+        <span class="chapter-en">Your First 7 Days</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 78px; text-align: center;">天数</th>
+                <th>当天行动（Do this）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num-col">Day 1</td>
+                <td>运行上面的 Grok 提示词，选定你的第一扇财富之门。</td>
+              </tr>
+              <tr>
+                <td class="num-col">Day 2</td>
+                <td>在你熟悉的领域里，找出一个“白痴指数”价差缺口。</td>
+              </tr>
+              <tr>
+                <td class="num-col">Day 3</td>
+                <td>用 AI 把这项工作做得更快、更好。</td>
+              </tr>
+              <tr>
+                <td class="num-col">Day 4</td>
+                <td>把它打包成一个清晰明确的结果，并定好价格。</td>
+              </tr>
+              <tr>
+                <td class="num-col">Day 5</td>
+                <td>给 20 位可能为此付费的人发消息进行触达。</td>
+              </tr>
+              <tr>
+                <td class="num-col">Day 6</td>
+                <td>公开分享你正在打造的东西。</td>
+              </tr>
+              <tr>
+                <td class="num-col">Day 7</td>
+                <td>交付你的第一单，并主动征求客户反馈。</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>7 天不会让你暴富，但它会立刻把你和仍在观望的那 84% 区分开来。世界上每一份财富的起点，都始于某个人先动了起来。</p>
+          <p>到了第 8 天，复盘这周发生了什么：谁回复了？谁付钱了？人们都在问什么？<strong>只调整一个变量，然后把这 7 天再跑一轮。</strong>大多数人都会在第二轮或第三轮迎来第一位付费客户。</p>
+          <p>准备一份简单的记录表，记下每一条发出的消息、每一份回复和每一个结果。几个月后，它将成为你手里最值钱的笔记本。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">这周就开始，不要等到下周一，更不要等到下个月。</p>
+      </div>
+    </section>
+
+    <!-- 18 -->
+    <section class="chapter" id="ch-18">
+      <div class="chapter-header">
+        <span class="chapter-num">18</span>
+        <h2 class="chapter-title">马斯克眼中的下一步</h2>
+        <span class="chapter-en">What Musk Says Comes Next</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>2026 年 1 月在达沃斯论坛上，马斯克表示：AI 最晚可能在 2026 年底或 <strong>2027 年</strong>超越任何单个人类的智慧，并在 <strong>2030 或 2031 年</strong>超越全人类智慧的总和。</p>
+          <p>他的时间表虽然经常跳票，但大方向无比清晰——他也曾说过，有朝一日，“工作”可能会变成一种可选项。</p>
+          <p>他正在把自己的整个商业帝国押注在这个判断上：将 xAI 并入 SpaceX，并推动在太空中建设由太阳能驱动的 AI 数据中心。当地球上最富有的人把如此巨大的筹码押在同一个想法上时，你绝对值得高度重视。</p>
+          <p>这使得未来几年成为我们一生中最重要的财富窗口期。现在就学会驾驭 AI 的人，将会创办未来的公司、持有核心资产，并引领这场变革。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 360 125" role="img" aria-label="马斯克预测时间轴：2027年底绝大多数数字工作，2030-31超越全人类，10-20年工作变为可选项">
+            <line x1="56" y1="54" x2="304" y2="54" stroke="var(--ink)" stroke-width="2"/>
+            <!-- Node 1 -->
+            <circle cx="56" cy="54" r="6.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+            <text x="56" y="32" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">2027 年底</text>
+            <text x="56" y="80" text-anchor="middle" font-size="11" fill="var(--text-muted)">覆盖多数数字工作</text>
+            <!-- Node 2 -->
+            <circle cx="180" cy="54" r="6.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+            <text x="180" y="32" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">2030–31 年</text>
+            <text x="180" y="80" text-anchor="middle" font-size="11" fill="var(--text-muted)">超越全人类智慧</text>
+            <!-- Node 3 -->
+            <circle cx="304" cy="54" r="8" fill="var(--accent-red)"/>
+            <text x="304" y="32" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">10–20 年</text>
+            <text x="304" y="80" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">工作成为可选项</text>
+          </svg>
+          <figcaption class="diagram-caption">以上为马斯克的预测，而非保证（Musk’s predictions, not guarantees）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">不要被动等待未来，在亲手建造未来的过程中致富。</p>
+      </div>
+    </section>
+
+    <!-- 19 -->
+    <section class="chapter" id="ch-19">
+      <div class="chapter-header">
+        <span class="chapter-num">19</span>
+        <h2 class="chapter-title">最后一件事</h2>
+        <span class="chapter-en">The Last Thing</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>马斯克从时薪 18 美元的锅炉清淤工一路走到世界首富，靠的正是质疑每一条陈规，并以超出所有人想象的速度行动。</p>
+          <p>你完全可以在自己的量级上运用同样的思维：拆解问题、找到人们花冤枉钱的地方、让 AI 承担廉价环节、出售结果、建立受众、持有你所创造资产的一部分——并且<strong>立刻开始</strong>。</p>
+          <p>就连马斯克自己也并非胸有成竹。2008 年，特斯拉距离破产只剩三天，他把自己剩下的全部身家都投了进去，毫无必胜的把握，但他依然选择了行动。</p>
+          <p>一年之后，你会成为两种人之一：<strong>眼睁睁看着 AI 改变世界的人，或者用 AI 亲手造出真实成果的人。</strong></p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">2027 年会奖赏率先行动的人，成为其中之一。</p>
+      </div>
+      <div class="sources-box">
+        <p><strong>参考来源（Sources）：</strong>Musk on X（2018 年 6 月、2024 年 9 月、2026 年 8 月）；Musk at USC（2014）及彭博社访谈（2020）；xAI（Colossus）；Reuters、Bloomberg 及 Fortune 关于 xAI 与 SpaceX 的报道（2025–26）；Gallup 职场 AI 使用指标（2026 年 8 月）；PwC《2026 全球 AI 就业晴雨表》；Carta（2025）；TechCrunch 关于 Base44 的报道（2025）；Sam Altman《Three Observations》（2025）；马斯克达沃斯演讲（2026 年 1 月）；Walter Isaacson《埃隆·马斯克传》（2023）。</p>
+        <p><strong>免责声明：</strong>本文仅供学习与教育参考，不构成任何投资或理财建议。文中示例数字仅为示意，并非收益承诺；所有预测均可能不会成为现实。</p>
+      </div>
+    </section>
+
+    <!-- 18 Rules Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 18 条核心行动法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">02</span><span class="r-topic">速度制胜</span><span class="r-desc">追问这件事本身真正需要什么，而不是别人通常要花多久。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">第一性原理公式</span><span class="r-desc">让 AI 去做廉价的部分，你去赚稀缺部分的钱。</span></li>
+        <li><span class="r-num">04</span><span class="r-topic">五扇财富之门</span><span class="r-desc">一次先推开一扇门，再用赚到的钱去打开下一扇门。</span></li>
+        <li><span class="r-num">05</span><span class="r-topic">门 1：AI 技能</span><span class="r-desc">成为职场里那个让 AI 真正创造回报的人。</span></li>
+        <li><span class="r-num">06</span><span class="r-topic">门 2：出售结果</span><span class="r-desc">企业买的从来不是工具，而是结果。</span></li>
+        <li><span class="r-num">07</span><span class="r-topic">门 3：零代码应用</span><span class="r-desc">找一个令人头疼的任务，做出解决它的最小应用。</span></li>
+        <li><span class="r-num">08</span><span class="r-topic">门 4：打造受众</span><span class="r-desc">注意力是一种资产，在你急需它之前就开始积累。</span></li>
+        <li><span class="r-num">09</span><span class="r-topic">门 5：资产所有权</span><span class="r-desc">用 AI 赚钱，用耐心持有。</span></li>
+        <li><span class="r-num">10</span><span class="r-topic">白痴指数</span><span class="r-desc">找到人们花冤枉钱的地方，然后以更低的价格交付并依然大获全胜。</span></li>
+        <li><span class="r-num">11</span><span class="r-topic">10 倍思维</span><span class="r-desc">小目标留住旧习惯，大目标逼出新工具。</span></li>
+        <li><span class="r-num">12</span><span class="r-topic">抢跑优势</span><span class="r-desc">先行者拿走最大红利，后来者只能捡剩饭。</span></li>
+        <li><span class="r-num">13</span><span class="r-topic">警惕假暴富</span><span class="r-desc">如果一件事听起来像天上掉馅饼，那一定是别人在打你钱包的主意。</span></li>
+        <li><span class="r-num">14</span><span class="r-topic">2027 技能栈</span><span class="r-desc">学会指挥 AI，而不是和 AI 硬碰硬竞争。</span></li>
+        <li><span class="r-num">15</span><span class="r-topic">Grok 提示词</span><span class="r-desc">用 AI 做规划，用双手去启动。</span></li>
+        <li><span class="r-num">16</span><span class="r-topic">全年财富计划</span><span class="r-desc">扎实叠加四个好季度，2027 年就足以改变你的人生。</span></li>
+        <li><span class="r-num">17</span><span class="r-topic">前 7 天启动</span><span class="r-desc">这周就开始，不要等到下周一，更不要等到下个月。</span></li>
+        <li><span class="r-num">18</span><span class="r-topic">未来走向</span><span class="r-desc">不要被动等待未来，在亲手建造未来的过程中致富。</span></li>
+        <li><span class="r-num">19</span><span class="r-topic">最后一件事</span><span class="r-desc">2027 年会奖赏率先行动的人，成为其中之一。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（10 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_Hafb_bubUAAJ7WE.jpg" alt="Page 1: 序言与 Section 01 Why 2027 Is the Window" loading="lazy">
+          <figcaption>第 1 页：序言（第一性原理思维） / 01 Why 2027 Is the Window</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_Hafb_9OaYAAitEG.jpg" alt="Page 2: Section 02 Speed Wins 与 Section 03 Money Formula" loading="lazy">
+          <figcaption>第 2 页：02 Speed Wins / 03 The First Principles Money Formula</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HafcAeJbMAArsU8.jpg" alt="Page 3: Section 04 The 5 Money Doors 与 Section 05 Door 1" loading="lazy">
+          <figcaption>第 3 页：04 The 5 Money Doors of 2027 / 05 Door 1: AI Skills</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HafcA_ca0AAy1SU.jpg" alt="Page 4: Section 06 Door 2 与 Section 07 Door 3" loading="lazy">
+          <figcaption>第 4 页：06 Door 2: Sell Results / 07 Door 3: Build Apps Without Code</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/05_HafcBq2bMAAjyng.jpg" alt="Page 5: Section 08 Door 4 与 Section 09 Door 5" loading="lazy">
+          <figcaption>第 5 页：08 Door 4: Build an Audience / 09 Door 5: Own a Piece of the Future</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/06_HafcCISbsAAu6Rr.jpg" alt="Page 6: Section 10 Idiot Index 与 Section 11 Think 10x" loading="lazy">
+          <figcaption>第 6 页：10 Use Musk’s “Idiot Index” / 11 Think 10x, Not 10%</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/07_HafcCreawAE4S1M.jpg" alt="Page 7: Section 12 Be Early 与 Section 13 Don't Fall for Fake Riches" loading="lazy">
+          <figcaption>第 7 页：12 Your Unfair Advantage: Be Early / 13 Don’t Fall for Fake Riches</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/08_HafcDKaaMAAat3C.jpg" alt="Page 8: Section 14 Skill Stack 与 Section 15 Paste This Into Grok" loading="lazy">
+          <figcaption>第 8 页：14 The 2027 Skill Stack / 15 Paste This Into Grok</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/09_HafcDorbEAA4MfJ.jpg" alt="Page 9: Section 16 Money Plan 与 Section 17 First 7 Days" loading="lazy">
+          <figcaption>第 9 页：16 Your 2027 Money Plan / 17 Your First 7 Days</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/10_HafcETxaoAAPAWl.jpg" alt="Page 10: Section 18 What Musk Says Comes Next 与 Section 19 The Last Thing" loading="lazy">
+          <figcaption>第 10 页：18 What Musk Says Comes Next / 19 The Last Thing &amp; Sources</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 @0xcodard《Elon Musk on How to Get Rich with AI in 2027: First Principles Thinking》图文指南 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>
