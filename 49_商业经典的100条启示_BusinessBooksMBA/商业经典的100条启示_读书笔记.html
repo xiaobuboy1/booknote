@@ -1,0 +1,2408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>胜过 MBA 的商业经典百条启示（17 部商业名著精读）：BookNote 图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+
+      /* SVG 图解色板（与原图 17 书主题呼应，浅/深色自适应） */
+      --svg-blue-light: #7fb2dc;
+      --svg-blue-dark: #4f86b5;
+      --svg-sand-light: #c8b68c;
+      --svg-sand-dark: #9c8a5e;
+      --svg-indigo-light: #8d93cc;
+      --svg-indigo-dark: #6c73b0;
+      --svg-amber-light: #e29d62;
+      --svg-amber-dark: #c97d3f;
+      --svg-purple-light: #aa8fd0;
+      --svg-purple-dark: #8368ab;
+      --svg-gold-light: #e0bf55;
+      --svg-gold-dark: #b99935;
+      --svg-rose-light: #d9959d;
+      --svg-rose-dark: #b86c76;
+      --svg-green-light: #8bc26f;
+      --svg-green-dark: #64994a;
+      --svg-empty-light: #faf8f4;
+      --svg-empty-dark: #1c1a17;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+
+      --svg-blue: var(--svg-blue-light);
+      --svg-sand: var(--svg-sand-light);
+      --svg-indigo: var(--svg-indigo-light);
+      --svg-amber: var(--svg-amber-light);
+      --svg-purple: var(--svg-purple-light);
+      --svg-gold: var(--svg-gold-light);
+      --svg-rose: var(--svg-rose-light);
+      --svg-green: var(--svg-green-light);
+      --svg-empty: var(--svg-empty-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+
+        --svg-blue: var(--svg-blue-dark);
+        --svg-sand: var(--svg-sand-dark);
+        --svg-indigo: var(--svg-indigo-dark);
+        --svg-amber: var(--svg-amber-dark);
+        --svg-purple: var(--svg-purple-dark);
+        --svg-gold: var(--svg-gold-dark);
+        --svg-rose: var(--svg-rose-dark);
+        --svg-green: var(--svg-green-dark);
+        --svg-empty: var(--svg-empty-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+
+        --svg-blue: light-dark(var(--svg-blue-light), var(--svg-blue-dark));
+        --svg-sand: light-dark(var(--svg-sand-light), var(--svg-sand-dark));
+        --svg-indigo: light-dark(var(--svg-indigo-light), var(--svg-indigo-dark));
+        --svg-amber: light-dark(var(--svg-amber-light), var(--svg-amber-dark));
+        --svg-purple: light-dark(var(--svg-purple-light), var(--svg-purple-dark));
+        --svg-gold: light-dark(var(--svg-gold-light), var(--svg-gold-dark));
+        --svg-rose: light-dark(var(--svg-rose-light), var(--svg-rose-dark));
+        --svg-green: light-dark(var(--svg-green-light), var(--svg-green-dark));
+        --svg-empty: light-dark(var(--svg-empty-light), var(--svg-empty-dark));
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; accent-color: var(--accent-red); }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover { color: var(--accent-red); text-decoration: underline; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 165px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 29px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a { color: var(--accent-red); text-decoration: none; }
+    .hero-meta a:hover { text-decoration: underline; }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover { background: var(--accent-red); color: #ffffff; }
+    .toc-list a:hover .num { color: #ffffff; }
+
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 30px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .topic-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--accent-red);
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .book-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .book-meta strong { color: var(--text); font-weight: 600; }
+
+    .diff-wrap { display: inline-flex; align-items: center; gap: 4px; }
+    .diff-dots { display: inline-flex; gap: 3px; vertical-align: middle; }
+    .diff-dots .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: 1.2px solid var(--accent-red);
+      display: inline-block;
+    }
+    .diff-dots .dot.filled { background: var(--accent-red); }
+
+    .rule-box {
+      margin: 0 0 20px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--accent-red);
+      margin-bottom: 5px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      line-height: 1.68;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .lesson-card {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lesson-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .lesson-idx {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--accent-red);
+      color: #ffffff;
+      font-family: var(--font-serif);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .lesson-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .lesson-en {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-top: 2px;
+    }
+
+    .global-tag {
+      margin-left: auto;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .lesson-body {
+      margin: 0;
+      font-size: 14.2px;
+      line-height: 1.72;
+      color: var(--text);
+    }
+
+    .lesson-svg {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .lesson-svg-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin: 0 0 6px;
+    }
+
+    .lesson-svg svg {
+      display: block;
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .summary-item {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-red);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .summary-item h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .summary-item p {
+      margin: 0;
+      font-size: 13.8px;
+      line-height: 1.68;
+      color: var(--text-muted);
+    }
+
+    .summary-item strong { color: var(--text); }
+
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker { display: none; }
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+    details.originals[open] summary::after { content: "收起原图 ▴"; }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img { width: 100%; height: auto; display: block; }
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero-cover { margin: 0 auto; width: 145px; }
+      .hero-meta { justify-content: center; }
+      .chapter { padding: 20px 16px; }
+      .chapter-en { display: none; }
+      .lessons-grid,
+      .summary-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回精选图文读书笔记书架</a>
+
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HaC_4aDXkAA_w0W.jpg" alt="胜过 MBA 的商业经典百条启示封面">
+      <div>
+        <div class="hero-kicker">BookNote · 商业全览 · 17 部经典</div>
+        <h1>胜过 MBA 的商业经典百条启示</h1>
+        <p class="hero-subtitle">Lessons from Business Books Worth More Than an MBA —— 精选从《从 0 到 1》《好战略，坏战略》《商界局外人》到《卓有成效的管理者》《七种力量》《目标》《跨越鸿沟》的 17 部商业名著，系统拆解战略、资本、销售、管理、运营与创业的 100 条实战法则。</p>
+        <div class="hero-meta">
+          <span><strong>篇幅</strong>：17 部经典 · 100 条启示 · 18 幅重绘图解</span>
+          <span><strong>原图</strong>：17 张高清信息图</span>
+          <span><strong>发布日期</strong>：2026-12-22</span>
+          <span><strong>出处</strong>：<a href="https://x.com/BookNoteApp/status/2135514470848016398" target="_blank" rel="noopener">BookNote 原帖 ↗</a></span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="快速目录">
+      <div class="toc-title">17 部商业经典目录（共 100 条启示 · 18 幅中文重绘图解）</div>
+      <ul class="toc-list">
+        <li><a href="#book-01"><span class="num">01</span>从 0 到 1</a></li>
+        <li><a href="#book-02"><span class="num">02</span>好战略，坏战略</a></li>
+        <li><a href="#book-03"><span class="num">03</span>商界局外人</a></li>
+        <li><a href="#book-04"><span class="num">04</span>SPIN 销售法</a></li>
+        <li><a href="#book-05"><span class="num">05</span>格鲁夫给经理人的第一课</a></li>
+        <li><a href="#book-06"><span class="num">06</span>商业冒险</a></li>
+        <li><a href="#book-07"><span class="num">07</span>1 亿美元的报价</a></li>
+        <li><a href="#book-08"><span class="num">08</span>创新者的窘境</a></li>
+        <li><a href="#book-09"><span class="num">09</span>奥格威谈广告</a></li>
+        <li><a href="#book-10"><span class="num">10</span>卓有成效的管理者</a></li>
+        <li><a href="#book-11"><span class="num">11</span>七种力量</a></li>
+        <li><a href="#book-12"><span class="num">12</span>创业维艰</a></li>
+        <li><a href="#book-13"><span class="num">13</span>定位</a></li>
+        <li><a href="#book-14"><span class="num">14</span>目标</a></li>
+        <li><a href="#book-15"><span class="num">15</span>创新公司</a></li>
+        <li><a href="#book-16"><span class="num">16</span>跨越鸿沟</a></li>
+        <li><a href="#book-17"><span class="num">17</span>创业神话（修订版）</a></li>
+        <li><a href="#takeaways"><span class="num">✦</span>核心商业法则速览</a></li>
+        <li><a href="#originals"><span class="num">★</span>17 张原图对照</a></li>
+      </ul>
+    </nav>
+
+    <!-- 01 -->
+    <section class="chapter" id="book-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">《从 0 到 1》</h2>
+        <span class="topic-pill">创业</span>
+        <span class="chapter-en">Zero to One</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：彼得·蒂尔、布莱克·马斯特斯（Peter Thiel with Blake Masters）</span>
+        <span><strong>年代</strong>：2014 年首版</span>
+        <span><strong>篇幅</strong>：224 页 · 约 5 小时 · 14 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 2/5" aria-label="阅读难度 2/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">复制已经行之有效的东西，只是把世界从 1 带到 N；创造前所未有的新事物，才是从 0 到 1。真正值得创办的公司都在做别人没做的事，因此几乎没有竞争。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">垄断者总爱假装自己很小</h3>
+              <div class="lesson-en">Monopolies Pretend to Be Small</div>
+            </div>
+            <span class="global-tag">#001</span>
+          </div>
+          <p class="lesson-body">企业总是怎么有利就怎么描述自己的市场。没有真正对手的公司会把市场画得极其庞大，好让自己显得微不足道、不引人注意；身处红海的公司则会框出一个极小的细分领域，好宣称自己是领头羊。要摸清你的真实市场规模，只需数一数你的买家实际上有多少相近的替代品。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">明确的计划胜过保留选择权</h3>
+              <div class="lesson-en">A Definite Plan Beats Open Options</div>
+            </div>
+            <span class="global-tag">#002</span>
+          </div>
+          <p class="lesson-body">保留多种选择让人感觉安全，于是许多人把精力同时分散在好几条路上。结果每条路只分到一点时间，没有一条走得远。明确的计划恰好相反：决定你到底想打造什么，然后把全部精力孤注一掷地投入那一件事情。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">中等定价的产品最难卖</h3>
+              <div class="lesson-en">Mid-Priced Products Are Hardest to Sell</div>
+            </div>
+            <span class="global-tag">#003</span>
+          </div>
+          <p class="lesson-body">高价产品赚的钱足以养活逐一上门拜访客户的销售人员；低价产品可以通过广告走量，单次成交成本极低。卡在中间价位的产品既撑不起销售团队的成本，价格又高到大多数人不会看了广告就直接下单。在给定价拍板之前，先想清楚你打算怎么把它卖出去。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">给每个人一份无人共享的专属职责</h3>
+              <div class="lesson-en">Give Each Person One Job Nobody Shares</div>
+            </div>
+            <span class="global-tag">#004</span>
+          </div>
+          <p class="lesson-body">同事之间大多数内耗，都源于两个人对同一件事负责——因为双方都会把彼此看成竞争对手。当每个人都拥有一块别人不插手的清晰领地，既没有可争抢的地盘，大家也清楚遇事该找谁。给每个人划定唯一清晰的职责范围，并只据此考核他们。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">少给创始人发现金高薪</h3>
+              <div class="lesson-en">Pay the Founder Little in Cash</div>
+            </div>
+            <span class="global-tag">#005</span>
+          </div>
+          <p class="lesson-body">拿着高额现金年薪的 CEO，无论公司涨不涨都照拿不误，于是最稳妥的选择就是维持现状。而只拿微薄现金、持有大量股份的创始人，只有在公司变得更值钱时才能获益。让创始人的现金薪酬保持低位，持股比例保持高位。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">公司的价值在于多年后的利润</h3>
+              <div class="lesson-en">A Company Is Worth Its Profits Years From Now</div>
+            </div>
+            <span class="global-tag">#006</span>
+          </div>
+          <p class="lesson-body">一家公司的价值，等于它在整个未来所能赚到的钱，而不是未来一两年的利润。对大多数好公司而言，绝大部分现金流都来自十年以后。眼下赚得盆满钵满但很快会被抄袭的生意，实际价值远低于表面所见。评判一家企业，要看它在十年后是否依然能持续赚钱。</p>
+          <div class="lesson-svg">
+            <p class="lesson-svg-title">图解 · 一家公司的价值分布（WHERE A COMPANY'S VALUE LIES）</p>
+            <svg viewBox="0 0 340 62" role="img" aria-label="一家公司的价值分布：未来 10 年约占 25%，10 年以后占超过 75%">
+              <rect x="8" y="14" width="76" height="22" fill="var(--svg-empty)" stroke="var(--rule-line)" stroke-width="1.3"/>
+              <rect x="84" y="14" width="248" height="22" fill="var(--svg-blue)" stroke="var(--rule-line)" stroke-width="1.3"/>
+              <line x1="84" y1="6" x2="84" y2="42" stroke="var(--rule-line)" stroke-width="1.4"/>
+              <text x="46" y="54" text-anchor="middle" font-size="11" fill="var(--text-muted)">未来 10 年</text>
+              <text x="208" y="54" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text)">10 年以后：超过 75%</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="book-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">《好战略，坏战略》</h2>
+        <span class="topic-pill">战略</span>
+        <span class="chapter-en">Good Strategy Bad Strategy</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：理查德·鲁梅尔特（Richard Rumelt）</span>
+        <span><strong>年代</strong>：2011 年首版</span>
+        <span><strong>篇幅</strong>：336 页 · 约 7 小时 · 18 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 3/5" aria-label="阅读难度 3/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">大多数组织口中的“战略”，其实只是一份目标清单和一堆口号。真正的战略包含三个核心部分：对问题的诚实诊断、应对问题的一套指导方针，以及彼此支撑的一组连贯行动。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">坏战略源于拒绝做取舍</h3>
+              <div class="lesson-en">Bad Strategy Comes From Refusing to Choose</div>
+            </div>
+            <span class="global-tag">#007</span>
+          </div>
+          <p class="lesson-body">真正的战略会把精力集中在少数几件事上，这意味着必须告诉某些人：他们的目标不会被列入议程。许多领导者回避这种艰难对话，于是写出一份把每个人的重点都塞进去的计划。这份计划看起来面面俱到，实际上什么方向也没指明。接受“真战略必然会让一部分人失望”的现实，然后果断做出选择。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">设定真正够得着的近期目标</h3>
+              <div class="lesson-en">Set an Objective You Can Actually Reach</div>
+            </div>
+            <span class="global-tag">#008</span>
+          </div>
+          <p class="lesson-body">遥远的目标（比如“成为市场领导者”）并不会告诉任何人明天该做什么。近期目标才会——它近到团队能看清如何达成，而且达成之后会为下一个目标奠定更有利的位置。把每一个遥远的愿景拆解成团队知道怎么打下来的近期目标。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">一环薄弱，锁死整条链条</h3>
+              <div class="lesson-en">One Weak Link Caps the Whole Chain</div>
+            </div>
+            <span class="global-tag">#009</span>
+          </div>
+          <p class="lesson-body">在许多系统里，每个环节都必须正常运转，整体才能成立，就像一条锁链的各个环扣。此时最薄弱的那一环决定了整体的质量上限，单独改进其他任何环节都毫无作用——这正是这类系统极难修复的原因。找出所有薄弱环节，并把它们一起改善。</p>
+          <div class="lesson-svg">
+            <p class="lesson-svg-title">图解 · 各环节质量与整体上限（QUALITY, PART BY PART）</p>
+            <svg viewBox="0 0 340 86" role="img" aria-label="五个环节柱状图，最矮的一根代表最薄弱的一环，虚线标示整体质量受其封顶">
+              <rect x="20" y="18" width="28" height="46" fill="var(--svg-empty)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <rect x="56" y="14" width="28" height="50" fill="var(--svg-empty)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <rect x="92" y="44" width="28" height="20" fill="var(--svg-sand)" stroke="var(--rule-line)" stroke-width="1.3"/>
+              <rect x="128" y="10" width="28" height="54" fill="var(--svg-empty)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <rect x="164" y="20" width="28" height="44" fill="var(--svg-empty)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <line x1="10" y1="64" x2="328" y2="64" stroke="var(--rule-line)" stroke-width="1.3"/>
+              <line x1="12" y1="44" x2="206" y2="44" stroke="var(--accent-red)" stroke-width="1.4" stroke-dasharray="4 3"/>
+              <text x="214" y="48" font-size="11.5" font-weight="600" fill="var(--accent-red)">整体质量上限</text>
+              <text x="106" y="79" text-anchor="middle" font-size="11" fill="var(--text-muted)">最薄弱的一环</text>
+            </svg>
+          </div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">优势只有在持续扩大时才产生新价值</h3>
+              <div class="lesson-en">An Advantage Pays Only When It Grows</div>
+            </div>
+            <span class="global-tag">#010</span>
+          </div>
+          <p class="lesson-body">仅仅拥有一项竞争优势，并不会让公司随时间推移变得更值钱，因为今天这项优势的价值早已被计入价格里了。新的价值只有在优势加深、应用到更多地方、或被更多买家需要时才会产生。不要只顾着守住现有优势，要千方百计把它做大。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">在游戏规则松动处出击</h3>
+              <div class="lesson-en">Strike Where the Rules Are Shifting</div>
+            </div>
+            <span class="global-tag">#011</span>
+          </div>
+          <p class="lesson-body">大多数时候，行业领头羊的地位固若金汤、很难撼动。但当重大变革降临（比如新技术或新法规出现）时，老牌巨头在一段时间内仍会沿用旧规则行事。就在这段窗口期里，他们的地位远比表面看起来脆弱。紧盯行业变化，趁巨头还在调整适应时果断出击。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">宏大华丽的辞藻往往掩盖着毫无计划</h3>
+              <div class="lesson-en">Grand Words Often Hide No Plan</div>
+            </div>
+            <span class="global-tag">#012</span>
+          </div>
+          <p class="lesson-body">用宏大、振奋人心的词藻写成的战略，常常是在掩饰里面根本没有行动方案。大词能把一个空洞的愿望包装得像一项深思熟虑的决策。用最朴素的大白话重写你的战略——如果剥掉修辞后只剩下“实现增长”或“做到最好”之类的目标，那你根本还没制定出战略。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="book-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">《商界局外人》</h2>
+        <span class="topic-pill">资本配置</span>
+        <span class="chapter-en">The Outsiders</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：威廉·桑代克（William N. Thorndike Jr.）</span>
+        <span><strong>年代</strong>：2012 年首版</span>
+        <span><strong>篇幅</strong>：272 页 · 约 6 小时 · 9 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 2/5" aria-label="阅读难度 2/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">八位鲜为人知的 CEO 连续数十年大幅跑赢股市大盘。他们身上最核心的共同点，在于极其理性地决定公司的每一分钱该投向何处。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">用每股价值而非规模评判公司</h3>
+              <div class="lesson-en">Judge a Company by Value, Not Size</div>
+            </div>
+            <span class="global-tag">#013</span>
+          </div>
+          <p class="lesson-body">一家公司完全可以每年都在变大，但每股价值却原地踏步。营收、账面利润或员工人数的增长都不能衡量真正的成功，真正的标尺是每股内在价值——按这把尺子算，小公司常常完胜大公司。无论你是投资、求职还是经营一家企业，都用这同一套标准去检验它。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">利润怎么花，决定最终结局</h3>
+              <div class="lesson-en">What You Do With the Profit Decides the Result</div>
+            </div>
+            <span class="global-tag">#014</span>
+          </div>
+          <p class="lesson-body">盈利的公司手里的钱有五种去处：再投入现有业务、并购其他公司、发放股息、偿还债务，或者回购自家股票。两家经营水平完全相同的公司，只要在资金去向上选择不同，最终的价值就会天差地别。算出每个选项的预期回报率，并按回报高低排序。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">让价格决定你的动作</h3>
+              <div class="lesson-en">Let the Price Decide What You Do</div>
+            </div>
+            <span class="global-tag">#015</span>
+          </div>
+          <p class="lesson-body">同一个资本运作，在一个价格下是精明之举，换个价格就是愚蠢之举。当市场把自家股票估得很高时去增发，当股价便宜时大举回购。不要对任何一种操作抱有偏爱；每次都问一句“此刻的回报率是多少”，只在回报明显诱人时才出手。</p>
+          <div class="lesson-svg">
+            <p class="lesson-svg-title">图解 · 公司股价周期与操作（YOUR SHARE PRICE）</p>
+            <svg viewBox="0 0 340 84" role="img" aria-label="股价波动曲线：波峰处增发股票，波谷处回购股票">
+              <path d="M 16 46 C 52 24, 96 24, 134 42 C 172 60, 212 68, 250 62 C 282 56, 304 42, 324 30" fill="none" stroke="var(--rule-line)" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="80" cy="28" r="5" fill="var(--accent-red)"/>
+              <text x="80" y="16" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--accent-red)">高位增发股票</text>
+              <circle cx="232" cy="64" r="5" fill="var(--svg-blue)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <text x="232" y="80" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text)">低位回购股票</text>
+            </svg>
+          </div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">为现金流经营，而非为账面利润</h3>
+              <div class="lesson-en">Run the Company for Cash, Not Reported Profit</div>
+            </div>
+            <span class="global-tag">#016</span>
+          </div>
+          <p class="lesson-body">账面净利润里掺杂了并不动用现金的会计项目，而花在未来增长上的每一块钱又会拉低账面利润。现金流才真实反映企业到底创造了多少钱。为了做高账面利润而经营的公司，往往多交了税、少做了投资。为了提升现金流去经营公司，哪怕账面利润因此显得不好看。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">拍板前亲自做一遍分析</h3>
+              <div class="lesson-en">Do Your Own Analysis Before You Decide</div>
+            </div>
+            <span class="global-tag">#017</span>
+          </div>
+          <p class="lesson-body">繁复精细的财务模型会制造出一种“精准的幻觉”。重大决策通常只取决于少数几个关键假设，比如市场增速有多快、业务能产生多少现金。把决策浓缩到这些核心假设上——最好一页纸写完——然后自己亲自核验一遍。不会自己做分析的领导者，只能任由外部顾问摆布。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">耐心等待数年，机会一来果断重仓</h3>
+              <div class="lesson-en">Be Patient for Years, Then Act Boldly</div>
+            </div>
+            <span class="global-tag">#018</span>
+          </div>
+          <p class="lesson-body">长时间“什么都不做”本就是这套方法的一部分。如果没有好回报的项目，正确的选择就是等待，哪怕等上好几年。而一旦真正诱人的机会浮现，就毫不犹豫地重仓押注，因为这种机会极其稀缺。接受漫长的等待，并在等待结束时做好大干一场的准备。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="book-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">《SPIN 销售法》</h2>
+        <span class="topic-pill">销售</span>
+        <span class="chapter-en">SPIN Selling</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：尼尔·雷克汉姆（Neil Rackham）</span>
+        <span><strong>年代</strong>：1988 年首版</span>
+        <span><strong>篇幅</strong>：208 页 · 约 4 小时 · 8 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 2/5" aria-label="阅读难度 2/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">在大额销售中，顶尖销售问的比说的多。他们按固定顺序运用四类问题（背景、难点、暗示、需求效益），让买家亲口说出为什么这个产品至关重要。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">逼单话术在大单销售中适得其反</h3>
+              <div class="lesson-en">Closing Tricks Backfire in Large Sales</div>
+            </div>
+            <span class="global-tag">#019</span>
+          </div>
+          <p class="lesson-body">催促成交的经典逼单技巧在买家风险很低的小额交易里管用，但在大单销售中只会坏事。买家面对的是一项同事们都会评判的重大决定，强行施压只会让他们感到被逼入墙角，反而更容易直接说不。谈大单时，扔掉逼单话术，让买家自己一步步做出决定。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">每次只练一项新技能</h3>
+              <div class="lesson-en">Practise One New Skill at a Time</div>
+            </div>
+            <span class="global-tag">#020</span>
+          </div>
+          <p class="lesson-body">一项新的销售技巧往往会让你“先变差、后变好”，因为刚开始用起来生疏又别扭。试图一口气改掉好几个习惯的人，结果会是每项都变差，最后干脆放弃。每次只挑一个新动作，至少在三场拜访里持续使用后再作评判，练熟了再加下一项。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">少问纯事实类的背景问题</h3>
+              <div class="lesson-en">Ask Fewer Questions About Facts</div>
+            </div>
+            <span class="global-tag">#021</span>
+          </div>
+          <p class="lesson-body">询问买家的背景信息（比如有多少员工、目前用什么系统）帮的是卖家，而不是买家。买家很快就会答得不耐烦，而顶尖销售问这类背景问题的次数远少于普通销售。在见面之前提前做好功课查清事实，把宝贵的会面时间留给探讨买家真正头疼的问题。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">把问题放大到值得花钱解决的程度</h3>
+              <div class="lesson-en">Make the Problem Big Enough to Solve</div>
+            </div>
+            <span class="global-tag">#022</span>
+          </div>
+          <p class="lesson-body">买家不会为一个无伤大雅的小烦恼花大钱。很多问题一开始显得微不足道，是因为买家从未顺着往下追想它会引发什么连锁后果。追问这个问题会导致什么、代价有多高、还会波及哪些人，一直追问到买家亲眼看到：问题的代价远大于解决它的价格。</p>
+          <div class="lesson-svg">
+            <p class="lesson-svg-title">图解 · 问题如何被逐步放大（HOW A PROBLEM GROWS）</p>
+            <svg viewBox="0 0 340 72" role="img" aria-label="四个逐步增大的圆形：从一点小抱怨演化为值得花钱解决的大痛点">
+              <line x1="12" y1="50" x2="328" y2="50" stroke="var(--rule-line)" stroke-width="1.3"/>
+              <circle cx="42" cy="44" r="5" fill="var(--svg-indigo)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <circle cx="96" cy="39" r="10" fill="var(--svg-indigo)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <circle cx="164" cy="34" r="15" fill="var(--svg-indigo)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <circle cx="248" cy="27" r="22" fill="var(--svg-indigo)" stroke="var(--rule-line)" stroke-width="1.3"/>
+              <text x="42" y="66" text-anchor="middle" font-size="11" fill="var(--text-muted)">一点小抱怨</text>
+              <text x="248" y="66" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text)">值得花钱解决</text>
+            </svg>
+          </div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">大多数客户异议都是销售自己招来的</h3>
+              <div class="lesson-en">Most Objections Are Caused by the Seller</div>
+            </div>
+            <span class="global-tag">#023</span>
+          </div>
+          <p class="lesson-body">多数异议并不是买家刁难，而是销售在买家尚未产生强烈需求之前就急着抛出解决方案。在那一刻，价格看起来远大于问题的分量，买家自然会反驳。忍住别急着推方案，等买家自己开口说“我需要解决这个问题”再亮出产品，绝大多数异议根本就不会出现。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">每次拜访都要瞄准明确的下一步</h3>
+              <div class="lesson-en">Aim Every Call at a Next Step</div>
+            </div>
+            <span class="global-tag">#024</span>
+          </div>
+          <p class="lesson-body">大额交易很少在一次会面中拍板，所以多数会面既不会签单也不会被拒。一场气氛融洽却没有敲定下一步行动的会面，听起来像有进展，其实只是礼貌的拖延。每次拜访前，先想好你要让买家答应的具体推进动作（比如试用产品，或约见其上级），并以对方是否同意来衡量这场拜访的成败。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" id="book-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">《格鲁夫给经理人的第一课》</h2>
+        <span class="topic-pill">管理</span>
+        <span class="chapter-en">High Output Management</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：安迪·格鲁夫（Andrew S. Grove）</span>
+        <span><strong>年代</strong>：1983 年首版</span>
+        <span><strong>篇幅</strong>：272 页 · 约 6 小时 · 16 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 2/5" aria-label="阅读难度 2/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">管理像工厂生产一样有章可循。一位管理者的产出，等于他所管辖团队与所影响团队的产出之和，因此管理者的核心工作就是把每一小时都花在最能拉高整体产出的地方。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">你的产出就是你团队的产出</h3>
+              <div class="lesson-en">Your Output Is Your Team's Output</div>
+            </div>
+            <span class="global-tag">#025</span>
+          </div>
+          <p class="lesson-body">管理者的产出，等于自己所带团队的产出，加上受自己影响的其他团队的产出。你个人做的琐事（比如写报告、回邮件），只有在能抬高这个总产出时才算数。把每一小时都投入最能提升团队总产出的事情上，哪怕那不是你个人最喜欢做的工作。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">在代价最低的阶段截住问题</h3>
+              <div class="lesson-en">Catch a Problem at the Cheapest Stage</div>
+            </div>
+            <span class="global-tag">#026</span>
+          </div>
+          <p class="lesson-body">一个缺陷每多流转一道工序，修复成本就高一层，因为发现它时上面已经叠加了更多后续工作。流到客户手里才暴露的缺陷代价最高。把检验卡点尽量前移到流程最早期——也就是附加价值最少的那一步。</p>
+          <div class="lesson-svg">
+            <p class="lesson-svg-title">图解 · 各阶段发现缺陷的代价（COST OF A FAULT, BY STAGE）</p>
+            <svg viewBox="0 0 340 82" role="img" aria-label="四级递增柱状图：第1步、第2步、第3步到客户处，缺陷修复代价逐级飙升">
+              <rect x="20" y="48" width="72" height="14" fill="var(--svg-amber)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <rect x="92" y="36" width="72" height="26" fill="var(--svg-amber)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <rect x="164" y="24" width="72" height="38" fill="var(--svg-amber)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <rect x="236" y="10" width="72" height="52" fill="var(--accent-red)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <text x="56" y="76" text-anchor="middle" font-size="11" fill="var(--text-muted)">第 1 步</text>
+              <text x="128" y="76" text-anchor="middle" font-size="11" fill="var(--text-muted)">第 2 步</text>
+              <text x="200" y="76" text-anchor="middle" font-size="11" fill="var(--text-muted)">第 3 步</text>
+              <text x="272" y="76" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--accent-red)">客户处</text>
+            </svg>
+          </div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">任务越陌生，管得要越细</h3>
+              <div class="lesson-en">Manage Closely When the Task Is New</div>
+            </div>
+            <span class="global-tag">#027</span>
+          </div>
+          <p class="lesson-body">对一名下属该管多细，取决于他对这项具体任务的熟练程度，而不是他的职级高低。哪怕是资深老将，接手一种全新的任务时也需要清晰指令和频繁检查；而把某项工作做过无数遍的人，你只需给个目标即可。根据下属对当前任务的熟悉度，动态匹配你的管理粒度。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">每个考核指标都要配一个反向指标</h3>
+              <div class="lesson-en">Pair Every Measure With Its Opposite</div>
+            </div>
+            <span class="global-tag">#028</span>
+          </div>
+          <p class="lesson-body">你考核哪个数字，哪个数字往往就会上升——但常常是以牺牲你没考核的那一项为代价。只按速度考核的团队会让质量滑坡，因为没有任何指标能暴露这种损害。每定一个指标，就给它配一个制衡指标，比如在考核产出数量旁边配上一个质量检验指标。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">让下属来主导一对一沟通</h3>
+              <div class="lesson-en">Let Your Report Run the One-on-One</div>
+            </div>
+            <span class="global-tag">#029</span>
+          </div>
+          <p class="lesson-body">一对一（1-on-1）会议属于你的下属，而不是属于你。议程和问题该由他们来带，因为真正棘手的麻烦在哪，他们最清楚。你在会上的工作是认真倾听、不断追问，直到真正的问题浮出水面。每次开会前，请下属提前准备一份简短的沟通提纲。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">把日常打断打包批量处理</h3>
+              <div class="lesson-en">Batch Your Interruptions</div>
+            </div>
+            <span class="global-tag">#030</span>
+          </div>
+          <p class="lesson-body">管理者遭遇的大多数打断其实都不是独一无二的，不同的人会反复来问同样的问题。把常见问题的答案写下来，立成长期有效的标准规则；再请大家把其余非紧急事项攒到固定的答疑时段集中沟通，别让一整天被切得支离破碎。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="chapter" id="book-06">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">《商业冒险》</h2>
+        <span class="topic-pill">企业史</span>
+        <span class="chapter-en">Business Adventures</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：约翰·布鲁克斯（John Brooks）</span>
+        <span><strong>年代</strong>：1969 年首版</span>
+        <span><strong>篇幅</strong>：464 页 · 约 10 小时 · 12 个故事</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 3/5" aria-label="阅读难度 3/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">十二篇刊载于《纽约客》的深度商业长文，记录各大企业在巅峰与至暗时刻的真实历程。书中剖析的失误与成功，今天的商业世界依然在一遍遍重演。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">市场调研在产品上市前就已过期</h3>
+              <div class="lesson-en">Research Goes Stale Before Launch</div>
+            </div>
+            <span class="global-tag">#031</span>
+          </div>
+          <p class="lesson-body">一款大型产品从设计到造出来可能需要好几年。支撑它的市场调研描绘的是当年调研时的买家，等真正上市时，买家的口味、预算乃至整个经济环境可能早已改变。一款调研极度充分的产品依然可能惨败。临近上市前务必重新验证需求，并做好调整产品或发布时机的准备。</p>
+          <div class="lesson-svg">
+            <p class="lesson-svg-title">图解 · 产品市场需求变化（DEMAND FOR THE PRODUCT）</p>
+            <svg viewBox="0 0 340 82" role="img" aria-label="阶梯骤降折线图：调研当时需求高企，等到上市之时需求已大幅跌落">
+              <line x1="20" y1="10" x2="20" y2="70" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <line x1="20" y1="70" x2="322" y2="70" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <line x1="158" y1="12" x2="158" y2="70" stroke="var(--text-muted)" stroke-width="1.1" stroke-dasharray="3 3"/>
+              <polyline points="20,26 158,26 158,58 314,58" fill="none" stroke="var(--accent-red)" stroke-width="2.4"/>
+              <text x="88" y="20" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text)">调研当时</text>
+              <text x="236" y="51" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--accent-red)">上市之时</text>
+            </svg>
+          </div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">员工听从真实信号，而非纸面规章</h3>
+              <div class="lesson-en">Staff Follow the Signal, Not the Rule</div>
+            </div>
+            <span class="global-tag">#032</span>
+          </div>
+          <p class="lesson-body">当领导公开颁布一条规章，私下却释放出“业绩结果更重要”的信号时，员工一定会打破规章。人们追随的是他们认为老板真正看重的东西，而不是写在纸上的条文。纸面规章最后只成了高层用来撇清责任的挡箭牌——“我明文禁止过”。如果一条规则真的重要，就明白无误地强调它，绝不奖励任何靠破规完成指标的人。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">带走你的本事，留下前东家的机密</h3>
+              <div class="lesson-en">Your Skill Leaves With You, Secrets Stay</div>
+            </div>
+            <span class="global-tag">#033</span>
+          </div>
+          <p class="lesson-body">跳槽时，你可以把自己的技能、经验和通用行业知识一并带走，没人能阻止你使用它们。但你在前公司获知的具体机密——比如配方、设计图纸和客户名单——属于你离开的那家雇主。加入竞争对手之前，把“你自己掌握的能力”和“受托知晓的机密”划清界限，只用前者。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">一家倒闭，可能赔掉整个市场的信任</h3>
+              <div class="lesson-en">One Firm's Failure Can Cost a Whole Market</div>
+            </div>
+            <span class="global-tag">#034</span>
+          </div>
+          <p class="lesson-body">当市场里有一家公司崩盘、害客户亏了钱，客户不会只怨那一家公司，他们会开始怀疑整个行业的每一家公司。幸存的同行若能出面帮倒闭公司赔付客户，反而可能因祸得福——因为保住整个市场的信任，远比那笔赔付账单值钱得多。当竞争对手出事时，立刻想一想它的客户现在会怎么看待你。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="chapter" id="book-07">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2 class="chapter-title">《1 亿美元的报价》</h2>
+        <span class="topic-pill">报价方案</span>
+        <span class="chapter-en">$100M Offers</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：亚历克斯·霍莫齐（Alex Hormozi）</span>
+        <span><strong>年代</strong>：2021 年首版</span>
+        <span><strong>篇幅</strong>：164 页 · 约 4 小时 · 5 个部分</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 1/5" aria-label="阅读难度 1/5"><span class="dot filled"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">大多数生意举步维艰，不是因为“怎么卖”出了问题，而是因为“卖什么”不够好。你可以把报价方案打磨到让买家觉得拒绝都显得愚蠢，并按它创造的价值定价，而非盯着竞争对手的价格。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">再绝妙的报价也救不了垂死的市场</h3>
+              <div class="lesson-en">A Great Offer Cannot Save a Dying Market</div>
+            </div>
+            <span class="global-tag">#035</span>
+          </div>
+          <p class="lesson-body">决定一门生意成败的三要素有固定先后顺序：市场第一，报价方案第二，卖家的个人能力排最后。把普通水平的产品卖给饥渴迫切的市场，远胜过把精良作品卖给萎缩的市场。如果你的努力换不来回报，先检查市场，再反思报价和能力。</p>
+          <div class="lesson-svg">
+            <p class="lesson-svg-title">图解 · 决定生意的三大要素排序（WHAT DECIDES A BUSINESS）</p>
+            <svg viewBox="0 0 340 86" role="img" aria-label="三根递减柱状图：第1位市场最重要，第2位报价方案，第3位个人能力">
+              <line x1="16" y1="64" x2="324" y2="64" stroke="var(--rule-line)" stroke-width="1.3"/>
+              <rect x="44" y="20" width="64" height="44" fill="var(--svg-purple)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <text x="76" y="14" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">第 1</text>
+              <text x="76" y="79" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">市场</text>
+              <rect x="138" y="34" width="64" height="30" fill="var(--svg-purple)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <text x="170" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">第 2</text>
+              <text x="170" y="79" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">报价方案</text>
+              <rect x="232" y="48" width="64" height="16" fill="var(--svg-purple)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <text x="264" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">第 3</text>
+              <text x="264" y="79" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">个人能力</text>
+            </svg>
+          </div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">人们愿意为“等得更短、做得更少”买单</h3>
+              <div class="lesson-en">People Pay to Wait Less and Work Less</div>
+            </div>
+            <span class="global-tag">#036</span>
+          </div>
+          <p class="lesson-body">价值由四部分构成：分子是客户梦寐以求的结果，以及他们相信能实现的概率；分母则是达成结果所需的时间，以及客户自己要付出的精力。卖家通常只在分子上内卷、承诺越来越大的结果；不如转攻分母——想办法让客户更快拿到结果，且自己出力更少。</p>
+          <div class="lesson-svg">
+            <p class="lesson-svg-title">图解 · 价值公式（THE VALUE EQUATION）</p>
+            <svg viewBox="0 0 340 84" role="img" aria-label="价值分数公式：分子是梦想结果与实现概率（拉高），分母是等待时间与付出精力（压缩）">
+              <rect x="14" y="10" width="112" height="24" rx="3" fill="var(--svg-purple)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <text x="70" y="26" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">梦想结果</text>
+              <rect x="136" y="10" width="112" height="24" rx="3" fill="var(--svg-purple)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <text x="192" y="26" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">实现概率</text>
+              <text x="262" y="26" font-size="11.5" font-weight="700" fill="var(--accent-red)">↑ 做大</text>
+              <line x1="12" y1="42" x2="250" y2="42" stroke="var(--rule-line)" stroke-width="1.8"/>
+              <rect x="14" y="50" width="112" height="24" rx="3" fill="var(--svg-empty)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <text x="70" y="66" text-anchor="middle" font-size="12" fill="var(--text)">等待时间</text>
+              <rect x="136" y="50" width="112" height="24" rx="3" fill="var(--svg-empty)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <text x="192" y="66" text-anchor="middle" font-size="12" fill="var(--text)">付出精力</text>
+              <text x="262" y="66" font-size="11.5" font-weight="700" fill="var(--text-muted)">↓ 压缩</text>
+            </svg>
+          </div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">更高的定价反而能帮客户拿到更好的结果</h3>
+              <div class="lesson-en">A Higher Price Gets Your Clients Better Results</div>
+            </div>
+            <span class="global-tag">#037</span>
+          </div>
+          <p class="lesson-body">价格本身就是客户体验的一部分。花钱更多的客户投入度更高，因此更认真执行，最终也拿到更好的结果；而卖家也能赚到足够的利润去用心服务、雇佣好人才。定一个足以让客户高度重视、且让你有余力完美交付的价格。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">顺手解决客户接下来会撞上的每一个问题</h3>
+              <div class="lesson-en">Solve Every Problem Your Customer Hits Next</div>
+            </div>
+            <span class="global-tag">#038</span>
+          </div>
+          <p class="lesson-body">多数产品只解决了第一个问题，就把客户独自扔给随之而来的十个新麻烦。而这每一个新麻烦，都是客户最终失败的原因，也是他们愿意付费解决的痛点。写下客户在使用你产品前后会发生的所有事，把沿途的每一个障碍都当作你的份内之责来解决。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">由你来兜底风险，别让买家担惊受怕</h3>
+              <div class="lesson-en">Carry the Risk So the Buyer Does Not</div>
+            </div>
+            <span class="global-tag">#039</span>
+          </div>
+          <p class="lesson-body">人们不下单的首要原因，是害怕这东西对自己不管用。价格本身其实不如“花钱后觉得自己像个傻瓜”的风险让人恐惧。大胆的承诺保障固然会带来更多退款，但带来的新增销量会多出无数倍。直白地写明如果你没能交付会怎样赔付，而且要让违约真正令你肉痛。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">同一份方案拆开呈现，显得更值钱</h3>
+              <div class="lesson-en">The Same Offer Is Worth More in Pieces</div>
+            </div>
+            <span class="global-tag">#040</span>
+          </div>
+          <p class="lesson-body">一整套打包的方案，往往不如把同一套东西拆分成清晰部件并作为赠品呈现显得有价值。埋头干实事的人习惯把大量好东西藏进一个总价里，结果买家根本看不见。把买家将得到的每一项内容都列出来，给每一样起个名字、标出独立价值，并一一对应打消买家的某个顾虑。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="chapter" id="book-08">
+      <div class="chapter-header">
+        <span class="chapter-num">08</span>
+        <h2 class="chapter-title">《创新者的窘境》</h2>
+        <span class="topic-pill">创新</span>
+        <span class="chapter-en">The Innovator's Dilemma</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：克莱顿·克里斯坦森（Clayton M. Christensen）</span>
+        <span><strong>年代</strong>：1997 年首版</span>
+        <span><strong>篇幅</strong>：288 页 · 约 6 小时 · 11 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 3/5" aria-label="阅读难度 3/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">经营卓越的大公司常常败给名不见经传的小新秀，并不是因为它们懒惰懈怠，恰恰是因为它们完美执行了优秀管理课教的一切：倾听大客户、把钱投向毛利最高的业务——正是这让它们对更便宜、更简单的新产品视而不见。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">大公司在大多数技术竞赛中都能赢</h3>
+              <div class="lesson-en">Big Companies Win Most Technology Races</div>
+            </div>
+            <span class="global-tag">#041</span>
+          </div>
+          <p class="lesson-body">成熟巨头极擅长开发能让现有产品更好的延续性技术，不管技术多难，它们几乎能赢下每一场这类竞赛。它们唯独会输给那些起步时性能更差、服务另一批买家的颠覆性新技术——因为现有大客户暂时根本不想要。判断一项威胁，要看它服务谁，而不是看它技术有多先进。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">其实是现有客户决定了你的预算流向</h3>
+              <div class="lesson-en">Customers Decide Where Your Money Goes</div>
+            </div>
+            <span class="global-tag">#042</span>
+          </div>
+          <p class="lesson-body">管理者以为是自己在决定给哪个项目批预算，实际上是现有客户替你做了决定。凡是服务大客户的项目都承诺更高的利润，所以总能抢到预算；而现有客户看不上的新产品，无论前景多诱人，每次资源争夺都会落败。给这类新产品设立独立部门，配上真正需要它的新客户。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">面对新市场，先做好“第一版计划必错”的准备</h3>
+              <div class="lesson-en">Plan to Be Wrong About a New Market</div>
+            </div>
+            <span class="global-tag">#043</span>
+          </div>
+          <p class="lesson-body">谁也无法提前预测谁会买一款真正全新的产品、或者买去干什么用。针对新市场的第一份商业计划通常是错的。最终跑出来的公司，都是留足了弹药准备做第二次、第三次试错的公司。第一次尝试尽量少花钱，把它当成摸清真实市场在哪里的学习过程。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">小市场喂不饱大公司</h3>
+              <div class="lesson-en">Small Markets Can't Feed a Big Company</div>
+            </div>
+            <span class="global-tag">#044</span>
+          </div>
+          <p class="lesson-body">大公司要维持同样的增长率，每年都需要极其庞大的新增销售额。新兴市场起步太小，对大公司杯水车薪，于是巨头选择等市场长大了再进场——可到那时小对手早已稳坐江山。评判一个新市场，要看它正奔向何方，而不是看它今天的体量。</p>
+          <div class="lesson-svg">
+            <p class="lesson-svg-title">图解 · 实现 20% 增长所需的新增销售额（NEW SALES NEEDED TO GROW 20%）</p>
+            <svg viewBox="0 0 340 84" role="img" aria-label="4000万美元公司只需新增800万美元，40亿美元公司需新增8亿美元">
+              <line x1="16" y1="8" x2="16" y2="78" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <text x="24" y="18" font-size="11" fill="var(--text-muted)">4,000 万美元规模的公司</text>
+              <rect x="16" y="23" width="6" height="16" fill="var(--svg-gold)" stroke="var(--rule-line)" stroke-width="1.1"/>
+              <text x="30" y="35" font-size="12" font-weight="700" fill="var(--text)">$8M（800 万）</text>
+              <text x="24" y="53" font-size="11" fill="var(--text-muted)">40 亿美元规模的公司</text>
+              <rect x="16" y="58" width="218" height="16" fill="var(--svg-gold)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <text x="242" y="70" font-size="12" font-weight="700" fill="var(--accent-red)">$800M（8 亿）</text>
+            </svg>
+          </div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">公司的优势恰恰限制了它能做的事</h3>
+              <div class="lesson-en">A Company's Strengths Limit What It Can Do</div>
+            </div>
+            <span class="global-tag">#045</span>
+          </div>
+          <p class="lesson-body">一家公司的能力不仅存在于员工身上，更嵌在它的流程习惯和优先级排序里。让主营业务高效运转的这套流程，同样会阻挠它去做截然不同的新业务，而且极难扭转。别指望为旧市场打造的流程能在新市场奏效，把新业务交给拥有独立流程的新团队。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">当性能“够用”后，买家不再为更强性能买单</h3>
+              <div class="lesson-en">Buyers Stop Paying for More Performance</div>
+            </div>
+            <span class="global-tag">#046</span>
+          </div>
+          <p class="lesson-body">一旦产品性能达到了够用的水平，再往上堆性能就不再值钱了。买家会开始按新的标准挑货：先看可靠性，再看便捷性，最后拼价格。一味死磕旧性能指标的公司，最后是在白白赠送没人愿意付钱的多余功。弄清你的买家此刻按什么标准做选择，就在那个维度展开竞争。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="chapter" id="book-09">
+      <div class="chapter-header">
+        <span class="chapter-num">09</span>
+        <h2 class="chapter-title">《奥格威谈广告》</h2>
+        <span class="topic-pill">广告</span>
+        <span class="chapter-en">Ogilvy on Advertising</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：大卫·奥格威（David Ogilvy）</span>
+        <span><strong>年代</strong>：1983 年首版</span>
+        <span><strong>篇幅</strong>：224 页 · 约 4 小时 · 20 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 1/5" aria-label="阅读难度 1/5"><span class="dot filled"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">广告存在的唯一目的是卖货。凡是无助于促进销售的元素都该删掉，而知道什么能卖货的唯一办法，就是拿去测试。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">大多数人只读标题</h3>
+              <div class="lesson-en">Most People Read Only the Headline</div>
+            </div>
+            <span class="global-tag">#047</span>
+          </div>
+          <p class="lesson-body">平均而言，读标题的人数是读正文人数的五倍。对大多数读者来说，标题就是整则广告的全部。如果标题本身不能促成销售，这则广告的大半预算就已经打水漂了。把核心承诺和产品名称直接写进标题里。</p>
+          <div class="lesson-svg">
+            <p class="lesson-svg-title">图解 · 每 5 位读者中的阅读比例（READERS, OUT OF EVERY FIVE）</p>
+            <svg viewBox="0 0 340 66" role="img" aria-label="5个方格中仅第1格涂色代表继续读正文，其余4格为空代表只看标题">
+              <rect x="20" y="10" width="46" height="32" rx="2" fill="var(--svg-amber)" stroke="var(--rule-line)" stroke-width="1.3"/>
+              <rect x="78" y="10" width="46" height="32" rx="2" fill="var(--svg-empty)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <rect x="136" y="10" width="46" height="32" rx="2" fill="var(--svg-empty)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <rect x="194" y="10" width="46" height="32" rx="2" fill="var(--svg-empty)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <rect x="252" y="10" width="46" height="32" rx="2" fill="var(--svg-empty)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <text x="43" y="58" text-anchor="middle" font-size="11" font-weight="600" fill="var(--accent-red)">继续读正文</text>
+              <text x="275" y="58" text-anchor="middle" font-size="11" fill="var(--text-muted)">其余 4 人只看标题</text>
+            </svg>
+          </div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">一切都要测试，因为广告效果天差地别</h3>
+              <div class="lesson-en">Test Everything, Because Ads Differ Hugely</div>
+            </div>
+            <span class="global-tag">#048</span>
+          </div>
+          <p class="lesson-body">在完全相同的版面上，一则广告的带货量可以达到另一则的 19.5 倍。没有谁能提前猜中哪个版本会胜出，连写文案的人自己也不能。关于广告的个人意见一文不值，猜错的代价却极其高昂。在砸下大预算前，先测试标题、承诺和价格。</p>
+          <div class="lesson-svg">
+            <p class="lesson-svg-title">图解 · 同版面两则广告的销量对比（SALES FROM TWO ADS）</p>
+            <svg viewBox="0 0 340 78" role="img" aria-label="两根柱状对比：广告 A 销量 1，广告 B 销量高达 19.5 倍">
+              <line x1="20" y1="68" x2="320" y2="68" stroke="var(--rule-line)" stroke-width="1.3"/>
+              <rect x="96" y="64" width="44" height="4" fill="var(--svg-amber)" stroke="var(--rule-line)" stroke-width="1.1"/>
+              <text x="118" y="58" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-muted)">1</text>
+              <rect x="200" y="18" width="44" height="50" fill="var(--svg-amber)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <text x="222" y="12" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">19.5 倍</text>
+            </svg>
+          </div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">给读者实打实的事实</h3>
+              <div class="lesson-en">Tell People the Facts</div>
+            </div>
+            <span class="global-tag">#049</span>
+          </div>
+          <p class="lesson-body">写满具体事实的广告，比堆满“最好”“最顶尖”之类空洞自夸的广告卖得更多。买家花的是真金白银，他们想知道自己究竟能买到什么。广告给出的具体信息越详实，销量就越高——哪怕文案很长。给买家关于产品的真实事实，别光顾着自卖自夸。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">你看腻一则广告，远比买家早得多</h3>
+              <div class="lesson-en">You Tire of an Ad Long Before Buyers Do</div>
+            </div>
+            <span class="global-tag">#050</span>
+          </div>
+          <p class="lesson-body">参与创作和审批广告的人，早就把这则广告看了几百遍；而绝大多数买家其实才刚刚留意到，而且每天都有新买家进入市场。广告主常常仅仅因为自己看烦了，就撤掉一则明明还在赚钱的好广告。只要一则广告还在出单，就一直跑下去，直到销量下滑再换，而不是等你自己看腻了就换。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">给每一张配图写上说明文字</h3>
+              <div class="lesson-en">Write a Caption Under Every Picture</div>
+            </div>
+            <span class="global-tag">#051</span>
+          </div>
+          <p class="lesson-body">平均来看，读图片下方图注的人数比读正文的人数还多。读者的视线总是先落到图片上，接着自然往下扫向图注。一张没有图注的图片，白白浪费了整页阅读率最高的黄金位置。给每一张照片都配上说明文字，而且要让这句图注直接帮产品卖货。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">明星代言往往只推销了明星自己</h3>
+              <div class="lesson-en">Famous Faces Sell Themselves</div>
+            </div>
+            <span class="global-tag">#052</span>
+          </div>
+          <p class="lesson-body">观众看广告时记住了大明星，却常常忘了明星到底在卖什么产品。明星的脸抢走了本该属于产品的注意力，而且很多观众默认明星只是拿钱办事。如果一定要请名人出镜，务必让产品始终处于每一个画面的绝对中心。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="chapter" id="book-10">
+      <div class="chapter-header">
+        <span class="chapter-num">10</span>
+        <h2 class="chapter-title">《卓有成效的管理者》</h2>
+        <span class="topic-pill">管理者效能</span>
+        <span class="chapter-en">The Effective Executive</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：彼得·德鲁克（Peter F. Drucker）</span>
+        <span><strong>年代</strong>：1967 年首版</span>
+        <span><strong>篇幅</strong>：208 页 · 约 4 小时 · 7 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 3/5" aria-label="阅读难度 3/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">卓有成效是一种可以习得的习惯，而非天生才华。凡是决策会影响结果的人都是管理者，而卓有成效者懂得管理时间、聚焦成果、发挥长处、要事优先、审慎决策。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">没有不同意见，先别拍板</h3>
+              <div class="lesson-en">Don't Decide Until People Disagree</div>
+            </div>
+            <span class="global-tag">#053</span>
+          </div>
+          <p class="lesson-body">如果所有人立刻一致同意，说明根本没人认真考察过替代方案。分歧会迫使每个人为自己的观点辩护，从而暴露方案的软肋并引出其他选项。没有经过异议碰撞的决策，最后往往只是草率通过了最先提出来的方案。若会上没有反对意见，就先搁置决策，请专人反驳呼声最高的方案。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">决策应从观点出发，而非从事实出发</h3>
+              <div class="lesson-en">Start a Decision With Opinions, Not Facts</div>
+            </div>
+            <span class="global-tag">#054</span>
+          </div>
+          <p class="lesson-body">“先看事实”听起来很理性，但人们只会专挑支持自己既有想法的事实。更好的做法是先亮出各种观点，把每种观点当作待检验的假设，追问“要让这个观点成立，哪些前提必须为真”，然后再去寻找能证实或证伪这些前提的事实。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">人太多反而制造出更多工作</h3>
+              <div class="lesson-en">Too Many People Make More Work</div>
+            </div>
+            <span class="global-tag">#055</span>
+          </div>
+          <p class="lesson-body">团队每多加一个人，就会多出一堆会议与沟通误解。超过一定规模后，大家大半时间都在彼此协调磨合，而不是干正事。如果核心骨干花在人际摩擦上的时间超过十分之一，说明团队已经太大了。直接精简规模，别再妄想靠增加协调机制来解决。</p>
+          <div class="lesson-svg">
+            <p class="lesson-svg-title">图解 · 内部摩擦耗时的警戒线（TIME SPENT ON FRICTIONS）</p>
+            <svg viewBox="0 0 340 94" role="img" aria-label="圆环图：标注内部摩擦耗时最多允许占 1/10">
+              <circle cx="72" cy="47" r="36" fill="var(--svg-empty)" stroke="var(--rule-line)" stroke-width="1.3"/>
+              <!-- 1/10 (36 deg) sector from top (0 deg to 36 deg clockwise) -->
+              <path d="M 72 11 A 36 36 0 0 1 93.16 17.88 L 83.75 30.82 A 20 20 0 0 0 72 27 Z" fill="var(--svg-rose)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <circle cx="72" cy="47" r="20" fill="var(--surface-muted)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <text x="72" y="51" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">1/10</text>
+              <line x1="94" y1="24" x2="128" y2="24" stroke="var(--rule-line)" stroke-width="1"/>
+              <text x="134" y="28" font-size="12" font-weight="600" fill="var(--accent-red)">最高容忍上限</text>
+              <text x="134" y="47" font-size="11" fill="var(--text-muted)">超过 10% 即说明团队过于臃肿</text>
+            </svg>
+          </div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">用人看长处，而非找“没短板的人”</h3>
+              <div class="lesson-en">Staff for Strength, Not for No Weakness</div>
+            </div>
+            <span class="global-tag">#056</span>
+          </div>
+          <p class="lesson-body">一个毫无短板的人，通常也没有什么突出的长处。以“挑毛病”为核心的招聘流程，最后筛出来的往往是样样勉强及格、却无一精通的平庸之辈。冲着一个人最拿手的那一项绝活去雇佣他，再通过岗位设计让他的短板变得无关紧要。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">先决定要停止做什么</h3>
+              <div class="lesson-en">Decide What You Will Stop Doing</div>
+            </div>
+            <span class="global-tag">#057</span>
+          </div>
+          <p class="lesson-body">新任务源源不断涌进来，旧任务却极少自动消失。决定“砍掉什么”比决定“先做什么”难得多，因为每一项旧工作背后都有人希望留着它。逐一审视手头每项任务，问自己：“如果今天还没开始做这件事，我现在还会启动它吗？”凡是回答“不会”的，果断停掉。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">反复出现的危机，需要的是制度</h3>
+              <div class="lesson-en">A Crisis That Repeats Needs a Rule</div>
+            </div>
+            <span class="global-tag">#058</span>
+          </div>
+          <p class="lesson-body">只发生一次的危机是偶发事件；反复重演的危机，则说明工作本身的组织方式出了毛病。把每次重演都当成全新危机去救火，既浪费时间又每次都要把高层拖下水。把反复出现的危机沉淀为标准流程，让普通员工按章就能处理，从此再也不必动用高层拍板。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="chapter" id="book-11">
+      <div class="chapter-header">
+        <span class="chapter-num">11</span>
+        <h2 class="chapter-title">《七种力量》</h2>
+        <span class="topic-pill">商业护城河</span>
+        <span class="chapter-en">7 Powers</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：汉密尔顿·赫尔默（Hamilton Helmer）</span>
+        <span><strong>年代</strong>：2016 年首版</span>
+        <span><strong>篇幅</strong>：210 页 · 约 4 小时 · 9 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 4/5" aria-label="阅读难度 4/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">只有七种底层力量能让企业长期赚取超额回报：每一种都同时带来显著收益，以及阻止对手抄袭的壁垒。一种力量都不具备的公司，风光最多只能维持到下个季度。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">规模优势只在对比竞争对手时才算数</h3>
+              <div class="lesson-en">Size Only Helps Next to Your Rivals</div>
+            </div>
+            <span class="global-tag">#059</span>
+          </div>
+          <p class="lesson-body">规模能摊薄服务每位客户的成本，但前提是你的对手比你小得多。如果几家竞争对手体量不相上下，谁也占不到规模的便宜。真正的规模经济取决于你是否远大于最近的对手，而不是看整个行业有多大。衡量规模时，拿自己和最接近的对手比，别拿行业总盘子比。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">网络效应只在边界之内保护你</h3>
+              <div class="lesson-en">A Network Protects You Only Inside Its Edge</div>
+            </div>
+            <span class="global-tag">#060</span>
+          </div>
+          <p class="lesson-body">更大的网络只有在用户渴望彼此连接时才更有价值。一座城市里的用户并不会因为另一座城市多了用户而受益，因此网络的保护伞在连接中断的地方就戛然而止。对手完全可以拿下你网络触及不到的群体。摸清你的网络价值边界在哪里，死守边界内的核心群体。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">去做行业老大抄不起的事</h3>
+              <div class="lesson-en">Do What the Leader Cannot Copy</div>
+            </div>
+            <span class="global-tag">#061</span>
+          </div>
+          <p class="lesson-body">如果强势领头羊模仿你的新商业模式会自损其现有高利润业务，你的模式就获得了天然护身符（反定位）。老大明明看到了威胁，却为了保住眼前利润而按兵不动，这种犹豫往往能拖上好几年。去寻找一种对客户更好、且巨头一旦抄袭就会亏钱的模式。</p>
+          <div class="lesson-svg">
+            <p class="lesson-svg-title">图解 · 行业老大的两难算账（THE LEADER'S CHOICE）</p>
+            <svg viewBox="0 0 340 84" role="img" aria-label="横向对比条：模仿新模式带来的收益很小，而自身原有业务将损失的利润极其庞大">
+              <line x1="16" y1="8" x2="16" y2="78" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <text x="22" y="18" font-size="11.5" fill="var(--text)">模仿带来的新增收益</text>
+              <rect x="16" y="23" width="76" height="16" fill="var(--svg-blue)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <text x="22" y="54" font-size="11.5" font-weight="600" fill="var(--accent-red)">原有业务将损失的利润</text>
+              <rect x="16" y="59" width="268" height="16" fill="var(--svg-empty)" stroke="var(--rule-line)" stroke-width="1.3"/>
+            </svg>
+          </div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">每种护城河只在特定阶段敞开窗口</h3>
+              <div class="lesson-en">Each Power Opens at One Stage</div>
+            </div>
+            <span class="global-tag">#062</span>
+          </div>
+          <p class="lesson-body">阻挡对手的商业壁垒只能在市场生命周期的特定时刻筑成。新商业模式（反定位）或核心资源必须在早期抢占；规模经济、网络效应与转换成本是在高速成长期赢下来的；品牌与精细流程则在市场稳定后才逐步成形。抓住你当下所处阶段允许构建的那道壁垒，因为窗口稍纵即逝。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">把事管得高效，不等于拥有护城河</h3>
+              <div class="lesson-en">Running Things Well Is Not an Advantage</div>
+            </div>
+            <span class="global-tag">#063</span>
+          </div>
+          <p class="lesson-body">高效运营固然重要，但它无法让你长期维持高回报。竞争对手通过研究你的做法或者挖走你的员工，很快就能学会高效方法。运营卓越能让你活下去，却拦不住竞争对手入场。持续精进你的运营，但千万别把它误当成护城河。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">有些流程功力，对手花几十年也抄不走</h3>
+              <div class="lesson-en">Some Skills Take Decades to Copy</div>
+            </div>
+            <span class="global-tag">#064</span>
+          </div>
+          <p class="lesson-body">一套历经多年、靠无数微小改进日积月累磨出来的运作方式，即使对手贴身观察也极难复制。因为其中的诀窍分散在无数员工和习惯里，大部分从未落成文字——对手看得到结果，却拼不回过程。年复一年地对流程做一点一滴的持续改良。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="chapter" id="book-12">
+      <div class="chapter-header">
+        <span class="chapter-num">12</span>
+        <h2 class="chapter-title">《创业维艰》</h2>
+        <span class="topic-pill">领导力</span>
+        <span class="chapter-en">The Hard Thing About Hard Things</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：本·霍洛维茨（Ben Horowitz）</span>
+        <span><strong>年代</strong>：2014 年首版</span>
+        <span><strong>篇幅</strong>：304 页 · 约 6 小时 · 9 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 2/5" aria-label="阅读难度 2/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">大多数管理书只讲顺风顺水时该怎么管公司；这本书专讲情况急转直下、每个选项都很糟糕、公司随时可能倒闭时，掌舵者究竟该怎么办。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">绝不能让“开口要加薪”尝到甜头</h3>
+              <div class="lesson-en">Asking for a Raise Must Not Pay</div>
+            </div>
+            <span class="global-tag">#065</span>
+          </div>
+          <p class="lesson-body">如果主动来闹着要加薪的人真的拿到了钱，全公司立刻就会明白：跑去游说比埋头干活更划算。踏实干活的老实人落在爱吵闹的人后头，薪酬体系就从衡量业绩沦为衡量脸皮厚度。按固定周期统一评估调薪与晋升，对周期之外的临时加薪请求一律说不。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">团队最弱的那个人决定了职级标准</h3>
+              <div class="lesson-en">Your Weakest Person Sets the Bar</div>
+            </div>
+            <span class="global-tag">#066</span>
+          </div>
+          <p class="lesson-body">员工判断自己配不配得上某个头衔，参照的永远是已经拥有这个头衔里最弱的那个人。因此每一次放水的晋升，都会把整个职级的含金量一并拉低。宁缺毋滥、放慢晋升节奏，且严格对照书面标准评定，让每一个头衔都名副其实。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">裁员必须由直属经理亲自出面谈</h3>
+              <div class="lesson-en">Managers Must Lay Off Their Own People</div>
+            </div>
+            <span class="global-tag">#067</span>
+          </div>
+          <p class="lesson-body">到了不得不裁员的关头，每位管理者都必须亲自当面告知自己的下属。留下来的员工会在未来很多年里牢牢记住你是怎么处理这件事的；由陌生人出面通知裁员，等于宣告公司根本不尊重员工。绝不要把这份艰难的工作外包给 HR 或法务。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">大厂高管习惯坐等大机器运转</h3>
+              <div class="lesson-en">Big-Company Executives Wait for the Machine</div>
+            </div>
+            <span class="global-tag">#068</span>
+          </div>
+          <p class="lesson-body">大公司出身的高管习惯了身处一台成熟的机器里——销售线索、下属人手和经营数据都会自动送上门来。初创公司根本没有这套机器，习惯等着系统自动喂料的高管会一事无成。从大公司挖高管前，先搞清楚他过去亲手从零搭建过什么，只雇愿意亲自动手造机器的人。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">每一次图省事的权宜之计，都会滚成管理债</h3>
+              <div class="lesson-en">Every Quick Fix Becomes a Debt</div>
+            </div>
+            <span class="global-tag">#069</span>
+          </div>
+          <p class="lesson-body">管理上抄近路（比如为了留住想走的人临时单独加薪），今天看着省事，日后代价却大得多——因为别人听说后也会照样索要。这就是“管理债”，跟欠着不还的金融债务一样会越滚越大。即便抄近路更轻松，也要咬牙去解决真正的根源问题。</p>
+          <div class="lesson-svg">
+            <p class="lesson-svg-title">图解 · 权宜之计的复利代价（COST OF THE QUICK FIX）</p>
+            <svg viewBox="0 0 340 82" role="img" aria-label="指数上升的面积图：权宜之计的成本会在日后急剧膨胀">
+              <path d="M 22 68 Q 190 66, 314 14 L 314 68 Z" fill="var(--svg-amber)" opacity="0.85"/>
+              <path d="M 22 68 Q 190 66, 314 14" fill="none" stroke="var(--rule-line)" stroke-width="1.8"/>
+              <line x1="22" y1="10" x2="22" y2="68" stroke="var(--rule-line)" stroke-width="1.3"/>
+              <line x1="22" y1="68" x2="322" y2="68" stroke="var(--rule-line)" stroke-width="1.3"/>
+              <text x="34" y="26" font-size="11.5" font-weight="600" fill="var(--accent-red)">日后连本带利偿还</text>
+              <text x="276" y="79" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">时间推移 →</text>
+            </svg>
+          </div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">高管水土不服，根源多在你的招聘方式</h3>
+              <div class="lesson-en">A Failed Executive Points to Your Hiring</div>
+            </div>
+            <span class="global-tag">#070</span>
+          </div>
+          <p class="lesson-body">空降高管干砸了，原因往往出在你是怎么招他的，而不是他这个人不行。最常见的情况是开招前根本没写清楚这个岗位到底需要什么，结果招来了一个履历光鲜、却并不匹配的人。找继任者之前，先白纸黑字写透岗位真正要解决的问题，再按这份清单去考核每一位候选人。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="chapter" id="book-13">
+      <div class="chapter-header">
+        <span class="chapter-num">13</span>
+        <h2 class="chapter-title">《定位》</h2>
+        <span class="topic-pill">营销定位</span>
+        <span class="chapter-en">Positioning</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：艾·里斯、杰克·特劳特（Al Ries and Jack Trout）</span>
+        <span><strong>年代</strong>：1981 年首版</span>
+        <span><strong>篇幅</strong>：224 页 · 约 4 小时 · 21 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 1/5" aria-label="阅读难度 1/5"><span class="dot filled"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">在每个品类里，消费者心智中只记得住寥寥几个品牌，并且会给它们排座次。营销本质上是争夺心智阶梯上一席之地的战争，而最容易赢的位置，是尚未被任何人占据的那一个。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">行业领头羊要主动跟自己竞争</h3>
+              <div class="lesson-en">A Leader Should Compete With Itself</div>
+            </div>
+            <span class="global-tag">#071</span>
+          </div>
+          <p class="lesson-body">市场老大如果坐等对手出招，就会眼睁睁看着对手把市场新冒出来的空位一一占走——因为老大原有的单一品牌根本拉伸不到所有新方向。保住领先地位的办法，是主动推出新品牌与自己竞争，且每个新品牌启用独立名称。在对手抢占空位之前，先亲手造出自己的对手。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">字母缩写只适合家喻户晓的大品牌</h3>
+              <div class="lesson-en">Initials Work Only for the Famous</div>
+            </div>
+            <span class="global-tag">#072</span>
+          </div>
+          <p class="lesson-body">大名鼎鼎的公司可以用首字母缩写，因为大众早已知道那些字母代表谁。一家名不见经传的公司用字母缩写，根本没给买家留下任何记忆抓手——无意义的字母转眼就会滑出记忆。在扬名天下之前，老老实实用有真实含义的词汇做名字。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">名字本身就要说出产品是干什么的</h3>
+              <div class="lesson-en">The Name Should Say What It Does</div>
+            </div>
+            <span class="global-tag">#073</span>
+          </div>
+          <p class="lesson-body">名字是买家对产品的第一印象，而且常常是唯一印象。一个能直接说出核心利益的名字，每次被人听到都在顺手帮你卖货。生造的抽象词只适合新品类的第一个吃螃蟹者，因为当时没有参照物可比。取一个能让买家一听就懂产品用途的好名字。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">先把老大挪下来，自己才能顶上去</h3>
+              <div class="lesson-en">Move the Leader Down to Move Up</div>
+            </div>
+            <span class="global-tag">#074</span>
+          </div>
+          <p class="lesson-body">消费者脑海里对每个品类只留几个品牌席位，而且往往已经坐满了。想挤进去，通常得先把一位现有对手往下挪一格——指出领头羊身上一个买家自己就能验证的真实短板，从而在心智阶梯上为你的产品腾出空位。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">别妄想改变一颗已经下定主意的心智</h3>
+              <div class="lesson-en">Don't Try to Change a Made-Up Mind</div>
+            </div>
+            <span class="global-tag">#075</span>
+          </div>
+          <p class="lesson-body">人们只愿意接受与自己既有认知吻合的新信息；凡是与固化观念相悖的说法，无论论证多精彩都会被忽略或直接排斥。试图强行扭转心智是世界上最烧钱的营销。把你的传播信息嫁接在买家早已深信不疑的认知上，再把你的产品与之绑定。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">什么都贴同一个牌子，最后什么都不代表</h3>
+              <div class="lesson-en">A Name on Everything Stands for Nothing</div>
+            </div>
+            <span class="global-tag">#076</span>
+          </div>
+          <p class="lesson-body">品牌名只有在精准代表某一种品类时才充满力量。一旦把它贴到五花八门的不同产品上，买家就不再清楚它究竟代表什么，甚至会反噬原本最核心的拳头产品。开拓新品类时，给它起一个全新的独立品牌名，别图省事去借用老名字。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="chapter" id="book-14">
+      <div class="chapter-header">
+        <span class="chapter-num">14</span>
+        <h2 class="chapter-title">《目标》</h2>
+        <span class="topic-pill">运营管理</span>
+        <span class="chapter-en">The Goal</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：艾利·高德拉特、杰夫·科克斯（Eliyahu M. Goldratt and Jeff Cox）</span>
+        <span><strong>年代</strong>：1984 年首版</span>
+        <span><strong>篇幅</strong>：408 页 · 约 8 小时 · 40 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 1/5" aria-label="阅读难度 1/5"><span class="dot filled"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">每一家企业都被唯一一个“瓶颈”——也就是整个流程中最慢的那一步——拖住后腿，改善其他任何环节都是在白费力气。全书以一部工厂厂长在三个月内挽救濒危工厂的小说形式，将这一约束理论娓娓道来。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">只用三个数字评判一家企业</h3>
+              <div class="lesson-en">Judge a Business by Three Numbers</div>
+            </div>
+            <span class="global-tag">#077</span>
+          </div>
+          <p class="lesson-body">三个指标足以判断企业是否在朝赚钱的目标迈进：有效产出（通过销售真正赚进来的钱）、库存（积压在系统内部的钱）、运营费用（把库存转化为有效产出所花的钱）。把第一项做大，把后两项做小——凡是两头都不沾边的决策，一律视作失误。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">产能“绝对平衡”的工厂反而最慢</h3>
+              <div class="lesson-en">A Balanced Plant Is a Slow Plant</div>
+            </div>
+            <span class="global-tag">#078</span>
+          </div>
+          <p class="lesson-body">给流程中每一步分配完全相同的产能听起来很高效，但当各工序前后衔接时，前一步的延误会顺着产线一路传导下去，而某一步干得快的富余时间却只能白白耗在等下一步上。延误不断叠加，整条产线必然越落越后。给瓶颈之外的上下游工序留出备用产能，好让它们随时追得上进度。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">只有瓶颈环节的时间才真正算数</h3>
+              <div class="lesson-en">Only Hours at the Bottleneck Count</div>
+            </div>
+            <span class="global-tag">#079</span>
+          </div>
+          <p class="lesson-body">瓶颈是产能最低的那道工序，它锁死了整家企业的总产出。瓶颈处损失一小时，就是整家公司损失一小时；而在非瓶颈处省下一小时什么也改变不了，因为半成品最终还是得堆在瓶颈前排队。把你的改进火力优先全部集中在瓶颈上。</p>
+          <div class="lesson-svg">
+            <p class="lesson-svg-title">图解 · 工厂流转中的瓶颈效应（FLOW THROUGH THE PLANT）</p>
+            <svg viewBox="0 0 340 76" role="img" aria-label="管道收缩示意：订单宽口流入，经过中间狭窄瓶颈，决定最终销售流量">
+              <polygon points="16,12 126,12 146,24 194,24 214,12 324,12 324,48 214,48 194,36 146,36 126,48 16,48" fill="var(--svg-blue)" stroke="var(--rule-line)" stroke-width="1.3"/>
+              <line x1="170" y1="39" x2="170" y2="54" stroke="var(--accent-red)" stroke-width="1.4"/>
+              <text x="58" y="66" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">订单流入</text>
+              <text x="170" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">瓶颈工序</text>
+              <text x="282" y="66" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">最终销售</text>
+            </svg>
+          </div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">让机器满负荷空转反而可能亏钱</h3>
+              <div class="lesson-en">Busy Machines Can Lose Money</div>
+            </div>
+            <span class="global-tag">#080</span>
+          </div>
+          <p class="lesson-body">让每个工人、每台机器一刻不停地干活看起来很高效，但跑得比瓶颈快的工序只会堆出成山的在制品库存——既锁死了现金，又掩盖了质量隐患。忙碌绝不等于高产。让其他每道工序只按瓶颈能消化得了的速度来运转。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">缩小批量，流转反而更快</h3>
+              <div class="lesson-en">Smaller Batches Move Faster</div>
+            </div>
+            <span class="global-tag">#081</span>
+          </div>
+          <p class="lesson-body">大批量生产时，每一件产品在每道工序上都得苦等同批次的其余零件全部做完才能流向下一站。一张订单在工厂里的大半时间都在干等，而不是在被加工。把批量砍半，等待时间大致就能减半。采用更小的生产批量，货物更快流出，压在里面的现金也更少。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">解决一个瓶颈，新的瓶颈就会浮现</h3>
+              <div class="lesson-en">Fix a Bottleneck and Another Appears</div>
+            </div>
+            <span class="global-tag">#082</span>
+          </div>
+          <p class="lesson-body">当你把旧瓶颈改善到足够强时，系统的限制就会转移到另一道工序，甚至移出工厂之外——常常转移到销售端。而原本为配合旧瓶颈立下的规矩，此刻反而开始拖累整家企业。每攻克一个瓶颈，就立刻找出新瓶颈，改掉服务于旧瓶颈的规则，重新开始新一轮循环。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="chapter" id="book-15">
+      <div class="chapter-header">
+        <span class="chapter-num">15</span>
+        <h2 class="chapter-title">《创新公司》</h2>
+        <span class="topic-pill">组织文化</span>
+        <span class="chapter-en">Creativity, Inc.</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：艾德·卡特姆、艾米·华莱士（Ed Catmull with Amy Wallace）</span>
+        <span><strong>年代</strong>：2014 年首版</span>
+        <span><strong>篇幅</strong>：368 页 · 约 8 小时 · 13 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 2/5" aria-label="阅读难度 2/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">让创意人才发挥巅峰水准的组织环境必须有意识地刻意搭建。种种看不见的隐性力量会悄然侵蚀这种氛围，而掌舵者必须时刻保持警觉、持续找出并清除它们。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">追逐产出的压力会碾碎稚嫩的新点子</h3>
+              <div class="lesson-en">The Need for Output Crushes New Ideas</div>
+            </div>
+            <span class="global-tag">#083</span>
+          </div>
+          <p class="lesson-body">固定成本高企的公司需要源源不断的成品来支付账单，这种交付压力持续且震耳欲聋。而新点子刚诞生时总是脆弱又模糊，需要时间孕育才能长成好作品。主动为新想法撑起保护伞、隔绝排期压力，否则对产出的渴求会在它们成熟前就把它们扼杀。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">任何人都可以直接找任何人沟通</h3>
+              <div class="lesson-en">Anyone Should Be Able to Talk to Anyone</div>
+            </div>
+            <span class="global-tag">#084</span>
+          </div>
+          <p class="lesson-body">沿着汇报层级逐级上传下达的信息，到达时不仅已经晚了，还早已走了样——因为每一层都会制造延迟并过滤掉坏消息。人们的沟通路径绝不该照搬组织架构图：让员工无需请示就能直接与任何层级的人对话，而最终拍板依然遵循架构权责。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">亲自去现场看真实的世界</h3>
+              <div class="lesson-en">Go and See the Real Thing</div>
+            </div>
+            <span class="global-tag">#085</span>
+          </div>
+          <p class="lesson-body">只靠你脑子里现有的知识做出来的东西，不过是在重复别人早已做过的套路。记忆和二手资料只能提供陈词滥调，提供不了鲜活的细节。真正的细节来自实地考察真实事物——那个地方、那里的人、它的运转方式。在动手创作之前，先走出去亲自研究你的创作对象。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">你看到的真相远比你以为的少</h3>
+              <div class="lesson-en">You See Less Than You Think</div>
+            </div>
+            <span class="global-tag">#086</span>
+          </div>
+          <p class="lesson-body">随着组织不断壮大，领导者能看清的真实状况越来越少。许多问题被遮掩了起来，而且遮掩者往往出于善意。位置越高，你看到的画面经过的滤镜就越厚。时刻假设眼前存在你看不见的问题，并不断主动请一线员工把真话告诉你。</p>
+          <div class="lesson-svg">
+            <p class="lesson-svg-title">图解 · 老板眼中的真相比例（WHAT THE BOSS CAN SEE）</p>
+            <svg viewBox="0 0 340 94" role="img" aria-label="圆环图：老板能看到的问题仅占顶部一小角，绝大多数真相都在视野之外">
+              <circle cx="72" cy="47" r="36" fill="var(--svg-empty)" stroke="var(--rule-line)" stroke-width="1.3"/>
+              <!-- ~12.5% (45 deg) sector from 0 deg to 45 deg -->
+              <path d="M 72 11 A 36 36 0 0 1 97.46 21.54 L 86.14 32.86 A 20 20 0 0 0 72 27 Z" fill="var(--svg-amber)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <circle cx="72" cy="47" r="20" fill="var(--surface-muted)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <line x1="90" y1="18" x2="146" y2="18" stroke="var(--rule-line)" stroke-width="1"/>
+              <text x="152" y="22" font-size="12" font-weight="600" fill="var(--accent-red)">你看到的（极少部分）</text>
+              <line x1="108" y1="60" x2="146" y2="60" stroke="var(--rule-line)" stroke-width="1"/>
+              <text x="152" y="64" font-size="12" fill="var(--text-muted)">你看不到的（绝大部分）</text>
+            </svg>
+          </div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">让目标相左的团队保持动态平衡</h3>
+              <div class="lesson-en">Keep Opposing Groups in Balance</div>
+            </div>
+            <span class="global-tag">#087</span>
+          </div>
+          <p class="lesson-body">每家公司内部都存在诉求互相拉扯的群体——比如死磕品质的创作团队与严控预算的财务团队。站在各自立场看，双方都是对的。一旦某一方在每次争论中都大获全胜，作品质量就会受损。务必守住制衡机制，不让任何一方可以单方面压倒另一方。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">每次复盘都要变换形式</h3>
+              <div class="lesson-en">Change the Format of Every Review</div>
+            </div>
+            <span class="global-tag">#088</span>
+          </div>
+          <p class="lesson-body">如果一个项目结束后的复盘会每次都按一模一样的流程开，它很快就会失效——大家摸清了“该说哪些场面话”，复盘沦为走过场的仪式。每次刻意改变复盘的组织形式，并在主观感受之外摆上客观数据，迫使每个人重新动脑真思考。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 16 -->
+    <section class="chapter" id="book-16">
+      <div class="chapter-header">
+        <span class="chapter-num">16</span>
+        <h2 class="chapter-title">《跨越鸿沟》</h2>
+        <span class="topic-pill">市场增长</span>
+        <span class="chapter-en">Crossing the Chasm</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：杰弗里·摩尔（Geoffrey A. Moore）</span>
+        <span><strong>年代</strong>：1991 年首版</span>
+        <span><strong>篇幅</strong>：288 页 · 约 6 小时 · 7 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 2/5" aria-label="阅读难度 2/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">新技术最初由技术狂热者和远见者买单，之后才会面对看重实证的实用主义主流买家。在这两类人群之间横亘着一道“鸿沟”，大多数年轻的科技公司都折戟于此。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">早期买家的口碑打动不了主流客户</h3>
+              <div class="lesson-en">Early Buyers Are Poor References</div>
+            </div>
+            <span class="global-tag">#089</span>
+          </div>
+          <p class="lesson-body">最先尝鲜新技术的买家是渴望甩开对手一大截的远见者，而实用主义主流买家恰恰因此不信任他们——主流买家只相信和自己一样的同行给出的实证。远见者的推荐信说服不了主流客户。集中力量拿下你的第一批主流标杆客户，并用他们的案例去撬动市场。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">按痛点剧烈程度挑选第一个滩头阵地</h3>
+              <div class="lesson-en">Pick the First Segment by Its Pain</div>
+            </div>
+            <span class="global-tag">#090</span>
+          </div>
+          <p class="lesson-body">你瞄准的第一个主流细分市场，必须拥有一个迫在眉睫的购买理由——痛到他们一天都等不了。痛点不够痛的群体，不管你产品多好都会一拖再拖。这个群体的痛感有多强烈，远比它的市场盘子有多大更重要。挑选一个体量小到你足以彻底垄断、且痛到迫切愿意买单的细分市场。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">主动点出你的竞争对手</h3>
+              <div class="lesson-en">Name Your Competitors</div>
+            </div>
+            <span class="global-tag">#091</span>
+          </div>
+          <p class="lesson-body">在能把你跟某个熟悉参照物做对比之前，主流买家绝不会下单。一款号称“没有竞争对手”的产品反而显得风险重重，因为它落不进买家认知里的任何品类。主动亮出竞争对手，其实是在帮买家迅速定位你是哪类产品、又好在哪里。亲自挑出你想与之对标的竞争对手，并大方说出他们的名字。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">像细分市场领头羊一样定价</h3>
+              <div class="lesson-en">Price Like the Leader</div>
+            </div>
+            <span class="global-tag">#092</span>
+          </div>
+          <p class="lesson-body">主流买家潜意识里就认为，市场领头羊的定价应当高于其他竞争者。低价策略会让产品显得弱不禁风，还会让买家怀疑你能不能长久活下去。在你专注的细分领域定出领头羊级别的溢价，同时留出充足利润空间，让帮你卖货和做售后支持的合作伙伴也有钱可赚。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">开荒拓土的先锋，很少适合把市场做大</h3>
+              <div class="lesson-en">Pioneers Rarely Grow the Market</div>
+            </div>
+            <span class="global-tag">#093</span>
+          </div>
+          <p class="lesson-body">帮你打下第一批客户的开拓型人才，热爱发明创造却厌恶按部就班；而把主流市场规模化放大，需要的是擅长搭建标准流程、稳定服务大批相似客户的人。开创市场所需的技能，往往正是放量增长时的短板。提前为团队换血做好规划，把开拓者调去开辟下一个新战场。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">像打保龄球一样，一次推倒一个细分市场</h3>
+              <div class="lesson-en">Knock Down One Pin at a Time</div>
+            </div>
+            <span class="global-tag">#094</span>
+          </div>
+          <p class="lesson-body">你已经拿下的第一个细分市场，能顺势帮你攻下紧邻的下一个市场——就像保龄球撞倒第一只球瓶后连锁撞倒后面几排一样。老客户能替你向相似行业的新买家背书，你的产品也早已满足了他们大半需求。挑选那些现有客户能为你直接站台的相邻市场，逐个击破。</p>
+          <div class="lesson-svg">
+            <p class="lesson-svg-title">图解 · 保龄球道：逐个引爆相邻市场（ONE SEGMENT AFTER ANOTHER）</p>
+            <svg viewBox="0 0 340 100" role="img" aria-label="1-2-3-4保龄球瓶阵型：先击倒最左侧第1个细分市场，再连锁带动右侧后续市场">
+              <!-- Col 1 (1 pin - filled) -->
+              <circle cx="52" cy="48" r="9" fill="var(--svg-green)" stroke="var(--rule-line)" stroke-width="1.4"/>
+              <text x="52" y="75" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--accent-red)">首个阵地</text>
+              <!-- Col 2 (2 pins) -->
+              <circle cx="100" cy="36" r="9" fill="var(--svg-empty)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <circle cx="100" cy="60" r="9" fill="var(--svg-empty)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <!-- Col 3 (3 pins) -->
+              <circle cx="148" cy="24" r="9" fill="var(--svg-empty)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <circle cx="148" cy="48" r="9" fill="var(--svg-empty)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <circle cx="148" cy="72" r="9" fill="var(--svg-empty)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <!-- Col 4 (4 pins) -->
+              <circle cx="196" cy="12" r="9" fill="var(--svg-empty)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <circle cx="196" cy="36" r="9" fill="var(--svg-empty)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <circle cx="196" cy="60" r="9" fill="var(--svg-empty)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <circle cx="196" cy="84" r="9" fill="var(--svg-empty)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <text x="220" y="52" font-size="11.5" fill="var(--text-muted)">后续相邻细分市场 →</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 17 -->
+    <section class="chapter" id="book-17">
+      <div class="chapter-header">
+        <span class="chapter-num">17</span>
+        <h2 class="chapter-title">《创业神话（修订版）》</h2>
+        <span class="topic-pill">小企业系统</span>
+        <span class="chapter-en">The E-Myth Revisited</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：迈克尔·格伯（Michael E. Gerber）</span>
+        <span><strong>年代</strong>：1995 年首版</span>
+        <span><strong>篇幅</strong>：288 页 · 约 6 小时 · 19 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 1/5" aria-label="阅读难度 1/5"><span class="dot filled"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">大多数小企业是由擅长干具体手艺活的人创办的，他们误以为懂手艺就足以经营一家公司——正是这个错觉拖垮了大多数小企业。解药在于：打造一家离了老板也能照常运转的系统化企业。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">先画好未来组织架构图，再去招人</h3>
+              <div class="lesson-en">Draw the Chart Before You Hire</div>
+            </div>
+            <span class="global-tag">#095</span>
+          </div>
+          <p class="lesson-body">大多数小老板都是忙到喘不过气时才想起招人，而且哪周哪件事最火烧眉毛就招哪种人。不如反过来：先画出你的企业做大成熟后所需的完整组织架构图，为每个岗位留好方框。今天几乎每个框里填的都是你自己的名字，接下来再一个个招人，把方框里的自己逐个替换出来。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">每位老板身上都住着三个角色</h3>
+              <div class="lesson-en">Every Owner Is Three People</div>
+            </div>
+            <span class="global-tag">#096</span>
+          </div>
+          <p class="lesson-body">经营一家企业需要三类工作：“创业者”构想未来，“管理者”建立秩序，“技术工”亲手干活。大多数小企业主骨子里都是技术工，于是干具体活占去了他们绝大部分时间。必须刻意为另外两个角色留出专属时间，否则就没人规划公司方向，也没人理顺内部秩序。</p>
+          <div class="lesson-svg">
+            <p class="lesson-svg-title">图解 · 典型小企业主的时间分配（THE TYPICAL SMALL OWNER）</p>
+            <svg viewBox="0 0 340 84" role="img" aria-label="横向条形图：创业者占 10%，管理者占 20%，技术工占 70%">
+              <line x1="76" y1="8" x2="76" y2="78" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <text x="68" y="24" text-anchor="end" font-size="11.5" fill="var(--text-muted)">创业者</text>
+              <rect x="76" y="12" width="28" height="16" fill="var(--svg-gold)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <text x="112" y="24" font-size="11.5" font-weight="600" fill="var(--text)">10%</text>
+              <text x="68" y="48" text-anchor="end" font-size="11.5" fill="var(--text-muted)">管理者</text>
+              <rect x="76" y="36" width="56" height="16" fill="var(--svg-gold)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <text x="140" y="48" font-size="11.5" font-weight="600" fill="var(--text)">20%</text>
+              <text x="68" y="72" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--accent-red)">技术工</text>
+              <rect x="76" y="60" width="196" height="16" fill="var(--svg-gold)" stroke="var(--rule-line)" stroke-width="1.2"/>
+              <text x="280" y="72" font-size="12" font-weight="700" fill="var(--accent-red)">70%</text>
+            </svg>
+          </div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">甩手不管不等于管理</h3>
+              <div class="lesson-en">Handing Off Is Not Managing</div>
+            </div>
+            <span class="global-tag">#097</span>
+          </div>
+          <p class="lesson-body">讨厌管理的小老板往往把活直接往员工身上一扔就走开，等出了纰漏又一把抢回来自己重做——这两步都不是管理。真正的管理，是交出一套写清楚“怎么干、做到什么标准算合格”的书面系统，然后按标准定期检查结果。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">动手改任何事之前，先做好量化记录</h3>
+              <div class="lesson-en">Measure Before You Change Anything</div>
+            </div>
+            <span class="global-tag">#098</span>
+          </div>
+          <p class="lesson-body">没有基线数据，你根本无从判断一次改动到底是变好了还是变糟了。在调整销售方式或作业流程之前，先记录下目前的真实表现数据；之后每次只改动一个变量，并且只在数字真正变好时才把改动保留下来。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">把日常重复工作中的“凭感觉”彻底消除</h3>
+              <div class="lesson-en">Take the Guesswork Out of Routine Work</div>
+            </div>
+            <span class="global-tag">#099</span>
+          </div>
+          <p class="lesson-body">如果每件常规事务都让员工自己看着办，服务结果就会取决于今天谁当班，而客户一眼就能察觉品质飘忽不定。为每一项重复性工作写定唯一标准的操作流程，把每个人都培训到位，把员工宝贵的判断力留给系统覆盖不到的异常状况。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">成长中的企业终会超出老板个人的承载极限</h3>
+              <div class="lesson-en">A Growing Business Outgrows Its Owner</div>
+            </div>
+            <span class="global-tag">#100</span>
+          </div>
+          <p class="lesson-body">每一家不断成长的企业，最终都会大到超出老板单枪匹马能管住的极限。到了那个临界点，它要么萎缩回老板一个人管得过来的小规模，要么直接分崩离析。只有靠系统运转的企业才能持续壮大——在企业撑爆你之前，提前把这套系统建好。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 核心商业法则速览 -->
+    <section class="chapter" id="takeaways">
+      <div class="chapter-header">
+        <span class="chapter-num">✦</span>
+        <h2 class="chapter-title">核心商业法则速览</h2>
+        <span class="topic-pill">MBA 精华提炼</span>
+        <span class="chapter-en">Executive Cheat Sheet</span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">SYNTHESIS · 贯穿 17 部经典的六大底层公理</span>
+        <p class="rule-text">商学院教的是繁复的框架，而真正决定企业生死的，是下面六组跨周期反复验证的朴素常识。</p>
+      </div>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <h3>一、战略与护城河：取舍大于努力</h3>
+          <p><strong>《好战略，坏战略》·《从 0 到 1》·《七种力量》</strong>：拒绝做取舍就没有真战略；运营高效只能活命，唯有在特定阶段筑成对手抄不起的壁垒（如反定位、相对规模、网络边界与长期流程功力），企业 10 年后的长期现金流才真正算数。</p>
+        </div>
+        <div class="summary-item">
+          <h3>二、资本与估值：每股现金流为王</h3>
+          <p><strong>《商界局外人》·《创新者的窘境》</strong>：规模变大不等于股东变富，要紧盯每股内在价值与真实自由现金流；价格决定增发还是回购，平时耐得住数年寂寞，机会来时重仓出击；警惕现有大客户绑架你的资本配置。</p>
+        </div>
+        <div class="summary-item">
+          <h3>三、产品与创新：切中痛点再跨鸿沟</h3>
+          <p><strong>《跨越鸿沟》·《1 亿美元的报价》·《商业冒险》</strong>：市场需求排第一，报价方案第二，个人能力排最后；先攻下痛到等不了的第一个细分市场，再用价值公式压缩客户的时间与精力成本，并在上市前反复核验需求是否过期。</p>
+        </div>
+        <div class="summary-item">
+          <h3>四、销售与营销：占领心智、实证测算</h3>
+          <p><strong>《SPIN 销售法》·《奥格威谈广告》·《定位》</strong>：大单靠提问放大痛点而非逼单；广告与品牌传播拒绝自嗨，用事实说话、把核心承诺写进标题与图注、一切拿去测试，顺应消费者既有心智抢占尚未被占据的空位。</p>
+        </div>
+        <div class="summary-item">
+          <h3>五、组织与管理：杠杆产出、直面硬仗</h3>
+          <p><strong>《格鲁夫给经理人的第一课》·《卓有成效的管理者》·《创业维艰》·《创新公司》</strong>：管理者的产出是团队的总产出；用人看长处、考核配反向指标、没有不同意见先别拍板、绝不靠“管理债”抄近路，并主动打破层级滤镜听真话。</p>
+        </div>
+        <div class="summary-item">
+          <h3>六、运营与系统：盯住瓶颈、离人能转</h3>
+          <p><strong>《目标》·《创业神话（修订版）》</strong>：全厂只有瓶颈环节的时间才算数，缩小批量加快流转；老板必须走出 70% 的“技术工”陷阱，在企业超出个人承载极限前，先画好组织架构图并把日常动作沉淀为可复制的书面系统。</p>
+        </div>
+      </div>
+    </section>
+
+    <details class="originals" id="originals">
+      <summary>原帖高清英文信息图（17 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HaC_4aDXkAA_w0W.jpg" alt="BookNote 原图 01/17：《从 0 到 1》" loading="lazy">
+          <figcaption>图 01：《从 0 到 1》 · Zero to One（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HaC_413XcAAAz2m.jpg" alt="BookNote 原图 02/17：《好战略，坏战略》" loading="lazy">
+          <figcaption>图 02：《好战略，坏战略》 · Good Strategy Bad Strategy（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HaC_5S_XMAAl-Lp.jpg" alt="BookNote 原图 03/17：《商界局外人》" loading="lazy">
+          <figcaption>图 03：《商界局外人》 · The Outsiders（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HaC_5xiXkAAiSn6.jpg" alt="BookNote 原图 04/17：《SPIN 销售法》" loading="lazy">
+          <figcaption>图 04：《SPIN 销售法》 · SPIN Selling（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/05_HaC_6M-WcAARuyd.jpg" alt="BookNote 原图 05/17：《格鲁夫给经理人的第一课》" loading="lazy">
+          <figcaption>图 05：《格鲁夫给经理人的第一课》 · High Output Management（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/06_HaC_6qkXoAAL1CV.jpg" alt="BookNote 原图 06/17：《商业冒险》" loading="lazy">
+          <figcaption>图 06：《商业冒险》 · Business Adventures（4 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/07_HaC_7IAWYAA-C-W.jpg" alt="BookNote 原图 07/17：《1 亿美元的报价》" loading="lazy">
+          <figcaption>图 07：《1 亿美元的报价》 · $100M Offers（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/08_HaC_7mcWQAADiMQ.jpg" alt="BookNote 原图 08/17：《创新者的窘境》" loading="lazy">
+          <figcaption>图 08：《创新者的窘境》 · The Innovator's Dilemma（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/09_HaC_8D-WEAALwxl.jpg" alt="BookNote 原图 09/17：《奥格威谈广告》" loading="lazy">
+          <figcaption>图 09：《奥格威谈广告》 · Ogilvy on Advertising（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/10_HaC_8hjWMAIZ21W.jpg" alt="BookNote 原图 10/17：《卓有成效的管理者》" loading="lazy">
+          <figcaption>图 10：《卓有成效的管理者》 · The Effective Executive（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/11_HaC_883XQAAQ4nJ.jpg" alt="BookNote 原图 11/17：《七种力量》" loading="lazy">
+          <figcaption>图 11：《七种力量》 · 7 Powers（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/12_HaC_9ZUXkAA-ms4.jpg" alt="BookNote 原图 12/17：《创业维艰》" loading="lazy">
+          <figcaption>图 12：《创业维艰》 · The Hard Thing About Hard Things（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/13_HaC_92kXYAAhSaV.jpg" alt="BookNote 原图 13/17：《定位》" loading="lazy">
+          <figcaption>图 13：《定位》 · Positioning（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/14_HaC_-RjWIAA4lu7.jpg" alt="BookNote 原图 14/17：《目标》" loading="lazy">
+          <figcaption>图 14：《目标》 · The Goal（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/15_HaC_-tPW4AAfnuD.jpg" alt="BookNote 原图 15/17：《创新公司》" loading="lazy">
+          <figcaption>图 15：《创新公司》 · Creativity, Inc.（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/16_HaC__IXXsAAwtD2.jpg" alt="BookNote 原图 16/17：《跨越鸿沟》" loading="lazy">
+          <figcaption>图 16：《跨越鸿沟》 · Crossing the Chasm（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/17_HaC__oDXIAA9pkW.jpg" alt="BookNote 原图 17/17：《创业神话（修订版）》" loading="lazy">
+          <figcaption>图 17：《创业神话（修订版）》 · The E-Myth Revisited（6 条）</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）《Lessons from business books worth more than an MBA》17 页信息图全集 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

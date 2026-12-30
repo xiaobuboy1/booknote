@@ -1,0 +1,2447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>心理学经典的 100 条启示（17 部心理名著精读）：BookNote 图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+
+      --svg-ink-light: #26221e;
+      --svg-ink-dark: #e8e2d8;
+      --svg-fill-empty-light: #ffffff;
+      --svg-fill-empty-dark: #1c1a17;
+      --svg-coral-light: #d98262;
+      --svg-coral-dark: #e49172;
+      --svg-rose-light: #d97e82;
+      --svg-rose-dark: #e58d91;
+      --svg-ochre-light: #c8a464;
+      --svg-ochre-dark: #dab777;
+      --svg-sky-light: #7fb2d3;
+      --svg-sky-dark: #8ec0e0;
+      --svg-amber-light: #e3b24c;
+      --svg-amber-dark: #eec05e;
+      --svg-sage-light: #8bb55a;
+      --svg-sage-dark: #9cc66b;
+      --svg-plum-light: #a68ec9;
+      --svg-plum-dark: #b9a1db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+
+      --svg-ink: var(--svg-ink-light);
+      --svg-fill-empty: var(--svg-fill-empty-light);
+      --svg-coral: var(--svg-coral-light);
+      --svg-rose: var(--svg-rose-light);
+      --svg-ochre: var(--svg-ochre-light);
+      --svg-sky: var(--svg-sky-light);
+      --svg-amber: var(--svg-amber-light);
+      --svg-sage: var(--svg-sage-light);
+      --svg-plum: var(--svg-plum-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+
+        --svg-ink: var(--svg-ink-dark);
+        --svg-fill-empty: var(--svg-fill-empty-dark);
+        --svg-coral: var(--svg-coral-dark);
+        --svg-rose: var(--svg-rose-dark);
+        --svg-ochre: var(--svg-ochre-dark);
+        --svg-sky: var(--svg-sky-dark);
+        --svg-amber: var(--svg-amber-dark);
+        --svg-sage: var(--svg-sage-dark);
+        --svg-plum: var(--svg-plum-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+
+        --svg-ink: light-dark(var(--svg-ink-light), var(--svg-ink-dark));
+        --svg-fill-empty: light-dark(var(--svg-fill-empty-light), var(--svg-fill-empty-dark));
+        --svg-coral: light-dark(var(--svg-coral-light), var(--svg-coral-dark));
+        --svg-rose: light-dark(var(--svg-rose-light), var(--svg-rose-dark));
+        --svg-ochre: light-dark(var(--svg-ochre-light), var(--svg-ochre-dark));
+        --svg-sky: light-dark(var(--svg-sky-light), var(--svg-sky-dark));
+        --svg-amber: light-dark(var(--svg-amber-light), var(--svg-amber-dark));
+        --svg-sage: light-dark(var(--svg-sage-light), var(--svg-sage-dark));
+        --svg-plum: light-dark(var(--svg-plum-light), var(--svg-plum-dark));
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; accent-color: var(--accent-red); }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover { color: var(--accent-red); text-decoration: underline; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 165px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 29px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a { color: var(--accent-red); text-decoration: none; }
+    .hero-meta a:hover { text-decoration: underline; }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover { background: var(--accent-red); color: #ffffff; }
+    .toc-list a:hover .num { color: #ffffff; }
+
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 30px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .topic-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--accent-red);
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .book-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .book-meta strong { color: var(--text); font-weight: 600; }
+
+    .diff-wrap { display: inline-flex; align-items: center; gap: 4px; }
+    .diff-dots { display: inline-flex; gap: 3px; vertical-align: middle; }
+    .diff-dots .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      border: 1.2px solid var(--accent-red);
+      display: inline-block;
+    }
+    .diff-dots .dot.filled { background: var(--accent-red); }
+
+    .rule-box {
+      margin: 0 0 20px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--accent-red);
+      margin-bottom: 5px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      line-height: 1.68;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .lesson-card {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lesson-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .lesson-idx {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--accent-red);
+      color: #ffffff;
+      font-family: var(--font-serif);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .lesson-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.35;
+      font-weight: 700;
+    }
+
+    .lesson-en {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-top: 2px;
+    }
+
+    .global-tag {
+      margin-left: auto;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .lesson-body {
+      margin: 0;
+      font-size: 14.2px;
+      line-height: 1.7;
+      color: var(--text);
+    }
+
+    .lesson-diag {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .diag-caption {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .diag-svg {
+      display: block;
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .diag-svg text {
+      font-family: var(--font-sans);
+      fill: var(--text-muted);
+    }
+
+    .diag-svg .svg-label-strong {
+      fill: var(--text);
+      font-weight: 600;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 30px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-header {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .summary-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+    }
+
+    .summary-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .summary-item {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-red);
+      border-radius: 8px;
+      padding: 13px 16px;
+    }
+
+    .summary-item h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .summary-item p {
+      margin: 0;
+      font-size: 13.8px;
+      line-height: 1.68;
+      color: var(--text-muted);
+    }
+
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker { display: none; }
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+    details.originals[open] summary::after { content: "收起原图 ▴"; }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img { width: 100%; height: auto; display: block; }
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero-cover { margin: 0 auto; width: 145px; }
+      .hero-meta { justify-content: center; }
+      .chapter, .summary-card { padding: 20px 16px; }
+      .chapter-en, .summary-sub { display: none; }
+      .lessons-grid, .summary-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回精选图文读书笔记书架</a>
+
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HaDAl1vXUAAFTB4.jpg" alt="心理学经典的 100 条启示封面">
+      <div>
+        <div class="hero-kicker">BookNote · 心理学全览 · 17 部经典</div>
+        <h1>心理学经典的 100 条启示</h1>
+        <p class="hero-subtitle">100 Lessons from Psychology Books —— 从弗洛伊德、荣格、弗兰克尔到戈特曼、塞利格曼、德韦克与海特，横跨意义疗法、认知情绪、行为习惯、社会心理与亲密关系的 17 部心理名著精读。</p>
+        <div class="hero-meta">
+          <span><strong>篇幅</strong>：17 部经典 · 100 条启示</span>
+          <span><strong>图解</strong>：14 幅中文重绘 SVG</span>
+          <span><strong>原图</strong>：17 张高清信息图</span>
+          <span><strong>发布日期</strong>：2026-12-26</span>
+          <span><strong>出处</strong>：<a href="https://x.com/BookNoteApp/status/2136964022310252745" target="_blank" rel="noopener">BookNote 原帖 ↗</a></span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="快速目录">
+      <div class="toc-title">17 部心理学经典目录（共 100 条启示）</div>
+      <ul class="toc-list">
+        <li><a href="#book-01"><span class="num">01</span>活出生命的意义</a></li>
+        <li><a href="#book-02"><span class="num">02</span>认知天性</a></li>
+        <li><a href="#book-03"><span class="num">03</span>人间游戏</a></li>
+        <li><a href="#book-04"><span class="num">04</span>选择的悖论</a></li>
+        <li><a href="#book-05"><span class="num">05</span>被讨厌的勇气</a></li>
+        <li><a href="#book-06"><span class="num">06</span>超预测</a></li>
+        <li><a href="#book-07"><span class="num">07</span>教养的迷思</a></li>
+        <li><a href="#book-08"><span class="num">08</span>伯恩斯新情绪疗法</a></li>
+        <li><a href="#book-09"><span class="num">09</span>人性的法则</a></li>
+        <li><a href="#book-10"><span class="num">10</span>福格行为模型</a></li>
+        <li><a href="#book-11"><span class="num">11</span>日常生活的心理病理学</a></li>
+        <li><a href="#book-12"><span class="num">12</span>象与骑象人</a></li>
+        <li><a href="#book-13"><span class="num">13</span>终身成长</a></li>
+        <li><a href="#book-14"><span class="num">14</span>社会性动物</a></li>
+        <li><a href="#book-15"><span class="num">15</span>寻找灵魂的现代人</a></li>
+        <li><a href="#book-16"><span class="num">16</span>幸福的婚姻</a></li>
+        <li><a href="#book-17"><span class="num">17</span>活出最乐观的自己</a></li>
+        <li><a href="#summary"><span class="num">✦</span>核心启示速览</a></li>
+        <li><a href="#originals"><span class="num">★</span>17 张原图对照</a></li>
+      </ul>
+    </nav>
+
+    <!-- 01 -->
+    <section class="chapter" id="book-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">《活出生命的意义》</h2>
+        <span class="topic-pill">人生意义</span>
+        <span class="chapter-en">Man&#x27;s Search for Meaning</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：维克多·E. 弗兰克尔（Viktor E. Frankl）</span>
+        <span><strong>年代</strong>：1946 年首版</span>
+        <span><strong>篇幅</strong>：184 页 · 约 4 小时 · 2 部分</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 2/5" aria-label="阅读难度 2/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">只要苦难有了意义，人几乎可以承受任何苦难。意义无法由他人直接赐予，却总能被你自己找到：在你投身的事业中，在你所爱的人身上，以及在你面对无法改变之境遇的态度里。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">你需要的是使命，而不是安逸的生活</h3>
+              <div class="lesson-en">You Need a Task, Not a Calm Life</div>
+            </div>
+            <span class="global-tag">#001</span>
+          </div>
+          <p class="lesson-body">心理健康依赖的，是“现在的你”与“你能成为的你”之间的张力。在前方给自己留一项能牵引你不断向前的使命。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">仿佛你正在活第二次一样行动</h3>
+              <div class="lesson-en">Act as if You Were Living for the Second Time</div>
+            </div>
+            <span class="global-tag">#002</span>
+          </div>
+          <p class="lesson-body">想象你已经活过这一刻，并且犯下了此刻正准备犯的那个糟糕错误。这个画面会让你立刻看清当下选择的分量。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">问问生活对你有什么期待</h3>
+              <div class="lesson-en">Ask What Life Expects From You</div>
+            </div>
+            <span class="global-tag">#003</span>
+          </div>
+          <p class="lesson-body">当答案寥寥无几时，追问“我还能从生活中得到什么”只会让人陷入绝望。改问“生活今天正在向我提出什么要求”，并用行动去回答。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">一周停下来时，空虚就会浮现</h3>
+              <div class="lesson-en">Emptiness Shows Up When the Week Stops</div>
+            </div>
+            <span class="global-tag">#004</span>
+          </div>
+          <p class="lesson-body">意义的缺失常常藏在忙碌的工作日背后，一到空闲的日子就化作百无聊赖浮出水面。把这种感受当作一个提问：你的日子究竟为了什么而过？</p>
+          <div class="lesson-diag">
+            <div class="diag-caption">每日空虚感变化 · EMPTINESS, DAY BY DAY</div>
+            <svg class="diag-svg" viewBox="0 0 320 90" role="img" aria-label="每日空虚感柱状图：忙碌的工作日较低，停下来的休息日陡然升高">
+              <line x1="16" y1="74" x2="304" y2="74" stroke="var(--svg-ink)" stroke-width="1.3"/>
+              <rect x="28" y="59" width="22" height="15" fill="var(--svg-fill-empty)" stroke="var(--svg-ink)" stroke-width="1.3"/>
+              <rect x="66" y="56" width="22" height="18" fill="var(--svg-fill-empty)" stroke="var(--svg-ink)" stroke-width="1.3"/>
+              <rect x="104" y="60" width="22" height="14" fill="var(--svg-fill-empty)" stroke="var(--svg-ink)" stroke-width="1.3"/>
+              <rect x="142" y="54" width="22" height="20" fill="var(--svg-fill-empty)" stroke="var(--svg-ink)" stroke-width="1.3"/>
+              <rect x="180" y="58" width="22" height="16" fill="var(--svg-fill-empty)" stroke="var(--svg-ink)" stroke-width="1.3"/>
+              <rect x="218" y="57" width="22" height="17" fill="var(--svg-fill-empty)" stroke="var(--svg-ink)" stroke-width="1.3"/>
+              <rect x="258" y="24" width="24" height="50" fill="var(--svg-coral)" stroke="var(--svg-ink)" stroke-width="1.3"/>
+              <text x="270" y="16" text-anchor="middle" font-size="11.5" class="svg-label-strong">休息日</text>
+              <text x="134" y="88" text-anchor="middle" font-size="10.5">忙碌的工作日</text>
+            </svg>
+          </div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">追逐幸福，它反而会离你而去</h3>
+              <div class="lesson-en">Chase Happiness and It Moves Away</div>
+            </div>
+            <span class="global-tag">#005</span>
+          </div>
+          <p class="lesson-body">幸福无法被直接当作目标去瞄准。当你将自己奉献给超越自我的某项事业或某个人时，幸福会作为副产品自然降临——所以请瞄准前者。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">故意去祈愿你害怕发生的事</h3>
+              <div class="lesson-en">Wish for the Thing You Fear</div>
+            </div>
+            <span class="global-tag">#006</span>
+          </div>
+          <p class="lesson-body">对某种症状的恐惧，往往正是诱发症状的原因。带着一点幽默感，刻意去让自己害怕的事发生，就能抽走滋养恐惧的燃料。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="book-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">《认知天性》</h2>
+        <span class="topic-pill">记忆与学习</span>
+        <span class="chapter-en">Make It Stick</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：彼得·C. 布朗、亨利·L. 罗迪格三世、马克·A. 麦克丹尼尔（Peter C. Brown, Henry L. Roediger III &amp; Mark A. McDaniel）</span>
+        <span><strong>年代</strong>：2014 年首版</span>
+        <span><strong>篇幅</strong>：336 页 · 约 7 小时 · 8 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 2/5" aria-label="阅读难度 2/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">反复重读与划重点会让人产生“学进去了”的感觉，但这样记住的大部分内容很快就会消退。真正牢固的是需要费力的学习：自我测试、把练习拉开间隔，以及把不同主题交错混在一起练。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">你的“学习风格”并不重要</h3>
+              <div class="lesson-en">Your Learning Style Does Not Matter</div>
+            </div>
+            <span class="global-tag">#007</span>
+          </div>
+          <p class="lesson-body">几乎没有证据表明按个人偏好的风格教学能让人学得更好。应当选择契合学科本身的方法，而不是迎合自我设想的方法。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">回忆越费力，记忆越牢固</h3>
+              <div class="lesson-en">The Harder It Is to Recall, the Better It Sticks</div>
+            </div>
+            <span class="global-tag">#008</span>
+          </div>
+          <p class="lesson-body">费劲的提取比轻松的回忆更能强化记忆。不要刚读完就马上自测，要等到你已经开始遗忘时再考自己。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">搭建知识框架，而非堆砌零散事实</h3>
+              <div class="lesson-en">Build a Frame, Not a Pile of Facts</div>
+            </div>
+            <span class="global-tag">#009</span>
+          </div>
+          <p class="lesson-body">高效学习者会先提炼出学科的核心主干，再把每条新事实嵌入框架之中。每学完一节，把你目前建立起的框架亲手写下来。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">围绕目标多变练习，不要只死磕原题</h3>
+              <div class="lesson-en">Practise Around the Target, Not Only on It</div>
+            </div>
+            <span class="global-tag">#010</span>
+          </div>
+          <p class="lesson-body">在略有差异的多种情境下练习一项技能，比机械重复考试原版题型更见效。有意识地改变练习的条件与场景。</p>
+          <div class="lesson-diag">
+            <div class="diag-caption">单一练习 vs. 多变练习 · ONE VERSION OR MANY</div>
+            <svg class="diag-svg" viewBox="0 0 320 68" role="img" aria-label="单一版本连续重复与多变条件交错练习的方块对比图">
+              <g stroke="var(--svg-ink)" stroke-width="1.3">
+                <rect x="8" y="8" width="20" height="20" fill="var(--svg-rose)"/>
+                <rect x="34" y="8" width="20" height="20" fill="var(--svg-rose)"/>
+                <rect x="60" y="8" width="20" height="20" fill="var(--svg-rose)"/>
+                <rect x="86" y="8" width="20" height="20" fill="var(--svg-rose)"/>
+                <rect x="112" y="8" width="20" height="20" fill="var(--svg-fill-empty)"/>
+                <rect x="138" y="8" width="20" height="20" fill="var(--svg-fill-empty)"/>
+                <rect x="164" y="8" width="20" height="20" fill="var(--svg-fill-empty)"/>
+                <rect x="190" y="8" width="20" height="20" fill="var(--svg-fill-empty)"/>
+
+                <rect x="8" y="40" width="20" height="20" fill="var(--svg-rose)"/>
+                <rect x="34" y="40" width="20" height="20" fill="var(--svg-fill-empty)"/>
+                <rect x="60" y="40" width="20" height="20" fill="var(--svg-rose)"/>
+                <rect x="86" y="40" width="20" height="20" fill="var(--svg-fill-empty)"/>
+                <rect x="112" y="40" width="20" height="20" fill="var(--svg-rose)"/>
+                <rect x="138" y="40" width="20" height="20" fill="var(--svg-fill-empty)"/>
+                <rect x="164" y="40" width="20" height="20" fill="var(--svg-rose)"/>
+                <rect x="190" y="40" width="20" height="20" fill="var(--svg-fill-empty)"/>
+              </g>
+              <text x="224" y="22" font-size="11.5">单一版本</text>
+              <text x="224" y="54" font-size="11.5" class="svg-label-strong">多变交错</text>
+            </svg>
+          </div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">先试着自己作答，再看标准教法</h3>
+              <div class="lesson-en">Try to Answer Before You Are Taught</div>
+            </div>
+            <span class="global-tag">#011</span>
+          </div>
+          <p class="lesson-body">在别人教你解法之前先自己尝试解题——哪怕最终答错了，一旦听到正确答案，它也会在你脑中扎根得更深。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">别轻信“我觉得我已经懂了”的感觉</h3>
+              <div class="lesson-en">Do Not Trust the Feeling That You Know It</div>
+            </div>
+            <span class="global-tag">#012</span>
+          </div>
+          <p class="lesson-body">读起来很顺畅的材料会制造出“已学会”的错觉，这种感觉极具误导性。用一次小测验的真实分数，取代主观感觉。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="book-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">《人间游戏》</h2>
+        <span class="topic-pill">人际关系</span>
+        <span class="chapter-en">Games People Play</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：埃里克·伯恩（Eric Berne）</span>
+        <span><strong>年代</strong>：1964 年首版</span>
+        <span><strong>篇幅</strong>：176 页 · 约 4 小时 · 3 部分</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 3/5" aria-label="阅读难度 3/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">人与人之间会一遍又一遍重复相同的互动套路，就像一场场棋局中的招式，而每场游戏背后都有隐秘的心理收益。只要你能叫出自己身处哪场游戏的名字，就能停下来不再陪玩。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">人对关注的需求，就像对食物一样迫切</h3>
+              <div class="lesson-en">People Need Attention the Way They Need Food</div>
+            </div>
+            <span class="global-tag">#013</span>
+          </div>
+          <p class="lesson-body">一个得不到友善抚慰的人，会退而求其次索要不愉快的刺激，因为吵架起码也是关注。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">问问你对自己的真实要求</h3>
+              <div class="lesson-en">Ask What You Expect of Yourself</div>
+            </div>
+            <span class="global-tag">#014</span>
+          </div>
+          <p class="lesson-body">一个真实的局限，常被用来为远超其范围的退缩找借口。准确划清它究竟排除了什么，而在其余一切事情上，照常要求自己做到。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">有些话生来就是为了激怒你</h3>
+              <div class="lesson-en">Some Remarks Are Meant to Provoke You</div>
+            </div>
+            <span class="global-tag">#015</span>
+          </div>
+          <p class="lesson-body">如果一句陈述事实的话让你忍不住想自证清白，先承认这个事实，然后照常做出你在对方开口前本就打算做的选择。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">你可能只是把自己的恐惧怪到了别人头上</h3>
+              <div class="lesson-en">You May Be Blaming Someone for Your Own Fear</div>
+            </div>
+            <span class="global-tag">#016</span>
+          </div>
+          <p class="lesson-body">从那些你声称“被人拦着做不了”的事里挑出一小部分——不需要任何人批准就能做的那部分——看看你到底做不做。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">让你的反应与错误本身的大小相称</h3>
+              <div class="lesson-en">Keep Your Reaction the Size of the Mistake</div>
+            </div>
+            <span class="global-tag">#017</span>
+          </div>
+          <p class="lesson-body">指出错误、要求改正，然后就此打住。如果你除了改正之外还想从对方身上索要更多，那多出来的怒火往往另有源头。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">有些人征求建议，却绝不会采纳</h3>
+              <div class="lesson-en">Some People Ask for Advice They Will Not Take</div>
+            </div>
+            <span class="global-tag">#018</span>
+          </div>
+          <p class="lesson-body">当一个人连续否决了你给出的两条建议，就别再继续提建议了。</p>
+          <div class="lesson-diag">
+            <div class="diag-caption">被采纳的建议数（0/5） · SUGGESTIONS TAKEN</div>
+            <svg class="diag-svg" viewBox="0 0 320 66" role="img" aria-label="五个空方块图示：给出五条“你何不……”建议，全被“是的，但是……”否决，无一采纳">
+              <g fill="var(--svg-fill-empty)" stroke="var(--svg-ink)" stroke-width="1.3">
+                <rect x="16" y="8" width="44" height="32"/>
+                <rect x="74" y="8" width="44" height="32"/>
+                <rect x="132" y="8" width="44" height="32"/>
+                <rect x="190" y="8" width="44" height="32"/>
+                <rect x="248" y="8" width="44" height="32"/>
+              </g>
+              <text x="16" y="58" font-size="11.5">“你何不……”</text>
+              <text x="292" y="58" text-anchor="end" font-size="11.5" class="svg-label-strong">“是的，但是……”</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="book-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">《选择的悖论》</h2>
+        <span class="topic-pill">选择心理</span>
+        <span class="chapter-en">The Paradox of Choice</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：巴里·施瓦茨（Barry Schwartz）</span>
+        <span><strong>年代</strong>：2004 年首版</span>
+        <span><strong>篇幅</strong>：304 页 · 约 6 小时 · 11 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 2/5" aria-label="阅读难度 2/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">更多选项本该让人更自由、更快乐。但超过某个临界点，结果恰恰相反：人们更难下手、更少享受所选之物，反而更加后悔。明智的选择，意味着有意识地限制自己的选项。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">选项越多，自责越重</h3>
+              <div class="lesson-en">More Choice Means More Self-Blame</div>
+            </div>
+            <span class="global-tag">#019</span>
+          </div>
+          <p class="lesson-body">选项寥寥时，结果不好可以怪世界；选项繁多时，你总觉得“一定有更好的没选到”，于是把责任全怪在自己头上。给这种自责打个折。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">先想清楚要什么，再去看选项</h3>
+              <div class="lesson-en">Know What You Want Before You Look</div>
+            </div>
+            <span class="global-tag">#020</span>
+          </div>
+          <p class="lesson-body">先浏览选项，会让选项反过来决定什么才重要。在动手挑选前先写下自己的真实需求，并做好“可能没有一项完全契合”的心理准备。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">你放弃的每个选项都有代价</h3>
+              <div class="lesson-en">Every Option You Turn Down Costs Something</div>
+            </div>
+            <span class="global-tag">#021</span>
+          </div>
+          <p class="lesson-body">你拒绝的每一个选项都有它吸引人的地方。选项太多时，那些错过的优点累加起来，会不断冲淡你对最终所选的满足感。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">做那些无法反悔的决定</h3>
+              <div class="lesson-en">Make Choices You Cannot Undo</div>
+            </div>
+            <span class="global-tag">#022</span>
+          </div>
+          <p class="lesson-body">可以随时撤回的选择，会让你在决定之后依然反复比较和动摇。一锤定音的最终决定，反而能让你安下心来，真正开始喜欢自己所拥有的。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">选项越多，心理预期水涨船高</h3>
+              <div class="lesson-en">More Choice Raises Your Expectations</div>
+            </div>
+            <span class="global-tag">#023</span>
+          </div>
+          <p class="lesson-body">满意度取决于现实结果与心理预期的落差。选项一多，期待就会被拉得太高，哪怕拿到了同样不错的结果，也会觉得失望。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">纠结越久的选择，幻灭感越强</h3>
+              <div class="lesson-en">Long Choices Disappoint More</div>
+            </div>
+            <span class="global-tag">#024</span>
+          </div>
+          <p class="lesson-body">任何所选之物带来的新鲜愉悦，都会随着习惯而逐渐消退。你在挑选上耗费的时间越长，愉悦褪去后的失落就越强烈——所以请限制你的决策时间。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" id="book-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">《被讨厌的勇气》</h2>
+        <span class="topic-pill">心灵自由</span>
+        <span class="chapter-en">The Courage to Be Disliked</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：岸见一郎、古贺史健（Ichiro Kishimi &amp; Fumitake Koga）</span>
+        <span><strong>年代</strong>：2013 年首版</span>
+        <span><strong>篇幅</strong>：288 页 · 约 6 小时 · 5 夜</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 1/5" aria-label="阅读难度 1/5"><span class="dot filled"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">人并非由过去决定，而是由自己选择的目的驱动；人生中大半的不快乐，都源于为了博取他人的认可而活。真正的自由，始于接纳“总有人会讨厌你”。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">人生不是一场竞赛</h3>
+              <div class="lesson-en">Life Is Not a Competition</div>
+            </div>
+            <span class="global-tag">#025</span>
+          </div>
+          <p class="lesson-body">自卑感本质上是察觉到“现在的你”与“理想的你”之间的差距，它是人类一切自我精进的引擎。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">愤怒是你主动拿起的工具</h3>
+              <div class="lesson-en">Anger Is a Tool You Pick Up</div>
+            </div>
+            <span class="global-tag">#026</span>
+          </div>
+          <p class="lesson-body">一旦看清愤怒不过是一件工具，你就不得不承认是自己主动拿起了它。下次怒气上涌时，问自己一句：我拿出愤怒是为了达到什么目的？</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">一切烦恼皆源于人际关系</h3>
+              <div class="lesson-en">All Problems Are Interpersonal Problems</div>
+            </div>
+            <span class="global-tag">#027</span>
+          </div>
+          <p class="lesson-body">当某件事持续困扰你时，这会彻底改变你寻找答案的方向：别再问“我哪里出了毛病”，改问“这件事究竟牵涉到谁”。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">把自己的课题和别人的课题分开</h3>
+              <div class="lesson-en">Separate Your Tasks From Everyone Else&#x27;s</div>
+            </div>
+            <span class="global-tag">#028</span>
+          </div>
+          <p class="lesson-body">别人喜不喜欢你，是别人的课题；你是否去做自己认为正确的事，才是你的课题。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">你并不是世界的中心</h3>
+              <div class="lesson-en">You Are Not the Centre of the World</div>
+            </div>
+            <span class="global-tag">#029</span>
+          </div>
+          <p class="lesson-body">渴望赢得所有人认可的人，其实是把自己摆在了世界的中心，把周围所有人都安排成了围观自己的评委。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">停止“表扬”别人</h3>
+              <div class="lesson-en">Stop Praising People</div>
+            </div>
+            <span class="global-tag">#030</span>
+          </div>
+          <p class="lesson-body">表扬是居高临下对他人的评判。每当你准备夸别人“干得好”时，改为具体告诉对方：你的付出帮到了我什么。</p>
+          <div class="lesson-diag">
+            <div class="diag-caption">两种人际关系 · TWO KINDS OF RELATIONSHIP</div>
+            <svg class="diag-svg" viewBox="0 0 320 96" role="img" aria-label="纵向关系（上下评判）与横向关系（平等相连）对比图">
+              <line x1="64" y1="30" x2="64" y2="66" stroke="var(--svg-ink)" stroke-width="1.4"/>
+              <circle cx="64" cy="20" r="11" fill="var(--svg-rose)" stroke="var(--svg-ink)" stroke-width="1.4"/>
+              <circle cx="64" cy="76" r="11" fill="var(--svg-fill-empty)" stroke="var(--svg-ink)" stroke-width="1.4"/>
+              <text x="86" y="52" font-size="11.5">纵向（表扬/评判）</text>
+
+              <line x1="216" y1="48" x2="274" y2="48" stroke="var(--svg-ink)" stroke-width="1.4"/>
+              <circle cx="205" cy="48" r="11" fill="var(--svg-rose)" stroke="var(--svg-ink)" stroke-width="1.4"/>
+              <circle cx="285" cy="48" r="11" fill="var(--svg-rose)" stroke="var(--svg-ink)" stroke-width="1.4"/>
+              <text x="245" y="78" text-anchor="middle" font-size="11.5" class="svg-label-strong">横向（平等感谢）</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="chapter" id="book-06">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">《超预测》</h2>
+        <span class="topic-pill">精准预测</span>
+        <span class="chapter-en">Superforecasting</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：菲利普·E. 泰特洛克、丹·加德纳（Philip E. Tetlock &amp; Dan Gardner）</span>
+        <span><strong>年代</strong>：2015 年首版</span>
+        <span><strong>篇幅</strong>：352 页 · 约 7 小时 · 12 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 3/5" aria-label="阅读难度 3/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">精准预测不是天赋，而是可以习得的技能：用概率思考、从事件通常发生的基准率出发、把大问题拆解成小问题，并随着新信息到来不断修正判断。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">精细的数字胜过笼统的整数</h3>
+              <div class="lesson-en">Exact Numbers Beat Round Ones</div>
+            </div>
+            <span class="global-tag">#031</span>
+          </div>
+          <p class="lesson-body">愿意在 60% 和 65% 这类相近数值间做精细区分的预测者，准确度明显高于习惯随口取整的人。强迫自己给出更精确的数字。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">持续精进的意愿胜过纯粹的智商</h3>
+              <div class="lesson-en">Trying to Improve Beats Raw Intelligence</div>
+            </div>
+            <span class="global-tag">#032</span>
+          </div>
+          <p class="lesson-body">在优秀预测者群体中，“刻意追求自我提升”的习惯对准确率的预测力，大约是智商本身的三倍。每当结果揭晓，都要回头复盘自己的预测。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">把群体预测的均值往外推一点</h3>
+              <div class="lesson-en">Push an Average of Forecasts Further Out</div>
+            </div>
+            <span class="global-tag">#033</span>
+          </div>
+          <p class="lesson-body">把许多人的预测取平均时，结果往往过于靠近 50%，因为每个预测者都只掌握了局部信息。将均值朝更极端方向适度外推，反而更准确。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">预测概率应当随截止期限而变化</h3>
+              <div class="lesson-en">A Forecast Should Change With the Deadline</div>
+            </div>
+            <span class="global-tag">#034</span>
+          </div>
+          <p class="lesson-body">一件事在一年内发生的概率，必然高于在三个月内发生的概率。许多人却会给两者填上相同的数字——检查你的预测是否随时间跨度合理变动。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">勤于更新，但每次小步微调</h3>
+              <div class="lesson-en">Update Often, in Small Steps</div>
+            </div>
+            <span class="global-tag">#035</span>
+          </div>
+          <p class="lesson-body">经常更新你的预测，每次只调整几个百分点。单一一条新消息，很少足以让你把判断直接翻个底朝天。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">用数字写下预测，别用模糊词汇</h3>
+              <div class="lesson-en">Write Forecasts as Numbers</div>
+            </div>
+            <span class="global-tag">#036</span>
+          </div>
+          <p class="lesson-body">像“很有可能”这样的词，在不同听众眼里可以代表 20% 到 80% 之间的任何概率。数字事后可以复盘校验，模糊措辞却不行。</p>
+          <div class="lesson-diag">
+            <div class="diag-caption">“很有可能”的语义模糊区间 · &ldquo;A SERIOUS POSSIBILITY&rdquo;</div>
+            <svg class="diag-svg" viewBox="0 0 320 74" role="img" aria-label="0%到100%刻度条上，模糊措辞涵盖20%到80%的宽泛区间">
+              <text x="72" y="18" text-anchor="middle" font-size="12" class="svg-label-strong">20%</text>
+              <text x="248" y="18" text-anchor="middle" font-size="12" class="svg-label-strong">80%</text>
+              <rect x="72" y="26" width="176" height="22" fill="var(--svg-ochre)" stroke="var(--svg-ink)" stroke-width="1.3"/>
+              <line x1="16" y1="48" x2="304" y2="48" stroke="var(--svg-ink)" stroke-width="1.3"/>
+              <line x1="16" y1="48" x2="16" y2="54" stroke="var(--svg-ink)" stroke-width="1.3"/>
+              <line x1="160" y1="48" x2="160" y2="54" stroke="var(--svg-ink)" stroke-width="1.3"/>
+              <line x1="304" y1="48" x2="304" y2="54" stroke="var(--svg-ink)" stroke-width="1.3"/>
+              <text x="16" y="68" font-size="11">0%</text>
+              <text x="160" y="68" text-anchor="middle" font-size="10.5">50%</text>
+              <text x="304" y="68" text-anchor="end" font-size="11">100%</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="chapter" id="book-07">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2 class="chapter-title">《教养的迷思》</h2>
+        <span class="topic-pill">养育与成长</span>
+        <span class="chapter-en">The Nurture Assumption</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：朱迪思·里奇·哈里斯（Judith Rich Harris）</span>
+        <span><strong>年代</strong>：1998 年首版</span>
+        <span><strong>篇幅</strong>：480 页 · 约 10 小时 · 15 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 4/5" aria-label="阅读难度 4/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">除了遗传基因之外，父母对孩子最终成长为怎样的人，其影响远比人们想象的小得多。孩子的行为方式，主要是从身边的同龄伙伴那里学来的。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">父母传给孩子基因，此外寥寥无几</h3>
+              <div class="lesson-en">Parents Pass On Their Genes, and Little Else</div>
+            </div>
+            <span class="global-tag">#037</span>
+          </div>
+          <p class="lesson-body">人与人之间大约一半的人格差异来自基因，而在同一个家庭中长大在此之上几乎不再增加额外的差异。</p>
+          <div class="lesson-diag">
+            <div class="diag-caption">人格差异的来源 · DIFFERENCES IN PERSONALITY</div>
+            <svg class="diag-svg" viewBox="0 0 320 102" role="img" aria-label="人格差异三柱对比：基因50%，同一家庭环境0%，其余因素50%">
+              <text x="68" y="16" text-anchor="middle" font-size="12" class="svg-label-strong">50%</text>
+              <text x="160" y="16" text-anchor="middle" font-size="12" class="svg-label-strong">0%</text>
+              <text x="252" y="16" text-anchor="middle" font-size="12" class="svg-label-strong">50%</text>
+
+              <rect x="44" y="24" width="48" height="54" fill="var(--svg-fill-empty)" stroke="var(--svg-ink)" stroke-width="1.3"/>
+              <rect x="44" y="51" width="48" height="27" fill="var(--svg-sky)" stroke="var(--svg-ink)" stroke-width="1.3"/>
+
+              <rect x="136" y="24" width="48" height="54" fill="var(--svg-fill-empty)" stroke="var(--svg-ink)" stroke-width="1.3"/>
+
+              <rect x="228" y="24" width="48" height="54" fill="var(--svg-fill-empty)" stroke="var(--svg-ink)" stroke-width="1.3"/>
+              <rect x="228" y="51" width="48" height="27" fill="var(--svg-sky)" stroke="var(--svg-ink)" stroke-width="1.3"/>
+
+              <line x1="16" y1="78" x2="304" y2="78" stroke="var(--svg-ink)" stroke-width="1.3"/>
+              <text x="68" y="95" text-anchor="middle" font-size="11.5">遗传基因</text>
+              <text x="160" y="95" text-anchor="middle" font-size="11.5">同一家庭</text>
+              <text x="252" y="95" text-anchor="middle" font-size="11.5">其余因素</text>
+            </svg>
+          </div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">出生顺序只在家里起作用</h3>
+              <div class="lesson-en">Birth Order Matters Only at Home</div>
+            </div>
+            <span class="global-tag">#038</span>
+          </div>
+          <p class="lesson-body">排行大小会影响兄弟姐妹在家里如何相处，却几乎不会在家门之外的人格上留下烙印。别再用家中排行去解释一个成年人的性格。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">孩子的口音学自朋友，而非父母</h3>
+              <div class="lesson-en">Children Take Their Accent From Friends</div>
+            </div>
+            <span class="global-tag">#039</span>
+          </div>
+          <p class="lesson-body">孩子说话的口音会跟着身边的小伙伴走，而不是跟着父母走。孩子身上大部分行为习惯都遵循同样的规律。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">孩子会为家里和外面学会两套规则</h3>
+              <div class="lesson-en">A Child Learns Separate Rules for Home</div>
+            </div>
+            <span class="global-tag">#040</span>
+          </div>
+          <p class="lesson-body">孩子在家里学到的规矩，只留给家里用。一个在家人面前胆小怯懦的孩子，在朋友群里完全可能是领袖，因为每个环境各有各的规则。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">住在哪里，比怎么育儿更关键</h3>
+              <div class="lesson-en">Where You Live Beats How You Parent</div>
+            </div>
+            <span class="global-tag">#041</span>
+          </div>
+          <p class="lesson-body">家庭住在哪里决定了孩子会结交怎样的朋友，因此选择社区与学校的分量，往往胜过任何一种育儿流派。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">一家人相像，并非教养方式的证明</h3>
+              <div class="lesson-en">A Family Likeness Is Not Proof of Parenting</div>
+            </div>
+            <span class="global-tag">#042</span>
+          </div>
+          <p class="lesson-body">爱读书的父母往往养出爱读书的孩子，但他们共享的不只是藏书，还有基因。况且，孩子天生的气质也会反过来塑造父母对待他的方式。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="chapter" id="book-08">
+      <div class="chapter-header">
+        <span class="chapter-num">08</span>
+        <h2 class="chapter-title">《伯恩斯新情绪疗法》</h2>
+        <span class="topic-pill">情绪与认知</span>
+        <span class="chapter-en">Feeling Good</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：戴维·D. 伯恩斯（David D. Burns）</span>
+        <span><strong>年代</strong>：1980 年首版</span>
+        <span><strong>篇幅</strong>：736 页 · 约 15 小时 · 20 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 2/5" aria-label="阅读难度 2/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">驱动坏情绪的并非事件本身，而是扭曲的想法。改变想法，情绪便随之改变；而改变想法的方法完全可以自己学习，并在纸上反复练习。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">顺着表层念头往下挖出深层信念</h3>
+              <div class="lesson-en">Follow the Thought Down to the Belief</div>
+            </div>
+            <span class="global-tag">#043</span>
+          </div>
+          <p class="lesson-body">在一条让你难受的念头下面写下：“如果这是真的，那意味着什么？”再对这个答案继续追问同样的问题。这条链条的终点，就是真正驱动坏情绪的核心信念。</p>
+          <div class="lesson-diag">
+            <div class="diag-caption">垂直箭头法 · THE VERTICAL ARROW</div>
+            <svg class="diag-svg" viewBox="0 0 320 86" role="img" aria-label="斜向下追踪链条：从表层念头连续追问“那么……”，直达深层核心信念">
+              <line x1="36" y1="24" x2="270" y2="70" stroke="var(--svg-ink)" stroke-width="1.5"/>
+              <circle cx="36" cy="24" r="7.5" fill="var(--svg-amber)" stroke="var(--svg-ink)" stroke-width="1.4"/>
+              <circle cx="114" cy="39" r="7.5" fill="var(--svg-amber)" stroke="var(--svg-ink)" stroke-width="1.4"/>
+              <circle cx="192" cy="55" r="7.5" fill="var(--svg-amber)" stroke="var(--svg-ink)" stroke-width="1.4"/>
+              <circle cx="270" cy="70" r="7.5" fill="var(--svg-amber)" stroke="var(--svg-ink)" stroke-width="1.4"/>
+              <text x="36" y="12" text-anchor="middle" font-size="11.5">表层念头</text>
+              <text x="114" y="27" text-anchor="middle" font-size="11">那么……</text>
+              <text x="192" y="43" text-anchor="middle" font-size="11">接着……</text>
+              <text x="270" y="56" text-anchor="middle" font-size="11.5" class="svg-label-strong">核心信念</text>
+            </svg>
+          </div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">给认知扭曲叫出名字</h3>
+              <div class="lesson-en">Name the Distortion</div>
+            </div>
+            <span class="global-tag">#044</span>
+          </div>
+          <p class="lesson-body">大多数令人痛苦的念头里都藏着几种常见的思维谬误，比如“非黑即白”。单是把其中的谬误辨认并命名出来，就能卸掉它大半的威力。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">落到纸面上，正面回应自己的念头</h3>
+              <div class="lesson-en">Answer Your Thoughts in Writing</div>
+            </div>
+            <span class="global-tag">#045</span>
+          </div>
+          <p class="lesson-body">情绪低落时，在第一栏写下自动化想法，在第二栏标出它属于哪种认知扭曲，在第三栏写下一句更客观准确的回应。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">故意把目标定在“中等水平”</h3>
+              <div class="lesson-en">Aim for Average on Purpose</div>
+            </div>
+            <span class="global-tag">#046</span>
+          </div>
+          <p class="lesson-body">完美主义者往往比目标更低的人做得更少，也更不享受过程。刻意挑一件任务只做到普通水准，然后拿实际结果和你原先的恐惧比一比。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">先预测有多难，做完再对照核验</h3>
+              <div class="lesson-en">Predict How Hard It Will Be, Then Check</div>
+            </div>
+            <span class="global-tag">#047</span>
+          </div>
+          <p class="lesson-body">在面对一件你一直在逃避的任务前，先写下你预计它有多困难、做完会有多满足。完成后再写下真实感受——事前的预测通常过于悲观。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">悲伤不是抑郁</h3>
+              <div class="lesson-en">Sadness Is Not Depression</div>
+            </div>
+            <span class="global-tag">#048</span>
+          </div>
+          <p class="lesson-body">悲伤源于对真实失去的清醒感受，它会随时间流逝而平复；抑郁则源于对失去的扭曲解读。当低落久久不散时，去找出藏在背后的认知扭曲。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="chapter" id="book-09">
+      <div class="chapter-header">
+        <span class="chapter-num">09</span>
+        <h2 class="chapter-title">《人性的法则》</h2>
+        <span class="topic-pill">人性洞察</span>
+        <span class="chapter-en">The Laws of Human Nature</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：罗伯特·格林（Robert Greene）</span>
+        <span><strong>年代</strong>：2018 年首版</span>
+        <span><strong>篇幅</strong>：624 页 · 约 13 小时 · 18 条法则</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 3/5" aria-label="阅读难度 3/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">驱动人类行为的力量往往藏在人们自己都看不见的暗处：情绪、嫉妒、对认可的渴求、对死亡的恐惧。一旦识破这些力量，你便能读懂身边的人，也不再受它们摆布。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">你有阴暗面——在它支配你之前先驾驭它</h3>
+              <div class="lesson-en">You Have a Dark Side. Use It Before It Uses You</div>
+            </div>
+            <span class="global-tag">#049</span>
+          </div>
+          <p class="lesson-body">压抑法则：你拒绝承认的自我并不会消失。每周刻意说一次不那么讨喜的真话。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">压力之下，品格才会显形</h3>
+              <div class="lesson-en">Character Shows Up Under Pressure</div>
+            </div>
+            <span class="global-tag">#050</span>
+          </div>
+          <p class="lesson-body">所谓品格，就是一个人面对三件事时的反应模式：压力、权力以及他人的成功。它在早年就已定型，并会反复重演。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">让自己保持一点稀缺感</h3>
+              <div class="lesson-en">Be Harder to Get</div>
+            </div>
+            <span class="global-tag">#051</span>
+          </div>
+          <p class="lesson-body">贪求法则：人总渴望略微触不可及的东西，而对唾手可得的一切迅速失去兴致。每次谈话，都试着提前一句话收尾。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">没有人会因为你论证精彩就改变主意</h3>
+              <div class="lesson-en">Nobody Changes Their Mind Because You Argued Well</div>
+            </div>
+            <span class="global-tag">#052</span>
+          </div>
+          <p class="lesson-body">在亮出自己的观点前，先从对方的立场切入。问问对方想要什么，耐心听到他们说出自己引以为傲的事，然后原话复述给他们听。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">嫉妒往往来自离你最近的人</h3>
+              <div class="lesson-en">Envy Comes From the People Closest to You</div>
+            </div>
+            <span class="global-tag">#053</span>
+          </div>
+          <p class="lesson-body">嫉妒几乎从不来自陌生人，而是来自朋友、同事与家人——正是那些离你足够近、足以拿来作比较的人。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">直面死亡，直到它推着你行动起来</h3>
+              <div class="lesson-en">Think About Death Until It Makes You Move</div>
+            </div>
+            <span class="global-tag">#054</span>
+          </div>
+          <p class="lesson-body">每周一次，把你余下的年份想象成一叠日渐减少的筹码，再低头看看今年这一张你究竟花在了哪里。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="chapter" id="book-10">
+      <div class="chapter-header">
+        <span class="chapter-num">10</span>
+        <h2 class="chapter-title">《福格行为模型》</h2>
+        <span class="topic-pill">行为习惯</span>
+        <span class="chapter-en">Tiny Habits</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：B. J. 福格（BJ Fogg）</span>
+        <span><strong>年代</strong>：2019 年首版</span>
+        <span><strong>篇幅</strong>：320 页 · 约 7 小时 · 8 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 1/5" aria-label="阅读难度 1/5"><span class="dot filled"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">习惯不是靠意志力或宏大目标硬撑出来的，而是靠把行为缩到极小、绑定在已有日常动作之后，并在做完那一刻让自己感到愉悦。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">把抽象愿望拆成具体微行为</h3>
+              <div class="lesson-en">Turn a Goal Into Specific Behaviours</div>
+            </div>
+            <span class="global-tag">#055</span>
+          </div>
+          <p class="lesson-body">像“减少压力”这样的目标无法直接执行。列出许多能服务于它的具体行为，然后只留下那些你愿意做、且毫不费力就能做到的。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">戒除旧习惯，先撤掉触发提示</h3>
+              <div class="lesson-en">To Stop a Habit, Remove the Prompt First</div>
+            </div>
+            <span class="global-tag">#056</span>
+          </div>
+          <p class="lesson-body">打破坏习惯的第一步是针对提示下手：避开或移除任何诱发它的线索；其次是增加执行难度；把改造动力放到最后。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">把日常烦心事变成好习惯的触发器</h3>
+              <div class="lesson-en">Turn an Annoyance Into a Prompt</div>
+            </div>
+            <span class="global-tag">#057</span>
+          </div>
+          <p class="lesson-body">每天惹你心烦的小事本来就自带吸睛效果。借它当作一个小好习惯的提示锚点，让烦心事反过来为你打工。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">做完的瞬间立刻庆祝</h3>
+              <div class="lesson-en">Celebrate the Moment You Do It</div>
+            </div>
+            <span class="global-tag">#058</span>
+          </div>
+          <p class="lesson-body">真正塑造习惯的是情绪，而不是枯燥重复。完成新行为的当下，立刻刻意给自己一点愉悦的庆祝感，让大脑把两者牢牢联系在一起。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">找出能力链条里最薄弱的那一环</h3>
+              <div class="lesson-en">Find the Weakest Link in Ability</div>
+            </div>
+            <span class="global-tag">#059</span>
+          </div>
+          <p class="lesson-body">一个行为的难度取决于它最卡壳的那一环：时间、金钱、体力、脑力，还是与现有日程的契合度。找出卡住你的那一环，精准修掉它。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">动力像潮水一样有起有落</h3>
+              <div class="lesson-en">Motivation Comes and Goes Like a Wave</div>
+            </div>
+            <span class="global-tag">#060</span>
+          </div>
+          <p class="lesson-body">动力会自行涨落。趁动力高涨时做好环境和工具铺垫，让行为在日后动力跌入低谷时依然轻松可行。</p>
+          <div class="lesson-diag">
+            <div class="diag-caption">动力波浪曲线 · THE MOTIVATION WAVE</div>
+            <svg class="diag-svg" viewBox="0 0 320 84" role="img" aria-label="波浪曲线图：波峰标注“趁高潮做好布置”，波谷标注“低谷时保持微小”">
+              <path d="M 18 48 C 52 16, 102 16, 146 44 C 190 72, 240 72, 302 42" fill="none" stroke="var(--svg-ink)" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="80" cy="24" r="5.5" fill="var(--svg-ink)"/>
+              <circle cx="225" cy="65" r="5.5" fill="var(--svg-ink)"/>
+              <text x="80" y="13" text-anchor="middle" font-size="11.5" class="svg-label-strong">趁高潮做好布置</text>
+              <text x="225" y="81" text-anchor="middle" font-size="11.5" class="svg-label-strong">低谷时保持微小</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="chapter" id="book-11">
+      <div class="chapter-header">
+        <span class="chapter-num">11</span>
+        <h2 class="chapter-title">《日常生活的心理病理学》</h2>
+        <span class="topic-pill">潜意识与失误</span>
+        <span class="chapter-en">The Psychopathology of Everyday Life</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：西格蒙德·弗洛伊德（Sigmund Freud）</span>
+        <span><strong>年代</strong>：1901 年首版</span>
+        <span><strong>篇幅</strong>：320 页 · 约 7 小时 · 12 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 3/5" aria-label="阅读难度 3/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">日常生活中的小差错并非纯粹的巧合。忘掉的名字、说漏的口误或弄丢的物件，都指向人宁愿回避的某种愿望或担忧，因而每一处失误都值得解读。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">你弄丢的东西，往往会让你想起某个人</h3>
+              <div class="lesson-en">You Lose Things That Remind You of Someone</div>
+            </div>
+            <span class="global-tag">#061</span>
+          </div>
+          <p class="lesson-body">如果你反复弄丢某一件特定物品，弗洛伊德的建议是问自己：这是谁送的？你对这个人究竟怀着怎样的情绪？</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">最早的童年记忆常常遮掩着别的事</h3>
+              <div class="lesson-en">Your Earliest Memories Are Hiding Something</div>
+            </div>
+            <span class="global-tag">#062</span>
+          </div>
+          <p class="lesson-body">弗洛伊德的解释是：那些看似琐碎平淡的早期记忆，其实是替大脑挡住了另一段更重要却被刻意压抑的记忆。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">遗忘，往往是一种暗中的不情愿</h3>
+              <div class="lesson-en">Forgetting Is a Form of Unwillingness</div>
+            </div>
+            <span class="global-tag">#063</span>
+          </div>
+          <p class="lesson-body">当你一再忘记去做某件事，不妨先把它当成“你其实并不想做”，再顺藤摸瓜找出背后的真正原因。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">把证明你错了的事实亲手写下来</h3>
+              <div class="lesson-en">Write Down the Facts That Prove You Wrong</div>
+            </div>
+            <span class="global-tag">#064</span>
+          </div>
+          <p class="lesson-body">威胁到你所珍视信念的事实会带来痛苦，大脑会悄悄把它们放走，让你最终只记得站在自己这一边的证据。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">你老忘掉的任务，背后藏着共同点</h3>
+              <div class="lesson-en">The Tasks You Forget Have Something in Common</div>
+            </div>
+            <span class="global-tag">#065</span>
+          </div>
+          <p class="lesson-body">你反复遗忘的几项任务往往有共同的诱因，而且通常是你不愿亲口承认的理由——比如暗自怨恨自己白白出力。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">从自己的失误中寻找意图，别只归咎于巧合</h3>
+              <div class="lesson-en">Look for Meaning in Your Mistakes, Not in Chance</div>
+            </div>
+            <span class="global-tag">#066</span>
+          </div>
+          <p class="lesson-body">当说错话、忘事或丢东西的人是你自己时，问自己一句：我内心真正想要的是什么？</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="chapter" id="book-12">
+      <div class="chapter-header">
+        <span class="chapter-num">12</span>
+        <h2 class="chapter-title">《象与骑象人》</h2>
+        <span class="topic-pill">积极心理学</span>
+        <span class="chapter-en">The Happiness Hypothesis</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：乔纳森·海特（Jonathan Haidt）</span>
+        <span><strong>年代</strong>：2006 年首版</span>
+        <span><strong>篇幅</strong>：320 页 · 约 7 小时 · 10 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 3/5" aria-label="阅读难度 3/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">从佛陀到斯多葛学派，古老的生活智慧在现代心理学检验下大多站得住脚，只需些许修正。幸福既取决于驯服自己的内心，也取决于你与他人、工作以及更宏大事物之间的联结。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">你的理性更像一名辩护律师</h3>
+              <div class="lesson-en">Your Reasoning Works Like a Defence Lawyer</div>
+            </div>
+            <span class="global-tag">#067</span>
+          </div>
+          <p class="lesson-body">理性多数时候是在为你早已相信的立场辩护，因此别人的毛病总比自己的显眼。指责他人前，先自查有没有同样的毛病。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">激情会消退，依恋却会生长</h3>
+              <div class="lesson-en">Passion Fades, Attachment Grows</div>
+            </div>
+            <span class="global-tag">#068</span>
+          </div>
+          <p class="lesson-body">爱情中炽热的初始阶段会在几年内降温，而更沉静深厚的依恋却会持续增长。激情的退场，并不是爱的终结。</p>
+          <div class="lesson-diag">
+            <div class="diag-caption">随时间演变的两种爱 · TWO KINDS OF LOVE OVER TIME</div>
+            <svg class="diag-svg" viewBox="0 0 320 96" role="img" aria-label="坐标折线图：激情虚线先高后陡降，依恋实线从低处稳步攀升并反超">
+              <polyline points="22,12 22,82 260,82" fill="none" stroke="var(--svg-ink)" stroke-width="1.3"/>
+              <path d="M 22 20 C 56 64, 118 72, 246 74" fill="none" stroke="var(--svg-ink)" stroke-width="1.8" stroke-dasharray="5 4"/>
+              <path d="M 22 72 Q 112 42, 246 22" fill="none" stroke="var(--svg-ink)" stroke-width="2.2"/>
+              <text x="254" y="25" font-size="11.5" class="svg-label-strong">依恋</text>
+              <text x="254" y="77" font-size="11.5">激情</text>
+            </svg>
+          </div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">自动化的情绪脑可以被重新训练</h3>
+              <div class="lesson-en">The Automatic Mind Can Be Retrained</div>
+            </div>
+            <span class="global-tag">#069</span>
+          </div>
+          <p class="lesson-body">光靠跟自己讲道理，很难改变自动运转的情绪脑。冥想、认知疗法，以及对部分人而言的药物治疗，才能直接作用于它——选一种，坚持练习。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">有几类糟糕处境，你永远无法习惯</h3>
+              <div class="lesson-en">A Few Conditions You Never Get Used To</div>
+            </div>
+            <span class="global-tag">#070</span>
+          </div>
+          <p class="lesson-body">人能适应大多数变化，却唯独难以适应噪音、漫长通勤、失控感以及持续的人际冲突。这几类处境最值得花钱去彻底解决。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">幸福诞生于“之间”</h3>
+              <div class="lesson-en">Happiness Comes From Between</div>
+            </div>
+            <span class="global-tag">#071</span>
+          </div>
+          <p class="lesson-body">幸福既不全来自内心，也不全来自外界，而是诞生于恰当的联结之中——你与他人、与工作、与超越自我的宏大意义之间的联结。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">二十岁前后的逆境，最容易催生重塑与成长</h3>
+              <div class="lesson-en">Adversity Helps Most in Your Twenties</div>
+            </div>
+            <span class="global-tag">#072</span>
+          </div>
+          <p class="lesson-body">危机最有可能带来成长的窗口期，是在十几岁末到二十多岁——那时你的人生叙事正在书写；而在幼年时期，创伤更常留下长久伤害。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="chapter" id="book-13">
+      <div class="chapter-header">
+        <span class="chapter-num">13</span>
+        <h2 class="chapter-title">《终身成长》</h2>
+        <span class="topic-pill">成长思维</span>
+        <span class="chapter-en">Mindset</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：卡罗尔·S. 德韦克（Carol S. Dweck）</span>
+        <span><strong>年代</strong>：2006 年首版</span>
+        <span><strong>篇幅</strong>：320 页 · 约 7 小时 · 8 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 1/5" aria-label="阅读难度 1/5"><span class="dot filled"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">关于能力存在两种根本信念：在固定型思维里，天赋生来定型，每次考验都是一纸判决；在成长型思维里，能力随努力生长，失败只是反馈信息。而第二种信念是可以习得的。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">只夸“努力”反而可能适得其反</h3>
+              <div class="lesson-en">Praising Effort Alone Can Backfire</div>
+            </div>
+            <span class="global-tag">#073</span>
+          </div>
+          <p class="lesson-body">对并未奏效的努力大加赞赏，只会让人误以为“只要试过就够了”。要表扬真正起作用的策略；失败时，则一起探讨下一步该换什么方法。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">“不努力”其实是固定型思维的保护伞</h3>
+              <div class="lesson-en">Not Trying Protects a Fixed Mindset</div>
+            </div>
+            <span class="global-tag">#074</span>
+          </div>
+          <p class="lesson-body">如果没尽力就失败了，你还可以继续安慰自己“我其实很有天赋”。留意你在哪些地方刻意保留实力——那往往是为了保全面子，而不是为了节省精力。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">固定型思维会扭曲你对自己的认知</h3>
+              <div class="lesson-en">A Fixed Mindset Distorts How You See Yourself</div>
+            </div>
+            <span class="global-tag">#075</span>
+          </div>
+          <p class="lesson-body">当一次成败决定了你的全部价值，你就会不自觉地扭曲对自身能力的看法；只有把结果看作当下所处的坐标，你才敢如实审视自己。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">好的亲密关系同样需要用心经营</h3>
+              <div class="lesson-en">Good Relationships Need Work Too</div>
+            </div>
+            <span class="global-tag">#076</span>
+          </div>
+          <p class="lesson-body">以为好关系“本该毫不费力”，会让每一次摩擦都显得像是“找错了人”的铁证。提前预期分歧，把共同磨合当作关系的正常组成部分。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">你在不同领域的思维模式各不相同</h3>
+              <div class="lesson-en">Your Mindset Differs From One Area to Another</div>
+            </div>
+            <span class="global-tag">#077</span>
+          </div>
+          <p class="lesson-body">大多数人在某些能力上偏向成长型思维，在另一些方面却是固定型思维。找出那个你总是回避挑战的领域——固定型思维就藏在那里。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">给你的固定型思维起个名字</h3>
+              <div class="lesson-en">Give Your Fixed Mindset a Name</div>
+            </div>
+            <span class="global-tag">#078</span>
+          </div>
+          <p class="lesson-body">每个人在受到批评等特定触发点时，都会滑入固定型思维。给内心那一面起个专属名字，在它冒头时认出它，并正面回应它。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="chapter" id="book-14">
+      <div class="chapter-header">
+        <span class="chapter-num">14</span>
+        <h2 class="chapter-title">《社会性动物》</h2>
+        <span class="topic-pill">社会心理</span>
+        <span class="chapter-en">The Social Animal</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：埃利奥特·阿伦森（Elliot Aronson）</span>
+        <span><strong>年代</strong>：1972 年首版</span>
+        <span><strong>篇幅</strong>：480 页 · 约 10 小时 · 9 章</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 3/5" aria-label="阅读难度 3/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">支配人类言行的，往往是处境的压力而非内心的品性。我们会在自己浑然不觉的原因驱使下从众、服从、为自身错误辩护，乃至决定喜欢或厌恶谁。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">逐步升温的认可，胜过自始至终的夸奖</h3>
+              <div class="lesson-en">Approval That Grows Beats Approval All Along</div>
+            </div>
+            <span class="global-tag">#079</span>
+          </div>
+          <p class="lesson-body">别人对你的好感如果由低走高，你会比对方一开始就满口赞美更喜欢他；反之，由高转低最伤感情。随时间递增的赞许也更令人信服。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">一点小出丑，反而让能干的人更讨喜</h3>
+              <div class="lesson-en">A Small Blunder Makes a Capable Person Likeable</div>
+            </div>
+            <span class="global-tag">#080</span>
+          </div>
+          <p class="lesson-body">显得格外能干的人在犯个无伤大雅的小错后，会变得更有亲和力、更像普通人；而同样的失误落在能力平平的人身上，却会让人更减分。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">宣泄愤怒只会让愤怒越烧越旺</h3>
+              <div class="lesson-en">Venting Anger Makes It Grow</div>
+            </div>
+            <span class="global-tag">#081</span>
+          </div>
+          <p class="lesson-body">发泄怒火并不会排空怒气。做出攻击性举动只会让你为了自圆其说，而更容易在下一次变本加厉。先冷静下来，再平心静气地说出你的诉求。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">人会为自己已经做过的事找正当理由</h3>
+              <div class="lesson-en">We Justify What We Have Already Done</div>
+            </div>
+            <span class="global-tag">#082</span>
+          </div>
+          <p class="lesson-body">一旦你在理由并不充分的情况下违背本心采取了行动，你就会倾向于修改自己的看法来迎合行为。下次为某个决定极力辩护时，多留个心眼。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">入门门槛越高，成员越珍视这个群体</h3>
+              <div class="lesson-en">A Hard Way In Makes People Value the Group</div>
+            </div>
+            <span class="global-tag">#083</span>
+          </div>
+          <p class="lesson-body">加入一个组织付出的代价越沉重，成员往往越觉得它弥足珍贵。反问自己：你珍视的究竟是事物本身的价值，还是你投入的代价？</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">共同协作才能真正消弭偏见</h3>
+              <div class="lesson-en">Cooperation Reduces Prejudice</div>
+            </div>
+            <span class="global-tag">#084</span>
+          </div>
+          <p class="lesson-body">单纯把不同群体放在一起接触并不能消除偏见；只有当大家共同承担一项彼此缺一不可的任务时，偏见才会瓦解——因为人会逐渐喜欢上自己需要依赖的伙伴。</p>
+          <div class="lesson-diag">
+            <div class="diag-caption">一项任务，五块拼图 · ONE TASK, FIVE PIECES</div>
+            <svg class="diag-svg" viewBox="0 0 320 104" role="img" aria-label="圆形五等分拼图，标号1至5，示意彼此缺一不可的共同协作">
+              <g transform="translate(160,52)" stroke="var(--svg-ink)" stroke-width="1.3">
+                <path d="M 1.5 -1.5 L 1.5 -44 A 44 44 0 0 1 42.3 -13.6 Z" fill="var(--svg-coral)"/>
+                <path d="M 2.0 0.8 L 43.2 -11.4 A 44 44 0 0 1 26.8 36.2 Z" fill="var(--svg-coral)"/>
+                <path d="M 0 2.2 L 25.0 37.6 A 44 44 0 0 1 -25.0 37.6 Z" fill="var(--svg-coral)"/>
+                <path d="M -2.0 0.8 L -26.8 36.2 A 44 44 0 0 1 -43.2 -11.4 Z" fill="var(--svg-coral)"/>
+                <path d="M -1.5 -1.5 L -42.3 -13.6 A 44 44 0 0 1 -1.5 -44 Z" fill="var(--svg-coral)"/>
+              </g>
+              <g font-size="12.5" text-anchor="middle" class="svg-label-strong">
+                <text x="176" y="34">1</text>
+                <text x="184" y="61">2</text>
+                <text x="160" y="79">3</text>
+                <text x="136" y="61">4</text>
+                <text x="144" y="34">5</text>
+              </g>
+              <text x="242" y="56" font-size="11">缺一不可的合作</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="chapter" id="book-15">
+      <div class="chapter-header">
+        <span class="chapter-num">15</span>
+        <h2 class="chapter-title">《寻找灵魂的现代人》</h2>
+        <span class="topic-pill">深度心理</span>
+        <span class="chapter-en">Modern Man in Search of a Soul</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：卡尔·古斯塔夫·荣格（C. G. Jung）</span>
+        <span><strong>年代</strong>：1933 年首版</span>
+        <span><strong>篇幅</strong>：244 页 · 约 6 小时 · 11 篇论文</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 4/5" aria-label="阅读难度 4/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">现代人失去了昔日赋予生活意义的共同信仰，诸多痛苦皆源于此。梦境、人格类型与人生阶段，各自展露了心灵的一角，等待着你去学会解读。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">你的梦境正在纠偏你的意识</h3>
+              <div class="lesson-en">Your Dreams Are Correcting You</div>
+            </div>
+            <span class="global-tag">#085</span>
+          </div>
+          <p class="lesson-body">人的意识总是片面的，而梦境会以图像的形式补上另一面——那些你拒绝直视的真相。记下你的梦，并向它提一个问题：这个梦正在平衡我哪种偏执的清醒态度？</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">现代人注定是孤独的</h3>
+              <div class="lesson-en">The Modern Man Is Solitary</div>
+            </div>
+            <span class="global-tag">#086</span>
+          </div>
+          <p class="lesson-body">务实的做法是停止寻找退回旧世界的后门。站在时代边缘的孤独感，并不是需要医治的病症，而是一个人真正创造出属于自己之物的起点。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">秘密是一剂心灵毒药</h3>
+              <div class="lesson-en">Secrets Are a Psychic Poison</div>
+            </div>
+            <span class="global-tag">#087</span>
+          </div>
+          <p class="lesson-body">压抑的情绪与隐藏的事实并不会乖乖待在原地，它们会暗中支配你的全部行为，让你疲于防守。挑出一件你从未说出口的事，向一位值得信赖的人坦白。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">认清你的心理类型，别再与自己较劲</h3>
+              <div class="lesson-en">Know Your Type and Stop Fighting It</div>
+            </div>
+            <span class="global-tag">#088</span>
+          </div>
+          <p class="lesson-body">每个人都会以四种心理功能之一作为主导，同时其对立面则薄弱、笨拙且多处于无意识中。你最忽视的那个功能，恰恰最容易在关键时刻偷袭你。看看自己一贯在哪些方面屡屡吃瘪，找出那项劣势功能，给它安排一件日常小任务去锻炼。</p>
+          <div class="lesson-diag">
+            <div class="diag-caption">四大心理功能坐标 · THE FOUR FUNCTIONS</div>
+            <svg class="diag-svg" viewBox="0 0 320 118" role="img" aria-label="十字坐标：上方主导功能思维，下方薄弱功能情感，左为感觉，右为直觉">
+              <line x1="160" y1="30" x2="160" y2="90" stroke="var(--svg-ink)" stroke-width="1.4"/>
+              <line x1="94" y1="60" x2="226" y2="60" stroke="var(--svg-ink)" stroke-width="1.4"/>
+              <circle cx="160" cy="30" r="7.5" fill="var(--svg-rose)" stroke="var(--svg-ink)" stroke-width="1.4"/>
+              <circle cx="160" cy="90" r="7.5" fill="var(--svg-fill-empty)" stroke="var(--svg-ink)" stroke-width="1.4"/>
+              <circle cx="94" cy="60" r="4.5" fill="var(--svg-ink)"/>
+              <circle cx="226" cy="60" r="4.5" fill="var(--svg-ink)"/>
+
+              <text x="160" y="16" text-anchor="middle" font-size="11.5" class="svg-label-strong">思维</text>
+              <text x="174" y="34" font-size="10.5">主导</text>
+              <text x="160" y="111" text-anchor="middle" font-size="11.5">情感</text>
+              <text x="174" y="94" font-size="10.5">薄弱</text>
+              <text x="82" y="64" text-anchor="end" font-size="11.5">感觉</text>
+              <text x="238" y="64" font-size="11.5">直觉</text>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 16 -->
+    <section class="chapter" id="book-16">
+      <div class="chapter-header">
+        <span class="chapter-num">16</span>
+        <h2 class="chapter-title">《幸福的婚姻》</h2>
+        <span class="topic-pill">亲密与婚姻</span>
+        <span class="chapter-en">The Seven Principles for Making Marriage Work</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：约翰·M. 戈特曼、娜恩·西尔弗（John M. Gottman &amp; Nan Silver）</span>
+        <span><strong>年代</strong>：1999 年首版</span>
+        <span><strong>篇幅</strong>：320 页 · 约 7 小时 · 7 项原则</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 1/5" aria-label="阅读难度 1/5"><span class="dot filled"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">长久的婚姻建立在深厚友谊和日常细微的关照之上，而非解决每一次分歧。大多数伴侣矛盾永远不会彻底消失，幸福的夫妻只是学会了带着善意与分歧共处。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">修复尝试比争吵本身更关键</h3>
+              <div class="lesson-en">Repairs Matter More Than the Fight</div>
+            </div>
+            <span class="global-tag">#089</span>
+          </div>
+          <p class="lesson-body">每对伴侣都会说出伤人的话。真正决定婚姻走向的，是缓和局面的“修复信号”能否被对方接住——所以尽早发出修复信号，并在对方递来台阶时欣然接受。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">心率飙升时，立刻暂停争吵</h3>
+              <div class="lesson-en">Stop a Fight When Your Heart Races</div>
+            </div>
+            <span class="global-tag">#090</span>
+          </div>
+          <p class="lesson-body">一旦心率超过每分钟约 100 次，你就根本听不进伴侣说的话。立刻休战至少 20 分钟，等身体真正冷静下来再谈。</p>
+          <div class="lesson-diag">
+            <div class="diag-caption">争吵中的心率警戒线 · HEART RATE IN A FIGHT</div>
+            <svg class="diag-svg" viewBox="0 0 320 88" role="img" aria-label="六根递增柱状图，后三根越过每分钟100次虚线警戒线">
+              <line x1="16" y1="30" x2="232" y2="30" stroke="var(--svg-ink)" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <text x="238" y="34" font-size="11" class="svg-label-strong">100 次/分</text>
+              <g stroke="var(--svg-ink)" stroke-width="1.3">
+                <rect x="24" y="54" width="24" height="24" fill="var(--svg-fill-empty)"/>
+                <rect x="56" y="47" width="24" height="31" fill="var(--svg-fill-empty)"/>
+                <rect x="88" y="37" width="24" height="41" fill="var(--svg-fill-empty)"/>
+                <rect x="120" y="23" width="24" height="55" fill="var(--svg-sage)"/>
+                <rect x="152" y="16" width="24" height="62" fill="var(--svg-sage)"/>
+                <rect x="184" y="30" width="24" height="48" fill="var(--svg-sage)"/>
+              </g>
+              <line x1="16" y1="78" x2="220" y2="78" stroke="var(--svg-ink)" stroke-width="1.3"/>
+            </svg>
+          </div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">大多数分歧永远无法彻底解决</h3>
+              <div class="lesson-en">Most Conflicts Will Never Be Solved</div>
+            </div>
+            <span class="global-tag">#091</span>
+          </div>
+          <p class="lesson-body">伴侣间约 69% 的矛盾都属于永久性分歧。别指望彻底赢过对方，学会不带轻蔑、多带一点幽默感地继续就这些问题对话。</p>
+          <div class="lesson-diag">
+            <div class="diag-caption">伴侣分歧的真实比例 · A COUPLE&#x27;S CONFLICTS</div>
+            <svg class="diag-svg" viewBox="0 0 320 96" role="img" aria-label="环形图显示69%的伴侣分歧永难彻底解决">
+              <circle cx="88" cy="48" r="32" fill="none" stroke="var(--svg-fill-empty)" stroke-width="16"/>
+              <circle cx="88" cy="48" r="32" fill="none" stroke="var(--svg-sage)" stroke-width="16"
+                      stroke-dasharray="138.7 201.1" transform="rotate(-90 88 48)"/>
+              <circle cx="88" cy="48" r="40" fill="none" stroke="var(--svg-ink)" stroke-width="1.2"/>
+              <circle cx="88" cy="48" r="24" fill="none" stroke="var(--svg-ink)" stroke-width="1.2"/>
+              <line x1="88" y1="8" x2="88" y2="24" stroke="var(--svg-ink)" stroke-width="1.2"/>
+              <line x1="65.7" y1="56.8" x2="50.8" y2="62.7" stroke="var(--svg-ink)" stroke-width="1.2"/>
+              <text x="88" y="53" text-anchor="middle" font-size="14" class="svg-label-strong">69%</text>
+              <text x="148" y="45" font-size="12" class="svg-label-strong">永久性分歧</text>
+              <text x="148" y="63" font-size="11">需学会善意共处，而非强求赢</text>
+            </svg>
+          </div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">积极回应日常里微小的“情感邀请”</h3>
+              <div class="lesson-en">Turn Toward Small Bids for Attention</div>
+            </div>
+            <span class="global-tag">#092</span>
+          </div>
+          <p class="lesson-body">一句随口的感慨、一个提问或一次轻触，都是向你发出的关注邀请。哪怕只是简短回应，也要转向这些微小的信号，因为伴侣间的友谊正是由此一砖一瓦建成的。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">用温和的开场开启艰难对话</h3>
+              <div class="lesson-en">Start a Hard Conversation Gently</div>
+            </div>
+            <span class="global-tag">#093</span>
+          </div>
+          <p class="lesson-body">争吵的开场方式，几乎决定了它的结局。只针对一件具体事务表达不满、不带指责，而不要一开始就向伴侣发起人身攻击。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">愿意接受伴侣的影响</h3>
+              <div class="lesson-en">Let Your Partner Influence You</div>
+            </div>
+            <span class="global-tag">#094</span>
+          </div>
+          <p class="lesson-body">一旦其中一方拒绝听取伴侣的意见，婚姻失败的风险就会骤增。在对方的请求里，主动寻找你能够认同的那一部分。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 17 -->
+    <section class="chapter" id="book-17">
+      <div class="chapter-header">
+        <span class="chapter-num">17</span>
+        <h2 class="chapter-title">《活出最乐观的自己》</h2>
+        <span class="topic-pill">积极乐观</span>
+        <span class="chapter-en">Learned Optimism</span>
+      </div>
+      <div class="book-meta">
+        <span><strong>作者</strong>：马丁·E. P. 塞利格曼（Martin E. P. Seligman）</span>
+        <span><strong>年代</strong>：1990 年首版</span>
+        <span><strong>篇幅</strong>：336 页 · 约 7 小时 · 3 部分</span>
+        <span class="diff-wrap"><strong>难度</strong>：<span class="diff-dots" title="阅读难度 2/5" aria-label="阅读难度 2/5"><span class="dot filled"></span><span class="dot filled"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></span></span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">THE IDEA · 核心思想</span>
+        <p class="rule-text">无助感是后天习得的，它的反面——乐观——同样如此。决定命运的，是你如何向自己解释坏事：将其视为永久的、波及一切的、全是自己的错；还是暂时的、局部的、可以改变的。后一种习惯完全可以通过训练学会。</p>
+      </div>
+      <div class="lessons-grid">
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">01</span>
+            <div>
+              <h3 class="lesson-title">反刍思虑是抑郁的温床</h3>
+              <div class="lesson-en">Brooding Feeds Depression</div>
+            </div>
+            <span class="global-tag">#095</span>
+          </div>
+          <p class="lesson-body">悲观最伤人的时刻，在于你把坏念头反复咀嚼个不停。把念头写到纸上，并约好一个稍晚的专门时间再去想它，以此斩断反刍循环。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">02</span>
+            <div>
+              <h3 class="lesson-title">觉察你解释坏事的方式</h3>
+              <div class="lesson-en">Watch How You Explain Bad Events</div>
+            </div>
+            <span class="global-tag">#096</span>
+          </div>
+          <p class="lesson-body">悲观者会把挫折解释成永久的、普遍的、个人化的（“永远好不了、全完了、都是我的错”）；乐观者则视其为暂时的、局部的、外部因素导致的。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">03</span>
+            <div>
+              <h3 class="lesson-title">像辩论一样反驳自己的消极想法</h3>
+              <div class="lesson-en">Argue With Your Own Thoughts</div>
+            </div>
+            <span class="global-tag">#097</span>
+          </div>
+          <p class="lesson-body">依次写下逆境（A）、你对它的信念（B）以及由此引发的后果（C），然后像反驳竞争对手对你的无理指责一样，有力地反驳（D）这个信念，从而重获活力（E）。</p>
+          <div class="lesson-diag">
+            <div class="diag-caption">ABCDE 乐观训练法 · THE ABCDE METHOD</div>
+            <svg class="diag-svg" viewBox="0 0 320 74" role="img" aria-label="五个方块依次排列：A逆境、B信念、C后果、D反驳、E重获活力">
+              <g fill="var(--svg-plum)" stroke="var(--svg-ink)" stroke-width="1.3">
+                <rect x="14" y="10" width="46" height="36"/>
+                <rect x="76" y="10" width="46" height="36"/>
+                <rect x="138" y="10" width="46" height="36"/>
+                <rect x="200" y="10" width="46" height="36"/>
+                <rect x="262" y="10" width="46" height="36"/>
+              </g>
+              <g font-size="14" text-anchor="middle" class="svg-label-strong">
+                <text x="37" y="33">A</text>
+                <text x="99" y="33">B</text>
+                <text x="161" y="33">C</text>
+                <text x="223" y="33">D</text>
+                <text x="285" y="33">E</text>
+              </g>
+              <g font-size="10.8" text-anchor="middle">
+                <text x="37" y="64">逆境</text>
+                <text x="99" y="64">信念</text>
+                <text x="161" y="64">后果</text>
+                <text x="223" y="64">反驳</text>
+                <text x="285" y="64" class="svg-label-strong">重获活力</text>
+              </g>
+            </svg>
+          </div>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">04</span>
+            <div>
+              <h3 class="lesson-title">遭遇拒绝后，乐观者更快重新出发</h3>
+              <div class="lesson-en">Optimists Keep Going After a Rejection</div>
+            </div>
+            <span class="global-tag">#098</span>
+          </div>
+          <p class="lesson-body">把拒绝解释为“暂时且局部”的人，会更快发起下一次尝试。在任何充满拒信与碰壁的工作里，这种习惯的分量丝毫不亚于天赋。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">05</span>
+            <div>
+              <h3 class="lesson-title">代价高昂时，启用适度悲观</h3>
+              <div class="lesson-en">Use Pessimism When a Mistake Would Be Costly</div>
+            </div>
+            <span class="global-tag">#099</span>
+          </div>
+          <p class="lesson-body">乐观并非放之四海而皆准。在犯错代价极高或暗藏危险的场合，请像悲观者一样审慎评估风险；把乐观留给失败成本较低的探索之中。</p>
+        </article>
+        <article class="lesson-card">
+          <div class="lesson-head">
+            <span class="lesson-idx">06</span>
+            <div>
+              <h3 class="lesson-title">把好事解释为持久且源于自己</h3>
+              <div class="lesson-en">Explain Good Events as Lasting</div>
+            </div>
+            <span class="global-tag">#100</span>
+          </div>
+          <p class="lesson-body">乐观者解释好事的方式恰好与坏事相反：把好事归因于持久的特质、会蔓延到其他领域，并且是自己努力促成的；悲观者却总把好事归咎于撞大运。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 核心心理学启示速览 -->
+    <section class="summary-card" id="summary">
+      <div class="summary-header">
+        <span class="chapter-num">✦</span>
+        <h2 class="summary-title">核心心理学启示速览</h2>
+        <span class="summary-sub">17 部名著 · 6 大行动维度收束</span>
+      </div>
+      <div class="summary-grid">
+        <div class="summary-item">
+          <h3>一、意义与内在支点（#01 / #12 / #15）</h3>
+          <p>别直接追逐幸福，而去投身超越自我的使命与联结；接纳现代人的孤独，认真倾听梦境与情绪阴影，让心理弱点获得温和的日常练习。</p>
+        </div>
+        <div class="summary-item">
+          <h3>二、情绪纠偏与乐观训练（#08 / #17）</h3>
+          <p>驱动痛苦的往往是认知扭曲而非事实本身。在纸上用“垂直箭头法”挖出核心信念，用“ABCDE 反驳法”打破反刍思虑，把挫折限定在暂时与局部。</p>
+        </div>
+        <div class="summary-item">
+          <h3>三、认知学习与清醒决策（#02 / #04 / #06）</h3>
+          <p>放弃“读着顺口就懂了”的错觉，用费力自测与多变交错练习扎牢记忆；主动限制选项与决策时间，用精细数字而非模糊词汇做概率预测并复盘。</p>
+        </div>
+        <div class="summary-item">
+          <h3>四、微习惯与成长型思维（#10 / #13）</h3>
+          <p>别靠意志力硬扛，把目标拆成极小微行为、借高动力波峰布置环境、做完立刻庆祝；辨认自己回避挑战处的固定型思维，把失败改读为策略反馈。</p>
+        </div>
+        <div class="summary-item">
+          <h3>五、人际边界与亲密关系（#03 / #05 / #16）</h3>
+          <p>识破“是的，但是”等心理游戏并做好课题分离，用横向感谢替代纵向评判；婚姻里心率破百先停战，温柔开场、接住修复信号，与 69% 的永久分歧善意共处。</p>
+        </div>
+        <div class="summary-item">
+          <h3>六、人性暗流、潜意识与社会情境（#07 / #09 / #11 / #14）</h3>
+          <p>人的言行深受处境、同龄群体与隐秘欲望牵引：留意反复遗忘与失误背后的不情愿，警惕为错误自圆其说，用彼此依赖的共同协作而非空谈去消弭偏见。</p>
+        </div>
+      </div>
+    </section>
+
+    <details class="originals" id="originals">
+      <summary>原帖高清英文信息图（17 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HaDAl1vXUAAFTB4.jpg" alt="BookNote 原图 01/17：《活出生命的意义》" loading="lazy">
+          <figcaption>图 01：《活出生命的意义》 · Man&#x27;s Search for Meaning（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HaDAmQrWMAAkWvs.jpg" alt="BookNote 原图 02/17：《认知天性》" loading="lazy">
+          <figcaption>图 02：《认知天性》 · Make It Stick（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HaDAmtOWYAAdmT2.jpg" alt="BookNote 原图 03/17：《人间游戏》" loading="lazy">
+          <figcaption>图 03：《人间游戏》 · Games People Play（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HaDAnKaXIAA0HbM.jpg" alt="BookNote 原图 04/17：《选择的悖论》" loading="lazy">
+          <figcaption>图 04：《选择的悖论》 · The Paradox of Choice（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/05_HaDAnlXXkAAR8HV.jpg" alt="BookNote 原图 05/17：《被讨厌的勇气》" loading="lazy">
+          <figcaption>图 05：《被讨厌的勇气》 · The Courage to Be Disliked（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/06_HaDAoBTWAAAM29S.jpg" alt="BookNote 原图 06/17：《超预测》" loading="lazy">
+          <figcaption>图 06：《超预测》 · Superforecasting（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/07_HaDAoe5XQAAq_z6.jpg" alt="BookNote 原图 07/17：《教养的迷思》" loading="lazy">
+          <figcaption>图 07：《教养的迷思》 · The Nurture Assumption（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/08_HaDAo7PXoAAqz3L.jpg" alt="BookNote 原图 08/17：《伯恩斯新情绪疗法》" loading="lazy">
+          <figcaption>图 08：《伯恩斯新情绪疗法》 · Feeling Good（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/09_HaDApYqWEAAEC99.jpg" alt="BookNote 原图 09/17：《人性的法则》" loading="lazy">
+          <figcaption>图 09：《人性的法则》 · The Laws of Human Nature（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/10_HaDApzNWwAA8AkV.jpg" alt="BookNote 原图 10/17：《福格行为模型》" loading="lazy">
+          <figcaption>图 10：《福格行为模型》 · Tiny Habits（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/11_HaDAqTHWUAAlmVH.jpg" alt="BookNote 原图 11/17：《日常生活的心理病理学》" loading="lazy">
+          <figcaption>图 11：《日常生活的心理病理学》 · The Psychopathology of Everyday Life（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/12_HaDAq2fW8AExDNr.jpg" alt="BookNote 原图 12/17：《象与骑象人》" loading="lazy">
+          <figcaption>图 12：《象与骑象人》 · The Happiness Hypothesis（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/13_HaDArSVWIAATqqe.jpg" alt="BookNote 原图 13/17：《终身成长》" loading="lazy">
+          <figcaption>图 13：《终身成长》 · Mindset（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/14_HaDArt9W8AA23AW.jpg" alt="BookNote 原图 14/17：《社会性动物》" loading="lazy">
+          <figcaption>图 14：《社会性动物》 · The Social Animal（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/15_HaDAsK1WwAAxZbY.jpg" alt="BookNote 原图 15/17：《寻找灵魂的现代人》" loading="lazy">
+          <figcaption>图 15：《寻找灵魂的现代人》 · Modern Man in Search of a Soul（4 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/16_HaDAsm4W4AAoISH.jpg" alt="BookNote 原图 16/17：《幸福的婚姻》" loading="lazy">
+          <figcaption>图 16：《幸福的婚姻》 · The Seven Principles for Making Marriage Work（6 条）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/17_HaDAtDJWgAAQz42.jpg" alt="BookNote 原图 17/17：《活出最乐观的自己》" loading="lazy">
+          <figcaption>图 17：《活出最乐观的自己》 · Learned Optimism（6 条）</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）《100 Lessons from Psychology Books》17 页信息图全集 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>
