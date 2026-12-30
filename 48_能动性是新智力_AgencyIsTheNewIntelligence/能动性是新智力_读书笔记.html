@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>能动性是新智力（Agency is the new intelligence）· 读书笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Editorial Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 168px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-emblem {
+      width: 168px;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .lead-callout {
+      margin: 0 0 16px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      padding-left: 14px;
+      border-left: 3px solid var(--accent-orange);
+    }
+
+    /* Callout boxes */
+    .example-box {
+      margin: 16px 0 18px;
+      padding: 15px 18px;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--highlight-fill) 45%, var(--surface-muted));
+      border: 1px solid var(--border);
+      font-size: 15px;
+    }
+
+    .example-box .box-label {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-orange);
+      margin-bottom: 5px;
+    }
+
+    .example-box p {
+      margin: 0 0 10px;
+    }
+
+    .example-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .mistake-box {
+      margin: 16px 0 18px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--accent-red) 7%, var(--surface-muted));
+      border-left: 3.5px solid var(--accent-red);
+      font-size: 15px;
+    }
+
+    .mistake-box strong {
+      color: var(--accent-red);
+    }
+
+    .quote-box {
+      margin: 16px 0 18px;
+      padding: 15px 20px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      border-left: 3.5px solid var(--rule-line);
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      line-height: 1.75;
+    }
+
+    .quote-box .quote-attr {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Two-column Comparison Grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 16px 0 18px;
+    }
+
+    .info-card {
+      padding: 15px 17px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 14.8px;
+    }
+
+    .info-card-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    /* Three-column Spectrum Cards */
+    .three-rules {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 16px 0 18px;
+    }
+
+    .three-rule-card {
+      padding: 16px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--border);
+    }
+
+    .three-rule-card.highlight-card {
+      border-top-color: var(--accent-red);
+      background: color-mix(in srgb, var(--highlight-fill) 28%, var(--surface-muted));
+    }
+
+    .three-rule-card .tr-num {
+      font-family: var(--font-serif);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-red);
+      letter-spacing: 0.08em;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .three-rule-card h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.4;
+    }
+
+    .three-rule-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* Structured Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      background: var(--surface-muted);
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: color-mix(in srgb, var(--highlight-fill) 70%, var(--surface-muted));
+      font-weight: 700;
+      color: var(--text);
+      font-family: var(--font-serif);
+      white-space: nowrap;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table td.num-col {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+      width: 48px;
+      text-align: center;
+    }
+
+    .data-table td.reason-col {
+      color: var(--text-muted);
+      width: 34%;
+    }
+
+    .data-table td.cond-col {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Terman Regret Proportion Visual */
+    .stat-bar-box {
+      margin: 18px 0 20px;
+      padding: 18px 20px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+    }
+
+    .stat-bar-title {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 700;
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+
+    .stat-track {
+      display: flex;
+      height: 36px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .stat-seg-inaction {
+      width: 81.9%;
+      background: var(--accent-red);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 10px;
+      white-space: nowrap;
+    }
+
+    .stat-seg-action {
+      width: 18.1%;
+      background: color-mix(in srgb, var(--text-muted) 26%, var(--surface));
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 6px;
+      white-space: nowrap;
+    }
+
+    .stat-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .stat-legend strong {
+      color: var(--text);
+    }
+
+    /* Diagram Figure */
+    .diagram-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 16px 14px;
+      text-align: center;
+      margin: 18px 0 18px;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      max-width: 780px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 20px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Sources list */
+    .sources-group {
+      margin: 14px 0 18px;
+    }
+
+    .sources-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .sources-group h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: var(--accent-red);
+    }
+
+    .sources-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    .sources-list li {
+      margin-bottom: 6px;
+    }
+
+    .sources-list strong,
+    .sources-list em {
+      color: var(--text);
+    }
+
+    /* Summary Card */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 148px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 780px) {
+      .container {
+        padding: 22px 16px 60px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: left;
+        padding: 22px;
+      }
+
+      .hero-emblem {
+        width: 136px;
+      }
+
+      .chapter,
+      .summary-card {
+        padding: 22px 18px;
+      }
+
+      .three-rules,
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        margin-left: 0;
+        width: 100%;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid li > span:last-child {
+        grid-column: 2;
+      }
+
+      .data-table td.reason-col {
+        width: auto;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="breadcrumb" href="../index.html">← 返回 BookNote 图文笔记书架</a>
+
+    <!-- Hero -->
+    <header class="hero">
+      <svg class="hero-emblem" viewBox="0 0 168 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="能动性是新智力 读书笔记徽章">
+        <rect x="0" y="0" width="168" height="220" rx="10" fill="var(--surface-muted)"/>
+        <rect x="10" y="10" width="148" height="200" rx="6" fill="none" stroke="var(--rule-line)" stroke-width="1.2" stroke-opacity="0.45"/>
+        <text x="84" y="32" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="2" fill="var(--accent-red)" font-family="ui-monospace, monospace">X ARTICLE · #48</text>
+        <line x1="26" y1="42" x2="142" y2="42" stroke="var(--border)" stroke-width="1"/>
+        <text x="84" y="75" text-anchor="middle" font-size="25" font-weight="700" fill="var(--ink)" font-family="Georgia, serif" letter-spacing="1">AGENCY</text>
+        <text x="84" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)" font-family="-apple-system, sans-serif">能动性是新智力</text>
+        <!-- Minimalist Direction-of-Fit Dual-Arrow Graphic -->
+        <g transform="translate(26, 114)">
+          <rect x="0" y="0" width="52" height="54" rx="5" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+          <text x="26" y="19" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-muted)">预测</text>
+          <path d="M 26 25 L 26 41" stroke="var(--text-muted)" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M 21 36 L 26 42 L 31 36" fill="none" stroke="var(--text-muted)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="26" y="50" text-anchor="middle" font-size="8" fill="var(--text-muted)">迎合世界</text>
+
+          <rect x="64" y="0" width="52" height="54" rx="5" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.4"/>
+          <text x="90" y="19" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-red)">能动性</text>
+          <path d="M 90 41 L 90 25" stroke="var(--accent-red)" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M 85 30 L 90 24 L 95 30" fill="none" stroke="var(--accent-red)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="90" y="50" text-anchor="middle" font-size="8" fill="var(--ink)">重塑世界</text>
+        </g>
+        <line x1="26" y1="184" x2="142" y2="184" stroke="var(--border)" stroke-width="1"/>
+        <text x="84" y="200" text-anchor="middle" font-size="9.5" fill="var(--text-muted)" font-family="ui-monospace, monospace">@BookNoteApp · 2026</text>
+      </svg>
+
+      <div>
+        <div class="hero-kicker">X Article 深度长文精读 · 思维与行动力</div>
+        <h1>能动性是新智力</h1>
+        <p class="hero-subtitle"><em>Agency is the new intelligence</em> — 为什么“能动性”并不是智力的对立面，而是同一项能力的另一半？本文从哲学中的“适配方向”切入，依次拆解天气预报谬误、不作为的自我验证陷阱、聪明人的反驳惯性、理由到条件的转译法、莱特兄弟风洞实验、威廉·詹姆斯的铁屑与罗密欧寓言，以及高智商人群晚年的真实遗憾。</p>
+        <div class="hero-meta">
+          <span>作者：<strong>BookNote（@BookNoteApp）</strong></span>
+          <span>发布：<strong>2026-12-29</strong></span>
+          <span>原文：<a href="https://x.com/BookNoteApp/status/2137900787225296939" target="_blank" rel="noopener">X Status</a> · <a href="https://x.com/i/article/2136796633199149057" target="_blank" rel="noopener">X Article</a></span>
+          <span>结构：序言 + 9 大核心章节 + 11 项原始文献</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Quick TOC -->
+    <nav class="toc" aria-label="目录导航">
+      <div class="toc-title">快速跳转 · QUICK NAVIGATION</div>
+      <ul class="toc-list">
+        <li><a href="#intro"><span class="num">序</span> 看对问题却一无所获</a></li>
+        <li><a href="#ch-1"><span class="num">01</span> 两种对未来正确的方式</a></li>
+        <li><a href="#ch-2"><span class="num">02</span> 像预报天气一样预报人生</a></li>
+        <li><a href="#ch-3"><span class="num">03</span> 什么都不做让你一直正确</a></li>
+        <li><a href="#ch-4"><span class="num">04</span> 聪明人更擅长这个把戏</a></li>
+        <li><a href="#ch-5"><span class="num">05</span> 失败理由即成立条件</a></li>
+        <li><a href="#ch-6"><span class="num">06</span> 预期失败仍可动手</a></li>
+        <li><a href="#ch-7"><span class="num">07</span> 钉死目标，流动路径</a></li>
+        <li><a href="#ch-8"><span class="num">08</span> 尝试让你更擅长预测</a></li>
+        <li><a href="#ch-9"><span class="num">09</span> 绝大多数遗憾源于未做</a></li>
+        <li><a href="#sources"><span class="num">源</span> 参考文献与出处</a></li>
+        <li><a href="#summary"><span class="num">总</span> 核心法则速览</a></li>
+      </ul>
+    </nav>
+
+    <!-- Intro -->
+    <section class="chapter" id="intro">
+      <div class="chapter-header">
+        <span class="chapter-num">序言</span>
+        <h2 class="chapter-title">你看对了所有问题，但这根本没帮到你</h2>
+        <span class="chapter-en">The Uncomfortable Paradox</span>
+      </div>
+      <div class="prose">
+        <p>你大概有过这样的经历：脑海里冒出一个想法，你仔细推演了一番，找出它行不通的种种理由，于是把它放弃了。几年后，别人却把它做成了。他们当初想得远没有你深入，而你当年反对它的理由其实都站得住脚。</p>
+        <p class="lead-callout">真正让人如鲠在喉的地方在于：你对问题的判断是对的，但这根本没有帮到你。</p>
+        <p>人们通常把这种差异解释为：对方更勇敢，或者运气更好。有时确实仅此而已。但除此之外，还有另一层解释——关乎你们两个人的<strong>思考方式</strong>。</p>
+        <p>你们俩都在试图对未来“判断正确”，但走的是两条路。你试图推演出<strong>将会发生什么</strong>；他们则决定了<strong>自己想让什么发生</strong>，然后一路死磕，直到它真的发生。到最后，他们证明了“这个点子能成”是正确的——因为正是他们亲手把它做成了。</p>
+        <p>放弃一个点子，代价并不大。真正的代价来自日复一日的复利累积：面对下一个点子，你如法炮制；面对再下一个，依然如此。你一眼看穿问题，果断放弃，而且通常没有任何事会跳出来证明你错了。一个聪明人完全可以这样活上二十年——<strong>几乎每一次都判断正确，最后却拿不出多少像样的成果</strong>。</p>
+        <p>推演“将会发生什么”，就是人们通常所说的<strong>智力（Intelligence）</strong>，它非常接近学校考试和智商测试所衡量的能力。而决定“将会发生什么”并亲手把它变为现实，被称为<strong>能动性（Agency）</strong>。人们习惯把能动性归为冲劲、自信或性格品质，还常常争论它和智力究竟谁更重要，仿佛二者是竞争对手。本文想论证的是：<strong>能动性本身就是一种智力，它是同一项能力的另一半。</strong></p>
+        <p>当然，这绝不意味着任何人都能做成任何事。金钱、健康、运气和他人决定着很大一部分现实，而且某些关于失败的预测确实是对的。真正关键的问题在于：<strong>在你自己的诸多预测里，哪些是真的对，哪些只是你从未检验过？</strong></p>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">CORE THESIS</span>
+        <p class="rule-text">智力负责推演世界将走向何方，能动性负责决定世界应走向何方——它们不是对手，而是同一项认知能力的左右两半。</p>
+      </div>
+    </section>
+
+    <!-- Chapter 1 -->
+    <section class="chapter" id="ch-1">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">对未来“判断正确”有两种方式</h2>
+        <span class="chapter-en">There are two ways to be right about the future.</span>
+      </div>
+      <div class="prose">
+        <p>你的大脑一整天都在忙着做一件事：推演接下来会发生什么。它必须这么做，因为只有当你脑中的预期足够贴近现实，你才能做出好选择。所谓“对未来判断正确”，本质上是两样东西达成了匹配：<strong>你心里所想的</strong>，以及<strong>现实中真正发生的</strong>。心里所想的，既可以是你预料会出现的结果，也可以是你决定要亲手促成的结果。</p>
+        <p>当这两样东西不匹配时，修正的方法只有两种：要么<strong>改变你的想法</strong>，直到它符合世界；要么<strong>改变世界</strong>，直到它符合你的想法。不存在第三种方式，因为“匹配”本来就只有这两头。</p>
+        <p>第一种方式叫<strong>预测（Prediction）</strong>：你观察世界，摸清事情通常如何运转，不断调整自己的信念，直到与现实一致。第二种方式叫<strong>能动性（Agency）</strong>：你决定事情应该是什么样子，然后对世界施加作用，直到现实与你的决定一致。哲学家把这种差异称为<strong>适配方向（Direction of Fit）</strong>——信念的作用是去适配世界，而决定的作用是让世界来适配它。</p>
+      </div>
+
+      <div class="example-box">
+        <span class="box-label">思想实验 · 冬日午后的火炉</span>
+        <p>在一个冬天的下午，你可以断言：“到傍晚 6 点，客厅会很冷。”到了 6 点，你说对了。你也可以断言：“到 6 点，客厅会很暖和。”然后在 5 点钟点起火炉——到了 6 点，你同样说对了。</p>
+        <p>这两句话描述的是同一个房间、同一个时刻。前一种情况里，你是对的，因为你准确读懂了房间；后一种情况里，你是对的，因为你在 5 点钟采取了行动。</p>
+      </div>
+
+      <!-- Inline SVG 1: Direction of Fit & Stove Model -->
+      <figure class="diagram-box">
+        <svg viewBox="0 0 760 296" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="两种对未来判断正确的方式：预测与能动性的适配方向对比图">
+          <defs>
+            <marker id="arr-muted-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+            </marker>
+            <marker id="arr-red-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-red)"/>
+            </marker>
+          </defs>
+
+          <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="Georgia, serif">两种“对未来正确”的方式 · 适配方向（Direction of Fit）</text>
+
+          <!-- Left Box: Prediction -->
+          <g transform="translate(20, 42)">
+            <rect x="0" y="0" width="335" height="222" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+            <rect x="0" y="0" width="335" height="34" rx="10" fill="var(--surface-muted)"/>
+            <rect x="0" y="24" width="335" height="10" fill="var(--surface-muted)"/>
+            <text x="167" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">方式一：预测（Prediction）</text>
+
+            <!-- Flow -->
+            <rect x="20" y="52" width="122" height="44" rx="6" fill="var(--surface-muted)" stroke="var(--border)"/>
+            <text x="81" y="71" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">现实世界走向</text>
+            <text x="81" y="87" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">保持旁观、不介入</text>
+
+            <line x1="142" y1="74" x2="188" y2="74" stroke="var(--text-muted)" stroke-width="1.8" marker-end="url(#arr-muted-1)"/>
+
+            <rect x="193" y="52" width="122" height="44" rx="6" fill="var(--surface-muted)" stroke="var(--border)"/>
+            <text x="254" y="71" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">调整脑中信念</text>
+            <text x="254" y="87" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">想法去迎合世界</text>
+
+            <line x1="20" y1="114" x2="315" y2="114" stroke="var(--border)" stroke-dasharray="4 3"/>
+
+            <!-- Stove example -->
+            <text x="20" y="136" font-size="11.5" font-weight="700" fill="var(--text-muted)">冬日火炉案例：</text>
+            <text x="20" y="158" font-size="12" fill="var(--ink)">• 判断：“6 点客厅会很冷”</text>
+            <text x="20" y="178" font-size="12" fill="var(--ink)">• 动作：什么都不做，静待 6 点</text>
+            <text x="20" y="202" font-size="11.5" font-weight="700" fill="var(--text-muted)">结果：答对了，但依然坐在冷房间里</text>
+          </g>
+
+          <!-- Center badge -->
+          <circle cx="380" cy="153" r="17" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.5"/>
+          <text x="380" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">＋</text>
+
+          <!-- Right Box: Agency -->
+          <g transform="translate(405, 42)">
+            <rect x="0" y="0" width="335" height="222" rx="10" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <rect x="0" y="0" width="335" height="34" rx="10" fill="var(--accent-red)" fill-opacity="0.14"/>
+            <rect x="0" y="24" width="335" height="10" fill="var(--accent-red)" fill-opacity="0.14"/>
+            <text x="167" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">方式二：能动性（Agency）</text>
+
+            <!-- Flow -->
+            <rect x="20" y="52" width="122" height="44" rx="6" fill="var(--highlight-fill)" stroke="var(--accent-orange)"/>
+            <text x="81" y="71" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">决定目标状态</text>
+            <text x="81" y="87" text-anchor="middle" font-size="10.5" fill="var(--ink)">把“自己”加入因果</text>
+
+            <line x1="142" y1="74" x2="188" y2="74" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arr-red-1)"/>
+
+            <rect x="193" y="52" width="122" height="44" rx="6" fill="var(--accent-red)" fill-opacity="0.12" stroke="var(--accent-red)"/>
+            <text x="254" y="71" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">行动重塑世界</text>
+            <text x="254" y="87" text-anchor="middle" font-size="10.5" fill="var(--ink)">让世界迎合决定</text>
+
+            <line x1="20" y1="114" x2="315" y2="114" stroke="var(--border)" stroke-dasharray="4 3"/>
+
+            <!-- Stove example -->
+            <text x="20" y="136" font-size="11.5" font-weight="700" fill="var(--accent-red)">冬日火炉案例（内嵌预测的升级认知）：</text>
+            <text x="20" y="158" font-size="12" fill="var(--ink)">• 先知道不生火会冷（覆盖了方式一的全部知识）</text>
+            <text x="20" y="178" font-size="12" fill="var(--ink)">• 再算清升温耗时、木柴量、5 点半太晚 → 5 点生火</text>
+            <text x="20" y="202" font-size="11.5" font-weight="700" fill="var(--accent-red)">结果：同样答对了，而且 6 点拥有温暖的房间</text>
+          </g>
+
+          <text x="380" y="286" text-anchor="middle" font-size="11" fill="var(--text-muted)">能动性不是凭空蛮干，而是在预测的因果链里多算进一个变量——你自己</text>
+        </svg>
+        <figcaption class="diagram-caption">图 1：哲学中的“适配方向”与冬日火炉模型——能动性内部嵌套着预测，只是多了一步因果推演。</figcaption>
+      </figure>
+
+      <div class="prose">
+        <p>人们很容易误以为，第一种靠的是智力，第二种只需要肯出力。但仔细看看第二种做法需要知道些什么：你首先必须知道“如果什么都不做，房间就会冷”——这已经囊括了第一种做法所需的全部知识。除此之外，你还得知道炉子需要多久才能烤暖房间、这段时间要烧多少木柴，以及拖到 5 点半再点火就来不及了。如果一个人不懂这些，哪怕干得再卖力，6 点钟照样只能坐在冰冷的屋子里。</p>
+        <p>因此，<strong>能动性内部嵌套着预测</strong>。你得先看清“没有你介入时事情会滑向何方”，再看清“你的行动会如何改变这个走向”。它本质上是同一种思考，只不过在因果链中多加了一个变量，而那个多出来的变量就是<strong>你自己</strong>。</p>
+        <p>当然，一个人完全可以懂关于火炉的一切知识，却依然不去点火——这就是为什么人们常把能动性当成“干劲”。但绝大多数人其实在动身之前就已经走偏了：他们问“房间会不会冷”，答对了，却从没问过“做什么才能让它暖起来”。漏掉这个问题，本身就是思考上的失误，再多蛮力也补救不了。</p>
+      </div>
+
+      <div class="quote-box">
+        “智力是一个人<strong>有目的地行动（act purposefully）</strong>、理性地思考（think rationally）并有效地应对周围环境（deal effectively）的综合能力。”
+        <span class="quote-attr">—— 大卫·韦克斯勒（David Wechsler），韦氏成人智力量表创始人，《成人智力的测量》（1944）</span>
+      </div>
+
+      <div class="prose">
+        <p>注意看，韦克斯勒把<strong>行动</strong>放在了第一位。然而，他的智商测验和绝大多数考试一样，都是由“在你落座之前就早已存在标准答案”的题目组成的，你能做的只有把答案找出来。在学校里花十五年练习这种能力非常有用，许多优秀的工作也依赖它。但麻烦在于，它悄悄灌输了一个错觉：<strong>以为“正确”永远意味着找到一个早已存在的答案</strong>。可你人生中的许多重要问题根本还没有答案——因为你接下来的行动，本身就会参与决定答案。</p>
+      </div>
+
+      <div class="rule-box">
+        <span class="rule-label">RULE 01 · DIRECTION OF FIT</span>
+        <p class="rule-text">别只问“事情会怎样”，还要问“做什么能让它变成我想要的样子”——漏掉第二个问题，是思考的残缺。</p>
+      </div>
+    </section>
+
+    <!-- Chapter 2 -->
+    <section class="chapter" id="ch-2">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">大多数人像预报天气一样预报自己的人生</h2>
+        <span class="chapter-en">Most people forecast their own life like the weather.</span>
+      </div>
+      <div class="prose">
+        <p>天气只能被预测。气象预报员说什么、做什么，都挪不动一场风暴分毫。因此，面对天气的正确方法是：仔细观察、把个人愿望剔除干净，一旦预报出错就老老实实修正模型。</p>
+        <p>但你自己的人生不一样，因为<strong>你参与决定它的走向</strong>。可绝大多数人在对自己做预测时，偏偏忘了这一点——他们像预报天气一样预报自己的人生。</p>
+        <p>他们回顾过去几年是怎么过的，顺理成章地推断明年大概也差不多，然后把这句话说得像铁打的事实。这种思维陷阱之所以隐蔽，是因为句子里往往夹杂着一个千真万确的事实。比如：“我 40 岁前不可能拿到学位，因为我 16 岁就辍学了。”16 岁辍学是事实，什么也改变不了它；但“40 岁前拿不到学位”被说得像“周四会下雨”一样斩钉截铁，其实它有一部分取决于说话人自己。</p>
+        <p>这类自我预报常常会灵验，所以人们越发笃信它。但它们应验的原因，和天气预报截然不同。<strong>风暴听不见你对它的预言，但你听得见自己对自己说的话，而且你会照着它行动。</strong>一个预期明年和今年差不多的人，就会按“差不多的一年”去做计划，把所有不符合这套计划的机会拒之门外。年底一复盘，这一年果然如他所料——部分原因，正是他当初这么料定了。</p>
+      </div>
+
+      <!-- 3-zone Spectrum -->
+      <div class="three-rules">
+        <div class="three-rule-card">
+          <span class="tr-num">ZONE 01 · 纯预测区</span>
+          <h3>完全不可影响（如天气）</h3>
+          <p>无论你多努力，风暴都会按自身规律到来。行动前后的成功概率差为 0，这里适用冷静的预报员方法。</p>
+        </div>
+        <div class="three-rule-card highlight-card">
+          <span class="tr-num">ZONE 02 · 中间影响区（核心）</span>
+          <h3>不能控制，但能显著影响</h3>
+          <p>比如公司是否录用你——拍板权在对方，但你这个月做什么，会大幅拉高或拉低录用概率。人生大事大多在此。</p>
+        </div>
+        <div class="three-rule-card">
+          <span class="tr-num">ZONE 03 · 完全可控区</span>
+          <h3>完全由你决定（如打通电话）</h3>
+          <p>做或不做百分之百取决于你的当下选择。它们往往是撬动中间影响区概率杠杆的具体抓手。</p>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p>人们常犯的致命错误，就是把<strong>中间地带错当成了天气</strong>。他们一看自己“无法控制”某个结果，就顺手认定自己“也无法影响”它。这是两个完全不同的命题：<strong>控制（Control）</strong>意味着结果由你拍板决定；<strong>影响（Affect）</strong>意味着结果发生的概率部分取决于你的行动。</p>
+        <p>人生中你能完全控制的重要结果寥寥无几，但你能深刻影响的结果数不胜数。</p>
+        <p>要把二者区分开，只需比较两个概率：<strong>“这个月你什么都不做，结果发生的概率”</strong>，与<strong>“这个月你每天持续投入，结果发生的概率”</strong>。这两个概率之间的差值，就是你在这件事里的分量。对天气而言，这个差值是零，因为风暴无论如何都会降临。</p>
+        <p>但对于你从未动手投入过的事，这个差值很容易判断失误。你也许非常确定“努力也没用”，可你从来没见过努力究竟能带来什么，所以第二个概率，其实只是你凭空猜的。</p>
+      </div>
+
+      <div class="rule-box">
+        <span class="rule-label">RULE 02 · CONTROL VS AFFECT</span>
+        <p class="rule-text">别把“不能控制”等同于“不能影响”。衡量你分量的标尺，是“躺平概率”与“每天行动概率”之间的差值。</p>
+      </div>
+    </section>
+
+    <!-- Chapter 3 -->
+    <section class="chapter" id="ch-3">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">什么都不做，就能让你一直保持“正确”</h2>
+        <span class="chapter-en">Doing nothing keeps you right.</span>
+      </div>
+      <div class="prose">
+        <p>如果你预测自己在某件事上会失败，然后从不去试，那就没有任何东西能证明你错了。只要你按兵不动，这个预测就会一直显得正确无比。正因如此，人们内心最笃定的一些信念，往往恰恰是他们从未检验过的信念。</p>
+        <p>人们很少是故意逃避检验的。你把一个点子想了一遍，觉得它成不了。既然料定会失败，再去折腾似乎毫无意义，于是你放弃了。这听上去很理性，却有一个隐蔽的副作用：<strong>唯一有可能证明你判断失误的事件，从此永远不会发生了。</strong></p>
+        <p>随着时间推移，这个预测甚至显得“证据确凿”。你当年说它成不了，结果一年又一年过去，它果然没有成。可它没成，只是因为你压根没试过。即便你从一开始就判断错了，画面也会一模一样——而<strong>在真假两种情况下看起来毫无二致的“证据”，根本不能告诉你哪一种才是真的</strong>。</p>
+      </div>
+
+      <div class="example-box">
+        <span class="box-label">经典寓言 · 马克·吐温与热炉盖上的猫</span>
+        <p>马克·吐温在《赤道漫游记》（1897）里讲过一只坐到滚烫炉盖上的猫。他说，这只猫以后绝不会再坐到热炉盖上，<strong>“但也永远不会再坐到冷炉盖上了”</strong>。</p>
+        <p>猫学到的教训在被烫的那天千真万确，但从此它远离了一切炉子，也就再也没有机会弄清哪些炉子其实是凉的。一次糟糕的结果同样会这样锁死一个人：那次挫败是真的，问题在于，它也成了这个人拿到的<strong>最后一次结果</strong>。</p>
+      </div>
+
+      <!-- Inline SVG 2: Asymmetry & Doing-Nothing Trap -->
+      <figure class="diagram-box">
+        <svg viewBox="0 0 760 294" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="不对称惩罚机制与不作为自我封闭陷阱示意图">
+          <defs>
+            <marker id="arr-red-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-red)"/>
+            </marker>
+            <marker id="arr-muted-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+            </marker>
+          </defs>
+
+          <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="Georgia, serif">惩罚不对称：为什么人类会被驯化成“只犯第二种错”</text>
+
+          <!-- Track 1: False Positive -->
+          <g transform="translate(20, 44)">
+            <text x="0" y="14" font-size="12" font-weight="700" fill="var(--text-muted)">错判 ①：以为会成，于是去试（显性惩罚）</text>
+            <rect x="0" y="24" width="168" height="58" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="84" y="49" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">预测会成功</text>
+            <text x="84" y="67" text-anchor="middle" font-size="11" fill="var(--text-muted)">投入真金白银与时间</text>
+
+            <line x1="168" y1="53" x2="210" y2="53" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#arr-muted-2)"/>
+
+            <rect x="215" y="24" width="178" height="58" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="304" y="49" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">计划失败</text>
+            <text x="304" y="67" text-anchor="middle" font-size="11" fill="var(--text-muted)">错误立刻暴露在台面上</text>
+
+            <line x1="393" y1="53" x2="435" y2="53" stroke="var(--text-muted)" stroke-width="1.6" marker-end="url(#arr-muted-2)"/>
+
+            <rect x="440" y="24" width="280" height="58" rx="8" fill="var(--surface)" stroke="var(--accent-orange)" stroke-width="1.5"/>
+            <text x="580" y="49" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-orange)">立刻收到账单（强负反馈）</text>
+            <text x="580" y="67" text-anchor="middle" font-size="11" fill="var(--text-muted)">亏钱、耗时、旁人见证 → 痛苦铭记</text>
+          </g>
+
+          <!-- Track 2: False Negative -->
+          <g transform="translate(20, 148)">
+            <text x="0" y="14" font-size="12" font-weight="700" fill="var(--accent-red)">错判 ②：以为会败，干脆不试（隐蔽自我封闭闭环）</text>
+            <rect x="0" y="24" width="168" height="58" rx="8" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.6"/>
+            <text x="84" y="49" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">预测会失败</text>
+            <text x="84" y="67" text-anchor="middle" font-size="11" fill="var(--ink)">看似理性地放弃尝试</text>
+
+            <line x1="168" y1="53" x2="210" y2="53" stroke="var(--accent-red)" stroke-width="1.8" marker-end="url(#arr-red-2)"/>
+
+            <rect x="215" y="24" width="178" height="58" rx="8" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.6"/>
+            <text x="304" y="49" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">永远没有检验结果</text>
+            <text x="304" y="67" text-anchor="middle" font-size="11" fill="var(--ink)">年复一年，果然没发生</text>
+
+            <line x1="393" y1="53" x2="435" y2="53" stroke="var(--accent-red)" stroke-width="1.8" marker-end="url(#arr-red-2)"/>
+
+            <rect x="440" y="24" width="280" height="58" rx="8" fill="var(--accent-red)" fill-opacity="0.12" stroke="var(--accent-red)" stroke-width="1.6"/>
+            <text x="580" y="49" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">无人寄账单 + 伪证据自我强化</text>
+            <text x="580" y="67" text-anchor="middle" font-size="11" fill="var(--ink)">内在体验像“务实”，错失的巨大价值隐形</text>
+
+            <!-- Feedback loop arrow -->
+            <path d="M 580 82 L 580 112 Q 580 120 570 120 L 94 120 Q 84 120 84 112 L 84 86" fill="none" stroke="var(--accent-red)" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arr-red-2)"/>
+            <rect x="195" y="109" width="330" height="22" rx="11" fill="var(--surface-muted)"/>
+            <text x="360" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-red)">像坐过热炉盖的猫：远离一切炉子 → 永不知哪块是凉的</text>
+          </g>
+        </svg>
+        <figcaption class="diagram-caption">图 2：试错的代价立竿见影，错失的代价悄无声息——只有亲手做一次公平检验，才能打破这个封闭回路。</figcaption>
+      </figure>
+
+      <div class="prose">
+        <p>大多数人身上都藏着几条这样的信念。识别它们的方法很简单：<strong>看你说不说得出上一次检验它是什么时候。</strong>所谓真正的检验，是指你认真做过这件事（或其中一部分），且认真程度足以让它有可能成功。在脑子里反复琢磨不算检验，拉着朋友聊一晚也不算。很多信念根本从未检验过；另一些虽然检验过一次，但那是许多年前的事了——旧结果只能说明<strong>当年的你</strong>，说明不了今天的你。</p>
+        <p>之所以没人纠正你，背后有一个冰冷的结构性原因：如果你断定某个计划能成，结果错了，你会立刻发现——因为你赔了钱、搭了时间，而且周围人都看在眼里。反过来，如果你断定某个计划成不了，结果错了，你几乎不会听到任何回音。你错失的机会或许价值连城，但<strong>没有人会给你寄账单</strong>。于是，你每犯第一种错就被抽一鞭子，犯第二种错却毫发无伤；经年累月下来，你便学会了专门犯第二种错。</p>
+        <p>偶尔，真有人做成了你断言做不成的事，消息传到了你耳中。即便如此，你依然很容易轻描淡写地归结为“他们比我胆大”或“他们运气好”，然后原封不动地保留对自己能力的旧预测。其实，别人的成功确实是有效证据——他们的处境与你越像，证据分量越重，能把你对自己糟糕的猜测修正得靠谱一些。但在你亲自试过之前，它终究还是猜测。</p>
+        <p>靠“什么都不做”来保持正确，是一个极具迷惑性的把戏。人们极少意识到自己在玩它，因为从内部感受起来，它就像“清醒务实”，而且带着某种安稳的慰藉：<strong>你期待得很少，得到得也很少，但至少你看对了。</strong></p>
+        <p>讲这么多，并不是说你的失败预测一定错了——它完全有可能是对的。它只是说明：<strong>你其实还不知道。</strong>那种“我早就知道”的笃定感，来自岁月的流逝，而不是来自任何新的发现。</p>
+      </div>
+
+      <div class="rule-box">
+        <span class="rule-label">RULE 03 · VERIFICATION</span>
+        <p class="rule-text">想一想、聊一聊都不是检验。如果一条信念你答不出“上次认真测试它是什么时候”，它的笃定感就只是时间熬出来的幻觉。</p>
+      </div>
+    </section>
+
+    <!-- Chapter 4 -->
+    <section class="chapter" id="ch-4">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">聪明人更擅长这个把戏</h2>
+        <span class="chapter-en">Clever people are better at this trick.</span>
+      </div>
+      <div class="prose">
+        <p>聪明并不会保护你免受“不作为即正确”的伤害——恰恰相反，<strong>它让你把这个把戏玩得炉火纯青</strong>。</p>
+        <p>要说服自己某件事行不通，你需要理由，而聪明人最不缺的就是理由。你对一个领域越了解，就越能一眼看出一个计划有多少种死法。门外汉可能只想得出 3 个失败理由；行家里手能一口气列出 30 个，而且个个条理清晰、有理有据。</p>
+        <p>这个陷阱最难察觉的地方在于：<strong>这些理由通常全都是真的</strong>。你可以逐条核对，每一条都站得住脚；你把清单拿给其他聪明人看，他们也会频频点头赞同。到这一步，大家都会产生一种感觉——这个问题已经盖棺定论了。</p>
+        <p class="lead-callout">并没有。因为一长串真实的问题，根本不能证明一个计划行不通。</p>
+        <p>那些后来大获成功的计划，在启动的那一天，同样背着一长串真实的问题。既然注定失败的计划和最终成功的计划，起点都有长长的问题清单，那么<strong>清单本身就无法帮你分辨你的计划属于哪一类</strong>。</p>
+        <p>要真正证明一个计划行不通，你需要找出<strong>一个</strong>在你能承受的代价之内、<strong>任何人都无法解决的致命问题</strong>。只要有一个，就够了。如果没有这样的死结，30 个问题充其量只说明前面有很多硬仗要打、胜算或许不高，但它们绝不等于“这事做不成”。</p>
+        <p>可许多人的清单就止步于此：他们把问题一一命名，却从不追问“这个问题能不能解决”——因为把问题指出来的那一刻，心里就已经涌起了大功告成的满足感。</p>
+      </div>
+
+      <div class="mistake-box">
+        <strong>学校训练的惯性残余：</strong>在学校里，老师叫你“找出错误”，找到错误就是全部任务，看出来的那一秒你就能拿满分。可走出校门，<strong>找到问题只是任务的起点</strong>，而大脑释放“完工满足感”的时机却依然停留在老地方。再加上挑刺比下场安全得多——计划因为你的警告流产了，没人能证伪你；而主张动手的人毫无掩体，结果一出，天下皆知。
+      </div>
+
+      <div class="prose">
+        <p>当然，那张问题清单依然值得留着。<strong>“这些是问题”</strong>是你掌握的真知灼见；但<strong>“所以它行不通”</strong>是一纸死刑判决，它需要自己独立的证据，不能靠问题数量来凑数。</p>
+      </div>
+
+      <div class="rule-box">
+        <span class="rule-label">RULE 04 · THE CRITIC'S TRAP</span>
+        <p class="rule-text">三十个真问题只说明“干起来很难”，不说明“干不成”。除非你能证明其中存在一个不可逾越的死结，否则挑出问题只是起点，不是判决。</p>
+      </div>
+    </section>
+
+    <!-- Chapter 5 -->
+    <section class="chapter" id="ch-5">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">每一个“行不通的理由”，都是一个可被改变的“成立条件”</h2>
+        <span class="chapter-en">Every reason it won't work is a condition somebody could change.</span>
+      </div>
+      <div class="prose">
+        <p>“计划为什么会失败的理由”与“计划怎样才能成功的条件”，其实是<strong>同一条知识的两种写法</strong>。从前者走到后者，你不需要强行给自己灌鸡汤变得更乐观，只需要把句子翻到另一面重新写一遍。</p>
+        <p>拿一个拦住无数人去联系贵人的常见理由来说：<strong>“他们不会回复我的。”</strong>这句话听起来像关于对方的一个客观事实，让你束手无策。翻过来写，它就变成：<strong>“如果我给他们一个值得回复的理由，这事就能成。”</strong>两句话都承认陌生人的消息很容易被忽略，但第二句话把焦点拉回了<strong>你的消息本身</strong>——而你的消息，是你可以改的。</p>
+        <p>这两种写法引向截然不同的问题。第一种引向<strong>“这事能成吗？”</strong>——这是一道预测题，你连椅子都不用离开就能答完，答完之后无事可做。第二种引向一个好得多的问题：<strong>“怎样才能让它成？其中哪一部分是我能亲手促成的？”</strong></p>
+        <p>正因如此，一个<strong>审慎的悲观主义者离一份落地计划，其实比自己以为的近得多</strong>。满嘴“一切都会好的”的盲目乐观者手里空无一物，根本无从下手；而那个写下十二条硬核反对理由的人，已经在反驳自己的过程中，顺手把十二个成立条件全都列出来了——而摸清成立条件，本就是制定方案的大半工作。</p>
+        <p>下面是人们最常给自己的 8 个放弃理由，以及把每一条转译为“可执行成立条件”后的对照：</p>
+      </div>
+
+      <!-- Structured 8-Row Transformation Table -->
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>停在原地的“失败理由”（预测视角）</th>
+              <th>翻面后的“成立条件”（能动性视角）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num-col">01</td>
+              <td class="reason-col">“我没时间做这个。”</td>
+              <td class="cond-col">“如果我每周腾出<strong>两个晚上</strong>投入其中，并放弃现在这两晚在做的事，它就能成。”</td>
+            </tr>
+            <tr>
+              <td class="num-col">02</td>
+              <td class="reason-col">“我辞不起职。”</td>
+              <td class="cond-col">“如果我攒够<strong>6 个月生活费</strong>，或者在保留现有工作的同时先启动它，它就能成。”</td>
+            </tr>
+            <tr>
+              <td class="num-col">03</td>
+              <td class="reason-col">“我在那个行业一个人都不认识。”</td>
+              <td class="cond-col">“如果我给<strong>10 位业内从业者</strong>写信，其中有 <strong>2 位</strong>愿意聊聊，它就能成。”</td>
+            </tr>
+            <tr>
+              <td class="num-col">04</td>
+              <td class="reason-col">“已经有人在做了。”</td>
+              <td class="cond-col">“如果我找到现有玩家<strong>拒之门外的客户群体</strong>，先从他们切入，它就能成。”</td>
+            </tr>
+            <tr>
+              <td class="num-col">05</td>
+              <td class="reason-col">“没人会愿意为此付钱。”</td>
+              <td class="cond-col">“如果我在动手开发前，先找 <strong>10 个人预付费</strong>，并且其中 <strong>3 个人</strong>真的付了钱，它就能成。”</td>
+            </tr>
+            <tr>
+              <td class="num-col">06</td>
+              <td class="reason-col">“我资质/资历不够。”</td>
+              <td class="cond-col">“如果我能向雇主展示<strong>做出来的成品</strong>，而不仅仅是一纸证书，它就能成。”</td>
+            </tr>
+            <tr>
+              <td class="num-col">07</td>
+              <td class="reason-col">“我总是坚持几周就放弃。”</td>
+              <td class="cond-col">“如果我把第一版缩减到<strong>两周之内就能做完</strong>的体量，它就能成。”</td>
+            </tr>
+            <tr>
+              <td class="num-col">08</td>
+              <td class="reason-col">“家人会觉得这是个错误的决定。”</td>
+              <td class="cond-col">“如果我提前向他们坦诚沟通，并给出一个<strong>明确的止损日期</strong>，我就会去试。”</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="prose">
+        <p>注意看，右边没有一句话比左边更“鸡汤”或更乐观。真正改变的是：<strong>每一条都指明了具体动作，而且大多数还标出了量化刻度。</strong></p>
+        <p>这也是区分好条件与差条件的试金石。“如果我运气好一点就能成”没给任何人留下可执行的抓手；“如果我有足够多的钱就能成”则没说清多少才算够。此外，改写本身还是一次照妖镜测试：当你写下“如果我有更多时间就能成”，却突然发现就算真给了你时间你还是不会动手，这就说明<strong>“没时间”根本不是真原因</strong>，真正拦住你的理由还没上清单——而那个真理由往往更难启齿，比如害怕身边亲近之人的眼光。</p>
+        <p>把清单全部改写完，所有条件会落入三类归属：</p>
+      </div>
+
+      <div class="three-rules">
+        <div class="three-rule-card">
+          <span class="tr-num">TYPE A · 真实硬约束</span>
+          <h3>确实无人能改变</h3>
+          <p>若缺少它计划必死，你就可以清清楚楚地放弃，并确切知道为何放弃。但切忌未核实就先入为主——否则边界又成了瞎猜。</p>
+        </div>
+        <div class="three-rule-card highlight-card">
+          <span class="tr-num">TYPE B · 自主可控条件</span>
+          <h3>靠你自己就能促成</h3>
+          <p>比如腾出两个晚上、把第一版缩到两周、做出成品样本。这些直接转化成你本周的行动清单。</p>
+        </div>
+        <div class="three-rule-card">
+          <span class="tr-num">TYPE C · 他人决定条件</span>
+          <h3>需要别人点头或配合</h3>
+          <p>多数人在这里停步，仿佛对方早已把门关死。其实并没有——<strong>你可以去问那个人，在问出口之前，你并不知道答案。</strong></p>
+        </div>
+      </div>
+
+      <div class="rule-box">
+        <span class="rule-label">RULE 05 · REWRITE INTO CONDITIONS</span>
+        <p class="rule-text">把每一个“之所以不行”改写成“如果满足什么定量动作就行”——你瞬间就能把一叠拒绝清单，变成一张作战地图。</p>
+      </div>
+    </section>
+
+    <!-- Chapter 6 -->
+    <section class="chapter" id="ch-6">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">你可以预期失败，同时照样动手去做</h2>
+        <span class="chapter-en">You can expect to fail and still do the work.</span>
+      </div>
+      <div class="prose">
+        <p>1901 年夏天，威尔伯与奥维尔·莱特兄弟在北卡罗来纳州海岸测试一架新滑翔机，结果它产生的升力只有按公式计算出来的约三分之一。</p>
+        <p>1908 年，威尔伯在巴黎发表演讲。在他亲笔手写的演讲稿中，他坦诚自己当年对成功的胜算有多悲观：</p>
+      </div>
+
+      <div class="quote-box">
+        “我必须承认，迟至 1901 年，我自己还曾对弟弟说，<strong>人类在五十年之内都飞不起来</strong>。结果两年后，我们自己就飞起来了。”
+        <span class="quote-attr">—— 威尔伯·莱特（Wilbur Wright），1908 年 11 月 5 日致法国航空俱乐部演讲手稿</span>
+      </div>
+
+      <div class="prose">
+        <p>他的预测偏差了整整四十八年，而亲手推翻这个预测的两个人里，就包括他自己。<strong>他自己的悲观预测，并没有拦住他继续干活。</strong></p>
+        <p>1901 年 9 月，他写信给工程师奥克塔夫·沙努特（Octave Chanute），聊起自己准备做的一个小实验：把一块弧形机翼和一块平板固定在自行车轮上，测一测机翼需要倾斜多少度，迎面风压在两者上的推力才会刚好相等。如果当时公开出版的气动数据表是对的，答案应该是大约 5 度；可实测结果却是 18 度——这就证明那些公开数据里一定有错。随后，兄弟俩亲手搭了一座小型风洞，在里面测试了多达 <strong>200 种</strong>机翼模型，依据实测数据设计出下一代滑翔机，并在 1903 年 12 月飞上了蓝天。</p>
+        <p><strong>威尔伯预料到的事没有发生；威尔伯决定去做的事发生了。</strong></p>
+        <p>你并不需要先“相信一个计划一定会成功”，才能去执行它。预测只是你对大概率走势的判断，而行动是真正参与决定结果的变量之一。你完全可以<strong>预期一种结果，同时朝着另一种结果努力</strong>。</p>
+        <p>市面上很多关于能动性的建议恰恰相反：它们劝你先建立自信、相信自己，然后再去行动。但只要你对胜算保持诚实，这种建议根本没法执行——你不可能硬逼着自己把渺茫的胜算看成稳赢。于是你只能干等，等自己“更有信心”的那一天。可信心多半来自曾经做成过某件事；只要你一直没开始，这就会是一场漫长到没有尽头的等待。</p>
+        <p>背后其实藏着一道非常简单的算术题：假设单次尝试的成功率只有十分之一（10%），那么最理性的预测就是“这次会失败”，而且十次里有九次你都会猜对。但如果进行 <strong>10 次独立尝试</strong>，至少成功一次的概率就跃升到约 <strong>65%</strong>；如果进行 <strong>20 次</strong>，至少成功一次的概率高达约 <strong>88%</strong>。也就是说，<strong>你可以对每一次尝试都预期失败、几乎次次猜中，最终依然稳稳拿到想要的结果。</strong></p>
+      </div>
+
+      <!-- Inline SVG 3: Repeated Low-Probability Trials Curve -->
+      <figure class="diagram-box">
+        <svg viewBox="0 0 760 318" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="单次10%成功率下多次独立尝试的累积成功概率曲线">
+          <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="Georgia, serif">低胜率算术：单次成功率仅 10% 时，独立尝试次数与累积成功概率</text>
+
+          <!-- Grid lines & Y labels -->
+          <g font-size="11" fill="var(--text-muted)" font-family="ui-monospace, monospace">
+            <line x1="86" y1="224" x2="690" y2="224" stroke="var(--rule-line)" stroke-width="1.2"/>
+            <text x="76" y="228" text-anchor="end">0%</text>
+
+            <line x1="86" y1="181" x2="690" y2="181" stroke="var(--border)" stroke-dasharray="4 3"/>
+            <text x="76" y="185" text-anchor="end">25%</text>
+
+            <line x1="86" y1="138" x2="690" y2="138" stroke="var(--border)" stroke-dasharray="4 3"/>
+            <text x="76" y="142" text-anchor="end">50%</text>
+
+            <line x1="86" y1="95" x2="690" y2="95" stroke="var(--border)" stroke-dasharray="4 3"/>
+            <text x="76" y="99" text-anchor="end">75%</text>
+
+            <line x1="86" y1="52" x2="690" y2="52" stroke="var(--border)" stroke-dasharray="4 3"/>
+            <text x="76" y="56" text-anchor="end">100%</text>
+
+            <line x1="86" y1="52" x2="86" y2="224" stroke="var(--rule-line)" stroke-width="1.2"/>
+          </g>
+
+          <!-- X labels (n=1 at x=116, step=30px -> n=20 at x=686) -->
+          <g font-size="11" fill="var(--text-muted)" font-family="ui-monospace, monospace" text-anchor="middle">
+            <text x="116" y="242">1次</text>
+            <text x="236" y="242">5次</text>
+            <text x="386" y="242">10次</text>
+            <text x="536" y="242">15次</text>
+            <text x="686" y="242">20次</text>
+          </g>
+
+          <!-- Area under curve: y = 224 - 172 * (1 - 0.9^n) -->
+          <!-- n=1:206.8, n=2:191.3, n=3:177.4, n=4:164.8, n=5:153.6, n=6:143.4, n=7:134.3, n=8:126.0, n=9:118.6, n=10:112.0, n=12:100.6, n=15:87.4, n=18:77.8, n=20:72.9 -->
+          <path d="M 116 224 L 116 206.8 L 146 191.3 L 176 177.4 L 206 164.8 L 236 153.6 L 266 143.4 L 296 134.3 L 326 126.0 L 356 118.6 L 386 112.0 L 446 100.6 L 536 87.4 L 626 77.8 L 686 72.9 L 686 224 Z" fill="var(--highlight-fill)" fill-opacity="0.45"/>
+
+          <!-- Curve line -->
+          <path d="M 116 206.8 L 146 191.3 L 176 177.4 L 206 164.8 L 236 153.6 L 266 143.4 L 296 134.3 L 326 126.0 L 356 118.6 L 386 112.0 L 446 100.6 L 536 87.4 L 626 77.8 L 686 72.9" fill="none" stroke="var(--accent-red)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Vertical guide lines for n=10 and n=20 -->
+          <line x1="386" y1="112" x2="386" y2="224" stroke="var(--accent-red)" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <line x1="686" y1="73" x2="686" y2="224" stroke="var(--accent-red)" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+          <!-- Key dots & callouts -->
+          <circle cx="116" cy="206.8" r="5" fill="var(--surface)" stroke="var(--accent-orange)" stroke-width="2.4"/>
+          <rect x="128" y="191" width="144" height="24" rx="5" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="200" y="207" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">1次：10%（9成会败）</text>
+
+          <circle cx="386" cy="112" r="5.5" fill="var(--accent-red)" stroke="var(--surface)" stroke-width="2"/>
+          <rect x="318" y="75" width="136" height="26" rx="6" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.4"/>
+          <text x="386" y="92" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">10 次尝试：约 65%</text>
+
+          <circle cx="686" cy="72.9" r="5.5" fill="var(--accent-red)" stroke="var(--surface)" stroke-width="2"/>
+          <rect x="572" y="42" width="128" height="26" rx="6" fill="var(--accent-red)"/>
+          <text x="636" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">20 次尝试：约 88%</text>
+
+          <!-- Two preconditions -->
+          <rect x="42" y="264" width="328" height="38" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.3"/>
+          <text x="206" y="280" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">成立前提 ① · 试错成本足够便宜</text>
+          <text x="206" y="295" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">你承受得起前面那些失败的尝试；太贵就拆成更小一步</text>
+
+          <rect x="390" y="264" width="328" height="38" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.3"/>
+          <text x="554" y="280" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">成立前提 ② · 每次机会彼此独立</text>
+          <text x="554" y="295" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">若死在同一个原因上，10 次只是重复 1 次，此时须换方法</text>
+        </svg>
+        <figcaption class="diagram-caption">图 3：不需要先骗自己“这次必胜”——只要成本可控且独立试错，胜率会自动向行动者倾斜。</figcaption>
+      </figure>
+
+      <div class="prose">
+        <p>不过，这道算术题的成立需要满足两个前提：第一，<strong>单次尝试必须足够便宜</strong>，让你输得起那些失败的次数；第二，<strong>每一次尝试必须拥有各自独立的成功机会</strong>。如果每一次失败都栽在完全相同的原因上，那么十次尝试就只是把同一次失败重复了十遍，再多试也没用——那时你需要的是换一种方法。</p>
+        <p>单凭“心存怀疑”，绝不是停下来的好理由。真正该问的是：<strong>如果下一步失败了，我会损失多少？我承受得起吗？</strong>只要一步的试错代价在你承受范围之内，哪怕你预期它会失败，它依然值得一走。</p>
+        <p>如果某一步的代价超出了你的承受力，它前面通常还藏着更小的一步。比如需要攒够六个月生活费的人，完全可以先试着存下一周的开支，看看自己少花这笔钱到底有没有觉得紧巴。</p>
+      </div>
+
+      <div class="rule-box">
+        <span class="rule-label">RULE 06 · ACT DESPITE DOUBT</span>
+        <p class="rule-text">别等有了信心才动手——评估下一步输不输得起，而不是猜它会不会赢；输得起，就带着怀疑先走第一步。</p>
+      </div>
+    </section>
+
+    <!-- Chapter 7 -->
+    <section class="chapter" id="ch-7">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2 class="chapter-title">把目标钉死，让路径流动</h2>
+        <span class="chapter-en">Keep the goal still and let the path move.</span>
+      </div>
+      <div class="prose">
+        <p>1890 年，现代心理学奠基人威廉·詹姆斯（William James）想解释如何判断一个事物究竟有没有“心智”，他先从一块磁铁讲起。如果把磁铁凑近铁屑，铁屑会笔直地飞过去；如果你在中间挡上一张卡片，铁屑就会死死顶在卡片上停在原地，绝不会想到要绕过边缘。</p>
+        <p>接着，他转向了想去见朱丽叶的罗密欧。如果在两人之间砌起一堵墙，罗密欧不会把脸贴在墙上傻站着——他会翻过去，或者另找一条路绕过去。</p>
+      </div>
+
+      <div class="quote-box">
+        “对铁屑而言，<strong>路径是固定的</strong>；对罗密欧而言，<strong>终点是固定的</strong>，而路径可以按需随时改变。”—— 这正是人们用来“区分智能表现与机械表现”的标志。
+        <span class="quote-attr">—— 威廉·詹姆斯（William James），《心理学原理》第一卷（1890），比阿尔弗雷德·比奈发布首个智商测试还要早 15 年</span>
+      </div>
+
+      <div class="prose">
+        <p>想一想这件事的分量：心理学最伟大的奠基人之一在定义<strong>智力</strong>时，他所描述的，其实就是<strong>能动性</strong>。</p>
+        <p>同样的试金石，也清晰区分了<strong>能动性（Agency）</strong>与<strong>固执（Stubbornness）</strong>。从外面看，两者很像，因为都不轻言放弃；但本质区别在于各自死守的东西不同：<strong>固执的人死守方法，有能动性的人死守目标，并按需随时更换方法。</strong></p>
+      </div>
+
+      <!-- Inline SVG 4: Iron Filings vs Romeo -->
+      <figure class="diagram-box">
+        <svg viewBox="0 0 760 302" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="威廉·詹姆斯心智测试：铁屑（固执）与罗密欧（能动性）对比图">
+          <defs>
+            <marker id="arr-muted-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+            </marker>
+            <marker id="arr-red-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-red)"/>
+            </marker>
+            <marker id="arr-orange-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-orange)"/>
+            </marker>
+          </defs>
+
+          <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="Georgia, serif">固执 vs 能动性：死守路径（铁屑）还是死守目标（罗密欧）？</text>
+
+          <!-- Lane 1: Iron Filings -->
+          <g transform="translate(20, 44)">
+            <rect x="0" y="0" width="720" height="94" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="16" y="22" font-size="12" font-weight="700" fill="var(--text-muted)">机械 / 固执：路径固定（磁铁与铁屑）</text>
+
+            <rect x="26" y="36" width="98" height="42" rx="7" fill="var(--surface-muted)" stroke="var(--border)"/>
+            <text x="75" y="61" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">铁屑</text>
+
+            <line x1="124" y1="57" x2="314" y2="57" stroke="var(--text-muted)" stroke-width="2" marker-end="url(#arr-muted-4)"/>
+            <text x="220" y="48" text-anchor="middle" font-size="11" fill="var(--text-muted)">只认一条直线方法</text>
+
+            <!-- Wall -->
+            <rect x="322" y="26" width="14" height="60" rx="3" fill="var(--rule-line)"/>
+            <text x="348" y="51" font-size="12" font-weight="700" fill="var(--accent-red)">✕ 卡片阻挡：原地死顶</text>
+            <text x="348" y="70" font-size="11" fill="var(--text-muted)">要么一味加码硬撞，要么撞一次便放弃目标</text>
+
+            <rect x="592" y="36" width="102" height="42" rx="7" fill="var(--surface-muted)" stroke="var(--border)" stroke-dasharray="4 3"/>
+            <text x="643" y="61" text-anchor="middle" font-size="12" fill="var(--text-muted)">磁铁（未抵达）</text>
+          </g>
+
+          <!-- Lane 2: Romeo -->
+          <g transform="translate(20, 152)">
+            <rect x="0" y="0" width="720" height="114" rx="10" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.6"/>
+            <text x="16" y="22" font-size="12" font-weight="700" fill="var(--accent-red)">心智 / 能动性：目标固定，路径流动（罗密欧与朱丽叶）</text>
+
+            <rect x="26" y="46" width="98" height="42" rx="7" fill="var(--highlight-fill)" stroke="var(--accent-orange)"/>
+            <text x="75" y="71" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">罗密欧</text>
+
+            <!-- Wall -->
+            <rect x="322" y="42" width="14" height="50" rx="3" fill="var(--rule-line)"/>
+            <text x="329" y="106" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">高墙障碍</text>
+
+            <!-- Blocked center path -->
+            <line x1="124" y1="67" x2="314" y2="67" stroke="var(--border)" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <text x="220" y="62" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">路径 A 受阻 → 立刻换法</text>
+
+            <!-- Adaptive top path -->
+            <path d="M 124 55 Q 329 4 584 56" fill="none" stroke="var(--accent-orange)" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-orange-4)"/>
+            <text x="392" y="24" text-anchor="middle" font-size="11" font-weight="600" fill="var(--accent-orange)">路径 B：翻越墙头</text>
+
+            <!-- Adaptive bottom path -->
+            <path d="M 124 79 Q 329 124 584 78" fill="none" stroke="var(--accent-red)" stroke-width="2.2" marker-end="url(#arr-red-4)"/>
+            <text x="466" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-red)">路径 C：绕行抵达目标</text>
+
+            <rect x="592" y="46" width="102" height="42" rx="7" fill="var(--accent-red)" fill-opacity="0.14" stroke="var(--accent-red)" stroke-width="1.6"/>
+            <text x="643" y="65" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">朱丽叶</text>
+            <text x="643" y="81" text-anchor="middle" font-size="10" fill="var(--ink)">固定终点</text>
+          </g>
+
+          <text x="380" y="290" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">放弃目标的正当理由只有两个：① 不再想要  ② 超出预算上限 —— 某一种方法失败，绝不是理由</text>
+        </svg>
+        <figcaption class="diagram-caption">图 4：威廉·詹姆斯在 1890 年提出的心智分界线——区分能动性与固执，关键看你把什么固定了下来。</figcaption>
+      </figure>
+
+      <div class="prose">
+        <p>在这里，人们容易掉进两种相反的坑：</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card">
+          <span class="info-card-label">误区一 · 活成铁屑</span>
+          原有的方法已经失灵，却只顾着加倍硬顶——因为这套方法用得太久，你不知不觉把它错当成了目标本身。
+        </div>
+        <div class="info-card">
+          <span class="info-card-label">误区二 · 过早弃标（更隐蔽）</span>
+          方法失败了一两次，你就貌似通达地告诉自己：“其实我也没那么想要这个结果。”看似理性，实则把方法受挫当成了目标终结。
+        </div>
+      </div>
+
+      <div class="prose">
+        <p>一次失败的尝试，主要告诉你的只是<strong>你用的那个方法不行</strong>——它并不能告诉你目标能不能通过别的路实现，也不能告诉你自己是否还想要它。当然，如果三种<strong>截然不同的方法</strong>全都失败了，目标本身的可行性确实在下降，你的下一次预测应当诚实反映这一点。</p>
+        <p>至于“你究竟还想不想要这个目标”，那是一个完全独立的问题。检验方法很简单：<strong>想象明天有人免费把这个结果直接递到你手里，你要不要？</strong>有些目标，你会发现白送你都不要了——它们其实早已死掉，干脆放下根本不算失败。对于那些白送你依然想要的目标，接下来要问的是：从此刻算起，拿到它大概还要付出什么代价？如果你依然愿意支付，那么某次方法失败就只意味着一件事：<strong>换一条新路径</strong>。</p>
+        <p>这一切，最好都在<strong>出发之前</strong>就想清楚。方法受挫的那一天你满心沮丧，绝不是灵光乍现想出新路径的好日子；如果从一开始心里就备好了两三条路，碰壁时你立刻知道下一步往哪走。愿意投入的时间和金钱上限也是如此——事前划清底线最容易，一旦沉没成本越滚越大，你就很难再公正判断该不该继续加注。</p>
+        <p>到头来，放弃一个目标的正当理由只有两个：<strong>你不再想要它了</strong>，或者<strong>它的代价已经超出了你愿意支付的上限</strong>。某一种方法失败了，绝不在其中。</p>
+      </div>
+
+      <div class="rule-box">
+        <span class="rule-label">RULE 07 · FIXED GOAL, FLUID PATH</span>
+        <p class="rule-text">出发前先备好 2–3 条路径并划定投入上限。碰壁时先问“白送我还要不要”，只要还要且在预算内，就换路，不弃标。</p>
+      </div>
+    </section>
+
+    <!-- Chapter 8 -->
+    <section class="chapter" id="ch-8">
+      <div class="chapter-header">
+        <span class="chapter-num">08</span>
+        <h2 class="chapter-title">亲身尝试，会让你更擅长预测</h2>
+        <span class="chapter-en">Trying makes you better at predicting.</span>
+      </div>
+      <div class="prose">
+        <p>前面我们一直把“预测”和“能动性”分开讨论，但在现实世界里，二者其实是互相喂养、彼此增强的。准确的预测帮你选准在何处发力，而亲身行动则会带回<strong>单靠坐在场边观察绝不可能拿到的真实数据</strong>。</p>
+      </div>
+
+      <div class="example-box">
+        <span class="box-label">经典实证 · 哥伦比亚大学校园求助实验（Flynn &amp; Lake, 2008）</span>
+        <p>研究人员让哥伦比亚大学的学生在校园里找陌生人帮个小忙——其中一组要请陌生人陪自己步行去大约三个街区外的健身房。出发前，学生们先预测需要问多少个陌生人，才会有第一个人答应。</p>
+        <p><strong>平均预测结果是约 7 个人；实际平均只需要 2 个人多一点。</strong>这些学生一辈子都生活在人群之中，对人际回应的预测依然整整高估了三倍！后续实验揭示了原因：开口求助前，你满脑子想的是“答应我有多麻烦对方”，却忘了“当面拒绝一个站在眼前的人有多让对方尴尬”。这件事光靠闭门苦想极难悟出来，只有开口去问才会发现。</p>
+        <p>更耐人寻味的是：在 48 名报名参加实验的学生里，有 <strong>13 人</strong>读完任务要求后直接转身走了。无论他们心里怎么臆测陌生人的冷漠，他们永远无从得知自己错得有多离谱。而同一位研究者（Vanessa Bohns，即 2008 年论文中的 Vanessa Lake）在 2017 年做的另一项研究发现：<strong>换成发邮件求助，偏差刚好反了过来</strong>——人们预想邮件会有更多人答应，结果实际答应率远低于预期。</p>
+      </div>
+
+      <!-- Inline SVG 5: Prediction-Action Calibration Loop & Columbia Experiment -->
+      <figure class="diagram-box">
+        <svg viewBox="0 0 760 286" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="预测与行动双向校准闭环及哥伦比亚大学求助实验偏差对比">
+          <defs>
+            <marker id="arr-red-5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-red)"/>
+            </marker>
+          </defs>
+
+          <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="Georgia, serif">预测与行动的校准飞轮 × 哥伦比亚大学求助实验实证</text>
+
+          <!-- Left panel: Calibration Loop -->
+          <g transform="translate(20, 42)">
+            <rect x="0" y="0" width="356" height="226" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="178" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">预测 × 行动 双向校准闭环</text>
+
+            <!-- 4 cycle nodes -->
+            <rect x="108" y="38" width="140" height="36" rx="7" fill="var(--highlight-fill)" stroke="var(--accent-orange)"/>
+            <text x="178" y="60" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">① 事前写下预期</text>
+
+            <rect x="214" y="106" width="126" height="40" rx="7" fill="var(--accent-red)" fill-opacity="0.13" stroke="var(--accent-red)"/>
+            <text x="277" y="124" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">② 公平小步尝试</text>
+            <text x="277" y="139" text-anchor="middle" font-size="9.5" fill="var(--ink)">体量小但认真做</text>
+
+            <rect x="108" y="176" width="140" height="36" rx="7" fill="var(--surface-muted)" stroke="var(--border)"/>
+            <text x="178" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">③ 获得一手真实反馈</text>
+
+            <rect x="16" y="106" width="126" height="40" rx="7" fill="var(--surface-muted)" stroke="var(--accent-orange)"/>
+            <text x="79" y="124" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">④ 校准预测偏向</text>
+            <text x="79" y="139" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">识别习惯性低估/高估</text>
+
+            <!-- Cycle arrows -->
+            <path d="M 248 56 Q 277 56 277 101" fill="none" stroke="var(--accent-red)" stroke-width="1.6" marker-end="url(#arr-red-5)"/>
+            <path d="M 277 146 Q 277 194 252 194" fill="none" stroke="var(--accent-red)" stroke-width="1.6" marker-end="url(#arr-red-5)"/>
+            <path d="M 108 194 Q 79 194 79 151" fill="none" stroke="var(--accent-red)" stroke-width="1.6" marker-end="url(#arr-red-5)"/>
+            <path d="M 79 106 Q 79 56 103 56" fill="none" stroke="var(--accent-red)" stroke-width="1.6" marker-end="url(#arr-red-5)"/>
+
+            <text x="178" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-red)">认知进化</text>
+          </g>
+
+          <!-- Right panel: Columbia Study Bar Comparison -->
+          <g transform="translate(394, 42)">
+            <rect x="0" y="0" width="346" height="226" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="173" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">哥大求助实验：需问几人才能成功？</text>
+            <text x="173" y="42" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">请陌生人带路去约 3 个街区外的健身房</text>
+
+            <!-- Bar 1: Predicted -->
+            <text x="20" y="74" font-size="11.5" font-weight="700" fill="var(--text-muted)">出发前平均预测</text>
+            <rect x="20" y="82" width="256" height="26" rx="5" fill="var(--surface-muted)" stroke="var(--accent-orange)" stroke-width="1.4"/>
+            <text x="284" y="100" font-size="13" font-weight="700" fill="var(--accent-orange)">≈ 7 人</text>
+
+            <!-- Bar 2: Actual -->
+            <text x="20" y="132" font-size="11.5" font-weight="700" fill="var(--accent-red)">实际平均所需（高估约 3 倍）</text>
+            <rect x="20" y="140" width="84" height="26" rx="5" fill="var(--accent-red)"/>
+            <text x="114" y="158" font-size="13" font-weight="700" fill="var(--accent-red)">2+ 人</text>
+
+            <!-- Bottom note -->
+            <rect x="18" y="180" width="310" height="34" rx="6" fill="var(--surface-muted)"/>
+            <text x="173" y="195" text-anchor="middle" font-size="10.5" fill="var(--ink)">48 名报名者中 <tspan font-weight="700" fill="var(--accent-red)">13 人直接退出</tspan> → 永不知自己错得离谱</text>
+            <text x="173" y="209" text-anchor="middle" font-size="10" fill="var(--text-muted)">改用邮件求助时，偏差反向：实际答应率远低于预期</text>
+          </g>
+        </svg>
+        <figcaption class="diagram-caption">图 5：行动者之所以越来越准，是因为每一次真实尝试都在校准他们的内部预测模型。</figcaption>
+      </figure>
+
+      <div class="prose">
+        <p>真实结果也会彻底改写你下一次的预测。1903 年 12 月 15 日，威尔伯·莱特给父亲发去一封电报，其中赫然写着<strong>“成功在握（success assured）”</strong>。两天后，兄弟俩完成了载入史册的动力飞行。这位曾经断言“五十年内飞不起来”的人，之所以彻底改变了判断，靠的正是整整两年的扎实实验。</p>
+        <p>这也解开了文章开头那个谜团：为什么当初想得比你少、看到的问题比你少的人，最后反而比你更懂那个点子？因为他们动起来了，<strong>每一次市场或现实的反馈都在校准他们的认知，而你的看法却自始至终凝固在原地</strong>。</p>
+        <p>想让一次尝试教给你最多的东西，有两个诀窍：</p>
+        <p><strong>第一，动手之前，先把你的预期写下来。</strong>如果不写下来，事情一旦有了结果，事后看来总会显得顺理成章，你会产生“我早就料到会这样”的错觉。哥伦比亚大学实验之所以能戳穿学生的认知偏差，正是因为他们在出发前先报出了具体数字。连测几次之后，你就能看清自己预测的系统性倾斜：如果绝大多数结果都比你预想的更好，那就说明你养成了习惯性预期过低的毛病，下次就可以主动给自己加上修正量。</p>
+        <p><strong>第二，这次尝试必须是一次“公平的尝试（a fair try）”。</strong>敷衍了事、半心半意的试探，无论点子好坏注定都会失败；等它失败了，你什么也学不到。那其实只是“什么都不做”把戏的隐蔽变体，甚至更难识破——因为现在你还能心安理得地宣称自己“试过了”。</p>
+        <p>好消息是，<strong>一次尝试可以很小，同时依然很公平</strong>。体量小，意味着失败时代价低廉；做得认真到位，意味着哪怕失败了，结果也能实打实地告诉你关于点子本身的真相。</p>
+      </div>
+
+      <div class="rule-box">
+        <span class="rule-label">RULE 08 · CALIBRATE BY FAIR TRIES</span>
+        <p class="rule-text">先写下数字预期，再做一次“体量小但认真到位”的公平尝试——半吊子试探学不到真相，只会沦为自我安慰。</p>
+      </div>
+    </section>
+
+    <!-- Chapter 9 -->
+    <section class="chapter" id="ch-9">
+      <div class="chapter-header">
+        <span class="chapter-num">09</span>
+        <h2 class="chapter-title">人生绝大多数遗憾，都来自从未做过的事</h2>
+        <span class="chapter-en">Most regrets are about what was never done.</span>
+      </div>
+      <div class="prose">
+        <p>20 世纪 20 年代，心理学家路易斯·特曼（Lewis Terman）挑选了约 <strong>1,500 名</strong>在智商测试中得分极高的美国儿童，研究团队对他们进行了一生的追踪研究。</p>
+        <p>到了 1986 年，这批受试者的平均年龄已达 <strong>74 岁</strong>。研究人员问他们：“如果人生可以重来，你会做出什么不同的选择？”不少人回答什么也不改，也有许多回答不归属于特定类别；但在 <strong>227 位</strong>给出了明确遗憾（后悔做过某件事，或后悔从未做过某件事）的老人中，结果令人震撼：</p>
+      </div>
+
+      <!-- Terman Regret Visual Stat Bar -->
+      <div class="stat-bar-box" role="region" aria-label="特曼高智商追踪研究 74 岁遗憾比例统计">
+        <div class="stat-bar-title">特曼天才儿童终身追踪研究（1986，平均 74 岁，n = 227 明确遗憾者）</div>
+        <div class="stat-track">
+          <div class="stat-seg-inaction">186 人（81.9%）后悔从未做过的事</div>
+          <div class="stat-seg-action">41 人（18.1%）</div>
+        </div>
+        <div class="stat-legend">
+          <span><strong>未做之憾（Inaction）：186 人</strong> — 压倒性多数，约为做错之憾的 4.5 倍</span>
+          <span><strong>做过之憾（Action）：41 人</strong> — 仅占不到两成</span>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p>这群人的智商测试得分几乎超越了同代所有人，<strong>但超群的智商依然没能保护他们免于这种遗憾</strong>。对其他各类人群展开的遗憾研究，同样指向一模一样的结论。</p>
+        <p>文章开头提到的那个点子，最终好歹有了一个答案——因为别人把它做成了。可你这些年放弃的绝大多数点子，永远不会有答案。没有人会替你去试，也就没有任何事能验证你当初到底是对是错，于是你可以安安稳稳地一直相信自己是对的。</p>
+        <p>当然，并不是所有被搁置的点子都值得拿出来检验。你的一些失败预测确实是对的，还有一些事情你如今早已不再想要。</p>
+        <p class="lead-callout">但在你的清单里，大概率藏着那么一件事——如果发现自己当初看错了，你其实会由衷高兴。</p>
+        <p>也许多年来，你对它攒满了一肚子站得住脚的反对理由，而且每一条都千真万确。可即便如此，它们依然无法告诉你这件事到底行不行得通——而且，<strong>没有任何别人会替你去找出那个答案</strong>。</p>
+      </div>
+
+      <div class="rule-box">
+        <span class="rule-label">FINAL TAKEAWAY</span>
+        <p class="rule-text">高智商护不住你免于晚年的“未做之憾”。找出那个你最乐意被证明“自己当初看错了”的想法，亲手给它一次公平检验。</p>
+      </div>
+    </section>
+
+    <!-- Sources -->
+    <section class="chapter" id="sources">
+      <div class="chapter-header">
+        <span class="chapter-num">文献</span>
+        <h2 class="chapter-title">原文参考文献与一手史料</h2>
+        <span class="chapter-en">Sources</span>
+      </div>
+
+      <div class="sources-group">
+        <h3>经典著作 · Books</h3>
+        <ul class="sources-list">
+          <li>G. E. M. Anscombe, <em>Intention</em> (1957), section 32 — 哲学界“适配方向（direction of fit）”概念的思想源头。</li>
+          <li>William James, <em>The Principles of Psychology</em>, Volume 1 (1890), Chapter 1 — 磁铁铁屑与罗密欧朱丽叶心智寓言出处。</li>
+          <li>Mark Twain, <em>Following the Equator</em> (1897), Chapter 11 — 坐过热炉盖的猫再也不坐冷炉盖的寓言出处。</li>
+          <li>David Wechsler, <em>The Measurement of Adult Intelligence</em> (1944), Chapter 1 — 将“有目的地行动”置于智力定义首位的经典论述。</li>
+        </ul>
+      </div>
+
+      <div class="sources-group">
+        <h3>心理学实证研究 · Studies</h3>
+        <ul class="sources-list">
+          <li>Francis Flynn &amp; Vanessa Lake, "If You Need Help, Just Ask: Underestimating Compliance With Direct Requests for Help", <em>Journal of Personality and Social Psychology</em>, 2008 — 哥伦比亚大学校园求助实验（预测约 7 人 vs 实测 2 人多）。</li>
+          <li>M. Mahdi Roghanizad &amp; Vanessa Bohns, "Ask in Person: You're Less Persuasive Than You Think Over Email", <em>Journal of Experimental Social Psychology</em>, 2017（Vanessa Bohns 即 2008 年论文作者 Vanessa Lake）— 邮件求助高估答应率的反向发现。</li>
+          <li>Nina Hattiangadi, Victoria Medvec &amp; Thomas Gilovich, "Failing to Act: Regrets of Terman's Geniuses", <em>International Journal of Aging and Human Development</em>, 1995 — 特曼天才儿童追踪研究 74 岁遗憾统计（186 未做 vs 41 做过）。</li>
+        </ul>
+      </div>
+
+      <div class="sources-group">
+        <h3>莱特兄弟史料 · The Wright Brothers</h3>
+        <ul class="sources-list">
+          <li>Wilbur Wright，1908 年 11 月 5 日致法国航空俱乐部（Aéro-Club de France）演讲手稿，引自佳士得（Christie's）2013 年 4 月 24 日拍卖图录第 84 号拍品。</li>
+          <li>Wilbur Wright，1901 年 9 月 26 日与 10 月 6 日致 Octave Chanute 的信件，记录自行车轮气动倾角测试（理论 5° vs 实测 18°）。</li>
+          <li>Wilbur Wright，1903 年 12 月 15 日发给父亲 Milton Wright 的电报（抄录于 Milton Wright 日记，“success assured”）。</li>
+          <li>NASA Glenn Research Center，《1901 Wind Tunnel Tests》与《Wind Tunnel Models》档案资料。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Summary Card -->
+    <section class="summary-card" id="summary">
+      <h2>核心法则速览 · Core Laws of Agency</h2>
+      <ul class="rules-grid">
+        <li>
+          <span class="r-num">01</span>
+          <span class="r-topic">两种适配方向</span>
+          <span>预测是让想法迎合世界，能动性是让世界迎合决定；能动性内部嵌套着预测，只是把“自己”算成了因果链的新变量。</span>
+        </li>
+        <li>
+          <span class="r-num">02</span>
+          <span class="r-topic">影响而非控制</span>
+          <span>别像预报天气一样预报人生：人生大事多在“不能控制但能影响”的中间区，你的分量等于“行动概率 − 躺平概率”。</span>
+        </li>
+        <li>
+          <span class="r-num">03</span>
+          <span class="r-topic">识破不作为把戏</span>
+          <span>放弃尝试不会收到账单，还会年复一年积累“果然没成”的伪证据；答不出“上次认真测试时间”的笃定感全靠时间熬出来。</span>
+        </li>
+        <li>
+          <span class="r-num">04</span>
+          <span class="r-topic">破除挑刺幻觉</span>
+          <span>聪明人列出 30 个真问题，只说明“干起来很难”，不说明“干不成”；除非找到不可解的死结，否则发现问题只是起点。</span>
+        </li>
+        <li>
+          <span class="r-num">05</span>
+          <span class="r-topic">理由转译条件</span>
+          <span>把每条“行不通的理由”反写成带量化刻度的“成立条件”，即可区分硬约束、自主动作与可去开口询问他人的条件。</span>
+        </li>
+        <li>
+          <span class="r-num">06</span>
+          <span class="r-topic">带着怀疑去试</span>
+          <span>单次 10% 胜率下，20 次独立低成本尝试的累积成功率达 88%；别等信心满满再动，只要下一步输得起就先迈出一步。</span>
+        </li>
+        <li>
+          <span class="r-num">07</span>
+          <span class="r-topic">钉目标动路径</span>
+          <span>固执死守方法，能动性死守目标；出发前备好 2–3 条路并划定预算上限，放弃目标只因“白送都不要”或“超预算”。</span>
+        </li>
+        <li>
+          <span class="r-num">08</span>
+          <span class="r-topic">公平小试校准</span>
+          <span>行动前写下数字预期，再做“体量小但认真到位”的公平尝试，让真实反馈持续校准你对世界与自己的预测偏差。</span>
+        </li>
+        <li>
+          <span class="r-num">09</span>
+          <span class="r-topic">化解未做之憾</span>
+          <span>高智商人群晚年 82% 的明确遗憾来自从未做过的事；挑出那个你最乐意被证明“看错了”的点子，亲手去验证它。</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      整理自 <strong>BookNote（@BookNoteApp）</strong> 的 X Article《<a href="https://x.com/i/article/2136796633199149057" target="_blank" rel="noopener">Agency is the new intelligence</a>》 · <a href="../index.html">返回 BookNote 书架</a>
+    </footer>
+  </div>
+</body>
+</html>

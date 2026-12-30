@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>AI 时代如何保持你的主体性：《How to Keep Your Agency in the Age of AI》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-blue-light: #1d3fc4;
+      --accent-blue-dark: #7498ff;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-blue: var(--accent-blue-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-blue: var(--accent-blue-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-blue: light-dark(var(--accent-blue-light), var(--accent-blue-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chapter-body.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Diagram Figure */
+    .diagram-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 14px 12px;
+      text-align: center;
+      margin: 0;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 148px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回 BookNote 图文笔记书架</a>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_Hau6UjcWYAAtobr.jpg" alt="How to Keep Your Agency in the Age of AI 首页">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>AI 时代如何保持你的主体性</h1>
+        <p class="hero-subtitle">
+          <em>How to Keep Your Agency in the Age of AI</em><br>
+          人们在不知不觉中交出决策权与行动力的 8 个隐蔽场景，以及守住主体性（Agency）的 8 条实用行动法则
+        </p>
+        <div class="hero-meta">
+          <span>核心议题：主体性（Agency）· 人机协作边界 · 独立判断与行动力</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2138007410899923040" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-12-29</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#intro"><span class="num">导</span> 导言</a></li>
+        <li><a href="#ch-01"><span class="num">01</span> 菜单困境</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 修改像在写作</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 越强越难监督</a></li>
+        <li><a href="#ch-04"><span class="num">04</span> 建议往往是许可</a></li>
+        <li><a href="#ch-05"><span class="num">05</span> 同一位顾问</a></li>
+        <li><a href="#ch-06"><span class="num">06</span> 努力曾检验真心</a></li>
+        <li><a href="#ch-07"><span class="num">07</span> 减少审批更可控</a></li>
+        <li><a href="#ch-08"><span class="num">08</span> “不会做”背后</a></li>
+        <li><a href="#summary"><span class="num">★</span> 8 条法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- Intro -->
+    <section class="chapter" id="intro">
+      <div class="chapter-header">
+        <span class="chapter-num">导言</span>
+        <h2 class="chapter-title">控制权往往在“看起来还是自己做决定”时就已流失</h2>
+        <span class="chapter-en">Introduction</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>大多数担心 AI 的人，都在提防着“AI 开始替自己做决定”的那一天。他们以为，真到了那一刻自己一定会察觉。但最先失去的控制权，其实流失得比那早得多——就在那些<strong>看起来依然像你自己做出的选择</strong>的时刻里。</p>
+          <p><strong>主体性（Agency）</strong>，是指决定自己想要什么，并付诸行动让它发生的能力。AI 既可能削弱你的主体性，也可能赋予你远超以往的主体性，二者的分水岭几乎完全取决于你如何使用它。本指南梳理了人们最容易在不知不觉中交出主体性的 <strong>8 个场景</strong>，以及在每一个场景中该采取的对策。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">菜单困境</h2>
+        <span class="chapter-en">The Menu Problem</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>当 AI 给你列出三个选项，而你从中挑出一个时，你会觉得这个决定是自己做的。其实，你只完成了决定的最后一步；<strong>更关键的大半部分决定——“让你看到哪三个选项”——早在你开始阅读之前就已经做完了。</strong></p>
+          <p>这就是<strong>菜单困境（The Menu Problem）</strong>。你可以把摆在面前的选项彼此比较，却无法拿它们去和一个从未向你展示过的选项比较。屏幕上没有任何提示会告诉你“这里漏掉了什么”，一份工工整整的三项清单看上去总是完整无缺。但对你而言最好的选择，往往恰恰是一个不寻常的选择——而不寻常的选择，最容易在精简列表时被筛掉。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 185" role="img" aria-label="点阵示意图：画布上散布着大量代表所有可能性的黑色圆点，中央蓝色同心圆仅框出展示给你的 3 个蓝色选项">
+            <!-- Scatter of unseen options -->
+            <g fill="var(--ink)" opacity="0.78">
+              <!-- Top-left cluster -->
+              <circle cx="24" cy="24" r="2.2"/><circle cx="38" cy="18" r="1.4"/><circle cx="49" cy="30" r="2.8"/>
+              <circle cx="66" cy="20" r="1.8"/><circle cx="80" cy="28" r="2.5"/><circle cx="94" cy="19" r="1.5"/>
+              <circle cx="30" cy="44" r="1.6"/><circle cx="54" cy="48" r="2.1"/><circle cx="72" cy="42" r="1.4"/>
+              <circle cx="106" cy="34" r="2.4"/><circle cx="122" cy="22" r="1.7"/><circle cx="136" cy="38" r="2.0"/>
+              <circle cx="20" cy="64" r="2.6"/><circle cx="42" cy="68" r="1.5"/><circle cx="60" cy="62" r="2.9"/>
+              <circle cx="84" cy="58" r="1.8"/><circle cx="98" cy="52" r="2.2"/><circle cx="115" cy="48" r="1.3"/>
+              <!-- Top-center & top-right -->
+              <circle cx="154" cy="20" r="2.1"/><circle cx="172" cy="28" r="1.6"/><circle cx="188" cy="18" r="2.5"/>
+              <circle cx="206" cy="26" r="1.7"/><circle cx="224" cy="20" r="2.8"/><circle cx="244" cy="30" r="1.9"/>
+              <circle cx="262" cy="22" r="2.2"/><circle cx="280" cy="28" r="1.5"/><circle cx="298" cy="19" r="2.6"/>
+              <circle cx="316" cy="26" r="1.8"/><circle cx="216" cy="44" r="2.2"/><circle cx="236" cy="48" r="1.5"/>
+              <circle cx="256" cy="40" r="2.7"/><circle cx="274" cy="46" r="1.6"/><circle cx="294" cy="38" r="2.1"/>
+              <circle cx="312" cy="48" r="2.5"/><circle cx="202" cy="38" r="1.3"/>
+              <!-- Mid-left -->
+              <circle cx="26" cy="86" r="1.8"/><circle cx="46" cy="84" r="2.4"/><circle cx="68" cy="80" r="1.6"/>
+              <circle cx="88" cy="76" r="2.7"/><circle cx="104" cy="72" r="1.5"/><circle cx="114" cy="92" r="2.1"/>
+              <circle cx="32" cy="106" r="2.5"/><circle cx="56" cy="102" r="1.7"/><circle cx="76" cy="98" r="2.3"/>
+              <circle cx="96" cy="108" r="1.6"/><circle cx="112" cy="114" r="2.0"/>
+              <!-- Mid-right -->
+              <circle cx="228" cy="68" r="2.3"/><circle cx="248" cy="64" r="1.7"/><circle cx="268" cy="72" r="2.6"/>
+              <circle cx="288" cy="62" r="1.5"/><circle cx="308" cy="70" r="2.2"/><circle cx="322" cy="84" r="1.8"/>
+              <circle cx="234" cy="90" r="1.6"/><circle cx="254" cy="88" r="2.8"/><circle cx="276" cy="94" r="1.9"/>
+              <circle cx="296" cy="86" r="2.4"/><circle cx="314" cy="102" r="1.6"/><circle cx="242" cy="108" r="2.1"/>
+              <circle cx="264" cy="110" r="1.5"/><circle cx="284" cy="114" r="2.5"/><circle cx="302" cy="118" r="1.8"/>
+              <!-- Bottom row -->
+              <circle cx="22" cy="128" r="2.0"/><circle cx="40" cy="124" r="1.5"/><circle cx="58" cy="134" r="2.7"/>
+              <circle cx="78" cy="126" r="1.8"/><circle cx="94" cy="138" r="2.4"/><circle cx="116" cy="134" r="1.6"/>
+              <circle cx="132" cy="144" r="2.2"/><circle cx="152" cy="148" r="1.7"/><circle cx="174" cy="146" r="2.3"/>
+              <circle cx="196" cy="148" r="1.5"/><circle cx="216" cy="140" r="2.6"/><circle cx="236" cy="132" r="1.8"/>
+              <circle cx="256" cy="142" r="2.2"/><circle cx="274" cy="134" r="1.6"/><circle cx="294" cy="144" r="2.7"/>
+              <circle cx="316" cy="136" r="2.0"/><circle cx="30" cy="146" r="2.3"/><circle cx="68" cy="148" r="1.5"/>
+              <circle cx="106" cy="148" r="2.0"/><circle cx="230" cy="148" r="1.4"/><circle cx="280" cy="148" r="1.9"/>
+            </g>
+
+            <!-- Concentric blue highlight ring -->
+            <circle cx="170" cy="86" r="37" fill="var(--surface)" fill-opacity="0.92"/>
+            <circle cx="170" cy="86" r="37" fill="none" stroke="var(--accent-blue)" stroke-width="1.2"/>
+            <circle cx="170" cy="86" r="34" fill="none" stroke="var(--accent-blue)" stroke-width="1.2"/>
+            <circle cx="170" cy="86" r="31" fill="none" stroke="var(--accent-blue)" stroke-width="1.2"/>
+            <circle cx="170" cy="86" r="28" fill="none" stroke="var(--accent-blue)" stroke-width="1.3"/>
+
+            <!-- The three options shown -->
+            <circle cx="163" cy="76" r="4.6" fill="var(--accent-blue)"/>
+            <circle cx="180" cy="88" r="4.6" fill="var(--accent-blue)"/>
+            <circle cx="165" cy="98" r="4.6" fill="var(--accent-blue)"/>
+
+            <!-- Label -->
+            <text x="170" y="174" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-blue)">摆在你面前的三个选项</text>
+          </svg>
+          <figcaption class="diagram-caption">无数可能选项中的局部菜单（the three you were shown）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在看 AI 给出的清单之前，先写下一个你自己想出的选项。如果你一个都想不出来，说明你对问题还不够了解，现在还不具备做选择的条件。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">修改像是在写作</h2>
+        <span class="chapter-en">Editing Feels Like Writing</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>当你把 AI 写的初稿改了几句话之后，这篇稿子就开始让你觉得像是自己写的。毕竟你在上面花了工夫，也认同它所说的内容。但<strong>认同某个观点，和自己独立提出这个观点，完全是两回事</strong>。</p>
+          <p>一篇文章的骨架，主要由它的<strong>核心论点（main point）</strong>决定：它主张什么、它略过了什么，以及它把什么放在最前面。等你开始打磨字句时，这些最关键的决定早已尘埃落定。哪怕你把每一句话都重写了一遍，你依然可能是在为一个自己从未真正选择过的立场辩护。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 176" role="img" aria-label="文章构成的四个分层：最厚一层是它主张什么，其次是它略过了什么、它先讲什么，最薄的蓝色底层才是遣词造句">
+            <!-- Band 1: what it claims (thickest, 15 fine lines) -->
+            <g stroke="var(--ink)" stroke-width="1.25">
+              <line x1="26" y1="22" x2="210" y2="22"/><line x1="26" y1="26" x2="210" y2="26"/>
+              <line x1="26" y1="30" x2="210" y2="30"/><line x1="26" y1="34" x2="210" y2="34"/>
+              <line x1="26" y1="38" x2="210" y2="38"/><line x1="26" y1="42" x2="210" y2="42"/>
+              <line x1="26" y1="46" x2="210" y2="46"/><line x1="26" y1="50" x2="210" y2="50"/>
+              <line x1="26" y1="54" x2="210" y2="54"/><line x1="26" y1="58" x2="210" y2="58"/>
+              <line x1="26" y1="62" x2="210" y2="62"/><line x1="26" y1="66" x2="210" y2="66"/>
+              <line x1="26" y1="70" x2="210" y2="70"/><line x1="26" y1="74" x2="210" y2="74"/>
+              <line x1="26" y1="78" x2="210" y2="78"/>
+            </g>
+            <text x="224" y="54" font-size="12.5" fill="var(--ink)">它主张什么</text>
+
+            <!-- Band 2: what it leaves out (9 lines) -->
+            <g stroke="var(--ink)" stroke-width="1.25" opacity="0.86">
+              <line x1="26" y1="88" x2="210" y2="88"/><line x1="26" y1="92" x2="210" y2="92"/>
+              <line x1="26" y1="96" x2="210" y2="96"/><line x1="26" y1="100" x2="210" y2="100"/>
+              <line x1="26" y1="104" x2="210" y2="104"/><line x1="26" y1="108" x2="210" y2="108"/>
+              <line x1="26" y1="112" x2="210" y2="112"/><line x1="26" y1="116" x2="210" y2="116"/>
+              <line x1="26" y1="120" x2="210" y2="120"/>
+            </g>
+            <text x="224" y="108" font-size="12.5" fill="var(--ink)">它略过了什么</text>
+
+            <!-- Band 3: what comes first (5 lines) -->
+            <g stroke="var(--ink)" stroke-width="1.25" opacity="0.72">
+              <line x1="26" y1="129" x2="210" y2="129"/><line x1="26" y1="133" x2="210" y2="133"/>
+              <line x1="26" y1="137" x2="210" y2="137"/><line x1="26" y1="141" x2="210" y2="141"/>
+              <line x1="26" y1="145" x2="210" y2="145"/>
+            </g>
+            <text x="224" y="141" font-size="12.5" fill="var(--ink)">它先讲什么</text>
+
+            <!-- Band 4: the wording (3 blue lines) -->
+            <g stroke="var(--accent-blue)" stroke-width="1.7">
+              <line x1="26" y1="154" x2="210" y2="154"/>
+              <line x1="26" y1="158" x2="210" y2="158"/>
+              <line x1="26" y1="162" x2="210" y2="162"/>
+            </g>
+            <text x="224" y="162" font-size="12.5" font-weight="700" fill="var(--accent-blue)">遣词造句</text>
+          </svg>
+          <figcaption class="diagram-caption">文字背后早已敲定的结构层（what it claims vs. the wording）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">改完 AI 的初稿后，把文档关掉，大声说出它的核心论点是什么、以及你为什么相信它。如果你说不出理由，这个观点依然属于 AI。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">越强的 AI 越难监督</h2>
+        <span class="chapter-en">Better AI Is Harder to Supervise</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>按常理推断，AI 越强大，依赖它似乎就越安全。但对负责把关的人来说，事实恰恰相反。一个经常出错的工具会让你保持警觉，因为你心里预期它会出错；而一个<strong>几乎总是正确</strong>的工具，会逐渐驯化你，让你觉得“仔细检查纯属浪费时间”。</p>
+          <p>于是，随着工具越来越好，你的注意力反而逐渐消退，而剩下的极少数错误，恰恰成了你最不可能抓出来的那一批——而且它们看上去与周围的正确答案毫无二致。<strong>AI 过去对了多少次，只能说明出错的概率有多低，却无法告诉你一旦出错会让你付出多大代价。</strong></p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 170" role="img" aria-label="两条交叉的丝带曲线：随着 AI 的能力水平不断上升，你的核查专注度反向持续下滑">
+            <!-- Blue falling ribbon: how closely you check -->
+            <g fill="none" stroke="var(--accent-blue)" stroke-width="1.25" opacity="0.88">
+              <path d="M 24 44 C 122 44, 158 106, 316 112"/>
+              <path d="M 24 45 C 124 46, 158 110, 316 117"/>
+              <path d="M 24 46 C 126 48, 158 114, 316 122"/>
+              <path d="M 24 47 C 128 50, 158 118, 316 127"/>
+              <path d="M 24 48 C 130 52, 158 122, 316 132"/>
+              <path d="M 24 49 C 132 54, 158 126, 316 137"/>
+              <path d="M 24 50 C 134 56, 158 130, 316 142"/>
+            </g>
+
+            <!-- Black rising ribbon: how good AI is -->
+            <g fill="none" stroke="var(--ink)" stroke-width="1.25" opacity="0.9">
+              <path d="M 24 114 C 154 108, 188 44, 316 42"/>
+              <path d="M 24 119 C 154 112, 190 46, 316 43"/>
+              <path d="M 24 124 C 154 116, 192 48, 316 44"/>
+              <path d="M 24 129 C 154 120, 194 50, 316 45"/>
+              <path d="M 24 134 C 154 124, 196 52, 316 46"/>
+              <path d="M 24 139 C 154 128, 198 54, 316 47"/>
+              <path d="M 24 144 C 154 132, 200 56, 316 48"/>
+            </g>
+
+            <!-- Labels -->
+            <text x="314" y="28" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--ink)">AI 的能力水平</text>
+            <text x="314" y="160" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--accent-blue)">你的核查专注度</text>
+          </svg>
+          <figcaption class="diagram-caption">能力与警觉的反向剪刀差（how good AI is vs. how closely you check）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">找出那个“AI 已经很久没出过错、但一旦出错代价惨重”的任务。亲手核查它——因为那里正是你早已停止盯防的盲区。</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="ch-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">寻求建议往往是在索要许可</h2>
+        <span class="chapter-en">Advice Is Often Permission</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>许多听起来像是在“请教建议”的问题，其实另有目的：发问的人心里早已做好了决定，只是想找个人告诉自己“这样做没问题”。AI 极其擅长扮演这个角色——它随时在线、永远耐心，而且极少对你流露失望。</p>
+          <p>但每一次这样做奏效之后，你在没有它的情况下采取行动就会变得更难一点。起初，你只是拿<strong>重大决策</strong>去问问它；接着扩展到<strong>日常决策</strong>；到最后，就连过去你会直接拍板的小事，你也会忍不住先犹豫一下。在这里，你正在失去的并不是知识，而是<strong>在未经任何人批准之前、凭自身判断（judgement）果断行动的习惯</strong>。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="三层由内向外扩张的半圆弧：从重大决策，扩大到日常决策，最终外层蓝色弧覆盖所有大小决定">
+            <!-- Inner arch: large -->
+            <g fill="none" stroke="var(--ink)" stroke-width="1.2">
+              <path d="M 134 146 A 36 36 0 0 1 206 146"/>
+              <path d="M 130 146 A 40 40 0 0 1 210 146"/>
+              <path d="M 126 146 A 44 44 0 0 1 214 146"/>
+              <path d="M 122 146 A 48 48 0 0 1 218 146"/>
+              <path d="M 118 146 A 52 52 0 0 1 222 146"/>
+            </g>
+            <text x="170" y="136" text-anchor="middle" font-size="12" fill="var(--ink)">重大决策</text>
+
+            <!-- Middle arch: ordinary -->
+            <g fill="none" stroke="var(--ink)" stroke-width="1.2" opacity="0.88">
+              <path d="M 94 146 A 76 76 0 0 1 246 146"/>
+              <path d="M 90 146 A 80 80 0 0 1 250 146"/>
+              <path d="M 86 146 A 84 84 0 0 1 254 146"/>
+              <path d="M 82 146 A 88 88 0 0 1 258 146"/>
+              <path d="M 78 146 A 92 92 0 0 1 262 146"/>
+            </g>
+            <text x="170" y="88" text-anchor="middle" font-size="12" fill="var(--ink)">日常决策</text>
+
+            <!-- Outer arch (blue): all of them -->
+            <g fill="none" stroke="var(--accent-blue)" stroke-width="1.3">
+              <path d="M 52 146 A 118 118 0 0 1 288 146"/>
+              <path d="M 48 146 A 122 122 0 0 1 292 146"/>
+              <path d="M 44 146 A 126 126 0 0 1 296 146"/>
+              <path d="M 40 146 A 130 130 0 0 1 300 146"/>
+              <path d="M 36 146 A 134 134 0 0 1 304 146"/>
+            </g>
+            <text x="170" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-blue)">所有大小决定</text>
+          </svg>
+          <figcaption class="diagram-caption">依赖范围的逐步外扩（large → ordinary → all of them）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在向 AI 征求建议之前，先把你心里希望听到的答案写下来。如果你轻而易举就写出来了，说明你早已拿定主意，剩下的只是去行动。</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" id="ch-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">所有人都在问同一个顾问</h2>
+        <span class="chapter-en">Everyone Has the Same Adviser</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>过去，好建议之所以值钱，是因为只有少数人能获得它。而现在，任何人都可以就职业规划、商业经营或理财投资去问那几个相同的 AI 工具——问着相似问题的人，得到的也是高度相似的答案。</p>
+          <p>这使得 AI 的建议既实用又平庸。它能把你托举到“行业普遍已知”的水准线上，但也会把其他所有人一起托到同一条线上。真正还能让你脱颖而出的，是<strong>从未被写下来的知识（knowledge that was never written down）</strong>：打电话时客户亲口说的那句话、工作日清晨某条街道的真实模样、以及你亲自试过之后究竟发生了什么。在有人走出去查明之前，AI 永远无法告诉你这些事。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="钟形分布与离群竖线图：大片黑色钟形竖线代表 AI 给所有人的通用答案，右侧几根独立蓝色竖线代表你亲自探明的一手事实">
+            <!-- Baseline -->
+            <line x1="20" y1="130" x2="322" y2="130" stroke="var(--ink)" stroke-width="1.3"/>
+            <!-- Bell curve vertical bars (centered at x=122) -->
+            <g stroke="var(--ink)" stroke-width="1.5">
+              <line x1="42" y1="130" x2="42" y2="128"/><line x1="47" y1="130" x2="47" y2="127"/>
+              <line x1="52" y1="130" x2="52" y2="125"/><line x1="57" y1="130" x2="57" y2="122"/>
+              <line x1="62" y1="130" x2="62" y2="119"/><line x1="67" y1="130" x2="67" y2="114"/>
+              <line x1="72" y1="130" x2="72" y2="108"/><line x1="77" y1="130" x2="77" y2="101"/>
+              <line x1="82" y1="130" x2="82" y2="93"/><line x1="87" y1="130" x2="87" y2="83"/>
+              <line x1="92" y1="130" x2="92" y2="73"/><line x1="97" y1="130" x2="97" y2="62"/>
+              <line x1="102" y1="130" x2="102" y2="52"/><line x1="107" y1="130" x2="107" y2="43"/>
+              <line x1="112" y1="130" x2="112" y2="36"/><line x1="117" y1="130" x2="117" y2="31"/>
+              <line x1="122" y1="130" x2="122" y2="29"/><line x1="127" y1="130" x2="127" y2="31"/>
+              <line x1="132" y1="130" x2="132" y2="36"/><line x1="137" y1="130" x2="137" y2="43"/>
+              <line x1="142" y1="130" x2="142" y2="52"/><line x1="147" y1="130" x2="147" y2="62"/>
+              <line x1="152" y1="130" x2="152" y2="73"/><line x1="157" y1="130" x2="157" y2="83"/>
+              <line x1="162" y1="130" x2="162" y2="93"/><line x1="167" y1="130" x2="167" y2="101"/>
+              <line x1="172" y1="130" x2="172" y2="108"/><line x1="177" y1="130" x2="177" y2="114"/>
+              <line x1="182" y1="130" x2="182" y2="119"/><line x1="187" y1="130" x2="187" y2="122"/>
+              <line x1="192" y1="130" x2="192" y2="125"/><line x1="197" y1="130" x2="197" y2="127"/>
+              <line x1="202" y1="130" x2="202" y2="128"/>
+            </g>
+            <!-- Outlier blue bars: what you found out -->
+            <g stroke="var(--accent-blue)" stroke-width="1.8">
+              <line x1="274" y1="130" x2="274" y2="92"/>
+              <line x1="278" y1="130" x2="278" y2="92"/>
+              <line x1="282" y1="130" x2="282" y2="92"/>
+              <line x1="286" y1="130" x2="286" y2="92"/>
+            </g>
+            <!-- Labels -->
+            <text x="122" y="150" text-anchor="middle" font-size="12" fill="var(--ink)">AI 给所有人的通用答案</text>
+            <text x="276" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-blue)">你亲自探明的一手事实</text>
+          </svg>
+          <figcaption class="diagram-caption">通用均值之外的独特信息（what AI tells everyone vs. what you found out）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在做任何重大决定之前，至少去获取一个 AI 给不了你的事实——打一通电话、去现场看一眼，或者亲手试一次。</p>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="chapter" id="ch-06">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">付出努力曾是检验真心的试金石</h2>
+        <span class="chapter-en">Effort Used to Test What You Wanted</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>过去，启动一件事往往需要好几周的苦功，大多数三分钟热度的念头都会在半路自然夭折。你甚至不必专门做决定去否决它们——你只是某天突然发现自己停手了，而这本身就已经告诉你：你其实并没有那么想要它。</p>
+          <p>如今，AI 把“开始”变得极其廉价，这道天然筛子消失了。你可以在同一周里同时开一份电子通讯、一家网店和一个 App，而且每一个看起来都前景诱人，因为它们都已经成型摆在眼前。但<strong>没有变廉价的是“做完（finishing）”</strong>，以及在往后数年里持续维护和照料它。一不留神，你就会被一堆自己其实从未真正选择过的事物塞满日程。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 175" role="img" aria-label="12 个已启动项目的进度轨：其中 11 个黑色项目都在起步不久后半途而废，只有 1 条蓝色轨道一路延伸到右侧的真正完成">
+            <!-- 11 abandoned black projects (3-line bundles) -->
+            <g fill="var(--ink)" stroke="var(--ink)" stroke-width="1">
+              <!-- Row 1 -->
+              <circle cx="30" cy="22" r="3.4"/><line x1="34" y1="20" x2="96" y2="20"/><line x1="34" y1="22" x2="92" y2="22"/><line x1="34" y1="24" x2="86" y2="24"/>
+              <!-- Row 2 -->
+              <circle cx="30" cy="33" r="3.4"/><line x1="34" y1="31" x2="72" y2="31"/><line x1="34" y1="33" x2="66" y2="33"/><line x1="34" y1="35" x2="60" y2="35"/>
+              <!-- Row 3 -->
+              <circle cx="30" cy="44" r="3.4"/><line x1="34" y1="42" x2="122" y2="42"/><line x1="34" y1="44" x2="114" y2="44"/><line x1="34" y1="46" x2="104" y2="46"/>
+              <!-- Row 4 -->
+              <circle cx="30" cy="55" r="3.4"/><line x1="34" y1="53" x2="64" y2="53"/><line x1="34" y1="55" x2="58" y2="55"/><line x1="34" y1="57" x2="52" y2="57"/>
+              <!-- Row 5 -->
+              <circle cx="30" cy="66" r="3.4"/><line x1="34" y1="64" x2="106" y2="64"/><line x1="34" y1="66" x2="98" y2="66"/><line x1="34" y1="68" x2="88" y2="68"/>
+              <!-- Row 6 -->
+              <circle cx="30" cy="77" r="3.4"/><line x1="34" y1="75" x2="80" y2="75"/><line x1="34" y1="77" x2="74" y2="77"/><line x1="34" y1="79" x2="68" y2="79"/>
+              <!-- Row 8 (Row 7 is blue) -->
+              <circle cx="30" cy="99" r="3.4"/><line x1="34" y1="97" x2="76" y2="97"/><line x1="34" y1="99" x2="70" y2="99"/><line x1="34" y1="101" x2="62" y2="101"/>
+              <!-- Row 9 -->
+              <circle cx="30" cy="110" r="3.4"/><line x1="34" y1="108" x2="128" y2="108"/><line x1="34" y1="110" x2="118" y2="110"/><line x1="34" y1="112" x2="108" y2="112"/>
+              <!-- Row 10 -->
+              <circle cx="30" cy="121" r="3.4"/><line x1="34" y1="119" x2="88" y2="119"/><line x1="34" y1="121" x2="82" y2="121"/><line x1="34" y1="123" x2="74" y2="123"/>
+              <!-- Row 11 -->
+              <circle cx="30" cy="132" r="3.4"/><line x1="34" y1="130" x2="112" y2="130"/><line x1="34" y1="132" x2="104" y2="132"/><line x1="34" y1="134" x2="96" y2="134"/>
+              <!-- Row 12 -->
+              <circle cx="30" cy="143" r="3.4"/><line x1="34" y1="141" x2="70" y2="141"/><line x1="34" y1="143" x2="64" y2="143"/><line x1="34" y1="145" x2="58" y2="145"/>
+            </g>
+
+            <!-- Row 7: The ONE finished blue project -->
+            <g fill="var(--accent-blue)" stroke="var(--accent-blue)">
+              <circle cx="30" cy="88" r="3.8" stroke="none"/>
+              <line x1="34" y1="86" x2="306" y2="86" stroke-width="1.3"/>
+              <line x1="34" y1="88" x2="306" y2="88" stroke-width="1.3"/>
+              <line x1="34" y1="90" x2="306" y2="90" stroke-width="1.3"/>
+              <circle cx="308" cy="88" r="6" stroke="none"/>
+            </g>
+
+            <!-- Bottom labels -->
+            <text x="30" y="165" text-anchor="start" font-size="12" fill="var(--ink)">已启动</text>
+            <text x="314" y="165" text-anchor="end" font-size="12" font-weight="700" fill="var(--accent-blue)">真正完成</text>
+          </svg>
+          <figcaption class="diagram-caption">廉价启动与稀缺完成（started vs. finished）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在借助 AI 启动一件事之前，先想清楚：如果这件事需要花三个月才能做完，你还会去做吗？如果不会，就干脆别碰。</p>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="chapter" id="ch-07">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2 class="chapter-title">减少审批，反而掌控更多</h2>
+        <span class="chapter-en">Approve Less to Control More</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>AI 智能体（AI agents）如今已经可以替你执行完整任务，比如回复邮件、预订差旅或修改文件。看起来最稳妥的做法，似乎是要求它在每一步操作前都向你申请许可。</p>
+          <p>但在实践中，这反而会让你失去控制权。最初几次请求，你会全神贯注地审查；可经过二十次毫无风险的确认之后，你就会看也不看直接点击“同意”——而<strong>真正要紧的那一次请求，混在其中长得和其余请求一模一样</strong>。<strong>审批（Approval）</strong>只有在足够稀少、能让你停下来认真思考时，才具备保护作用。一个每天向你请示三次的智能体，远比一个每天请示一百次的智能体更容易掌控。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="棒棒糖衰减图：从第 1 次请求到末次请求，你的注意力迅速衰减至低谷，而真正关键的那一次（蓝色标注）恰恰出现在注意力麻木之后">
+            <!-- Baseline -->
+            <line x1="20" y1="136" x2="320" y2="136" stroke="var(--ink)" stroke-width="1.3"/>
+
+            <!-- Decaying attention lollipops (24 stems, x from 26 to 313, step 12.5) -->
+            <g stroke="var(--ink)" stroke-width="1.35" fill="var(--ink)">
+              <line x1="26" y1="136" x2="26" y2="26"/><circle cx="26" cy="26" r="2.7"/>
+              <line x1="38" y1="136" x2="38" y2="38"/><circle cx="38" cy="38" r="2.7"/>
+              <line x1="50" y1="136" x2="50" y2="49"/><circle cx="50" cy="49" r="2.7"/>
+              <line x1="62" y1="136" x2="62" y2="59"/><circle cx="62" cy="59" r="2.7"/>
+              <line x1="74" y1="136" x2="74" y2="68"/><circle cx="74" cy="68" r="2.7"/>
+              <line x1="86" y1="136" x2="86" y2="76"/><circle cx="86" cy="76" r="2.7"/>
+              <line x1="98" y1="136" x2="98" y2="84"/><circle cx="98" cy="84" r="2.7"/>
+              <line x1="110" y1="136" x2="110" y2="90"/><circle cx="110" cy="90" r="2.7"/>
+              <line x1="122" y1="136" x2="122" y2="96"/><circle cx="122" cy="96" r="2.7"/>
+              <line x1="134" y1="136" x2="134" y2="101"/><circle cx="134" cy="101" r="2.7"/>
+              <line x1="146" y1="136" x2="146" y2="105"/><circle cx="146" cy="105" r="2.7"/>
+              <line x1="158" y1="136" x2="158" y2="109"/><circle cx="158" cy="109" r="2.7"/>
+              <line x1="170" y1="136" x2="170" y2="112"/><circle cx="170" cy="112" r="2.7"/>
+              <line x1="182" y1="136" x2="182" y2="114"/><circle cx="182" cy="114" r="2.7"/>
+              <line x1="194" y1="136" x2="194" y2="116"/><circle cx="194" cy="116" r="2.7"/>
+              <line x1="206" y1="136" x2="206" y2="118"/><circle cx="206" cy="118" r="2.7"/>
+              <line x1="218" y1="136" x2="218" y2="119"/><circle cx="218" cy="119" r="2.7"/>
+              <line x1="230" y1="136" x2="230" y2="120"/><circle cx="230" cy="120" r="2.7"/>
+              <!-- Index 19 (x=242) is the blue one -->
+              <line x1="254" y1="136" x2="254" y2="122"/><circle cx="254" cy="122" r="2.7"/>
+              <line x1="266" y1="136" x2="266" y2="123"/><circle cx="266" cy="123" r="2.7"/>
+              <line x1="278" y1="136" x2="278" y2="123"/><circle cx="278" cy="123" r="2.7"/>
+              <line x1="290" y1="136" x2="290" y2="124"/><circle cx="290" cy="124" r="2.7"/>
+              <line x1="302" y1="136" x2="302" y2="124"/><circle cx="302" cy="124" r="2.7"/>
+              <line x1="314" y1="136" x2="314" y2="125"/><circle cx="314" cy="125" r="2.7"/>
+            </g>
+
+            <!-- The one that matters (blue) -->
+            <line x1="242" y1="136" x2="242" y2="121" stroke="var(--accent-blue)" stroke-width="2.4"/>
+            <circle cx="242" cy="121" r="5" fill="var(--accent-blue)"/>
+
+            <!-- Labels -->
+            <text x="108" y="42" text-anchor="middle" font-size="12" fill="var(--ink)">你的注意力</text>
+            <text x="242" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-blue)">真正关键的那一次</text>
+            <text x="24" y="154" text-anchor="start" font-size="11.5" fill="var(--text-muted)">第 1 次请求</text>
+            <text x="316" y="154" text-anchor="end" font-size="11.5" fill="var(--text-muted)">末次请求</text>
+          </svg>
+          <figcaption class="diagram-caption">高频审批导致的注意力麻木（your attention vs. the one that matters）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">回想你上一次对智能体说“不”是什么时候。如果你记不起来了，很可能早已停止审查。把无害的步骤放手让它自动执行，只在涉及资金、以你名义发送消息以及任何不可撤销的操作时，才让它向你请示。</p>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="chapter" id="ch-08">
+      <div class="chapter-header">
+        <span class="chapter-num">08</span>
+        <h2 class="chapter-title">“我不会做”背后藏着真正的原因</h2>
+        <span class="chapter-en">“I Don’t Know How” Was Hiding Something</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>几乎每个人心里都藏着一个从未动工的计划，理由都是“我不知道怎么做”。在很长一段时间里，这确实是个站得住脚的理由——想学会一门技能，可能意味着报一门课、找一位老师，或者搭上一整年的下班夜晚。</p>
+          <p>但对许多计划来说，这个理由如今已经不复存在。AI 可以给你讲清第一步该做什么、手把手带你走过去，还能回答那些你不好意思向真人开口的蠢问题。如果第一步已经清清楚楚摆在你眼前，你却依然迟迟不动手，那么挡住你的并不是缺失的技能——或许你是害怕自己做不好，又或许你早已不再真正想要它。AI 无法替你解开这个心结，它只能拿走你的借口；<strong>借口消失之后你选择怎么做，才是你的主体性（agency）</strong>。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="AI 之前与现在的对比图：AI 之前，“不知道怎么做”的黑色厚条挡在“真正的原因”蓝色条之前；现在左侧借口只剩虚线空框，右侧蓝色的真正原因完全暴露">
+            <!-- Row 1: before AI -->
+            <text x="20" y="26" font-size="12" font-weight="600" fill="var(--ink)">AI 之前</text>
+            <!-- Left block: not knowing how (black horizontal lines) -->
+            <g stroke="var(--ink)" stroke-width="1.35">
+              <line x1="20" y1="36" x2="212" y2="36"/><line x1="20" y1="40" x2="212" y2="40"/>
+              <line x1="20" y1="44" x2="212" y2="44"/><line x1="20" y1="48" x2="212" y2="48"/>
+              <line x1="20" y1="52" x2="212" y2="52"/><line x1="20" y1="56" x2="212" y2="56"/>
+              <line x1="20" y1="60" x2="212" y2="60"/>
+            </g>
+            <!-- Right block: the real reason (blue horizontal lines) -->
+            <g stroke="var(--accent-blue)" stroke-width="1.45">
+              <line x1="222" y1="36" x2="320" y2="36"/><line x1="222" y1="40" x2="320" y2="40"/>
+              <line x1="222" y1="44" x2="320" y2="44"/><line x1="222" y1="48" x2="320" y2="48"/>
+              <line x1="222" y1="52" x2="320" y2="52"/><line x1="222" y1="56" x2="320" y2="56"/>
+              <line x1="222" y1="60" x2="320" y2="60"/>
+            </g>
+            <text x="116" y="78" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">不知道怎么做</text>
+            <text x="271" y="78" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-blue)">真正的原因</text>
+
+            <!-- Row 2: now -->
+            <text x="20" y="106" font-size="12" font-weight="600" fill="var(--ink)">现在</text>
+            <!-- Left block: empty dashed box -->
+            <rect x="20" y="116" width="192" height="26" fill="none" stroke="var(--text-muted)" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <text x="116" y="133" text-anchor="middle" font-size="11" fill="var(--text-muted)">借口已消失</text>
+            <!-- Right block: the real reason still intact -->
+            <g stroke="var(--accent-blue)" stroke-width="1.45">
+              <line x1="222" y1="117" x2="320" y2="117"/><line x1="222" y1="121" x2="320" y2="121"/>
+              <line x1="222" y1="125" x2="320" y2="125"/><line x1="222" y1="129" x2="320" y2="129"/>
+              <line x1="222" y1="133" x2="320" y2="133"/><line x1="222" y1="137" x2="320" y2="137"/>
+              <line x1="222" y1="141" x2="320" y2="141"/>
+            </g>
+          </svg>
+          <figcaption class="diagram-caption">拿走技能借口后的真相（before AI vs. now）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">挑一个你曾放弃的计划，让 AI 告诉你第一步该怎么做。然后立刻迈出这一步——或者坦诚承认你真正不愿做的原因。</p>
+      </div>
+    </section>
+
+    <!-- 8 Rules Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ AI 时代守住主体性 8 条核心法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">菜单困境</span><span class="r-desc">在看 AI 清单前，先自己写下一个选项；想不出来，说明还不够懂问题、尚不能做选择。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">修改像在写作</span><span class="r-desc">改完 AI 初稿后合上它，大声复述核心论点及理由；说不出理由，观点仍属于 AI。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">越强越难监督</span><span class="r-desc">找出“AI 很久没出错、但出错代价惨重”的任务亲手核查，那里是你最容易失防的盲区。</span></li>
+        <li><span class="r-num">04</span><span class="r-topic">建议往往是许可</span><span class="r-desc">问 AI 建议前先写下你盼着听到的答案；写得轻松，说明早已决定，只差立刻行动。</span></li>
+        <li><span class="r-num">05</span><span class="r-topic">同一位顾问</span><span class="r-desc">重大决策前至少获取一个 AI 给不了的一手事实：打通电话、去现场看看，或亲手试一次。</span></li>
+        <li><span class="r-num">06</span><span class="r-topic">努力曾检验真心</span><span class="r-desc">用 AI 启动项目前先问自己：若要花三个月才做得完，还会做吗？不会就别碰。</span></li>
+        <li><span class="r-num">07</span><span class="r-topic">减少审批更可控</span><span class="r-desc">无害步骤放手交给智能体自动做，只对资金、对外发言与不可撤销操作保留审批。</span></li>
+        <li><span class="r-num">08</span><span class="r-topic">“不会做”背后</span><span class="r-desc">挑一个搁置计划问 AI 第一步，然后动手去做，或诚实面对自己不愿做的真正原因。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（4 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_Hau6UjcWYAAtobr.jpg" alt="How to Keep Your Agency in the Age of AI Page 1" loading="lazy">
+          <figcaption>第 1 页：封面 / 导言 / 01 菜单困境（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_Hau6VLfXsAANZXP.jpg" alt="How to Keep Your Agency in the Age of AI Page 2" loading="lazy">
+          <figcaption>第 2 页：01 菜单困境（下） / 02 修改像是在写作 / 03 越强的 AI 越难监督</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_Hau6VvbXoAEhydO.jpg" alt="How to Keep Your Agency in the Age of AI Page 3" loading="lazy">
+          <figcaption>第 3 页：04 寻求建议往往是在索要许可 / 05 所有人都在问同一个顾问 / 06 付出努力曾是检验真心的试金石（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_Hau6WQnXMAAVKDT.jpg" alt="How to Keep Your Agency in the Age of AI Page 4" loading="lazy">
+          <figcaption>第 4 页：06 付出努力曾是检验真心的试金石（下） / 07 减少审批，反而掌控更多 / 08 “我不会做”背后藏着真正的原因</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）《How to Keep Your Agency in the Age of AI》图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

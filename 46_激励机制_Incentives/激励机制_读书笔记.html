@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>激励机制：《How to Use Incentives to Predict How People Will Behave》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chapter-body.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Diagram Figure */
+    .diagram-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 14px 12px;
+      text-align: center;
+      margin: 0;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 148px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回 BookNote 图文笔记书架</a>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HaAGXiCXUAAlMUa.jpg" alt="How to Use Incentives to Predict How People Will Behave 首页">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>激励机制：如何用激励机制预测他人行为</h1>
+        <p class="hero-subtitle">
+          <em>How to Use Incentives to Predict How People Will Behave</em><br>
+          看穿口号与承诺背后的真实奖惩结构：拆解金钱与非金钱激励、利益冲突、古德哈特定律、挤出效应与激励边界的 15 条实战法则
+        </p>
+        <div class="hero-meta">
+          <span>核心命题：预测行为别听对方怎么说，要看每个选择能给对方带来什么</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2137541584266961347" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-12-28</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#intro"><span class="num">导</span> 导言</a></li>
+        <li><a href="#ch-01"><span class="num">01</span> 每个选项的得失</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 顾问怎么赚钱</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 奖励胜过口号</a></li>
+        <li><a href="#ch-04"><span class="num">04</span> 考核指标必被刷</a></li>
+        <li><a href="#ch-05"><span class="num">05</span> 非金钱奖励</a></li>
+        <li><a href="#ch-06"><span class="num">06</span> 避免被追责的错</a></li>
+        <li><a href="#ch-07"><span class="num">07</span> 出事了谁来兜底</a></li>
+        <li><a href="#ch-08"><span class="num">08</span> 即时奖励胜出</a></li>
+        <li><a href="#ch-09"><span class="num">09</span> 概率乘以惩罚</a></li>
+        <li><a href="#ch-10"><span class="num">10</span> 成本分摊必滥用</a></li>
+        <li><a href="#ch-11"><span class="num">11</span> 收费挤走善意</a></li>
+        <li><a href="#ch-12"><span class="num">12</span> 审视自身激励</a></li>
+        <li><a href="#ch-13"><span class="num">13</span> 追踪资金流向</a></li>
+        <li><a href="#ch-14"><span class="num">14</span> 群体与规则漏洞</a></li>
+        <li><a href="#ch-15"><span class="num">15</span> 激励机制的边界</a></li>
+        <li><a href="#summary"><span class="num">★</span> 15 条法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- Intro -->
+    <section class="chapter" id="intro">
+      <div class="chapter-header">
+        <span class="chapter-num">导言</span>
+        <h2 class="chapter-title">别听对方说了什么，要看选择能给对方带来什么</h2>
+        <span class="chapter-en">Introduction</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>大多数人预测别人会怎么做，靠的都是两样东西：对方嘴上说了什么，或者对方看起来像个什么样的人。但这两种依据都很不靠谱。人总会捡好听的话说，而且同一个人换一个处境，行为可能判若两人——所以一句承诺或第一印象，能告诉你的远比表面上少得多。</p>
+          <p>靠谱得多的依据，是<strong>每个选择究竟能给对方带来什么</strong>。人在绝大多数时候，都会去做能换来奖励的事、避开会招致惩罚的事。这些奖惩合起来就是<strong>激励机制（Incentives）</strong>，而且它的范畴远远不止金钱。本指南将带你学会看懂身边人以及你自己的激励结构，识别藏在薪水之外的隐性奖励，避开激励带来的误判，并认清激励机制在何处不再起作用。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">问清楚每个选项能给对方带来什么</h2>
+        <span class="chapter-en">Ask What Each Choice Gets Them</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>想预测一个人会怎么做，第一步是把对方<strong>眼中真正拥有的选项</strong>列出来——注意，是按对方的视角，而不是按你的视角。然后逐项写下每个选择会给对方带来什么收益、又要付出什么代价：金钱、时间、精力、在周围人面前的体面与声望，以及搞砸之后会不会背锅。对对方而言<strong>净回报（payoff）</strong>最高的那个选项，就是你最好的第一判断。这比轻信对方的承诺准得多，更比你一厢情愿希望对方怎么做准得多。</p>
+          <p>把这张表画在纸上，一行写一个选项。有两个常见错误会毁掉这张表：第一，只列出<strong>你自己</strong>会考虑的选项——实际上对方几乎总有更多选择，包括<strong>什么都不做、拖到以后再做、或者敷衍着做</strong>，而这些往往正是他们最终选的。第二，站在你的立场去填表——你必须代入对方去算账：他们的老板会怎么看、家人会怎么说、他们此刻已经有多累。一旦你的预测失准，回到这张表里找出哪一行估错了，这正是你不断变准的方法。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="三个选项的代价与收益净值对比：选项 A 净值 +2，选项 B 净值 -1，选项 C 净值 +5 为最优回报">
+            <!-- Center divider line (x=136) -->
+            <line x1="136" y1="22" x2="136" y2="132" stroke="var(--ink)" stroke-width="2"/>
+            <!-- Row A: cost=46, gain=82, net +2 -->
+            <text x="48" y="45" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">选项 A</text>
+            <rect x="90" y="30" width="45" height="20" fill="var(--text-muted)" opacity="0.45"/>
+            <rect x="137" y="30" width="84" height="20" fill="var(--ink)"/>
+            <text x="230" y="45" font-size="13" font-weight="700" fill="var(--ink)">+2</text>
+            <!-- Row B: cost=68, gain=52, net -1 -->
+            <text x="48" y="81" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">选项 B</text>
+            <rect x="68" y="66" width="67" height="20" fill="var(--text-muted)" opacity="0.45"/>
+            <rect x="137" y="66" width="52" height="20" fill="var(--ink)"/>
+            <text x="198" y="81" font-size="13" font-weight="700" fill="var(--text-muted)">−1</text>
+            <!-- Row C: cost=26, gain=136, net +5 (highlighted) -->
+            <text x="48" y="117" text-anchor="end" font-size="13" font-weight="700" fill="var(--accent-red)">选项 C</text>
+            <rect x="110" y="102" width="25" height="20" fill="var(--text-muted)" opacity="0.45"/>
+            <rect x="137" y="102" width="136" height="20" fill="var(--accent-red)"/>
+            <text x="282" y="117" font-size="13.5" font-weight="700" fill="var(--accent-red)">+5</text>
+            <!-- Axis labels -->
+            <text x="102" y="150" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">← 代价（costs）</text>
+            <text x="184" y="150" text-anchor="middle" font-size="11.5" fill="var(--ink)">收益（gains） →</text>
+          </svg>
+          <figcaption class="diagram-caption">各选项的代价与收益账本（Gains and costs）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在指望别人替你办事之前，站在对方的角度写下他们所有的选项以及每个选项能换来什么。做好心理准备：他们会选回报最高的那一个。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">先搞清顾问是怎么赚钱的</h2>
+        <span class="chapter-en">Find Out How Advisers Are Paid</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>一份建议长什么样，会受到<strong>顾问（adviser）</strong>拿钱方式的深刻塑造，而且通常连顾问自己都没察觉。每一种计费方式都会把建议往某个方向拉扯：按成交拿提成，会拉着建议往“买”偏；按小时收费，会拉着建议往“花更多时间”偏。这根本不需要对方心怀不轨——人天生就更容易真心相信那个能让自己赚到钱的答案。</p>
+          <p>老话说得好：<strong>永远别问理发师你需不需要理发。</strong>理发师可能完全诚实，但只有一个答案能让他赚到钱。破解之道不是不再咨询专家，而是坦坦荡荡地问清楚：<strong>这件事你是怎么收费的？如果我决定什么都不做，你能赚到多少钱？</strong>大多数人只要你问，都会如实告诉你。不过要小心，就算你知道对方拿提成，也消除不了它对你的影响——你听了建议后依然会下意识给它过高的权重。所以凡是攸关重大的决定，务必再找一个<strong>无论你选什么都拿同样报酬</strong>的人听听第二意见。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="顾问在不同答案下的收入对比：客户同意成交时收入高，客户拒绝或不做时收入为 0">
+            <!-- Baseline -->
+            <line x1="56" y1="132" x2="284" y2="132" stroke="var(--ink)" stroke-width="2"/>
+            <!-- Yes bar -->
+            <rect x="88" y="34" width="66" height="98" rx="2" fill="var(--accent-red)"/>
+            <text x="121" y="25" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">赚取佣金</text>
+            <text x="121" y="152" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">成交（Yes）</text>
+            <!-- No bar (zero) -->
+            <line x1="194" y1="131" x2="252" y2="131" stroke="var(--text-muted)" stroke-width="3"/>
+            <text x="223" y="120" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text-muted)">0</text>
+            <text x="223" y="152" text-anchor="middle" font-size="12.5" fill="var(--text-muted)">不做（No）</text>
+          </svg>
+          <figcaption class="diagram-caption">不同答案下顾问的收入（What the adviser earns）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在采纳任何建议之前，先查清顾问是怎么拿钱的，以及每个答案——包括“不做”这个答案——分别能让他们赚多少。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">看组织奖励什么，别听它标榜什么</h2>
+        <span class="chapter-en">Watch What Gets Rewarded, Not What Gets Said</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>每个组织都会在使命宣言、招聘面试和墙上海报里宣称自己最看重什么：团队协作、产品质量、客户至上。但组织里的人真正去做的，永远是<strong>能让他们加薪、升职和保住饭碗的事</strong>。当口号和奖励打架时，几乎每次都是奖励胜出，因为奖励直接决定每个人的收入和前途。想预测一家公司里的人会怎么做，直接无视墙上的标语，去问三个问题：<strong>去年谁升职了、为什么升？什么事会导致被开除？奖金考核表上到底写着什么？</strong></p>
+          <p>美国<strong>富国银行（Wells Fargo）</strong>曾印制过一本厚厚的愿景与价值观手册，大篇幅阐述“客户至上”。但与此同时，网点员工背着严格的每日开户指标，完不成就承受巨大压力。于是大批员工靠未经客户允许私自开户来冲业绩：据监管部门统计，涉事私开银行账户高达约 <strong>150 万个</strong>，信用卡超过 <strong>50 万张</strong>。2016 年，富国银行因此被重罚 <strong>1.85 亿美元</strong>，并解雇了约 <strong>5,300 名员工</strong>。手册说一套，指标要另一套，员工最终跟着指标走。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="富国银行未经客户同意私开的账户数：150 万个银行账户与 50 万张以上信用卡（每小格代表 10 万）">
+            <text x="170" y="20" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">每 1 小格 = 10 万户</text>
+            <!-- Left: 15 blocks (5x3) = 1.5m accounts -->
+            <g fill="var(--ink)">
+              <rect x="26" y="34" width="20" height="16" rx="2"/><rect x="50" y="34" width="20" height="16" rx="2"/><rect x="74" y="34" width="20" height="16" rx="2"/><rect x="98" y="34" width="20" height="16" rx="2"/><rect x="122" y="34" width="20" height="16" rx="2"/>
+              <rect x="26" y="54" width="20" height="16" rx="2"/><rect x="50" y="54" width="20" height="16" rx="2"/><rect x="74" y="54" width="20" height="16" rx="2"/><rect x="98" y="54" width="20" height="16" rx="2"/><rect x="122" y="54" width="20" height="16" rx="2"/>
+              <rect x="26" y="74" width="20" height="16" rx="2"/><rect x="50" y="74" width="20" height="16" rx="2"/><rect x="74" y="74" width="20" height="16" rx="2"/><rect x="98" y="74" width="20" height="16" rx="2"/><rect x="122" y="74" width="20" height="16" rx="2"/>
+            </g>
+            <text x="26" y="116" font-size="18" font-weight="700" fill="var(--ink)">150 万</text>
+            <text x="26" y="135" font-size="12" fill="var(--text-muted)">银行账户（accounts）</text>
+            <!-- Right: 5+ blocks = 0.5m+ cards -->
+            <g fill="var(--accent-red)">
+              <rect x="196" y="34" width="20" height="16" rx="2"/><rect x="220" y="34" width="20" height="16" rx="2"/><rect x="244" y="34" width="20" height="16" rx="2"/><rect x="268" y="34" width="20" height="16" rx="2"/><rect x="292" y="34" width="20" height="16" rx="2"/>
+              <rect x="196" y="54" width="20" height="16" rx="2" opacity="0.55"/>
+            </g>
+            <text x="196" y="116" font-size="18" font-weight="700" fill="var(--accent-red)">50 万+</text>
+            <text x="196" y="135" font-size="12" fill="var(--text-muted)">信用卡（cards）</text>
+          </svg>
+          <figcaption class="diagram-caption">未经客户同意私自开立的账户（Opened without asking）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">要预测一个组织里的人会怎么做，请看什么能让他们拿钱和升职，而不是听这个组织宣称自己重视什么。</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="ch-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">用来考核人的指标，必然会被刷数据</h2>
+        <span class="chapter-en">A Number That Judges People Gets Worked On</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>一旦某个数字被用来评价或给人们发钱，人们就不只是在干活，还会开始<strong>专门折腾这个数字</strong>。其中一部分是踏实努力，另一部分则是寻找成本最低的捷径把数字拉好看。经济学家<strong>查尔斯·古德哈特（Charles Goodhart）</strong>在 1970 年代研究政府政策目标时就指出了这一现象，如今被称为<strong>古德哈特定律（Goodhart's law）</strong>，最经典的表述是：<strong>当一项衡量指标变成考核目标时，它就不再是一个好指标。</strong></p>
+          <p>因此，当你看到一个用来考核别人的亮眼数字时，在查清背后逻辑之前，只把它当成弱证据。第一，问清楚<strong>谁有权决定什么算进去、什么不算</strong>，因为拉高指标最省力的办法就是把棘手案例剔除在外。第二，看数据的分布形状：如果刚好落在达标线<strong>上方一点点</strong>的结果远远多于刚好落在<strong>下方一点点</strong>的，说明数据是被硬推过去的。第三，找一个<strong>没人靠它拿奖金的第二指标</strong>（比如客诉率、退货率或员工流失率）——如果考核指标一路向好，而这个无奖金指标持续恶化，那就说明人们正在刷指标，而不是把活干好。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="目标线附近的结果分布直方图：略低于目标线的结果极少，而刚好越过目标线的结果异常激增">
+            <!-- Baseline -->
+            <line x1="28" y1="134" x2="312" y2="134" stroke="var(--ink)" stroke-width="1.8"/>
+            <!-- Below target bars (muted) -->
+            <g fill="var(--text-muted)" opacity="0.45">
+              <rect x="34" y="122" width="16" height="12"/>
+              <rect x="54" y="114" width="16" height="20"/>
+              <rect x="74" y="102" width="16" height="32"/>
+              <rect x="94" y="90" width="16" height="44"/>
+              <rect x="114" y="82" width="16" height="52"/>
+              <rect x="134" y="92" width="16" height="42"/>
+              <rect x="154" y="118" width="16" height="16"/>
+              <rect x="174" y="126" width="16" height="8"/>
+            </g>
+            <!-- Dashed target line -->
+            <line x1="194" y1="26" x2="194" y2="138" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <text x="194" y="153" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">考核目标线（target）</text>
+            <!-- Just above target spike bars (accent red & dark) -->
+            <rect x="198" y="42" width="16" height="92" fill="var(--accent-red)"/>
+            <rect x="218" y="64" width="16" height="70" fill="var(--ink)"/>
+            <g fill="var(--text-muted)" opacity="0.45">
+              <rect x="238" y="98" width="16" height="36"/>
+              <rect x="258" y="114" width="16" height="20"/>
+              <rect x="278" y="124" width="16" height="10"/>
+              <rect x="298" y="129" width="12" height="5"/>
+            </g>
+            <!-- Annotation -->
+            <text x="242" y="38" font-size="11.5" font-weight="700" fill="var(--accent-red)">← 扎堆压线达标</text>
+          </svg>
+          <figcaption class="diagram-caption">目标线附近的结果分布（Results near a target）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">当某人靠某个数字接受考核时，不要轻信账面数字。查清谁决定统计口径，并拿一个没人靠它拿奖金的指标来做交叉验证。</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" id="ch-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">金钱从来不是唯一的奖励</h2>
+        <span class="chapter-en">Money Is Not the Only Reward</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>金钱是最容易被看见的奖励，所以人们常常给它太高的权重。实际上，大多数人还会为了许多<strong>永远不会印在工资条上的东西</strong>拼命：在周围人眼中的<strong>声望与体面（standing）</strong>、一份没人能轻易夺走的安稳位置、少费点劲，以及老板、家人或朋友的认可。这些隐性奖励的分量常常压过金钱。这就是为什么一次微薄的加薪往往毫无波澜，而一个新头衔、一张公开排行榜，或者怕在同事面前出丑，却能立刻改变人们的行为。</p>
+          <p>所以当你列出对方的选项时，别忘了把这些非金钱回报也打上分：每个选项对他们的声望有什么影响？会增加还是减少工作量？会让他们的位置更安全还是更冒险？一个单看钱显得“犯傻”的决定，一旦把这些隐性奖励算进去就豁然开朗——而看没看见这些隐藏回报，往往就是预测神准与彻底猜错的分水岭。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="选项 A 与选项 B 在金钱、声望、安全、省力四个维度的回报对比：A 仅金钱回报高，B 在声望、安全、省力三项均高">
+            <!-- Headers -->
+            <text x="166" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">选项 A</text>
+            <text x="256" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">选项 B</text>
+            <!-- Grid lines -->
+            <line x1="124" y1="52" x2="296" y2="52" stroke="var(--border)" stroke-width="1"/>
+            <line x1="124" y1="84" x2="296" y2="84" stroke="var(--border)" stroke-width="1"/>
+            <line x1="124" y1="116" x2="296" y2="116" stroke="var(--border)" stroke-width="1"/>
+            <line x1="124" y1="148" x2="296" y2="148" stroke="var(--border)" stroke-width="1"/>
+            <!-- Row 1: Money -->
+            <text x="112" y="56" text-anchor="end" font-size="12.5" fill="var(--text-muted)">金钱（money）</text>
+            <circle cx="166" cy="52" r="11" fill="var(--ink)"/>
+            <circle cx="256" cy="52" r="4.5" fill="var(--ink)"/>
+            <!-- Row 2: Standing -->
+            <text x="112" y="88" text-anchor="end" font-size="12.5" fill="var(--text-muted)">声望（standing）</text>
+            <circle cx="166" cy="84" r="4.5" fill="var(--ink)"/>
+            <circle cx="256" cy="84" r="11" fill="var(--accent-red)"/>
+            <!-- Row 3: Safety -->
+            <text x="112" y="120" text-anchor="end" font-size="12.5" fill="var(--text-muted)">安全（safety）</text>
+            <circle cx="166" cy="116" r="4.5" fill="var(--ink)"/>
+            <circle cx="256" cy="116" r="11" fill="var(--accent-red)"/>
+            <!-- Row 4: Effort saved -->
+            <text x="112" y="152" text-anchor="end" font-size="12.5" fill="var(--text-muted)">省力（effort）</text>
+            <circle cx="166" cy="148" r="4.5" fill="var(--ink)"/>
+            <circle cx="256" cy="148" r="11" fill="var(--accent-red)"/>
+          </svg>
+          <figcaption class="diagram-caption">一个选择带来的多维回报（What a choice pays）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">预测他人的选择时，一定要算清每个选项对他们的声望、工作量和安全感的影响，而不仅仅看薪水。</p>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="chapter" id="ch-06">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">人们最怕犯“会被追责的错”</h2>
+        <span class="chapter-en">People Avoid the Mistake They Will Be Blamed For</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>犯错受到的惩罚并不是平等的。如果你尝试了一个非主流方案却失败了，所有人都看得清清楚楚那是你的主意，<strong>背锅追责（blame）</strong>的人只能是你。但如果你按常规套路办事却失败了，大家只会说“运气不好”，因为换作谁都会这么做。于是人们宁愿选默认方案、选大牌子、多走一道审批，哪怕内心觉得另一个方案更好。一个会被问责的小错，在心理上的分量远胜于一个没人会发现的大错。</p>
+          <p>1970 到 1980 年代，替大公司采购电脑的人当中流传着一句名言：<strong>“没人会因为买了 IBM 而被炒鱿鱼。”</strong>IBM 当时规模最大、名气最响，价格往往比竞争对手贵不少。但只要是 IBM 的机器掉链子，没人会怪采购经理；可要是经理选了一家小厂的机器出了故障，这口锅得背上好几年。于是无数经理多花公司预算买 IBM——他们真正花钱买的，其实是<strong>对自己的保护伞</strong>。所以，每当你指望别人做出大胆选择时，先问一句：如果失败了，谁会挨骂？</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="2×2 追责矩阵：常规选择无论成败均无人追责；非常规选择一旦失败便独揽全部追责">
+            <!-- Column headers -->
+            <text x="150" y="28" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--text-muted)">常规选择（usual）</text>
+            <text x="258" y="28" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--text-muted)">非常规选择（unusual）</text>
+            <!-- Row headers -->
+            <text x="86" y="70" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--text-muted)">成功（works）</text>
+            <text x="86" y="126" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--text-muted)">失败（fails）</text>
+            <!-- Top-left: usual + works -->
+            <rect x="98" y="40" width="102" height="50" rx="4" fill="var(--border)" opacity="0.65"/>
+            <text x="149" y="70" text-anchor="middle" font-size="12" fill="var(--text-muted)">正常过关</text>
+            <!-- Top-right: unusual + works -->
+            <rect x="206" y="40" width="102" height="50" rx="4" fill="var(--border)" opacity="0.65"/>
+            <text x="257" y="70" text-anchor="middle" font-size="12" fill="var(--text-muted)">获得表扬</text>
+            <!-- Bottom-left: usual + fails -->
+            <rect x="98" y="96" width="102" height="50" rx="4" fill="var(--text-muted)" opacity="0.38"/>
+            <text x="149" y="126" text-anchor="middle" font-size="12" fill="var(--text)">归咎运气</text>
+            <!-- Bottom-right: unusual + fails -> BLAME -->
+            <rect x="206" y="96" width="102" height="50" rx="4" fill="var(--accent-red)"/>
+            <text x="257" y="120" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">追责背锅</text>
+            <text x="257" y="137" text-anchor="middle" font-size="11" fill="#ffffff" opacity="0.9">blame</text>
+          </svg>
+          <figcaption class="diagram-caption">失败时谁会被追责（Who gets the blame）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">要预料到人们会拼命避开那个会让自己背锅的错误——哪怕这意味着犯下另一个更严重、只是没人会注意到的错。</p>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="chapter" id="ch-07">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2 class="chapter-title">问清楚：出事了谁来兜底？</h2>
+        <span class="chapter-en">Ask Who Loses If It Goes Wrong</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>现实中有许多人替你做决定，但如果决定搞砸了，他们却<strong>不用一起承担损失</strong>（经济学中典型的委托—代理问题，Principal-Agent problem）。处在那个位置上的人未必粗心大意，但他们会坦然接受你绝不会接受的风险，因为坏结果最终落到你头上，而不是落到他们头上。当对方<strong>一开始就把钱拿到手、等结果真正浮出水面时早就抽身离场</strong>，这种危险就会达到顶峰。</p>
+          <p>最简单的测试方法，就是直接问他们：<strong>“如果这件事搞砸了，对你有什么后果？”</strong>如果对方的收入、声誉或自有资金都会跟着受损，他们就有动力谨慎行事；如果无论成败对方都照拿同样的钱，他们就有充分理由对一切能赚取服务费的方案点头称是。他们的建议也许依然有参考价值，但你必须自己核查，并把更大的权重交给<strong>会和你一起承担损失的人</strong>。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 155" role="img" aria-label="先拿钱后出结果的时间轴：第 0 年拿到报酬，第 3 年结果才真正显现">
+            <!-- Row 1: Paid at 0 -->
+            <text x="68" y="47" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--ink)">拿到报酬</text>
+            <rect x="78" y="32" width="224" height="22" rx="3" fill="var(--border)" opacity="0.6"/>
+            <rect x="78" y="32" width="20" height="22" rx="3" fill="var(--ink)"/>
+            <text x="106" y="47" font-size="11.5" font-weight="600" fill="var(--ink)">← 立刻落袋</text>
+            <!-- Row 2: Result at 3 yrs -->
+            <text x="68" y="92" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--accent-red)">结果显现</text>
+            <rect x="78" y="77" width="224" height="22" rx="3" fill="var(--border)" opacity="0.6"/>
+            <rect x="282" y="77" width="20" height="22" rx="3" fill="var(--accent-red)"/>
+            <text x="274" y="92" text-anchor="end" font-size="11.5" font-weight="600" fill="var(--accent-red)">多年后才爆雷 →</text>
+            <!-- Axis -->
+            <line x1="78" y1="118" x2="302" y2="118" stroke="var(--ink)" stroke-width="1.8"/>
+            <line x1="78" y1="118" x2="78" y2="125" stroke="var(--ink)" stroke-width="1.8"/>
+            <line x1="153" y1="118" x2="153" y2="125" stroke="var(--ink)" stroke-width="1.8"/>
+            <line x1="227" y1="118" x2="227" y2="125" stroke="var(--ink)" stroke-width="1.8"/>
+            <line x1="302" y1="118" x2="302" y2="125" stroke="var(--ink)" stroke-width="1.8"/>
+            <text x="78" y="142" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">0</text>
+            <text x="153" y="142" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">1</text>
+            <text x="227" y="142" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">2</text>
+            <text x="302" y="142" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">3 年</text>
+          </svg>
+          <figcaption class="diagram-caption">当下收钱、多年后出结果（Paid now, result later）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">一个人对风险的判断值得你信任多少，取决于事情搞砸时他和你分担多少损失。</p>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="chapter" id="ch-08">
+      <div class="chapter-header">
+        <span class="chapter-num">08</span>
+        <h2 class="chapter-title">更快到手的奖励往往胜出</h2>
+        <span class="chapter-en">The Reward That Comes Sooner Wins</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>一份很快就能到手的奖励，在人的感觉里远比以后才能拿到的同等奖励大得多，而且几乎人人都会顺着这种感觉行事。雪上加霜的是，许多奖励都在一个<strong>固定截止日期（fixed date）</strong>结算，比如月底、季末或合同到期日。在截止日之前出来的成绩算数，过了那一天就不算数——所以人们会优先选择一切能在截止日前见效的做法，哪怕这会牺牲截止日之后的长期利益。</p>
+          <p>想用好这条规律，先摸清和你打交道的人的三件事：<strong>他们的业绩什么时候结算？到了那天能拿到什么？现在离那天还有多久？</strong>离结算日越近、离目标缺口越大，他们就会推得越猛，也越愿意做出让步来抢时间——不管是给出大折扣、走捷径，还是把该修的隐患拖到下个周期。同样的逻辑也适用于即将离职或合同即将到期的人：一旦他们最后一次考核尘埃落定，他们对走后发生的一切就不太会在意了。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 135" role="img" aria-label="月末结算日临近的紧迫感热力条：从每月第 1 天到第 30 天，颜色由浅灰逐渐加深为深红">
+            <text x="170" y="24" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">越临近结算日，冲刺与让步的压力越大 →</text>
+            <!-- 24 escalating vertical bars from x=26 to x=314 -->
+            <g>
+              <rect x="26" y="40" width="9" height="44" fill="var(--text-muted)" opacity="0.16"/>
+              <rect x="38" y="40" width="9" height="44" fill="var(--text-muted)" opacity="0.20"/>
+              <rect x="50" y="40" width="9" height="44" fill="var(--text-muted)" opacity="0.24"/>
+              <rect x="62" y="40" width="9" height="44" fill="var(--text-muted)" opacity="0.28"/>
+              <rect x="74" y="40" width="9" height="44" fill="var(--text-muted)" opacity="0.33"/>
+              <rect x="86" y="40" width="9" height="44" fill="var(--text-muted)" opacity="0.38"/>
+              <rect x="98" y="40" width="9" height="44" fill="var(--text-muted)" opacity="0.43"/>
+              <rect x="110" y="40" width="9" height="44" fill="var(--text-muted)" opacity="0.48"/>
+              <rect x="122" y="40" width="9" height="44" fill="var(--text-muted)" opacity="0.54"/>
+              <rect x="134" y="40" width="9" height="44" fill="var(--text-muted)" opacity="0.60"/>
+              <rect x="146" y="40" width="9" height="44" fill="var(--ink)" opacity="0.48"/>
+              <rect x="158" y="40" width="9" height="44" fill="var(--ink)" opacity="0.55"/>
+              <rect x="170" y="40" width="9" height="44" fill="var(--ink)" opacity="0.62"/>
+              <rect x="182" y="40" width="9" height="44" fill="var(--ink)" opacity="0.70"/>
+              <rect x="194" y="40" width="9" height="44" fill="var(--ink)" opacity="0.78"/>
+              <rect x="206" y="40" width="9" height="44" fill="var(--ink)" opacity="0.86"/>
+              <rect x="218" y="40" width="9" height="44" fill="var(--ink)" opacity="0.93"/>
+              <rect x="230" y="40" width="9" height="44" fill="var(--ink)"/>
+              <rect x="242" y="40" width="9" height="44" fill="var(--accent-red)" opacity="0.65"/>
+              <rect x="254" y="40" width="9" height="44" fill="var(--accent-red)" opacity="0.74"/>
+              <rect x="266" y="40" width="9" height="44" fill="var(--accent-red)" opacity="0.82"/>
+              <rect x="278" y="40" width="9" height="44" fill="var(--accent-red)" opacity="0.90"/>
+              <rect x="290" y="40" width="9" height="44" fill="var(--accent-red)" opacity="0.95"/>
+              <rect x="302" y="40" width="9" height="44" fill="var(--accent-red)"/>
+            </g>
+            <!-- Labels -->
+            <text x="30" y="106" text-anchor="start" font-size="12" font-weight="600" fill="var(--text-muted)">第 1 天</text>
+            <text x="170" y="106" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">自然月天数（day of the month）</text>
+            <text x="311" y="106" text-anchor="end" font-size="12" font-weight="700" fill="var(--accent-red)">第 30 天</text>
+          </svg>
+          <figcaption class="diagram-caption">考核窗口临近关闭（As the count closes）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">查清对方的奖励在什么日期结算，并预判他们会偏爱一切能在那一天之前兑现的做法。</p>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="chapter" id="ch-09">
+      <div class="chapter-header">
+        <span class="chapter-num">09</span>
+        <h2 class="chapter-title">没人检查的规则，只是一条建议</h2>
+        <span class="chapter-en">A Rule Nobody Checks Is a Suggestion</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>当人们权衡要不要破坏一条规则时，惩罚写得有多重，其实远没有你以为的那么重要。人们真正掂量的是：<strong>惩罚力度 × 被抓到的概率（chance of being caught）</strong>。一张 <strong>200 美元</strong>的罚单，如果每违规 20 次才抓到 1 次，每次违规的平均成本不过 <strong>10 美元</strong>；而一张每次必罚的 <strong>40 美元</strong>罚单，平均成本就是实打实的 <strong>40 美元</strong>——是前者的四倍！犯罪学研究得出的结论完全一致：真正震慑人们不敢越线的，是<strong>有多大概率被抓</strong>，而不是刑罚写得有多严厉。</p>
+          <p>因此，要预测一条规矩会不会被遵守，请估算两件事：违规被发现的频率有多高，以及被发现后实际会发生什么。把两者相乘，再去和违规能拿到的好处比一比。只要好处大于预期代价，这条规则就一定会被打破，而且最先破规的一定是获利最大的人。一条写得再严却没人检查的规矩，几乎预测不了任何行为；相反，<strong>大家亲眼看见上一个违规者落得什么下场</strong>，才最具预测力。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="概率乘以惩罚的面积对比：200美元罚金乘以1/20概率期望成本仅10美元，而40美元必罚的期望成本达40美元">
+            <!-- Baseline -->
+            <line x1="28" y1="126" x2="312" y2="126" stroke="var(--ink)" stroke-width="2"/>
+            <!-- Left: $200 x 1/20 = $10 (full width 100, height 96, 1/20 slice = 5px dark) -->
+            <rect x="46" y="30" width="100" height="96" fill="var(--border)" opacity="0.7"/>
+            <rect x="46" y="30" width="7" height="96" fill="var(--ink)"/>
+            <text x="64" y="50" font-size="15" font-weight="700" fill="var(--ink)">$10</text>
+            <text x="64" y="68" font-size="11" fill="var(--text-muted)">期望代价</text>
+            <text x="96" y="146" text-anchor="middle" font-size="12" fill="var(--text-muted)">$200 × 1/20</text>
+            <!-- Right: $40 x 1 = $40 (full width 100, height 22, all solid red) -->
+            <rect x="190" y="104" width="100" height="22" fill="var(--accent-red)"/>
+            <text x="240" y="94" text-anchor="middle" font-size="16" font-weight="700" fill="var(--accent-red)">$40</text>
+            <text x="240" y="76" text-anchor="middle" font-size="11" fill="var(--accent-red)">期望代价（4 倍）</text>
+            <text x="240" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">$40 × 1（必罚）</text>
+          </svg>
+          <figcaption class="diagram-caption">被抓概率 × 惩罚力度（Chance × penalty）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">想预测人们会不会守规矩，别只看惩罚写得有多重，先问清楚违规被抓到的概率有多大。</p>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="chapter" id="ch-10">
+      <div class="chapter-header">
+        <span class="chapter-num">10</span>
+        <h2 class="chapter-title">共同分摊的成本必然被过度使用</h2>
+        <span class="chapter-en">Shared Costs Get Overused</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>当一群人共同分摊一项费用时，每个人多用一份资源只需付其中一小块成本，却能独享全部好处。假设你和另外五个人出去吃饭平摊账单（共 6 人 AA）：多点一道 <strong>12 美元</strong>的菜，落到你头上只多花 <strong>2 美元</strong>，其余 10 美元由另外五个人替你分担了。整张桌子上每个人都面对着同样便宜的“心理价格”，于是人人都比自己单独买单时多点一点，最后整桌人都得为偏高的总账单埋单。</p>
+          <p>凡是群体一起掏钱的东西，都会发生一模一样的现象。这并不需要任何人特别贪心，每个人只是在理性地回应一个<strong>看起来比真实价格便宜得多</strong>的标价。所以请提前做好预期：公共分摊的资源一定会被用得更狠、爱惜得更少。当你设计费用分摊方式时，请记住——<strong>平均分摊会诱导人人多拿，而按各自实际用量付费才能压住总成本。</strong></p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 140" role="img" aria-label="多点一道 12 美元的菜，自己单付需掏 12 美元，6 人均摊个人只需掏 2 美元">
+            <!-- Vertical axis -->
+            <line x1="94" y1="24" x2="94" y2="118" stroke="var(--ink)" stroke-width="2"/>
+            <!-- Row 1: Alone $12 (width=204) -->
+            <text x="84" y="54" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--ink)">单独买单</text>
+            <rect x="95" y="36" width="204" height="26" rx="2" fill="var(--ink)"/>
+            <text x="290" y="54" text-anchor="end" font-size="13" font-weight="700" fill="var(--bg)">$12</text>
+            <!-- Row 2: Split $2 (width=34) -->
+            <text x="84" y="100" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--accent-red)">6 人均摊</text>
+            <rect x="95" y="82" width="34" height="26" rx="2" fill="var(--accent-red)"/>
+            <text x="138" y="100" font-size="13.5" font-weight="700" fill="var(--accent-red)">$2（仅付 1/6）</text>
+          </svg>
+          <figcaption class="diagram-caption">多点一道 12 美元的菜，个人感知成本（One more $12 dish）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">只要成本是由大家共同分摊的，就要预料到每个人都会比自己单独付钱时用得更多。</p>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="chapter" id="ch-11">
+      <div class="chapter-header">
+        <span class="chapter-num">11</span>
+        <h2 class="chapter-title">用钱定价，反而可能挤走善意</h2>
+        <span class="chapter-en">Paying Can Push Out Goodwill</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>生活中许多事，人们原本根本不是为了奖励才做的，而是出于责任感、善意或体面——而且这些内在动机的力量常常强过金钱。可一旦你给这类行为标上价格或罚款，它就瞬间变成了一笔普通买卖。原本觉得“理应如此”的人，会开始盘算这个价格划不划算，然后干脆掏钱了事。经济学把这叫做<strong>挤出效应（crowding out）</strong>：明码标价的金钱理由，把原本不图回报的内在动机给挤走了。</p>
+          <p>经济学家<strong>乌里·格尼齐（Uri Gneezy）</strong>与<strong>阿尔多·鲁斯蒂奇尼（Aldo Rustichini）</strong>研究了<strong>以色列海法（Haifa）</strong>的 <strong>10 所托儿所</strong>。有时家长会晚来接孩子，导致老师不得不留下来陪着。研究者在其中 <strong>6 所托儿所</strong>引入了一项小额罚款：迟到超过 10 分钟罚 <strong>10 谢克尔（shekels）</strong>。结果迟到接娃的次数非但没降，反而一路飙升到<strong>几乎翻倍</strong>（从每周 8 次涨到约 19 次）。家长原本让老师干等会满心愧疚，而罚款把这份愧疚变成了一笔花点小钱就能买到的延时托管费。更耐人寻味的是，第 17 周取消罚款后，迟到次数依然居高不下，再也回不去了。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 175" role="img" aria-label="托儿所每周迟到接娃次数变化：引入罚款前为 8 次，第 5 至 17 周罚款期间升至近 20 次，取消罚款后仍维持在 19 次，对照组维持平稳">
+            <!-- Shaded fine period (weeks 5 to 17) -->
+            <rect x="86" y="28" width="174" height="106" fill="var(--highlight-fill)"/>
+            <text x="173" y="45" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">实施罚款期（fine）</text>
+            <!-- Axes -->
+            <line x1="28" y1="134" x2="312" y2="134" stroke="var(--ink)" stroke-width="1.8"/>
+            <!-- Ticks: week 1 (x=36), week 5 (x=86), week 17 (x=260), week 20 (x=304) -->
+            <line x1="36" y1="134" x2="36" y2="140" stroke="var(--ink)" stroke-width="1.5"/>
+            <line x1="86" y1="134" x2="86" y2="140" stroke="var(--ink)" stroke-width="1.5"/>
+            <line x1="260" y1="134" x2="260" y2="140" stroke="var(--ink)" stroke-width="1.5"/>
+            <line x1="304" y1="134" x2="304" y2="140" stroke="var(--ink)" stroke-width="1.5"/>
+            <!-- Control group line (muted) -->
+            <polyline points="36,102 52,102 68,94 86,108 110,104 134,100 158,106 184,102 212,105 236,96 260,112 276,104 290,110 304,104"
+                      fill="none" stroke="var(--text-muted)" stroke-width="2" opacity="0.65"/>
+            <!-- Fine group line (accent red) -->
+            <polyline points="36,106 58,108 74,108 86,113 108,92 130,76 150,62 166,82 182,66 206,62 232,62 248,66 260,78 276,66 290,62 304,68"
+                      fill="none" stroke="var(--accent-red)" stroke-width="3"/>
+            <!-- End value labels -->
+            <text x="34" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">8</text>
+            <text x="306" y="56" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">19</text>
+            <!-- Legend -->
+            <text x="292" y="122" text-anchor="end" font-size="10.5" fill="var(--text-muted)">无罚款对照组</text>
+            <!-- X labels -->
+            <text x="36" y="154" text-anchor="middle" font-size="11" fill="var(--text-muted)">1</text>
+            <text x="86" y="154" text-anchor="middle" font-size="11" fill="var(--text-muted)">5</text>
+            <text x="173" y="166" text-anchor="middle" font-size="11" fill="var(--text-muted)">周数（week）</text>
+            <text x="260" y="154" text-anchor="middle" font-size="11" fill="var(--text-muted)">17</text>
+            <text x="304" y="154" text-anchor="middle" font-size="11" fill="var(--text-muted)">20</text>
+          </svg>
+          <figcaption class="diagram-caption">托儿所每周迟到接娃次数（Late pickups a week）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在给人们原本出于责任感去做的事标上价格或罚款之前，请做好准备：价格会取代责任感。</p>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="chapter" id="ch-12">
+      <div class="chapter-header">
+        <span class="chapter-num">12</span>
+        <h2 class="chapter-title">看清你自己的激励机制</h2>
+        <span class="chapter-en">Read Your Own Incentives</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>看穿别人的激励总是容易得多，看清自己的却极难。只要你能从某一个答案里获益，那个答案在你眼里就会显得格外有说服力，而且在这股力量拉着你跑的时候，你丝毫感觉不到它的存在。美国作家<strong>厄普顿·辛克莱（Upton Sinclair）</strong>有一句广为流传的名言：<strong>“如果一个人的薪水取决于他不去理解某件事，那就很难让他理解这件事。”</strong></p>
+          <p>你没法凭空消除这股偏向自己的拉力，但你可以绕开它。在做任何一个<strong>与自身利益相关</strong>的决定之前，先把每个答案能给你带来的好处白纸黑字写下来——包括金钱、体面和省心舒适。然后把同样的事实交给一个<strong>无论结果如何都毫无利害关系的局外人</strong>来判断。如果对方的看法和你相差甚远，这个落差多半不是因为他们没看懂，而是来自你屁股底下的利益。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 135" role="img" aria-label="对同一件事成功概率的判断对比：局外人评估约 45%，身在局中的你评估约 80%">
+            <!-- Scale bar x=36 to 304 (width 268) -->
+            <line x1="36" y1="74" x2="304" y2="74" stroke="var(--ink)" stroke-width="2.5"/>
+            <!-- Ticks: 0%, 25%, 50%, 75%, 100% -->
+            <line x1="36" y1="66" x2="36" y2="82" stroke="var(--ink)" stroke-width="2"/>
+            <line x1="103" y1="68" x2="103" y2="80" stroke="var(--ink)" stroke-width="1.8"/>
+            <line x1="170" y1="68" x2="170" y2="80" stroke="var(--ink)" stroke-width="1.8"/>
+            <line x1="237" y1="68" x2="237" y2="80" stroke="var(--ink)" stroke-width="1.8"/>
+            <line x1="304" y1="66" x2="304" y2="82" stroke="var(--ink)" stroke-width="2"/>
+            <!-- Gap highlight between outsider (~45%, x=156) and you (~80%, x=250) -->
+            <line x1="166" y1="74" x2="240" y2="74" stroke="var(--accent-red)" stroke-width="4" opacity="0.35"/>
+            <!-- Outsider marker -->
+            <circle cx="156" cy="74" r="9.5" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.8"/>
+            <text x="156" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">局外人</text>
+            <text x="156" y="33" text-anchor="middle" font-size="11" fill="var(--text-muted)">outsider</text>
+            <!-- You marker -->
+            <circle cx="250" cy="74" r="9.5" fill="var(--accent-red)"/>
+            <text x="250" y="48" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">局中的你</text>
+            <text x="250" y="33" text-anchor="middle" font-size="11" fill="var(--accent-red)">you</text>
+            <!-- Percentage labels -->
+            <text x="36" y="102" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">0%</text>
+            <text x="103" y="102" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">25%</text>
+            <text x="170" y="102" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">50%</text>
+            <text x="237" y="102" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">75%</text>
+            <text x="304" y="102" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">100%</text>
+          </svg>
+          <figcaption class="diagram-caption">对“这件事能成”的概率判断（Chance it works）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">当你能从某个答案中获益时，先写下自己会得到什么，再请一个毫无利害关系的人替你把关。</p>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="chapter" id="ch-13">
+      <div class="chapter-header">
+        <span class="chapter-num">13</span>
+        <h2 class="chapter-title">顺着任何交易里的资金流向看</h2>
+        <span class="chapter-en">Follow the Money Through Any Deal</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>在许多交易里，钱并不是流向你以为的地方。那个表面上在帮你的人，背后的金主可能是交易对手、第三方公司，或者靠你以后消费的分成赚钱。<strong>只要有一样东西对你免费或便宜得离谱，背后就一定有别人在替你付钱</strong>——而提供服务的人，大体上一定会优先服务那个真正掏钱的人。这一点非常容易被忽略，因为你看不见的付款，给人的感觉就像根本不存在一样。</p>
+          <p>你可以在一张纸上把它画得明明白白：写下你自己的名字和交易里涉及的每一个角色，为每一笔付款画上箭头，标出<strong>谁付给谁、大概付多少、什么时候付</strong>。然后逐一检查你所依赖的每一个人，看看指向他们的箭头是从哪儿来的。如果他们绝大部分收入来自别人而不是你，就要做好心理准备——他们会站在那个人一边，<strong>尤其是在对方利益和你的利益发生冲突的关键节点上</strong>。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="谁在给顾问付钱的资金流向图：你只支付 20%，卖方支付高达 80%">
+            <!-- Left nodes -->
+            <text x="58" y="45" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--text-muted)">你（you）</text>
+            <rect x="64" y="34" width="8" height="14" fill="var(--text-muted)"/>
+            <text x="58" y="114" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--accent-red)">卖方（seller）</text>
+            <rect x="64" y="84" width="8" height="52" fill="var(--accent-red)"/>
+            <!-- Flow 1: You -> Adviser (20%) -->
+            <path d="M 72 34 C 142 34, 178 60, 248 60 L 248 74 C 178 74, 142 48, 72 48 Z" fill="var(--text-muted)" opacity="0.45"/>
+            <text x="158" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">20%</text>
+            <!-- Flow 2: Seller -> Adviser (80%) -->
+            <path d="M 72 84 C 142 84, 178 74, 248 74 L 248 126 C 178 126, 142 136, 72 136 Z" fill="var(--accent-red)"/>
+            <text x="160" y="111" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">80%</text>
+            <!-- Right node: Adviser -->
+            <rect x="248" y="60" width="12" height="66" rx="1" fill="var(--ink)"/>
+            <text x="268" y="90" font-size="12.5" font-weight="700" fill="var(--ink)">顾问</text>
+            <text x="268" y="106" font-size="11" fill="var(--text-muted)">adviser</text>
+          </svg>
+          <figcaption class="diagram-caption">究竟是谁在给顾问发钱（Who pays the adviser）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在任何一笔交易里，都画出谁在什么时候付钱给谁。记住：每个人都会服务那个付给他最多钱的人。</p>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="chapter" id="ch-14">
+      <div class="chapter-header">
+        <span class="chapter-num">14</span>
+        <h2 class="chapter-title">群体比个人更严格地遵循激励</h2>
+        <span class="chapter-en">Crowds Follow Incentives More Closely Than People Do</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>激励机制用来预测<strong>单个人</strong>只是个粗略指南，但用来预测<strong>大群体</strong>却精准得多。任何个体都可能因为习惯、忠诚或个人原则而无视眼前的奖励。可一旦放大到成百上千人，五花八门的个人因素朝各个方向互相抵消，最后净留下来的就是激励本身。正因如此，价格、税收或规则只要稍作调整，整个群体的行为就会沿着你能预测的方向整体移动——哪怕你说不准具体是哪几个人变了。</p>
+          <p>这也意味着，<strong>只要群体足够大，规则里的每一个漏洞都一定会被找出来。</strong>一条大多数人连想都没想过要钻空子的规矩，一旦摆在几千人面前，就必然会被滥用，因为只要有极少数获利最大、或者最不在乎体面的人出手就足够了。所以预测群体行为时，要比预测单个人更相信激励机制，而且一定要问一句：<strong>面对这条白纸黑字的规则，群体里最执着的那个人会怎么把它用到极致？</strong></p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="激励调整前后群体行为散点分布：调整前人群均值偏左，调整后整体分布与均值显著向右偏移">
+            <!-- Row 1: Before -->
+            <text x="30" y="34" font-size="11.5" font-weight="600" fill="var(--text-muted)">调整前（before）</text>
+            <g fill="var(--text-muted)" opacity="0.55">
+              <circle cx="58" cy="54" r="3.2"/><circle cx="65" cy="59" r="3.2"/><circle cx="88" cy="58" r="3.2"/><circle cx="94" cy="52" r="3.2"/>
+              <circle cx="101" cy="56" r="3.2"/><circle cx="108" cy="49" r="3.2"/><circle cx="114" cy="55" r="3.2"/><circle cx="118" cy="62" r="3.2"/>
+              <circle cx="123" cy="50" r="3.2"/><circle cx="128" cy="57" r="3.2"/><circle cx="132" cy="46" r="3.2"/><circle cx="136" cy="53" r="3.2"/>
+              <circle cx="144" cy="56" r="3.2"/><circle cx="149" cy="48" r="3.2"/><circle cx="155" cy="60" r="3.2"/><circle cx="160" cy="52" r="3.2"/>
+              <circle cx="168" cy="55" r="3.2"/><circle cx="178" cy="51" r="3.2"/><circle cx="187" cy="57" r="3.2"/><circle cx="196" cy="50" r="3.2"/>
+              <circle cx="214" cy="60" r="3.2"/>
+            </g>
+            <!-- Before average vertical line (x=138) -->
+            <line x1="138" y1="38" x2="138" y2="70" stroke="var(--ink)" stroke-width="2.6"/>
+
+            <!-- Row 2: After -->
+            <text x="30" y="92" font-size="11.5" font-weight="700" fill="var(--accent-red)">调整后（after）</text>
+            <g fill="var(--accent-red)">
+              <circle cx="102" cy="112" r="3.2"/><circle cx="124" cy="118" r="3.2"/><circle cx="138" cy="114" r="3.2"/><circle cx="148" cy="120" r="3.2"/>
+              <circle cx="158" cy="110" r="3.2"/><circle cx="166" cy="116" r="3.2"/><circle cx="172" cy="122" r="3.2"/><circle cx="179" cy="108" r="3.2"/>
+              <circle cx="186" cy="115" r="3.2"/><circle cx="193" cy="119" r="3.2"/><circle cx="201" cy="112" r="3.2"/><circle cx="208" cy="107" r="3.2"/>
+              <circle cx="214" cy="116" r="3.2"/><circle cx="222" cy="111" r="3.2"/><circle cx="229" cy="118" r="3.2"/><circle cx="236" cy="109" r="3.2"/>
+              <circle cx="244" cy="114" r="3.2"/><circle cx="252" cy="111" r="3.2"/><circle cx="261" cy="119" r="3.2"/><circle cx="272" cy="123" r="3.2"/>
+              <circle cx="290" cy="108" r="3.2"/>
+            </g>
+            <!-- After average vertical line (x=196) -->
+            <line x1="196" y1="96" x2="196" y2="128" stroke="var(--ink)" stroke-width="2.6"/>
+            <!-- Shift arrow -->
+            <line x1="142" y1="84" x2="190" y2="84" stroke="var(--accent-red)" stroke-width="1.8" stroke-dasharray="3 2"/>
+            <polygon points="196,84 188,80 188,88" fill="var(--accent-red)"/>
+
+            <!-- Baseline -->
+            <line x1="28" y1="138" x2="312" y2="138" stroke="var(--ink)" stroke-width="1.8"/>
+            <text x="170" y="155" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">群体行为均值整体右移（average）</text>
+          </svg>
+          <figcaption class="diagram-caption">同一群体在激励改变前后的偏移（One crowd, before and after）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">当许多人面对同一种激励时，群体整体一定会跟着激励走，而且一定会有人钻透规则留下的每一个漏洞。</p>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="chapter" id="ch-15">
+      <div class="chapter-header">
+        <span class="chapter-num">15</span>
+        <h2 class="chapter-title">激励机制解释不了的边界</h2>
+        <span class="chapter-en">Where Incentives Stop Explaining</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>激励机制能解释很多事，但绝不是全部。人还会出于<strong>习惯（habit）</strong>行事——昨天怎么做今天就继续怎么做，根本不会重新权衡得失。人也会出于对某个人、某个团队或某个地方的<strong>忠诚（loyalty）</strong>，以及即便没人看见也依然恪守的<strong>原则（principle）</strong>来行动。很多人捡到装满现金的钱包还是会原封不动交还，尽管私吞既能得钱又没人知道。<strong>一个人想在自己眼里成为什么样的人，有时比任何外部奖励都更强大。</strong></p>
+          <p>因此，把激励机制当作预测单个人的<strong>第一判断</strong>，然后再做校准：对方有没有某种强习惯，会无视奖励推着他们惯性前行？有没有他们忠于的对象会因为这个选择而受伤？有没有一条铁律原则会直接排除掉某些选项？最可靠的证据，永远是他们<strong>过去做过什么</strong>——尤其是<strong>在没人盯着、且做正确的事情需要付出代价的时候</strong>。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 135" role="img" aria-label="驱动一次选择的四种力量构成：激励占最大块，其次是习惯、忠诚与原则">
+            <!-- Stacked bar x=24..316 (width=292) -->
+            <!-- Incentive: 132px (~45%) -->
+            <rect x="24" y="34" width="132" height="36" rx="2" fill="var(--accent-red)"/>
+            <!-- Habit: 66px (~23%) -->
+            <rect x="159" y="34" width="66" height="36" rx="2" fill="var(--ink)"/>
+            <!-- Loyalty: 48px (~16%) -->
+            <rect x="228" y="34" width="48" height="36" rx="2" fill="var(--text-muted)" opacity="0.65"/>
+            <!-- Principle: 40px (~14%) -->
+            <rect x="279" y="34" width="37" height="36" rx="2" fill="var(--border)"/>
+            <!-- Labels below -->
+            <text x="90" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">激励</text>
+            <text x="90" y="108" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">incentive</text>
+
+            <text x="192" y="92" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">习惯</text>
+            <text x="192" y="108" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">habit</text>
+
+            <text x="252" y="92" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text-muted)">忠诚</text>
+            <text x="252" y="108" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">loyalty</text>
+
+            <text x="298" y="92" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text-muted)">原则</text>
+            <text x="298" y="108" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">principle</text>
+          </svg>
+          <figcaption class="diagram-caption">真正驱动一次选择的四种力量（What drives a choice）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">用激励机制做出对他人行为的第一判断，再用他们的习惯、忠诚对象，以及过去在无人监督时的作为来校准。</p>
+      </div>
+    </section>
+
+    <!-- 15 Rules Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 激励机制 15 条核心法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">每个选项的得失</span><span class="r-desc">指望别人前，站对方视角写清每个选项的收益与代价，预判他们会选净回报最高的。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">顾问怎么赚钱</span><span class="r-desc">采纳建议前先查清顾问如何拿钱，以及每个答案（包括“不做”）分别能让他们赚多少。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">奖励胜过口号</span><span class="r-desc">预测组织里的行为，看什么让人加薪升职，别听墙上海报和价值观手册说什么。</span></li>
+        <li><span class="r-num">04</span><span class="r-topic">考核指标必被刷</span><span class="r-desc">别轻信用来考核人的账面数字，查清统计口径，并拿一个无奖金指标做交叉验证。</span></li>
+        <li><span class="r-num">05</span><span class="r-topic">非金钱奖励</span><span class="r-desc">预测选择时，除了薪水，还要算清声望、工作量和安全感这几项隐性回报。</span></li>
+        <li><span class="r-num">06</span><span class="r-topic">避免被追责的错</span><span class="r-desc">人们会拼命躲开会被问责的错，哪怕为此犯下另一个更严重但没人注意的错。</span></li>
+        <li><span class="r-num">07</span><span class="r-topic">出事了谁来兜底</span><span class="r-desc">一个人的风险判断值不值得信，取决于事情搞砸时他和你一起承担多少损失。</span></li>
+        <li><span class="r-num">08</span><span class="r-topic">即时奖励胜出</span><span class="r-desc">搞清对方的业绩在什么日期结算，预判他们会偏爱一切在该日期前见效的做法。</span></li>
+        <li><span class="r-num">09</span><span class="r-topic">概率乘以惩罚</span><span class="r-desc">预测人们会不会守规矩，别只看惩罚多重，更要看违规被抓到的概率有多大。</span></li>
+        <li><span class="r-num">10</span><span class="r-topic">成本分摊必滥用</span><span class="r-desc">只要费用是大家平摊的，每个人都会比自己单独买单时用得更多、爱惜得更少。</span></li>
+        <li><span class="r-num">11</span><span class="r-topic">收费挤走善意</span><span class="r-desc">给人们原本出于责任感做的事标价或罚款前，要预料到价格会取代责任感。</span></li>
+        <li><span class="r-num">12</span><span class="r-topic">审视自身激励</span><span class="r-desc">当你能从某个答案中获益时，写下自己的得失，再请毫无利害关系的局外人把关。</span></li>
+        <li><span class="r-num">13</span><span class="r-topic">追踪资金流向</span><span class="r-desc">任何交易都画出谁在何时付钱给谁——每个人最终都会服务付钱最多的金主。</span></li>
+        <li><span class="r-num">14</span><span class="r-topic">群体与规则漏洞</span><span class="r-desc">大群体整体一定会顺着激励走，而且一定会有人钻透规则留下的每一个漏洞。</span></li>
+        <li><span class="r-num">15</span><span class="r-topic">激励机制的边界</span><span class="r-desc">用激励做第一判断，再结合习惯、忠诚与无人监督时的过往行为来做校准。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（8 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HaAGXiCXUAAlMUa.jpg" alt="How to Use Incentives to Predict How People Will Behave Page 1" loading="lazy">
+          <figcaption>第 1 页：导言 / 01 每个选项的得失 / 02 顾问怎么赚钱（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HaAGX9yX0AABDlw.jpg" alt="How to Use Incentives to Predict How People Will Behave Page 2" loading="lazy">
+          <figcaption>第 2 页：02 顾问怎么赚钱（下） / 03 奖励胜过口号 / 04 考核指标（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HaAGYaGWcAAX1rI.jpg" alt="How to Use Incentives to Predict How People Will Behave Page 3" loading="lazy">
+          <figcaption>第 3 页：04 古德哈特定律（下） / 05 非金钱奖励 / 06 避免被追责（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HaAGY4oW4AASbKQ.jpg" alt="How to Use Incentives to Predict How People Will Behave Page 4" loading="lazy">
+          <figcaption>第 4 页：06 避免被追责（下） / 07 出事了谁来兜底 / 08 即时奖励（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/05_HaAGZUbWQAA0IJh.jpg" alt="How to Use Incentives to Predict How People Will Behave Page 5" loading="lazy">
+          <figcaption>第 5 页：08 即时奖励（下） / 09 概率乘以惩罚 / 10 成本分摊（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/06_HaAGZvTXAAAr2MR.jpg" alt="How to Use Incentives to Predict How People Will Behave Page 6" loading="lazy">
+          <figcaption>第 6 页：10 成本分摊（下） / 11 收费挤走善意 / 12 审视自身激励（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/07_HaAGaLSW4AABOXj.jpg" alt="How to Use Incentives to Predict How People Will Behave Page 7" loading="lazy">
+          <figcaption>第 7 页：12 审视自身激励（下） / 13 追踪资金流向 / 14 群体与规则漏洞（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/08_HaAGanuWQAEotHB.jpg" alt="How to Use Incentives to Predict How People Will Behave Page 8" loading="lazy">
+          <figcaption>第 8 页：14 群体与规则漏洞（下） / 15 激励机制的边界</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）《How to Use Incentives to Predict How People Will Behave》图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>
