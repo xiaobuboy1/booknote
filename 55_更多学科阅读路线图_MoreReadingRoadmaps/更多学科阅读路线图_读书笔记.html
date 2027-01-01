@@ -1,0 +1,2135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>更多学科阅读路线图（从入门到专家）：BookNote 图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-branch-light: #215763;
+      --accent-branch-dark: #6ab5c7;
+      --accent-expert-light: #8a5614;
+      --accent-expert-dark: #e0af64;
+      --road-ink-light: #2a2622;
+      --road-ink-dark: #c8bfb2;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-branch: var(--accent-branch-light);
+      --accent-expert: var(--accent-expert-light);
+      --road-ink: var(--road-ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-branch: var(--accent-branch-dark);
+        --accent-expert: var(--accent-expert-dark);
+        --road-ink: var(--road-ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-branch: light-dark(var(--accent-branch-light), var(--accent-branch-dark));
+        --accent-expert: light-dark(var(--accent-expert-light), var(--accent-expert-dark));
+        --road-ink: light-dark(var(--road-ink-light), var(--road-ink-dark));
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; accent-color: var(--accent-red); }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover { color: var(--accent-red); text-decoration: underline; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 165px;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 29px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a { color: var(--accent-red); text-decoration: none; }
+    .hero-meta a:hover { text-decoration: underline; }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13.5px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a .cnt {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .toc-list a:hover { background: var(--accent-red); color: #ffffff; }
+    .toc-list a:hover .num,
+    .toc-list a:hover .cnt { color: #ffffff; }
+
+    .overview-diagram {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px 16px;
+      margin-bottom: 28px;
+    }
+
+    .overview-diagram-title {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .overview-diagram-title span {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 28px;
+      margin-bottom: 26px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .topic-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--accent-red);
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .rule-box {
+      margin: 0 0 18px;
+      padding: 13px 17px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--accent-red);
+      margin-bottom: 4px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      line-height: 1.66;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .mini-map {
+      margin: 0 0 22px;
+      padding: 10px 14px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .stage-block {
+      margin-bottom: 24px;
+    }
+
+    .stage-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .stage-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 13px;
+    }
+
+    .stage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 11px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+    }
+
+    .stage-badge.start { background: var(--accent-red); }
+    .stage-badge.branch { background: var(--accent-branch); }
+    .stage-badge.expert { background: var(--accent-expert); }
+
+    .stage-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Stage 1: START HERE rails (3 / 4 / 5 books) */
+    .start-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .start-grid.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .start-grid.has-5 {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .start-grid.has-5 .book-card:nth-child(-n+3) {
+      grid-column: span 2;
+    }
+
+    .start-grid.has-5 .book-card:nth-child(n+4) {
+      grid-column: span 3;
+    }
+
+    .book-card {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .step-badge {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-red);
+      color: #ffffff;
+      font-family: var(--font-serif);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .step-badge.branch-num { background: var(--accent-branch); }
+    .step-badge.expert-num { background: var(--accent-expert); }
+
+    .book-info { min-width: 0; flex: 1; }
+
+    .book-zh {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text);
+      margin: 0 0 2px;
+    }
+
+    .book-en {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin: 0 0 5px;
+    }
+
+    .book-en em {
+      font-style: italic;
+      color: var(--text);
+      opacity: 0.88;
+    }
+
+    .book-why {
+      margin: 0;
+      font-size: 13.8px;
+      line-height: 1.58;
+      color: var(--text);
+    }
+
+    /* Stage 2: BRANCHES */
+    .branches-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .branches-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .branches-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .branch-card {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .branch-head {
+      background: color-mix(in srgb, var(--accent-branch) 14%, var(--surface-muted));
+      border-bottom: 1px solid var(--border);
+      padding: 11px 15px;
+    }
+
+    .branch-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .branch-en {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-branch);
+    }
+
+    .branch-desc {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .branch-list {
+      list-style: none;
+      margin: 0;
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .branch-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding-bottom: 11px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .branch-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    /* Stage 3: EXPERT 6-book or 9-book grid */
+    .expert-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .expert-card {
+      background: color-mix(in srgb, var(--accent-expert) 6%, var(--surface-muted));
+      border: 1px solid color-mix(in srgb, var(--accent-expert) 28%, var(--border));
+      border-radius: 10px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    /* Summary & Usage Guide Section */
+    .summary-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px 28px;
+      margin-bottom: 26px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .summary-table th,
+    .summary-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .summary-table th {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-muted);
+      white-space: nowrap;
+    }
+
+    .summary-table tr:last-child td { border-bottom: none; }
+
+    .summary-table a {
+      color: var(--accent-red);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .summary-table a:hover { text-decoration: underline; }
+
+    .usage-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .usage-card {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+
+    .usage-card h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      color: var(--accent-red);
+    }
+
+    .usage-card p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .cross-note {
+      margin-top: 18px;
+      padding: 13px 16px;
+      background: var(--surface-muted);
+      border-left: 3px solid var(--accent-red);
+      border-radius: 0 8px 8px 0;
+      font-size: 13.8px;
+      color: var(--text);
+    }
+
+    .cross-note strong { color: var(--accent-red); }
+
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker { display: none; }
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+    details.originals[open] summary::after { content: "收起原图 ▴"; }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid a { display: block; }
+    .originals-grid img { width: 100%; height: auto; display: block; }
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 920px) {
+      .start-grid.cols-3,
+      .branches-grid.cols-3,
+      .expert-grid,
+      .usage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .start-grid.has-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .start-grid.has-5 .book-card:nth-child(-n+3),
+      .start-grid.has-5 .book-card:nth-child(n+4) { grid-column: auto; }
+    }
+
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero-cover { margin: 0 auto; width: 145px; }
+      .hero-meta { justify-content: center; }
+      .chapter { padding: 20px 16px; }
+      .chapter-en { display: none; }
+      .start-grid,
+      .start-grid.cols-3,
+      .start-grid.has-5,
+      .branches-grid.cols-2,
+      .branches-grid.cols-3,
+      .expert-grid,
+      .usage-grid { grid-template-columns: 1fr; }
+      .summary-section { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回精选图文读书笔记书架</a>
+
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_Haxz11wWIAAzOtY.jpg" alt="更多学科阅读路线图封面（人工智能路线图）">
+      <div>
+        <div class="hero-kicker">BookNote · More Reading Roadmaps · 8-Discipline Sequel</div>
+        <h1>更多学科阅读路线图（从入门到专家）</h1>
+        <p class="hero-subtitle">《十大学科阅读路线图》续篇：覆盖人工智能、东方哲学、美国史、商学与管理、神经科学、英国文学、第二次世界大战史与计算机科学八大学科，按「共同起步 → 兴趣分支 → 专家原典」三阶公路路径编排 231 部核心经典。</p>
+        <div class="hero-meta">
+          <span>原帖作者：BookNote（@BookNoteApp）</span>
+          <span>规模：8 大学科 · 31 条分支 · 231 部独立著作</span>
+          <span>发布日期：2026-12-30</span>
+          <span><a href="https://x.com/BookNoteApp/status/2138211752525602975" target="_blank" rel="noopener noreferrer">原帖链接 ↗</a></span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="八大学科快速目录">
+      <p class="toc-title">八大学科阅读路线导航（点击直达）</p>
+      <ul class="toc-list">
+        <li><a href="#d01"><span class="num">01</span> 人工智能 <span class="cnt">27本</span></a></li>
+        <li><a href="#d02"><span class="num">02</span> 东方哲学 <span class="cnt">28本</span></a></li>
+        <li><a href="#d03"><span class="num">03</span> 美国史 <span class="cnt">30本</span></a></li>
+        <li><a href="#d04"><span class="num">04</span> 商学与管理 <span class="cnt">30本</span></a></li>
+        <li><a href="#d05"><span class="num">05</span> 神经科学 <span class="cnt">27本</span></a></li>
+        <li><a href="#d06"><span class="num">06</span> 英国文学 <span class="cnt">31本</span></a></li>
+        <li><a href="#d07"><span class="num">07</span> 第二次世界大战史 <span class="cnt">31本</span></a></li>
+        <li><a href="#d08"><span class="num">08</span> 计算机科学 <span class="cnt">27本</span></a></li>
+        <li><a href="#starter-table"><span class="num">★</span> 跨学科总览与使用建议</a></li>
+        <li><a href="#originals"><span class="num">图</span> 8 张高清原图画廊</a></li>
+      </ul>
+    </nav>
+
+    <section class="overview-diagram" aria-label="三阶路线图通用结构示意图">
+      <h2 class="overview-diagram-title">如何读懂这套「公路式」阅读路线图 <span>本辑 8 张路线图延续统一的三阶递进拓扑，规模与支线更贴合各学科特点</span></h2>
+      <div class="svg-wrap">
+        <svg viewBox="0 0 960 154" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="从入门起步到兴趣分支再到专家原典的三阶路径示意图">
+          <defs>
+            <marker id="arrow-main" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="currentColor" />
+            </marker>
+          </defs>
+          <g style="color: var(--road-ink);">
+            <line x1="274" y1="77" x2="326" y2="77" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity="0.22"/>
+            <line x1="274" y1="77" x2="322" y2="77" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-main)"/>
+            <line x1="634" y1="77" x2="686" y2="77" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity="0.22"/>
+            <line x1="634" y1="77" x2="682" y2="77" stroke="currentColor" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrow-main)"/>
+          </g>
+          <rect x="10" y="14" width="264" height="126" rx="12" fill="var(--surface-muted)" stroke="var(--accent-red)" stroke-width="1.6"/>
+          <rect x="24" y="26" width="128" height="24" rx="6" fill="var(--accent-red)"/>
+          <text x="88" y="42" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">① 入门起步 START HERE</text>
+          <text x="24" y="72" fill="var(--text)" font-size="14.5" font-weight="700">3–5 本共同打底书（序贯通读）</text>
+          <text x="24" y="95" fill="var(--text-muted)" font-size="12.5">从极简通史、经典短篇或零门槛指南出发，</text>
+          <text x="24" y="114" fill="var(--text-muted)" font-size="12.5">先校正误区，搭好全学科的认知骨架。</text>
+          <rect x="330" y="14" width="304" height="126" rx="12" fill="var(--surface-muted)" stroke="var(--accent-branch)" stroke-width="1.6"/>
+          <rect x="344" y="26" width="150" height="24" rx="6" fill="var(--accent-branch)"/>
+          <text x="419" y="42" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">② 兴趣分支 BRANCHES</text>
+          <text x="344" y="72" fill="var(--text)" font-size="14.5" font-weight="700">3–4 条并行专线（每支 4–6 本）</text>
+          <text x="344" y="95" fill="var(--text-muted)" font-size="12.5">按方向自选一条或多条主线切入，</text>
+          <text x="344" y="114" fill="var(--text-muted)" font-size="12.5">每条支线内部按由浅入深严格编号递进。</text>
+          <rect x="690" y="14" width="260" height="126" rx="12" fill="var(--surface-muted)" stroke="var(--accent-expert)" stroke-width="1.6"/>
+          <rect x="704" y="26" width="128" height="24" rx="6" fill="var(--accent-expert)"/>
+          <text x="768" y="42" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">③ 专家进阶 EXPERT</text>
+          <text x="704" y="72" fill="var(--text)" font-size="14.5" font-weight="700">6–9 部硬核原典（蛇形收敛）</text>
+          <text x="704" y="95" fill="var(--text-muted)" font-size="12.5">多支线最终汇入学科基石级教材与原著，</text>
+          <text x="704" y="114" fill="var(--text-muted)" font-size="12.5">直面数学推导、原典注释与学术前沿。</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== 01 人工智能 ==================== -->
+    <section class="chapter" id="d01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">人工智能</h2>
+        <span class="topic-pill">27 本 · 3 条分支</span>
+        <span class="chapter-en">How to study artificial intelligence — from beginner to expert</span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">路线导读</span>
+        <p class="rule-text">先读三本零公式导论，从 1950 年代演进一路梳理到 ChatGPT 时代的大语言模型；随后分流至「动手构建」「心智与机器」「风险与安全」三条各具深度的六步专线；最后在专家区沿 AIMA、ESL、PRML、强化学习、RLHF 与概率机器学习进阶专题完成硬核收官（原图特别提示：进入专家六书前应先走完「动手构建」支线）。</p>
+      </div>
+      <div class="mini-map svg-wrap">
+        <svg viewBox="0 0 920 58" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="人工智能路线拓扑">
+          <rect x="4" y="11" width="166" height="36" rx="8" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.3"/>
+          <text x="87" y="34" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">① 起步阶梯（1–3）</text>
+          <line x1="170" y1="29" x2="210" y2="29" stroke="var(--road-ink)" stroke-width="1.8" stroke-dasharray="5 3"/>
+          <rect x="210" y="6" width="496" height="46" rx="8" fill="var(--surface)" stroke="var(--accent-branch)" stroke-width="1.3"/>
+          <text x="458" y="24" text-anchor="middle" fill="var(--accent-branch)" font-size="11.5" font-weight="700">② 三条兴趣分支（每支 4–9，共 6 本）</text>
+          <text x="458" y="43" text-anchor="middle" fill="var(--text)" font-size="12">动手构建（数学与代码） ｜ 心智与机器（机器能思考吗） ｜ 风险与安全（忧虑与怀疑）</text>
+          <line x1="706" y1="29" x2="746" y2="29" stroke="var(--road-ink)" stroke-width="1.8" stroke-dasharray="5 3"/>
+          <rect x="746" y="11" width="170" height="36" rx="8" fill="var(--surface)" stroke="var(--accent-expert)" stroke-width="1.3"/>
+          <text x="831" y="34" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">③ 专家原典（10–15）</text>
+        </svg>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <span class="stage-badge start">① 入门起步 · START HERE</span>
+          <span class="stage-sub">按 1 → 3 顺序通读，看懂人工智能的来龙去脉与现代语言模型</span>
+        </div>
+        <div class="start-grid cols-3">
+          <article class="book-card">
+            <span class="step-badge">1</span>
+            <div class="book-info">
+              <h3 class="book-zh">《人工智能简史》</h3>
+              <p class="book-en"><em>A Brief History of Artificial Intelligence</em> · Michael Wooldridge</p>
+              <p class="book-why">从 1950 年代起人们做过哪些尝试，以及它们为何失败或成功。</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <span class="step-badge">2</span>
+            <div class="book-info">
+              <h3 class="book-zh">《人工智能》</h3>
+              <p class="book-en"><em>Artificial Intelligence</em> · Melanie Mitchell</p>
+              <p class="book-why">讲清学习型机器究竟如何运作，又会在哪些地方翻车。</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <span class="step-badge">3</span>
+            <div class="book-info">
+              <h3 class="book-zh">《奇异新心智》</h3>
+              <p class="book-en"><em>These Strange New Minds</em> · Christopher Summerfield</p>
+              <p class="book-why">将人工智能的故事延续到 ChatGPT 一类的现代语言模型。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <span class="stage-badge branch">② 兴趣分支 · NOW CHOOSE WHAT INTERESTS YOU</span>
+          <span class="stage-sub">三条并行路线，每条按 4 → 9 逐级深入</span>
+        </div>
+        <div class="branches-grid cols-3">
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">动手构建 <span class="branch-en">Build it</span></h3>
+              <p class="branch-desc">the maths and the code · 数学与代码实战</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">4</span><div class="book-info"><h4 class="book-zh">《机器为何能学习》</h4><p class="book-en"><em>Why Machines Learn</em> · Anil Ananthaswamy</p><p class="book-why">用历史叙事的方式讲透现代 AI 背后的核心数学。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">5</span><div class="book-info"><h4 class="book-zh">《统计学习导论》</h4><p class="book-en"><em>An Introduction to Statistical Learning</em> · James, Witten and others</p><p class="book-why">第一本正经教材；配套习题需要基础 Python 功底。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《机器学习的数学》</h4><p class="book-en"><em>Mathematics for Machine Learning</em> · Deisenroth, Faisal and Ong</p><p class="book-why">补齐后续所有进阶教材都会默认你掌握的数学工具。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《机器学习实战》</h4><p class="book-en"><em>Hands-On Machine Learning</em> · Aurélien Géron</p><p class="book-why">现在开始真正动手，用 PyTorch 搭建可运行的模型。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">8</span><div class="book-info"><h4 class="book-zh">《理解深度学习》</h4><p class="book-en"><em>Understanding Deep Learning</em> · Simon J. D. Prince</p><p class="book-why">系统梳理你亲手搭建的那些神经网络背后的深层理论。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">9</span><div class="book-info"><h4 class="book-zh">《从零构建大语言模型》</h4><p class="book-en"><em>Build a Large Language Model</em> · Sebastian Raschka</p><p class="book-why">亲手从零编写一个小型 GPT 语言模型。</p></div></li>
+            </ol>
+          </div>
+
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">心智与机器 <span class="branch-en">Minds and machines</span></h3>
+              <p class="branch-desc">can a machine think? · 机器能思考吗？</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">4</span><div class="book-info"><h4 class="book-zh">《智能简史》</h4><p class="book-en"><em>A Brief History of Intelligence</em> · Max Bennett</p><p class="book-why">以生物大脑的演化突破为镜，与现代人工智能对照。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">5</span><div class="book-info"><h4 class="book-zh">《思维法则》</h4><p class="book-en"><em>The Laws of Thought</em> · Tom Griffiths</p><p class="book-why">用数学刻画人类思考的三大核心范式。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《哥德尔、埃舍尔、巴赫》</h4><p class="book-en"><em>Gödel, Escher, Bach</em> · Douglas R. Hofstadter</p><p class="book-why">探讨「心智」如何从看似简单的形式规则中涌现。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《计算机仍不能做什么》</h4><p class="book-en"><em>What Computers Still Can’t Do</em> · Hubert L. Dreyfus</p><p class="book-why">哲学家对符号主义、规则驱动型 AI 的经典批判。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">8</span><div class="book-info"><h4 class="book-zh">《什么是智能？》</h4><p class="book-en"><em>What Is Intelligence?</em> · Blaise Agüera y Arcas</p><p class="book-why">针锋相对的反面论证：今天的 AI 已经拥有真正的智能。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">9</span><div class="book-info"><h4 class="book-zh">《心智设计（第三版）》</h4><p class="book-en"><em>Mind Design III</em> · Haugeland, Craver and Klein</p><p class="book-why">精选从图灵到深度学习时代最具里程碑意义的经典论文。</p></div></li>
+            </ol>
+          </div>
+
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">风险与安全 <span class="branch-en">Risk and safety</span></h3>
+              <p class="branch-desc">the worried and the sceptical · 忧虑派与怀疑派</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">4</span><div class="book-info"><h4 class="book-zh">《对齐问题》</h4><p class="book-en"><em>The Alignment Problem</em> · Brian Christian</p><p class="book-why">剖析为何人工智能并不总是按照人类的真实意图行事。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">5</span><div class="book-info"><h4 class="book-zh">《人类兼容》</h4><p class="book-en"><em>Human Compatible</em> · Stuart Russell</p><p class="book-why">忧虑派视角：人类为何以及如何可能丧失对 AI 的控制。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《超级智能》</h4><p class="book-en"><em>Superintelligence</em> · Nick Bostrom</p><p class="book-why">忧虑派在 2014 年写下的系统化长篇推演与战略思考。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《AI 蛇油》</h4><p class="book-en"><em>AI Snake Oil</em> · Arvind Narayanan and Sayash Kapoor</p><p class="book-why">怀疑派视角：逐一拆解哪些关于 AI 能力的宣传言过其实。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">8</span><div class="book-info"><h4 class="book-zh">《AI 骗局》</h4><p class="book-en"><em>The AI Con</em> · Emily M. Bender and Alex Hanna</p><p class="book-why">怀疑派进一步指出：AI 带来的社会伤害此时此刻已然发生。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">9</span><div class="book-info"><h4 class="book-zh">《人工智能安全、伦理与社会导论》</h4><p class="book-en"><em>Introduction to AI Safety, Ethics, and Society</em> · Dan Hendrycks</p><p class="book-why">全面覆盖 AI 安全、伦理与社会治理议题的大学标准教材。</p></div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <span class="stage-badge expert">③ 专家进阶 · EXPERT</span>
+          <span class="stage-sub">按 10 → 15 蛇形登顶（建议先完成「动手构建」支线再读这 6 部）</span>
+        </div>
+        <div class="expert-grid">
+          <article class="expert-card"><span class="step-badge expert-num">10</span><div class="book-info"><h4 class="book-zh">《人工智能：现代方法》</h4><p class="book-en"><em>Artificial Intelligence: A Modern Approach</em> · Russell and Norvig</p><p class="book-why">AI 百科全书式圣经；原图注明需先走完「动手构建」之路。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">11</span><div class="book-info"><h4 class="book-zh">《统计学习基础》</h4><p class="book-en"><em>The Elements of Statistical Learning</em> · Hastie, Tibshirani and Friedman</p><p class="book-why">统计学习领域（ESL）背后完整而严密的数学理论体系。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">12</span><div class="book-info"><h4 class="book-zh">《模式识别与机器学习》</h4><p class="book-en"><em>Pattern Recognition and Machine Learning</em> · Christopher M. Bishop</p><p class="book-why">从概率论视角重新构筑机器学习的经典巨著（PRML）。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">13</span><div class="book-info"><h4 class="book-zh">《强化学习》</h4><p class="book-en"><em>Reinforcement Learning</em> · Sutton and Barto</p><p class="book-why">奠基性教材：深入剖析机器如何通过试错与反馈学会决策。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">14</span><div class="book-info"><h4 class="book-zh">《基于人类反馈的强化学习》</h4><p class="book-en"><em>Reinforcement Learning from Human Feedback</em> · Nathan Lambert</p><p class="book-why">系统详解强化学习（RLHF）如何塑形现代对话大模型。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">15</span><div class="book-info"><h4 class="book-zh">《概率机器学习：进阶专题》</h4><p class="book-en"><em>Probabilistic Machine Learning: Advanced Topics</em> · Kevin P. Murphy</p><p class="book-why">面向研究生与一线科研人员的现代概率机器学习巅峰参考书。</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02 东方哲学 ==================== -->
+    <section class="chapter" id="d02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">东方哲学</h2>
+        <span class="topic-pill">28 本 · 4 条分支</span>
+        <span class="chapter-en">How to read Eastern philosophy — from beginner to expert</span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">路线导读</span>
+        <p class="rule-text">由罗睺罗《佛陀的启示》与印度、中国古典哲学两部清晰导论起步，继而并行展开儒家、道家、佛家与印度教思想四条核心传统；本辑唯一设有 9 部专家原典（8–16）的学科，将印度中观与不二论、宋明理学（朱熹与王阳明）以及日本禅宗与京都学派（道元与西田几多郎）连成横跨印、中、日的东方思想大脉络。</p>
+      </div>
+      <div class="mini-map svg-wrap">
+        <svg viewBox="0 0 920 58" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="东方哲学路线拓扑">
+          <rect x="4" y="11" width="166" height="36" rx="8" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.3"/>
+          <text x="87" y="34" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">① 起步阶梯（1–3）</text>
+          <line x1="170" y1="29" x2="210" y2="29" stroke="var(--road-ink)" stroke-width="1.8" stroke-dasharray="5 3"/>
+          <rect x="210" y="6" width="496" height="46" rx="8" fill="var(--surface)" stroke="var(--accent-branch)" stroke-width="1.3"/>
+          <text x="458" y="24" text-anchor="middle" fill="var(--accent-branch)" font-size="11.5" font-weight="700">② 四条兴趣分支（每支 4–7，共 4 本）</text>
+          <text x="458" y="43" text-anchor="middle" fill="var(--text)" font-size="12">儒家与墨家 ｜ 道家 ｜ 佛家 ｜ 印度教思想</text>
+          <line x1="706" y1="29" x2="746" y2="29" stroke="var(--road-ink)" stroke-width="1.8" stroke-dasharray="5 3"/>
+          <rect x="746" y="11" width="170" height="36" rx="8" fill="var(--surface)" stroke="var(--accent-expert)" stroke-width="1.3"/>
+          <text x="831" y="34" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">③ 专家原典（8–16）</text>
+        </svg>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <span class="stage-badge start">① 入门起步 · START HERE</span>
+          <span class="stage-sub">按 1 → 3 顺序通读，先搭起南亚与东亚古典哲学的全局坐标系</span>
+        </div>
+        <div class="start-grid cols-3">
+          <article class="book-card">
+            <span class="step-badge">1</span>
+            <div class="book-info">
+              <h3 class="book-zh">《佛陀的启示》</h3>
+              <p class="book-en"><em>What the Buddha Taught</em> · Walpola Rahula</p>
+              <p class="book-why">篇幅精短的第一本入门书，无需任何背景知识即可读懂。</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <span class="step-badge">2</span>
+            <div class="book-info">
+              <h3 class="book-zh">《古典印度哲学》</h3>
+              <p class="book-en"><em>Classical Indian Philosophy</em> · Peter Adamson and Jonardon Ganeri</p>
+              <p class="book-why">用短小章节逐一勾勒印度古典时期相互争鸣的各大流派。</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <span class="step-badge">3</span>
+            <div class="book-info">
+              <h3 class="book-zh">《中国古典哲学导论》</h3>
+              <p class="book-en"><em>Introduction to Classical Chinese Philosophy</em> · Bryan W. Van Norden</p>
+              <p class="book-why">系统覆盖孔子、道家以及先秦诸子彼此回应的思想脉络。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <span class="stage-badge branch">② 兴趣分支 · NOW CHOOSE WHAT INTERESTS YOU</span>
+          <span class="stage-sub">四条传统主线，每支按 4 → 7 深入原典与注疏</span>
+        </div>
+        <div class="branches-grid cols-2">
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">儒家（及墨家挑战） <span class="branch-en">Confucians</span></h3>
+              <p class="branch-desc">and the critic they answered · 儒家及其回应的批评者</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">4</span><div class="book-info"><h4 class="book-zh">《论语》</h4><p class="book-en"><em>Analects</em> · Confucius, tr. Slingerland</p><p class="book-why">孔子语录原典，并附各章历代传统注疏评解。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">5</span><div class="book-info"><h4 class="book-zh">《墨子选译》</h4><p class="book-en"><em>The Essential Mòzǐ</em> · Mozi, tr. Chris Fraser</p><p class="book-why">儒家的重量级批评者：主张「兼爱」，对所有人一视同仁。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《孟子》</h4><p class="book-en"><em>Mengzi</em> · Mengzi, tr. Van Norden</p><p class="book-why">正面回应墨子质疑，力倡「性善论」与仁政之源。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《荀子全译》</h4><p class="book-en"><em>Xunzi: The Complete Text</em> · Xunzi, tr. Eric L. Hutton</p><p class="book-why">与孟子针锋相对：认为善并非天生，必须经由礼法后天习得。</p></div></li>
+            </ol>
+          </div>
+
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">道家 <span class="branch-en">Taoists</span></h3>
+              <p class="branch-desc">living in step with nature · 顺应自然而居</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">4</span><div class="book-info"><h4 class="book-zh">《老子道德经》</h4><p class="book-en"><em>The Daodejing of Laozi</em> · Laozi, tr. Philip J. Ivanhoe</p><p class="book-why">81 章极为凝练的短章，配有清晰易懂的学术注释。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">5</span><div class="book-info"><h4 class="book-zh">《庄子全译》</h4><p class="book-en"><em>The Complete Works of Zhuangzi</em> · Zhuangzi, tr. Burton Watson</p><p class="book-why">篇幅更宏阔、笔调更幽默，借汪洋恣肆的寓言说理。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《列子》</h4><p class="book-en"><em>The Book of Lieh-tzǔ</em> · Liezi, tr. A. C. Graham</p><p class="book-why">较晚成书的道家经典，气质与思想旨趣最贴近《庄子》。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《老子道德经注》（王弼注本）</h4><p class="book-en"><em>The Classic of the Way and Virtue</em> · Laozi and Wang Bi, tr. Lynn</p><p class="book-why">重读《老子》，借魏晋玄学大师王弼的经典注疏进入更深层。</p></div></li>
+            </ol>
+          </div>
+
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">佛家 <span class="branch-en">Buddhists</span></h3>
+              <p class="branch-desc">suffering and the self · 苦谛与无我</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">4</span><div class="book-info"><h4 class="book-zh">《佛陀的话语》</h4><p class="book-en"><em>In the Buddha’s Words</em> · ed. and tr. Bhikkhu Bodhi</p><p class="book-why">巴利语早期经典选集，按主题系统编排并附导读。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">5</span><div class="book-info"><h4 class="book-zh">《作为哲学的佛教》</h4><p class="book-en"><em>Buddhism as Philosophy</em> · Mark Siderits</p><p class="book-why">以当代分析哲学的方法，一步步检验佛教核心论证。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《入菩萨行论》</h4><p class="book-en"><em>The Bodhicaryāvatāra</em> · Śāntideva, tr. Crosby, Skilton</p><p class="book-why">寂天大乘经典：探讨如何为利乐一切众生而活。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《六祖坛经》</h4><p class="book-en"><em>The Platform Sutra of the Sixth Patriarch</em> · tr. Philip B. Yampolsky</p><p class="book-why">源自中国本土的早期禅宗基石原典。</p></div></li>
+            </ol>
+          </div>
+
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">印度教思想 <span class="branch-en">Hindu thought</span></h3>
+              <p class="branch-desc">the self and ultimate reality · 自我与终极实在</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">4</span><div class="book-info"><h4 class="book-zh">《奥义书》</h4><p class="book-en"><em>Upaniṣads</em> · tr. Patrick Olivelle</p><p class="book-why">后世所有印度教思想家不断诠释的源头经典文本。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">5</span><div class="book-info"><h4 class="book-zh">《薄伽梵歌》</h4><p class="book-en"><em>The Bhagavad Gita</em> · tr. George Thompson</p><p class="book-why">直面伦理两难：当履行职责充满痛苦时，人该如何行动？</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《瑜伽经》</h4><p class="book-en"><em>The Yoga Sūtras of Patañjali</em> · Patañjali, tr. Edwin F. Bryant</p><p class="book-why">结合传统注疏，系统讲解调伏心识与专注修习之道。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《正理经》</h4><p class="book-en"><em>The Nyāya-sūtra</em> · tr. Dasti and Phillips</p><p class="book-why">印度古典逻辑学派（正理派）如何严密论证「自我」的存在。</p></div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <span class="stage-badge expert">③ 专家进阶 · EXPERT</span>
+          <span class="stage-sub">按 8 → 16 蛇形贯穿印度大乘与吠檀多、宋明理学与日本近现代哲学（共 9 部）</span>
+        </div>
+        <div class="expert-grid">
+          <article class="expert-card"><span class="step-badge expert-num">8</span><div class="book-info"><h4 class="book-zh">《印度佛教哲学的黄金时代》</h4><p class="book-en"><em>The Golden Age of Indian Buddhist Philosophy</em> · Jan Westerhoff</p><p class="book-why">在直面最艰深佛典之前，先完整绘出印度佛教诸派地图。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">9</span><div class="book-info"><h4 class="book-zh">《龙树的中观》（《中论》）</h4><p class="book-en"><em>Nāgārjuna’s Middle Way</em> · tr. Siderits and Katsura</p><p class="book-why">严密论证万物皆缘起性空，没有任何事物能独立自存。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">10</span><div class="book-info"><h4 class="book-zh">《千教论》</h4><p class="book-en"><em>A Thousand Teachings</em> · Śaṅkara, tr. Sengaku Mayeda</p><p class="book-why">不二论大师商羯罗代表作：论证「梵我合一」、自我即终极实在。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">11</span><div class="book-info"><h4 class="book-zh">《神圣之我与人类之我》</h4><p class="book-en"><em>Divine Self, Human Self</em> · Chakravarthi Ram-Prasad</p><p class="book-why">将商羯罗与他最伟大的劲敌罗摩奴阇进行深度思想对读。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">12</span><div class="book-info"><h4 class="book-zh">《学为圣贤》（《朱子语类》选）</h4><p class="book-en"><em>Learning to Be a Sage</em> · Zhu Xi, tr. Daniel K. Gardner</p><p class="book-why">朱熹在佛教兴盛数百年之后，全面重建儒家形而上学体系。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">13</span><div class="book-info"><h4 class="book-zh">《传习录》</h4><p class="book-en"><em>Instructions for Practical Living</em> · Wang Yangming, tr. Wing-tsit Chan</p><p class="book-why">王阳明回应朱熹：知行合一，心即理也。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">14</span><div class="book-info"><h4 class="book-zh">《日本哲学简史》</h4><p class="book-en"><em>Engaging Japanese Philosophy</em> · Thomas P. Kasulis</p><p class="book-why">为紧随其后的两位日本哲学巨擘做好脉络铺垫。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">15</span><div class="book-info"><h4 class="book-zh">《道元〈正法眼藏〉精要》</h4><p class="book-en"><em>The Heart of Dōgen’s Shōbōgenzō</em> · Dōgen, tr. Waddell and Abe</p><p class="book-why">日本曹洞宗祖师道元关于修行、时间与自我的高难度禅学名篇。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">16</span><div class="book-info"><h4 class="book-zh">《善的研究》</h4><p class="book-en"><em>An Inquiry into the Good</em> · Nishida Kitarō, tr. Abe and Ives</p><p class="book-why">日本现代哲学奠基人西田几多郎正面回应西方哲学的代表作。</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03 美国史 ==================== -->
+    <section class="chapter" id="d03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">美国史</h2>
+        <span class="topic-pill">30 本 · 4 条分支</span>
+        <span class="chapter-en">How to study American history — from beginner to expert</span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">路线导读</span>
+        <p class="rule-text">入门四书别具匠心：先用短章通史打底，再将保守派史家《希望之地》与批判视角大学教材《给我自由！》并置对读，并以《独立宣言》与《美国宪法》原典收束；四条分支严格按时代切分（立国时代、内战与重建、工业时代、当代美国），专家六书则汇聚原住民史、奴隶制悖论、微观史学、托克维尔、移民法与保守派思想史六大史学方法论典范。</p>
+      </div>
+      <div class="mini-map svg-wrap">
+        <svg viewBox="0 0 920 58" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="美国史路线拓扑">
+          <rect x="4" y="11" width="166" height="36" rx="8" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.3"/>
+          <text x="87" y="34" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">① 起步阶梯（1–4）</text>
+          <line x1="170" y1="29" x2="210" y2="29" stroke="var(--road-ink)" stroke-width="1.8" stroke-dasharray="5 3"/>
+          <rect x="210" y="6" width="496" height="46" rx="8" fill="var(--surface)" stroke="var(--accent-branch)" stroke-width="1.3"/>
+          <text x="458" y="24" text-anchor="middle" fill="var(--accent-branch)" font-size="11.5" font-weight="700">② 四条断代分支（每支 5–9，共 5 本）</text>
+          <text x="458" y="43" text-anchor="middle" fill="var(--text)" font-size="12">立国时代 ｜ 内战与重建 ｜ 工业时代 ｜ 当代美国</text>
+          <line x1="706" y1="29" x2="746" y2="29" stroke="var(--road-ink)" stroke-width="1.8" stroke-dasharray="5 3"/>
+          <rect x="746" y="11" width="170" height="36" rx="8" fill="var(--surface)" stroke="var(--accent-expert)" stroke-width="1.3"/>
+          <text x="831" y="34" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">③ 专家原典（10–15）</text>
+        </svg>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <span class="stage-badge start">① 入门起步 · START HERE</span>
+          <span class="stage-sub">按 1 → 4 顺序通读，兼顾多元史观与建国根本法文献</span>
+        </div>
+        <div class="start-grid">
+          <article class="book-card">
+            <span class="step-badge">1</span>
+            <div class="book-info">
+              <h3 class="book-zh">《美国小史》</h3>
+              <p class="book-en"><em>A Little History of the United States</em> · James West Davidson</p>
+              <p class="book-why">用简短易读的章节，一气呵成讲完五百年美国历史。</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <span class="step-badge">2</span>
+            <div class="book-info">
+              <h3 class="book-zh">《希望之地》</h3>
+              <p class="book-en"><em>Land of Hope</em> · Wilfred M. McClay</p>
+              <p class="book-why">出自保守派历史学家之手的完整美国通史叙事。</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <span class="step-badge">3</span>
+            <div class="book-info">
+              <h3 class="book-zh">《给我自由！》</h3>
+              <p class="book-en"><em>Give Me Liberty!</em> · Foner, DuVal and McGirr</p>
+              <p class="book-why">带有更强批判视角的美国史大学主流教材，与前书形成对照。</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <span class="step-badge">4</span>
+            <div class="book-info">
+              <h3 class="book-zh">《独立宣言与美国宪法》</h3>
+              <p class="book-en"><em>The Declaration of Independence and the Constitution</em> · edited by Richard Beeman</p>
+              <p class="book-why">篇幅精短却至关重要的元文本，后世所有美国政治争论都会不断回到这里。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <span class="stage-badge branch">② 兴趣分支 · NOW CHOOSE WHAT INTERESTS YOU</span>
+          <span class="stage-sub">四条断代专线，每支按 5 → 9 纵深展开</span>
+        </div>
+        <div class="branches-grid cols-2">
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">立国时代 <span class="branch-en">The founding</span></h3>
+              <p class="branch-desc">1600 to 1815 · 殖民地、独立革命与制宪</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">5</span><div class="book-info"><h4 class="book-zh">《美洲殖民地》</h4><p class="book-en"><em>American Colonies</em> · Alan Taylor</p><p class="book-why">全景描绘原住民、西班牙、法国与英国交织的北美殖民地。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《共和国的诞生》</h4><p class="book-en"><em>The Birth of the Republic</em> · Edmund S. Morgan</p><p class="book-why">精炼透彻的 1763 至 1789 年建国简史。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《常识》</h4><p class="book-en"><em>Common Sense</em> · Thomas Paine</p><p class="book-why">1776 年点燃北美独立浪潮的经典政论小册子。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">8</span><div class="book-info"><h4 class="book-zh">《美国革命的激进主义》</h4><p class="book-en"><em>The Radicalism of the American Revolution</em> · Gordon S. Wood</p><p class="book-why">论证美国独立不仅是政权更迭，更彻底重塑了整个社会结构。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">9</span><div class="book-info"><h4 class="book-zh">《联邦党人文集》</h4><p class="book-en"><em>The Federalist Papers</em> · Hamilton, Madison and Jay</p><p class="book-why">为捍卫新宪法而写就的经典政治哲学与制度论辩集。</p></div></li>
+            </ol>
+          </div>
+
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">内战与重建 <span class="branch-en">The Civil War</span></h3>
+              <p class="branch-desc">1815 to 1877 · 分裂、战争与战后自由</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">5</span><div class="book-info"><h4 class="book-zh">《弗雷德里克·道格拉斯自传》</h4><p class="book-en"><em>Narrative of the Life of Frederick Douglass</em> · Frederick Douglass</p><p class="book-why">一位逃亡黑奴亲笔写下的美国奴隶制真实见证。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《上帝造了何等奇迹》</h4><p class="book-en"><em>What Hath God Wrought</em> · Daniel Walker Howe</p><p class="book-why">讲述 1815 至 1848 年间，一个高速扩张的国家如何走向分裂。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《自由的呐喊》</h4><p class="book-en"><em>Battle Cry of Freedom</em> · James M. McPherson</p><p class="book-why">单卷本内战史巅峰：完整展现通往战争之路与战争本身。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">8</span><div class="book-info"><h4 class="book-zh">《林肯演讲与书信选》</h4><p class="book-en"><em>Selected Speeches and Writings</em> · Abraham Lincoln</p><p class="book-why">在掌握历史事件脉络之后，细读林肯本人的政治论辩与修辞。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">9</span><div class="book-info"><h4 class="book-zh">《重建：美利坚未完成的革命》</h4><p class="book-en"><em>Reconstruction</em> · Eric Foner</p><p class="book-why">深入探究内战结束之后，「自由」在美国究竟意味着什么。</p></div></li>
+            </ol>
+          </div>
+
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">工业时代 <span class="branch-en">Industrial age</span></h3>
+              <p class="branch-desc">1865 to 1945 · 镀金时代、进步主义与大萧条</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">5</span><div class="book-info"><h4 class="book-zh">《新精神：镀金时代的美国人》</h4><p class="book-en"><em>New Spirits</em> · Rebecca Edwards</p><p class="book-why">清晰精练的美国「镀金时代」全景导览。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《黑人的灵魂》</h4><p class="book-en"><em>The Souls of Black Folk</em> · W. E. B. Du Bois</p><p class="book-why">1903 年经典散文集，深刻剖析种族隔离制度下的黑人境遇。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《自然的大都市》</h4><p class="book-en"><em>Nature’s Metropolis</em> · William Cronon</p><p class="book-why">环境史与经济史经典：芝加哥的市场与铁路如何重塑美国大西部。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">8</span><div class="book-info"><h4 class="book-zh">《激烈的不满》</h4><p class="book-en"><em>A Fierce Discontent</em> · Michael McGerr</p><p class="book-why">系统梳理 1920 年以前的进步主义者及其社会改革浪潮。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">9</span><div class="book-info"><h4 class="book-zh">《免于恐惧的自由》</h4><p class="book-en"><em>Freedom from Fear</em> · David M. Kennedy</p><p class="book-why">普利策奖名作：横跨大萧条、罗斯福新政与第二次世界大战。</p></div></li>
+            </ol>
+          </div>
+
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">当代美国 <span class="branch-en">Modern America</span></h3>
+              <p class="branch-desc">1945 to today · 冷战、民权与新自由主义兴衰</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">5</span><div class="book-info"><h4 class="book-zh">《美国的冷战》</h4><p class="book-en"><em>America’s Cold War</em> · Craig and Logevall</p><p class="book-why">揭示美国国内政治力量如何深刻塑造其冷战对外政策。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《远大期望》</h4><p class="book-en"><em>Grand Expectations</em> · James T. Patterson</p><p class="book-why">气势恢宏地勾勒 1945 至 1974 年战后美国的社会全貌。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《一个保守派的良心》</h4><p class="book-en"><em>The Conscience of a Conservative</em> · Barry Goldwater</p><p class="book-why">1960 年美国现代保守主义宣言，系统主张小政府理念。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">8</span><div class="book-info"><h4 class="book-zh">《我们为何不能等待》</h4><p class="book-en"><em>Why We Can’t Wait</em> · Martin Luther King Jr.</p><p class="book-why">1964 年民权运动经典文献，直陈即刻争取平等民权的正义性。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">9</span><div class="book-info"><h4 class="book-zh">《新自由主义秩序的兴衰》</h4><p class="book-en"><em>The Rise and Fall of the Neoliberal Order</em> · Gary Gerstle</p><p class="book-why">追踪从里根到特朗普时期，自由市场理念在美国政治中的潮起潮落。</p></div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <span class="stage-badge expert">③ 专家进阶 · EXPERT</span>
+          <span class="stage-sub">按 10 → 15 蛇形深入史学原典、微观史学与思想史研究</span>
+        </div>
+        <div class="expert-grid">
+          <article class="expert-card"><span class="step-badge expert-num">10</span><div class="book-info"><h4 class="book-zh">《重新发现美洲》</h4><p class="book-en"><em>The Rediscovery of America</em> · Ned Blackhawk</p><p class="book-why">以北美原住民民族为主角，重新讲述五个世纪的美国史。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">11</span><div class="book-info"><h4 class="book-zh">《美国的奴隶制，美国的自由》</h4><p class="book-en"><em>American Slavery, American Freedom</em> · Edmund S. Morgan</p><p class="book-why">剖析奴隶制与自由理想如何在殖民地弗吉尼亚共生共长。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">12</span><div class="book-info"><h4 class="book-zh">《助产士的故事》</h4><p class="book-en"><em>A Midwife’s Tale</em> · Laurel Thatcher Ulrich</p><p class="book-why">微观史学典范：看一位历史学家如何仅凭一本日记复原整座小镇。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">13</span><div class="book-info"><h4 class="book-zh">《论美国的民主》</h4><p class="book-en"><em>Democracy in America</em> · Alexis de Tocqueville</p><p class="book-why">法国观察家托克维尔留下的不朽名著，洞穿 1830 年代美国社会肌理。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">14</span><div class="book-info"><h4 class="book-zh">《不可能的国民》</h4><p class="book-en"><em>Impossible Subjects</em> · Mae M. Ngai</p><p class="book-why">追踪 1924 至 1965 年间美国移民法的演变及其对现代国家的塑造。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">15</span><div class="book-info"><h4 class="book-zh">《美国保守派知识分子运动》</h4><p class="book-en"><em>The Conservative Intellectual Movement in America</em> · George H. Nash</p><p class="book-why">系统溯源二战后支撑美国现代右翼崛起的思想谱系。</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 04 商学与管理 ==================== -->
+    <section class="chapter" id="d04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">商学与管理</h2>
+        <span class="topic-pill">30 本 · 4 条分支</span>
+        <span class="chapter-en">How to study business — from beginner to expert</span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">路线导读</span>
+        <p class="rule-text">商学入门不谈空话：先用拉姆·查兰厘清现金、利润率、增长与客户的基本盘，再补齐非财会人员的报表读解、好坏战略辨析与识破商管畅销书伪科学的「光环效应」；接着按企业运转四大支柱——客户、资金、人员、运营——各读五部经久不衰的实战与教科书经典；最后汇入波特、克里斯坦森、战略经济学、契约激励理论、钱德勒与彭罗斯六大商学理论高峰。</p>
+      </div>
+      <div class="mini-map svg-wrap">
+        <svg viewBox="0 0 920 58" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="商学与管理路线拓扑">
+          <rect x="4" y="11" width="166" height="36" rx="8" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.3"/>
+          <text x="87" y="34" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">① 起步阶梯（1–4）</text>
+          <line x1="170" y1="29" x2="210" y2="29" stroke="var(--road-ink)" stroke-width="1.8" stroke-dasharray="5 3"/>
+          <rect x="210" y="6" width="496" height="46" rx="8" fill="var(--surface)" stroke="var(--accent-branch)" stroke-width="1.3"/>
+          <text x="458" y="24" text-anchor="middle" fill="var(--accent-branch)" font-size="11.5" font-weight="700">② 四条职能分支（每支 5–9，共 5 本）</text>
+          <text x="458" y="43" text-anchor="middle" fill="var(--text)" font-size="12">客户（调研销售定价） ｜ 资金（会计成本金融） ｜ 人员（管理团队文化） ｜ 运营（把事做成）</text>
+          <line x1="706" y1="29" x2="746" y2="29" stroke="var(--road-ink)" stroke-width="1.8" stroke-dasharray="5 3"/>
+          <rect x="746" y="11" width="170" height="36" rx="8" fill="var(--surface)" stroke="var(--accent-expert)" stroke-width="1.3"/>
+          <text x="831" y="34" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">③ 专家原典（10–15）</text>
+        </svg>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <span class="stage-badge start">① 入门起步 · START HERE</span>
+          <span class="stage-sub">按 1 → 4 顺序通读，建立商业直觉、财报常识与独立批判力</span>
+        </div>
+        <div class="start-grid">
+          <article class="book-card">
+            <span class="step-badge">1</span>
+            <div class="book-info">
+              <h3 class="book-zh">《CEO 说》</h3>
+              <p class="book-en"><em>What the CEO Wants You to Know</em> · Ram Charan</p>
+              <p class="book-why">讲透企业运转最底层的四大要素：现金、利润率、增长与客户。</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <span class="step-badge">2</span>
+            <div class="book-info">
+              <h3 class="book-zh">《财务智慧》</h3>
+              <p class="book-en"><em>Financial Intelligence</em> · Karen Berman and Joe Knight</p>
+              <p class="book-why">专为非财会出身的管理者而写：真正读懂财务报表背后的数字。</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <span class="step-badge">3</span>
+            <div class="book-info">
+              <h3 class="book-zh">《好战略，坏战略》</h3>
+              <p class="book-en"><em>Good Strategy Bad Strategy</em> · Richard Rumelt</p>
+              <p class="book-why">分清什么是真正的战略，什么只是听起来像战略的空洞口号。</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <span class="step-badge">4</span>
+            <div class="book-info">
+              <h3 class="book-zh">《光环效应》</h3>
+              <p class="book-en"><em>The Halo Effect</em> · Phil Rosenzweig</p>
+              <p class="book-why">教会你如何识破商业畅销书里经不起推敲的归因与薄弱研究。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <span class="stage-badge branch">② 兴趣分支 · NOW CHOOSE WHAT INTERESTS YOU</span>
+          <span class="stage-sub">四条企业核心职能路线，每支按 5 → 9 由实务走向理论</span>
+        </div>
+        <div class="branches-grid cols-2">
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">客户 <span class="branch-en">Customers</span></h3>
+              <p class="branch-desc">research, selling, price · 客户调研、销售与定价</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">5</span><div class="book-info"><h4 class="book-zh">《妈妈测试》</h4><p class="book-en"><em>The Mom Test</em> · Rob Fitzpatrick</p><p class="book-why">如何向客户有效提问，才能避开客套话拿到真实反馈。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《SPIN 销售法》</h4><p class="book-en"><em>SPIN Selling</em> · Neil Rackham</p><p class="book-why">基于大规模实证研究，揭示大客户复杂销售中最管用的提问方式。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《营销管理》</h4><p class="book-en"><em>Marketing Management</em> · Kotler, Keller and Chernev</p><p class="book-why">市场营销领域的标准教科书，适合按需分章精读。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">8</span><div class="book-info"><h4 class="book-zh">《品牌如何成长》</h4><p class="book-en"><em>How Brands Grow</em> · Byron Sharp</p><p class="book-why">用真实购买数据正面挑战科特勒传统营销框架中的诸多信条。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">9</span><div class="book-info"><h4 class="book-zh">《定价战略与战术》</h4><p class="book-en"><em>The Strategy and Tactics of Pricing</em> · Nagle, Müller and Gruyaert</p><p class="book-why">系统讲解如何围绕客户感知价值来科学制定价格。</p></div></li>
+            </ol>
+          </div>
+
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">资金 <span class="branch-en">Money</span></h3>
+              <p class="branch-desc">accounts, costs, finance · 会计、成本与公司金融</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">5</span><div class="book-info"><h4 class="book-zh">《会计学精要》</h4><p class="book-en"><em>Essentials of Accounting</em> · Breitner and Anthony</p><p class="book-why">自测练习册体裁，一步步手把手教会复式记账法。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《管理会计》</h4><p class="book-en"><em>Managerial Accounting</em> · Garrison, Noreen and Brewer</p><p class="book-why">详解管理者如何运用成本核算与预算工具做出经营决策。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《财务管理分析》</h4><p class="book-en"><em>Analysis for Financial Management</em> · Robert C. Higgins</p><p class="book-why">打通企业增长率、债务杠杆与现金流之间的内在联动。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">8</span><div class="book-info"><h4 class="book-zh">《公司财务原理》</h4><p class="book-en"><em>Principles of Corporate Finance</em> · Brealey, Myers and Allen</p><p class="book-why">公司金融权威教材：决定哪些项目值得投，以及该如何融资。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">9</span><div class="book-info"><h4 class="book-zh">《价值评估》</h4><p class="book-en"><em>Valuation</em> · Koller, Goedhart and Wessels</p><p class="book-why">麦肯锡经典估值圣经：量化每一项管理决策如何改变公司价值。</p></div></li>
+            </ol>
+          </div>
+
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">人员 <span class="branch-en">People</span></h3>
+              <p class="branch-desc">managers, teams, culture · 管理者、团队与组织文化</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">5</span><div class="book-info"><h4 class="book-zh">《卓有成效的管理者》</h4><p class="book-en"><em>The Effective Executive</em> · Peter F. Drucker</p><p class="book-why">管理从管好自己开始：聚焦个人时间管理与有效决策。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《格鲁夫给经理人的第一课》</h4><p class="book-en"><em>High Output Management</em> · Andrew S. Grove</p><p class="book-why">英特尔传奇 CEO 亲授：管理者如何成倍放大整个团队的产出。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《硬事实》</h4><p class="book-en"><em>Hard Facts</em> · Pfeffer and Sutton</p><p class="book-why">用循证管理思维逐一检验流传甚广的各类管理迷思。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">8</span><div class="book-info"><h4 class="book-zh">《组织行为学》</h4><p class="book-en"><em>Organizational Behavior</em> · Robbins and Judge</p><p class="book-why">关于员工激励、团队协作与组织权力的经典标准教材。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">9</span><div class="book-info"><h4 class="book-zh">《组织文化与领导力》</h4><p class="book-en"><em>Organizational Culture and Leadership</em> · Edgar H. Schein</p><p class="book-why">深入剖析一家企业的底层文化是如何形成、固化并发生变革的。</p></div></li>
+            </ol>
+          </div>
+
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">运营 <span class="branch-en">Operations</span></h3>
+              <p class="branch-desc">getting the work done · 流程、质量与供应链</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">5</span><div class="book-info"><h4 class="book-zh">《目标》</h4><p class="book-en"><em>The Goal</em> · Goldratt and Cox</p><p class="book-why">一部畅销管理小说，用故事讲透工厂瓶颈与制约理论。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《改变世界的机器》</h4><p class="book-en"><em>The Machine That Changed the World</em> · Womack, Jones and Roos</p><p class="book-why">丰田精益生产方式与传统大批量生产模式的深度对决。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《走出危机》</h4><p class="book-en"><em>Out of the Crisis</em> · W. Edwards Deming</p><p class="book-why">质量管理大师戴明点破真相：绝大多数质量问题都源于系统本身。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">8</span><div class="book-info"><h4 class="book-zh">《运营管理：供需匹配》</h4><p class="book-en"><em>Matching Supply with Demand</em> · Cachon and Terwiesch</p><p class="book-why">揭示排队、库存与产能规划背后优雅而实用的数学规律。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">9</span><div class="book-info"><h4 class="book-zh">《工厂物理学》</h4><p class="book-en"><em>Factory Physics</em> · Hopp and Spearman</p><p class="book-why">更具挑战性的硬核进阶课，直击生产系统中的波动性与流动定律。</p></div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <span class="stage-badge expert">③ 专家进阶 · EXPERT</span>
+          <span class="stage-sub">按 10 → 15 蛇形登顶战略、组织经济学与企业史巅峰原著</span>
+        </div>
+        <div class="expert-grid">
+          <article class="expert-card"><span class="step-badge expert-num">10</span><div class="book-info"><h4 class="book-zh">《竞争战略》</h4><p class="book-en"><em>Competitive Strategy</em> · Michael E. Porter</p><p class="book-why">迈克尔·波特五力模型原典：决定一个行业利润天花板的五种力量。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">11</span><div class="book-info"><h4 class="book-zh">《创新者的窘境》</h4><p class="book-en"><em>The Innovator’s Dilemma</em> · Clayton M. Christensen</p><p class="book-why">极具影响力也充满争议的颠覆性创新理论：为何行业巨头会轰然倒下。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">12</span><div class="book-info"><h4 class="book-zh">《战略经济学》</h4><p class="book-en"><em>Economics of Strategy</em> · Besanko, Dranove, Shanley and Schaefer</p><p class="book-why">用严谨的产业组织经济学，拆解可持续竞争优势的底层来源。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">13</span><div class="book-info"><h4 class="book-zh">《经济学、组织与管理》</h4><p class="book-en"><em>Economics, Organization and Management</em> · Paul Milgrom and John Roberts</p><p class="book-why">诺奖得主合著：剖析企业内部契约设计、协调与激励机制。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">14</span><div class="book-info"><h4 class="book-zh">《战略与结构》</h4><p class="book-en"><em>Strategy and Structure</em> · Alfred D. Chandler</p><p class="book-why">企业史里程碑：看四家美国巨头在扩张中如何重塑组织架构。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">15</span><div class="book-info"><h4 class="book-zh">《企业成长理论》</h4><p class="book-en"><em>The Theory of the Growth of the Firm</em> · Edith Penrose</p><p class="book-why">资源基础观源头经典：究竟什么限制了一家企业扩张的极限速度？</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05 神经科学 ==================== -->
+    <section class="chapter" id="d05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">神经科学</h2>
+        <span class="topic-pill">27 本 · 4 条分支</span>
+        <span class="chapter-en">How to study neuroscience — from beginner to expert</span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">路线导读</span>
+        <p class="rule-text">五本起步书层层递进：先破除常见大脑迷思，借脑损伤病例故事与神经科学观念史入局，再沿着神经元电信号（脉冲）过渡到平实易懂的计算建模导论；四条分支聚焦神经科学最迷人的四大核心谜题——视觉、记忆、情绪、意识（其中情绪与意识均刻意安排对立学派同台交锋）；专家六书直指本科至研究生全套标准圣经与需要微积分的计算神经科学名著。</p>
+      </div>
+      <div class="mini-map svg-wrap">
+        <svg viewBox="0 0 920 58" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="神经科学路线拓扑">
+          <rect x="4" y="11" width="166" height="36" rx="8" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.3"/>
+          <text x="87" y="34" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">① 起步阶梯（1–5）</text>
+          <line x1="170" y1="29" x2="210" y2="29" stroke="var(--road-ink)" stroke-width="1.8" stroke-dasharray="5 3"/>
+          <rect x="210" y="6" width="496" height="46" rx="8" fill="var(--surface)" stroke="var(--accent-branch)" stroke-width="1.3"/>
+          <text x="458" y="24" text-anchor="middle" fill="var(--accent-branch)" font-size="11.5" font-weight="700">② 四条专题分支（每支 6–9，共 4 本）</text>
+          <text x="458" y="43" text-anchor="middle" fill="var(--text)" font-size="12">视觉（眼至皮层） ｜ 记忆（经验储存） ｜ 情绪（对立理论） ｜ 意识（觉知之争）</text>
+          <line x1="706" y1="29" x2="746" y2="29" stroke="var(--road-ink)" stroke-width="1.8" stroke-dasharray="5 3"/>
+          <rect x="746" y="11" width="170" height="36" rx="8" fill="var(--surface)" stroke="var(--accent-expert)" stroke-width="1.3"/>
+          <text x="831" y="34" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">③ 专家原典（10–15）</text>
+        </svg>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <span class="stage-badge start">① 入门起步 · START HERE</span>
+          <span class="stage-sub">按 1 → 5 顺序通读，从科普纠偏平滑过渡到神经元信号与数学模型</span>
+        </div>
+        <div class="start-grid has-5">
+          <article class="book-card">
+            <span class="step-badge">1</span>
+            <div class="book-info">
+              <h3 class="book-zh">《关于大脑的七堂半课》</h3>
+              <p class="book-en"><em>Seven and a Half Lessons About the Brain</em> · Lisa Feldman Barrett</p>
+              <p class="book-why">篇幅极短，第一时间扫清关于大脑最常见的流行误区。</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <span class="step-badge">2</span>
+            <div class="book-info">
+              <h3 class="book-zh">《决斗的神经外科医生》</h3>
+              <p class="book-en"><em>The Tale of the Dueling Neurosurgeons</em> · Sam Kean</p>
+              <p class="book-why">借真实脑损伤病例故事，回顾早期研究者如何借此窥见大脑奥秘。</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <span class="step-badge">3</span>
+            <div class="book-info">
+              <h3 class="book-zh">《大脑的观念》</h3>
+              <p class="book-en"><em>The Idea of the Brain</em> · Matthew Cobb</p>
+              <p class="book-why">梳理人类对大脑工作机制的隐喻与解释如何在历史中不断更迭。</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <span class="step-badge">4</span>
+            <div class="book-info">
+              <h3 class="book-zh">《尖峰：穿越大脑的 2.1 秒史诗之旅》</h3>
+              <p class="book-en"><em>The Spike</em> · Mark Humphries</p>
+              <p class="book-why">追踪一次日常动作中神经元之间电脉冲信号的完整接力之旅。</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <span class="step-badge">5</span>
+            <div class="book-info">
+              <h3 class="book-zh">《心智模型》</h3>
+              <p class="book-en"><em>Models of the Mind</em> · Grace Lindsay</p>
+              <p class="book-why">用平实浅显的语言，讲解数学与物理模型如何帮助我们理解大脑。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <span class="stage-badge branch">② 兴趣分支 · NOW CHOOSE WHAT INTERESTS YOU</span>
+          <span class="stage-sub">四大经典研究方向，每支按 6 → 9 递进至领域奠基专著</span>
+        </div>
+        <div class="branches-grid cols-2">
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">视觉 <span class="branch-en">Seeing</span></h3>
+              <p class="branch-desc">from the eye to the cortex · 从眼睛到视觉皮层</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《眼见为实》</h4><p class="book-en"><em>We Know It When We See It</em> · Richard Masland</p><p class="book-why">揭示进入眼底的光线如何一步步转化为你能辨认的世界。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《视觉与艺术》</h4><p class="book-en"><em>Vision and Art</em> · Margaret Livingstone</p><p class="book-why">借助传世名画，直观拆解人眼与大脑处理明暗色彩的机制。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">8</span><div class="book-info"><h4 class="book-zh">《视觉、大脑与眼睛》</h4><p class="book-en"><em>Eye, Brain, and Vision</em> · David H. Hubel</p><p class="book-why">诺奖得主休伯尔亲自阐释视觉皮层感受野的开创性发现。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">9</span><div class="book-info"><h4 class="book-zh">《视觉计算理论》</h4><p class="book-en"><em>Vision</em> · David Marr</p><p class="book-why">不朽经典：将「看见」正式建模为一个多层次的信息计算问题。</p></div></li>
+            </ol>
+          </div>
+
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">记忆 <span class="branch-en">Memory</span></h3>
+              <p class="branch-desc">how experience is stored · 经验如何在大脑中储存</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《永远的现在时》</h4><p class="book-en"><em>Permanent Present Tense</em> · Suzanne Corkin</p><p class="book-why">著名失忆症患者 H.M. 的传奇一生——那个永远无法形成新记忆的人。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《我们为什么会记忆》</h4><p class="book-en"><em>Why We Remember</em> · Charan Ranganath</p><p class="book-why">当代前沿视角：健康的记忆系统如何运转，我们又为何会遗忘。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">8</span><div class="book-info"><h4 class="book-zh">《追寻记忆的痕迹》</h4><p class="book-en"><em>In Search of Memory</em> · Eric R. Kandel</p><p class="book-why">诺奖得主坎德尔自传体科普：学习如何真实改变神经元之间的连接。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">9</span><div class="book-info"><h4 class="book-zh">《记忆：从心智到分子》</h4><p class="book-en"><em>Memory: From Mind to Molecules</em> · Squire and Kandel</p><p class="book-why">架起认知心理学与细胞分子生物学之间的完整桥梁。</p></div></li>
+            </ol>
+          </div>
+
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">情绪 <span class="branch-en">Emotion</span></h3>
+              <p class="branch-desc">rival theories of feeling · 关于感受的对立理论</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《情绪脑》</h4><p class="book-en"><em>The Emotional Brain</em> · Joseph LeDoux</p><p class="book-why">经典神经回路追踪：剖析大脑面对危险时如何瞬间启动恐惧反应。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《情绪》（《情绪是如何诞生的》）</h4><p class="book-en"><em>How Emotions Are Made</em> · Lisa Feldman Barrett</p><p class="book-why">建构主义阵营：主张情绪并非天生预设，而是大脑主动建构的产物。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">8</span><div class="book-info"><h4 class="book-zh">《情感神经科学》</h4><p class="book-en"><em>Affective Neuroscience</em> · Jaak Panksepp</p><p class="book-why">截然相反的阵营：以跨物种实验论证基本情绪深植于先天脑回路。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">9</span><div class="book-info"><h4 class="book-zh">《情绪神经科学》</h4><p class="book-en"><em>The Neuroscience of Emotion</em> · Adolphs and Anderson</p><p class="book-why">系统方法论框架：如何在人类与动物研究中严谨科学地研究情绪。</p></div></li>
+            </ol>
+          </div>
+
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">意识 <span class="branch-en">Consciousness</span></h3>
+              <p class="branch-desc">rival theories of awareness · 关于觉知的对立理论</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《成为你自己》</h4><p class="book-en"><em>Being You</em> · Anil Seth</p><p class="book-why">以「受控幻觉」与预测加工理论，解释感知体验与自我意识的诞生。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《脑与意识》</h4><p class="book-en"><em>Consciousness and the Brain</em> · Stanislas Dehaene</p><p class="book-why">详述支撑「全局工作空间理论」的一系列精妙脑成像与认知实验。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">8</span><div class="book-info"><h4 class="book-zh">《生命本身的感觉》</h4><p class="book-en"><em>The Feeling of Life Itself</em> · Christof Koch</p><p class="book-why">为与之针锋相对、且备受争议的整合信息理论（IIT）展开辩护。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">9</span><div class="book-info"><h4 class="book-zh">《意识可信吗》</h4><p class="book-en"><em>In Consciousness We Trust</em> · Hakwan Lau</p><p class="book-why">客观权衡各大主流意识学说，并在此基础上提出一条中间路径。</p></div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <span class="stage-badge expert">③ 专家进阶 · EXPERT</span>
+          <span class="stage-sub">按 10 → 15 蛇形攀登神经科学标准教材、设计原理与理论建模巅峰</span>
+        </div>
+        <div class="expert-grid">
+          <article class="expert-card"><span class="step-badge expert-num">10</span><div class="book-info"><h4 class="book-zh">《神经科学：探索脑》</h4><p class="book-en"><em>Neuroscience: Exploring the Brain</em> · Bear, Connors and Paradiso</p><p class="book-why">最经典的神经科学第一本大学教材，全面覆盖各个神经系统。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">11</span><div class="book-info"><h4 class="book-zh">《认知神经科学》</h4><p class="book-en"><em>Cognitive Neuroscience</em> · Gazzaniga, Ivry and Mangun</p><p class="book-why">第二门核心课程教材：深入注意、语言、记忆与高层决策机制。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">12</span><div class="book-info"><h4 class="book-zh">《神经科学原理》</h4><p class="book-en"><em>Principles of Neural Science</em> · Eric R. Kandel and others</p><p class="book-why">享誉学界的「神经科学圣经」，供高年级与研究生案头查阅的巨著。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">13</span><div class="book-info"><h4 class="book-zh">《神经设计原理》</h4><p class="book-en"><em>Principles of Neural Design</em> · Sterling and Laughlin</p><p class="book-why">从能耗与演化工程视角发问：大脑为何恰好被设计成今天这副模样？</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">14</span><div class="book-info"><h4 class="book-zh">《大脑的节律》</h4><p class="book-en"><em>Rhythms of the Brain</em> · György Buzsáki</p><p class="book-why">揭示庞大神经元集群如何以同步振荡与节律编织复杂心智活动。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">15</span><div class="book-info"><h4 class="book-zh">《理论神经科学》</h4><p class="book-en"><em>Theoretical Neuroscience</em> · Dayan and Abbott</p><p class="book-why">计算神经科学经典教材：用数学刻画神经元活动，需具备微积分基础。</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 06 英国文学 ==================== -->
+    <section class="chapter" id="d06">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">英国文学</h2>
+        <span class="topic-pill">31 本 · 4 条分支</span>
+        <span class="chapter-en">How to read English literature — Britain and Ireland, from beginner to expert</span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">路线导读</span>
+        <p class="rule-text">覆盖英国与爱尔兰英语文学传统：起步五步设计成精巧的「语言年代阶梯」，从奥威尔极为平白的现代英语出发，经布莱克短诗、玛丽·雪莱哥特中篇、斯威夫特 18 世纪讽刺散文，顺畅跨入莎士比亚情节最紧凑的《麦克白》；随后按体裁分流至古典小说、现代小说、戏剧与诗歌四路，终极六部直面《到灯塔去》、中古英语原典《坎特伯雷故事集》、《李尔王》、《失乐园》、《荒原》与《尤利西斯》。</p>
+      </div>
+      <div class="mini-map svg-wrap">
+        <svg viewBox="0 0 920 58" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="英国文学路线拓扑">
+          <rect x="4" y="11" width="166" height="36" rx="8" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.3"/>
+          <text x="87" y="34" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">① 起步阶梯（1–5）</text>
+          <line x1="170" y1="29" x2="210" y2="29" stroke="var(--road-ink)" stroke-width="1.8" stroke-dasharray="5 3"/>
+          <rect x="210" y="6" width="496" height="46" rx="8" fill="var(--surface)" stroke="var(--accent-branch)" stroke-width="1.3"/>
+          <text x="458" y="24" text-anchor="middle" fill="var(--accent-branch)" font-size="11.5" font-weight="700">② 四条体裁分支（每支 6–10，共 5 本）</text>
+          <text x="458" y="43" text-anchor="middle" fill="var(--text)" font-size="12">古典小说 ｜ 现代小说 ｜ 戏剧（马洛至贝克特） ｜ 诗歌（贝奥武夫至叶芝）</text>
+          <line x1="706" y1="29" x2="746" y2="29" stroke="var(--road-ink)" stroke-width="1.8" stroke-dasharray="5 3"/>
+          <rect x="746" y="11" width="170" height="36" rx="8" fill="var(--surface)" stroke="var(--accent-expert)" stroke-width="1.3"/>
+          <text x="831" y="34" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">③ 专家原典（11–16）</text>
+        </svg>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <span class="stage-badge start">① 入门起步 · START HERE</span>
+          <span class="stage-sub">按 1 → 5 逆向适应英语文体演变，从现代白话稳步过渡到莎剧</span>
+        </div>
+        <div class="start-grid has-5">
+          <article class="book-card">
+            <span class="step-badge">1</span>
+            <div class="book-info">
+              <h3 class="book-zh">《动物农场》</h3>
+              <p class="book-en"><em>Animal Farm</em> · George Orwell</p>
+              <p class="book-why">篇幅短小，且以极为平实简练的现代英语写就。</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <span class="step-badge">2</span>
+            <div class="book-info">
+              <h3 class="book-zh">《天真与经验之歌》</h3>
+              <p class="book-en"><em>Songs of Innocence and of Experience</em> · William Blake</p>
+              <p class="book-why">措辞朴素浅近的短诗集，字里行间却蕴藏着深邃讽喻与哲思。</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <span class="step-badge">3</span>
+            <div class="book-info">
+              <h3 class="book-zh">《弗兰肯斯坦》</h3>
+              <p class="book-en"><em>Frankenstein</em> · Mary Shelley</p>
+              <p class="book-why">一部篇幅适中的哥特经典，最适合用来练手适应早期英语散文。</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <span class="step-badge">4</span>
+            <div class="book-info">
+              <h3 class="book-zh">《格列佛游记》</h3>
+              <p class="book-en"><em>Gulliver’s Travels</em> · Jonathan Swift</p>
+              <p class="book-why">明晰流畅的 18 世纪散文风格，也是第一部真正意义上的长篇讽刺杰作。</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <span class="step-badge">5</span>
+            <div class="book-info">
+              <h3 class="book-zh">《麦克白》</h3>
+              <p class="book-en"><em>Macbeth</em> · William Shakespeare</p>
+              <p class="book-why">莎士比亚的最佳起点：篇幅精炼，只有一条高度凝练的主线情节。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <span class="stage-badge branch">② 兴趣分支 · NOW CHOOSE WHAT INTERESTS YOU</span>
+          <span class="stage-sub">四大文学体裁专线，每支按 6 → 10 由浅入深攀升</span>
+        </div>
+        <div class="branches-grid cols-2">
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">古典小说 <span class="branch-en">Classic novels</span></h3>
+              <p class="branch-desc">love, money and class · 爱情、金钱与阶层</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《简·爱》</h4><p class="book-en"><em>Jane Eyre</em> · Charlotte Brontë</p><p class="book-why">简·爱以第一人称向读者娓娓道来自己的人生故事，代入感极强。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《傲慢与偏见》</h4><p class="book-en"><em>Pride and Prejudice</em> · Jane Austen</p><p class="book-why">训练你敏锐听出英式优雅对话背后藏锋不露的反讽。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">8</span><div class="book-info"><h4 class="book-zh">《远大前程》</h4><p class="book-en"><em>Great Expectations</em> · Charles Dickens</p><p class="book-why">结构严密，比狄更斯大多数长篇作品更为紧凑易入。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">9</span><div class="book-info"><h4 class="book-zh">《呼啸山庄》</h4><p class="book-en"><em>Wuthering Heights</em> · Emily Brontë</p><p class="book-why">两位嵌套叙述者交替讲述，且没有哪一位完全可靠。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">10</span><div class="book-info"><h4 class="book-zh">《米德尔马契》</h4><p class="book-en"><em>Middlemarch</em> · George Eliot</p><p class="book-why">以绵长而精密的句子，为整座外省城镇绘就全景浮世绘。</p></div></li>
+            </ol>
+          </div>
+
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">现代小说 <span class="branch-en">Modern novels</span></h3>
+              <p class="branch-desc">memory and the inner mind · 记忆与内心意识</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《长日将尽》</h4><p class="book-en"><em>The Remains of the Day</em> · Kazuo Ishiguro</p><p class="book-why">文字流畅易读，但真正的张力藏在老管家刻意掩饰的言外之意里。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《霍华德庄园》</h4><p class="book-en"><em>Howards End</em> · E. M. Forster</p><p class="book-why">文风澄澈，通过三个家庭折射爱德华时代英国三大阶层的碰撞。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">8</span><div class="book-info"><h4 class="book-zh">《黑暗之心》</h4><p class="book-en"><em>Heart of Darkness</em> · Joseph Conrad</p><p class="book-why">中篇篇幅虽短，但句式高度凝练稠密、充满象征张力。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">9</span><div class="book-info"><h4 class="book-zh">《达洛维夫人》</h4><p class="book-en"><em>Mrs Dalloway</em> · Virginia Woolf</p><p class="book-why">完全经由人物流动的内心意识，展开伦敦的一整个夏日。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">10</span><div class="book-info"><h4 class="book-zh">《青年艺术家的画像》</h4><p class="book-en"><em>A Portrait of the Artist as a Young Man</em> · James Joyce</p><p class="book-why">步入乔伊斯现代主义迷宫的必经前哨——挑战《尤利西斯》前必读。</p></div></li>
+            </ol>
+          </div>
+
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">戏剧 <span class="branch-en">Plays</span></h3>
+              <p class="branch-desc">from Marlowe to Beckett · 从马洛到贝克特</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《不可儿戏》</h4><p class="book-en"><em>The Importance of Being Earnest</em> · Oscar Wilde</p><p class="book-why">本支线最轻松好读的一部机智短喜剧，妙语连珠。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《仲夏夜之梦》</h4><p class="book-en"><em>A Midsummer Night’s Dream</em> · William Shakespeare</p><p class="book-why">读完悲剧《麦克白》后，再领略一部莎士比亚经典浪漫喜剧。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">8</span><div class="book-info"><h4 class="book-zh">《浮士德博士的悲剧》</h4><p class="book-en"><em>Doctor Faustus</em> · Christopher Marlowe</p><p class="book-why">年代早于《哈姆雷特》，素体诗节奏更为直接爽利。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">9</span><div class="book-info"><h4 class="book-zh">《哈姆雷特》</h4><p class="book-en"><em>Hamlet</em> · William Shakespeare</p><p class="book-why">比《麦克白》篇幅更长，心理层次与诠释空间也远为深不可测。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">10</span><div class="book-info"><h4 class="book-zh">《等待戈多》</h4><p class="book-en"><em>Waiting for Godot</em> · Samuel Beckett</p><p class="book-why">字句浅白无奇，却几乎抽空了所有传统情节线索的荒诞派巅峰。</p></div></li>
+            </ol>
+          </div>
+
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">诗歌 <span class="branch-en">Poetry</span></h3>
+              <p class="branch-desc">from Beowulf to Yeats · 从贝奥武夫到叶芝</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《贝奥武夫》</h4><p class="book-en"><em>Beowulf</em> · translated by Seamus Heaney</p><p class="book-why">英语文学最古老的史诗，在诺奖诗人希尼笔下化作明朗现代诗行。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《抒情歌谣集》</h4><p class="book-en"><em>Lyrical Ballads</em> · Wordsworth and Coleridge</p><p class="book-why">英国浪漫主义起点，贴近日常口语的抒情诗宣言。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">8</span><div class="book-info"><h4 class="book-zh">《济慈诗全集》</h4><p class="book-en"><em>The Complete Poems</em> · John Keats</p><p class="book-why">建议先从几首著名颂诗（Odes）读起，并务必出声朗读感受音韵。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">9</span><div class="book-info"><h4 class="book-zh">《叶芝诗集》</h4><p class="book-en"><em>The Collected Poems</em> · W. B. Yeats</p><p class="book-why">从清丽易懂的早期爱尔兰抒情歌谣，一路走向沉郁艰深的晚期名篇。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">10</span><div class="book-info"><h4 class="book-zh">《约翰·多恩英文诗全集》</h4><p class="book-en"><em>The Complete English Poems</em> · John Donne</p><p class="book-why">玄学派诗歌代表：几乎每一首诗都是一场奇诡严密的逻辑辩论，宜慢读。</p></div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <span class="stage-badge expert">③ 专家进阶 · EXPERT</span>
+          <span class="stage-sub">按 11 → 16 蛇形登顶英语文学殿堂最具挑战性的六座高峰</span>
+        </div>
+        <div class="expert-grid">
+          <article class="expert-card"><span class="step-badge expert-num">11</span><div class="book-info"><h4 class="book-zh">《到灯塔去》</h4><p class="book-en"><em>To the Lighthouse</em> · Virginia Woolf</p><p class="book-why">外部事件极少，整部作品几乎完全在人物纤微流转的意识中展开。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">12</span><div class="book-info"><h4 class="book-zh">《坎特伯雷故事集》</h4><p class="book-en"><em>The Canterbury Tales</em> · Geoffrey Chaucer</p><p class="book-why">借助注释直读乔叟本人的中古英语原文，触摸英语叙事源头。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">13</span><div class="book-info"><h4 class="book-zh">《李尔王》</h4><p class="book-en"><em>King Lear</em> · William Shakespeare</p><p class="book-why">双线悲剧交织，包含莎士比亚全集里最具密度与难度的诗行。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">14</span><div class="book-info"><h4 class="book-zh">《失乐园》</h4><p class="book-en"><em>Paradise Lost</em> · John Milton</p><p class="book-why">长句雄浑庄严，典故密布古典与圣经传统，须耐心精读。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">15</span><div class="book-info"><h4 class="book-zh">《荒原》</h4><p class="book-en"><em>The Waste Land</em> · T. S. Eliot</p><p class="book-why">现代主义长诗巅峰，处处化用并回响着乔叟、莎士比亚与弥尔顿。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">16</span><div class="book-info"><h4 class="book-zh">《尤利西斯》</h4><p class="book-en"><em>Ulysses</em> · James Joyce</p><p class="book-why">终极试炼；原图特别叮嘱：务必先读完《青年艺术家的画像》和《哈姆雷特》。</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 07 第二次世界大战史 ==================== -->
+    <section class="chapter" id="d07">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2 class="chapter-title">第二次世界大战史</h2>
+        <span class="topic-pill">31 本 · 4 条分支</span>
+        <span class="chapter-en">How to study the Second World War — from beginner to expert</span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">路线导读</span>
+        <p class="rule-text">五本入门书在 150 页极简通史之外，兼顾外交起源、编年全史、食物与平民后勤史以及「同盟国为何取胜」的宏观战略分析；四条分支完整覆盖西线、东线、亚洲与太平洋（特别纳入 1937 年开启的中国战场）及大屠杀四大战场与议题；专家六书以全球政治战略、纳粹战时经济、最终解决政策演变、中国抗战多国史家合著、海空制权论与帝国争霸重构收尾。</p>
+      </div>
+      <div class="mini-map svg-wrap">
+        <svg viewBox="0 0 920 58" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="第二次世界大战史路线拓扑">
+          <rect x="4" y="11" width="166" height="36" rx="8" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.3"/>
+          <text x="87" y="34" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">① 起步阶梯（1–5）</text>
+          <line x1="170" y1="29" x2="210" y2="29" stroke="var(--road-ink)" stroke-width="1.8" stroke-dasharray="5 3"/>
+          <rect x="210" y="6" width="496" height="46" rx="8" fill="var(--surface)" stroke="var(--accent-branch)" stroke-width="1.3"/>
+          <text x="458" y="24" text-anchor="middle" fill="var(--accent-branch)" font-size="11.5" font-weight="700">② 四条战场与专题分支（每支 6–10，共 5 本）</text>
+          <text x="458" y="43" text-anchor="middle" fill="var(--text)" font-size="12">西线战场 ｜ 东线战场（德苏） ｜ 亚洲与太平洋（1937–45） ｜ 大屠杀</text>
+          <line x1="706" y1="29" x2="746" y2="29" stroke="var(--road-ink)" stroke-width="1.8" stroke-dasharray="5 3"/>
+          <rect x="746" y="11" width="170" height="36" rx="8" fill="var(--surface)" stroke="var(--accent-expert)" stroke-width="1.3"/>
+          <text x="831" y="34" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">③ 专家原典（11–16）</text>
+        </svg>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <span class="stage-badge start">① 入门起步 · START HERE</span>
+          <span class="stage-sub">按 1 → 5 顺序通读，先建立全球战局、粮食后勤与胜负逻辑的全景图</span>
+        </div>
+        <div class="start-grid has-5">
+          <article class="book-card">
+            <span class="step-badge">1</span>
+            <div class="book-info">
+              <h3 class="book-zh">《牛津通识读本：第二次世界大战》</h3>
+              <p class="book-en"><em>World War II: A Very Short Introduction</em> · Gerhard L. Weinberg</p>
+              <p class="book-why">用约 150 页精炼篇幅，一气讲清整场世界大战的来龙去脉。</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <span class="step-badge">2</span>
+            <div class="book-info">
+              <h3 class="book-zh">《第二次世界大战的起源》</h3>
+              <p class="book-en"><em>The Origins of the Second World War</em> · Ruth Henig</p>
+              <p class="book-why">简明剖析 1933 年以后欧洲脆弱的和平为何一步步彻底崩溃。</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <span class="step-badge">3</span>
+            <div class="book-info">
+              <h3 class="book-zh">《第二次世界大战》</h3>
+              <p class="book-en"><em>The Second World War</em> · Antony Beevor</p>
+              <p class="book-why">按时间顺序流畅串联二战全球各战场的主要战役与转折事件。</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <span class="step-badge">4</span>
+            <div class="book-info">
+              <h3 class="book-zh">《战争的滋味》</h3>
+              <p class="book-en"><em>The Taste of War</em> · Lizzie Collingham</p>
+              <p class="book-why">跳出纯战报视角，揭示粮食补给、饥荒与交战各方平民的真实遭遇。</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <span class="step-badge">5</span>
+            <div class="book-info">
+              <h3 class="book-zh">《为什么同盟国赢了》</h3>
+              <p class="book-en"><em>Why the Allies Won</em> · Richard Overy</p>
+              <p class="book-why">系统拆解轴心国最终落败、同盟国走向胜利的深层决定性因素。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <span class="stage-badge branch">② 兴趣分支 · NOW CHOOSE WHAT INTERESTS YOU</span>
+          <span class="stage-sub">四条战区与核心专题路线，每支按 6 → 10 深入史料与研究</span>
+        </div>
+        <div class="branches-grid cols-2">
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">西线战场 <span class="branch-en">The West</span></h3>
+              <p class="branch-desc">France 1940 to Germany 1945 · 1940 法国至 1945 德国</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《法国的陷落》</h4><p class="book-en"><em>The Fall of France</em> · Julian Jackson</p><p class="book-why">深入探究 1940 年法国为何在短短六周内骤然崩盘。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《海上的二战》</h4><p class="book-en"><em>World War II at Sea</em> · Craig L. Symonds</p><p class="book-why">展现辽阔海洋与制海权如何将全球每一条陆上战线串联成一体。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">8</span><div class="book-info"><h4 class="book-zh">《黎明之军》</h4><p class="book-en"><em>An Army at Dawn</em> · Rick Atkinson</p><p class="book-why">普利策奖名作，详写 1942–1943 年盟军在北非战场的淬炼。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">9</span><div class="book-info"><h4 class="book-zh">《诺曼底登陆》</h4><p class="book-en"><em>D-Day</em> · Antony Beevor</p><p class="book-why">从诺曼底海滩抢滩登陆一路追踪至巴黎解放的残酷鏖战。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">10</span><div class="book-info"><h4 class="book-zh">《末日决战》</h4><p class="book-en"><em>Armageddon</em> · Max Hastings</p><p class="book-why">合写东西两线合围之下，纳粹德国在 1944–1945 年的最终覆灭。</p></div></li>
+            </ol>
+          </div>
+
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">东线战场 <span class="branch-en">The Eastern Front</span></h3>
+              <p class="branch-desc">Germany and the Soviet Union · 德苏决战</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《巴巴罗萨行动》</h4><p class="book-en"><em>Operation Barbarossa</em> · Christian Hartmann</p><p class="book-why">清晰凝练的德苏东线战争鸟瞰式导览。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《战地作家》</h4><p class="book-en"><em>A Writer at War</em> · Vasily Grossman</p><p class="book-why">随苏联红军辗转前线的战地记者格罗斯曼留下的震撼笔记。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">8</span><div class="book-info"><h4 class="book-zh">《伊万的战争》</h4><p class="book-en"><em>Ivan’s War</em> · Catherine Merridale</p><p class="book-why">还原红军普通士兵在东线炼狱中的真实经历、恐惧与信念。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">9</span><div class="book-info"><h4 class="book-zh">《希特勒的军队》</h4><p class="book-en"><em>Hitler’s Army</em> · Omer Bartov</p><p class="book-why">打破「国防军清白」神话，揭示纳粹意识形态如何深刻塑造德国士兵。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">10</span><div class="book-info"><h4 class="book-zh">《巨人的碰撞》</h4><p class="book-en"><em>When Titans Clashed</em> · Glantz and House</p><p class="book-why">依托苏联解密档案，全面重写东线每一场重大战役的权威军史。</p></div></li>
+            </ol>
+          </div>
+
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">亚洲与太平洋战场 <span class="branch-en">Asia &amp; the Pacific</span></h3>
+              <p class="branch-desc">China 1937 to Japan 1945 · 1937 中国抗战至 1945 日本投降</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《中国，被遗忘的盟友》</h4><p class="book-en"><em>Forgotten Ally</em> · Rana Mitter</p><p class="book-why">将二战起点回溯至 1937 年，讲述长期被西方叙事忽视的中国抗日战争。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《鹰击旭日》</h4><p class="book-en"><em>Eagle Against the Sun</em> · Ronald H. Spector</p><p class="book-why">系统覆盖美国在太平洋战区对日作战的各主要海陆空战役。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">8</span><div class="book-info"><h4 class="book-zh">《老兵血泪》</h4><p class="book-en"><em>With the Old Breed</em> · E. B. Sledge</p><p class="book-why">一位美国海军陆战队员亲历贝里琉与冲绳血战的经典战地回忆录。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">9</span><div class="book-info"><h4 class="book-zh">《无情的战争》</h4><p class="book-en"><em>War Without Mercy</em> · John W. Dower</p><p class="book-why">深刻剖析种族偏见与妖魔化宣传如何将太平洋战争推向极端残酷。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">10</span><div class="book-info"><h4 class="book-zh">《没落：大日本帝国的终结》</h4><p class="book-en"><em>Downfall</em> · Richard B. Frank</p><p class="book-why">聚焦战争最后阶段、原子弹投放决策与日本无条件投降全过程。</p></div></li>
+            </ol>
+          </div>
+
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">大屠杀 <span class="branch-en">The Holocaust</span></h3>
+              <p class="branch-desc">the murder of Europe’s Jews · 欧洲犹太人的浩劫</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《战争与大屠杀》</h4><p class="book-en"><em>War and Genocide</em> · Doris L. Bergen</p><p class="book-why">简明严谨、最适合作为第一本读物的大屠杀通史。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《这就是人吗》（《奥斯维辛幸存记》）</h4><p class="book-en"><em>Survival in Auschwitz</em> · Primo Levi</p><p class="book-why">化学家普里莫·莱维克制而直击人心的集中营幸存证言。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">8</span><div class="book-info"><h4 class="book-zh">《普通人》</h4><p class="book-en"><em>Ordinary Men</em> · Christopher R. Browning</p><p class="book-why">令人战栗的档案研究：一支德国中年预备役警察营如何沦为屠杀者。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">9</span><div class="book-info"><h4 class="book-zh">《谁来书写我们的历史？》</h4><p class="book-en"><em>Who Will Write Our History?</em> · Samuel D. Kassow</p><p class="book-why">华沙犹太隔都「欢庆安息日」地下秘密档案馆冒死存史的传奇。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">10</span><div class="book-info"><h4 class="book-zh">《灭绝年代》</h4><p class="book-en"><em>The Years of Extermination</em> · Saul Friedländer</p><p class="book-why">整合史学丰碑：将纳粹灭绝政策与受害者日记书信并置呈现。</p></div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <span class="stage-badge expert">③ 专家进阶 · EXPERT</span>
+          <span class="stage-sub">按 11 → 16 蛇形登顶二战全球史、经济史与多国联合军事史巨著</span>
+        </div>
+        <div class="expert-grid">
+          <article class="expert-card"><span class="step-badge expert-num">11</span><div class="book-info"><h4 class="book-zh">《武装的世界：二战全球史》</h4><p class="book-en"><em>A World at Arms</em> · Gerhard L. Weinberg</p><p class="book-why">经由高层政治与大战略的棱镜，把二战所有战场织成完整一局棋。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">12</span><div class="book-info"><h4 class="book-zh">《毁灭的代价》</h4><p class="book-en"><em>The Wages of Destruction</em> · Adam Tooze</p><p class="book-why">颠覆性经济史名著：资源与经济极限如何从根本上框定了希特勒的战争。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">13</span><div class="book-info"><h4 class="book-zh">《最终解决的起源》</h4><p class="book-en"><em>The Origins of the Final Solution</em> · Christopher R. Browning</p><p class="book-why">详考种族灭绝如何演变为国家政策；原图注明需先读《战争与大屠杀》。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">14</span><div class="book-info"><h4 class="book-zh">《中国抗战军事史》</h4><p class="book-en"><em>The Battle for China</em> · Peattie, Drea and van de Ven</p><p class="book-why">罕见汇聚中国、日本与西方三方史学家的 1937–1945 军事史合集。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">15</span><div class="book-info"><h4 class="book-zh">《战争如何取胜》</h4><p class="book-en"><em>How the War Was Won</em> · Phillips Payson O’Brien</p><p class="book-why">提出强有力修正论点：决定战争胜负的关键在于海空战力而非陆上大会战。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">16</span><div class="book-info"><h4 class="book-zh">《鲜血与废墟》</h4><p class="book-en"><em>Blood and Ruins</em> · Richard Overy</p><p class="book-why">跳出 1939–1945 传统分期，将二战重新诠释为 1931–1945 年最后一场帝国战争。</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 08 计算机科学 ==================== -->
+    <section class="chapter" id="d08">
+      <div class="chapter-header">
+        <span class="chapter-num">08</span>
+        <h2 class="chapter-title">计算机科学</h2>
+        <span class="topic-pill">27 本 · 4 条分支</span>
+        <span class="chapter-en">How to study computer science — from beginner to expert</span>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">路线导读</span>
+        <p class="rule-text">堪称自学者梦寐以求的 CS 黄金路径：先通过《编码》建立硬件直觉，用 Python 学会写代码与图解算法，补上离散数学基石，再借 Nand2Tetris 亲手从简单逻辑门搭出一台完整计算机；四条分支对应计算机四大核心柱石——算法、机器底层、编程语言与网络系统；专家六书更清晰标明前置分支，直指量化体系结构、多核并发、分布式算法、类型论、计算复杂性与高德纳《计算机程序设计艺术》。</p>
+      </div>
+      <div class="mini-map svg-wrap">
+        <svg viewBox="0 0 920 58" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="计算机科学路线拓扑">
+          <rect x="4" y="11" width="166" height="36" rx="8" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.3"/>
+          <text x="87" y="34" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">① 起步阶梯（1–5）</text>
+          <line x1="170" y1="29" x2="210" y2="29" stroke="var(--road-ink)" stroke-width="1.8" stroke-dasharray="5 3"/>
+          <rect x="210" y="6" width="496" height="46" rx="8" fill="var(--surface)" stroke="var(--accent-branch)" stroke-width="1.3"/>
+          <text x="458" y="24" text-anchor="middle" fill="var(--accent-branch)" font-size="11.5" font-weight="700">② 四条核心方向分支（每支 6–9，共 4 本）</text>
+          <text x="458" y="43" text-anchor="middle" fill="var(--text)" font-size="12">算法 ｜ 机器底层（硬件与 OS） ｜ 编程语言（解释与编译） ｜ 网络、数据库与安全</text>
+          <line x1="706" y1="29" x2="746" y2="29" stroke="var(--road-ink)" stroke-width="1.8" stroke-dasharray="5 3"/>
+          <rect x="746" y="11" width="170" height="36" rx="8" fill="var(--surface)" stroke="var(--accent-expert)" stroke-width="1.3"/>
+          <text x="831" y="34" text-anchor="middle" fill="var(--text)" font-size="12.5" font-weight="700">③ 专家原典（10–15）</text>
+        </svg>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <span class="stage-badge start">① 入门起步 · START HERE</span>
+          <span class="stage-sub">按 1 → 5 顺序完成，从零基础一直走到亲手构建整台计算机</span>
+        </div>
+        <div class="start-grid has-5">
+          <article class="book-card">
+            <span class="step-badge">1</span>
+            <div class="book-info">
+              <h3 class="book-zh">《编码：隐匿在计算机软硬件背后的语言》</h3>
+              <p class="book-en"><em>Code</em> · Charles Petzold</p>
+              <p class="book-why">在你写下第一行代码之前，先彻底弄懂计算机底层究竟如何工作。</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <span class="step-badge">2</span>
+            <div class="book-info">
+              <h3 class="book-zh">《像计算机科学家一样思考 Python》</h3>
+              <p class="book-en"><em>Think Python</em> · Allen B. Downey</p>
+              <p class="book-why">专为零基础初学者准备的编程启蒙书，养成严谨的计算思维。</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <span class="step-badge">3</span>
+            <div class="book-info">
+              <h3 class="book-zh">《算法图解》</h3>
+              <p class="book-en"><em>Grokking Algorithms</em> · Aditya Y. Bhargava</p>
+              <p class="book-why">配合大量手绘插图与短小 Python 代码，轻松拿下你的第一批算法。</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <span class="step-badge">4</span>
+            <div class="book-info">
+              <h3 class="book-zh">《离散数学及其应用》</h3>
+              <p class="book-en"><em>Discrete Mathematics with Applications</em> · Susanna S. Epp</p>
+              <p class="book-why">夯实逻辑、证明与计数三大模块——后续所有计算机课程通用的数学地基。</p>
+            </div>
+          </article>
+          <article class="book-card">
+            <span class="step-badge">5</span>
+            <div class="book-info">
+              <h3 class="book-zh">《计算机系统要素》（Nand2Tetris）</h3>
+              <p class="book-en"><em>The Elements of Computing Systems</em> · Noam Nisan and Shimon Schocken</p>
+              <p class="book-why">从最简单的逻辑电路出发，一步步亲手搭建出一台完整的现代计算机。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <span class="stage-badge branch">② 兴趣分支 · NOW CHOOSE WHAT INTERESTS YOU</span>
+          <span class="stage-sub">四大计算机核心方向，每支按 6 → 9 囊括公认殿堂级教材</span>
+        </div>
+        <div class="branches-grid cols-2">
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">算法 <span class="branch-en">Algorithms</span></h3>
+              <p class="branch-desc">what can be solved, and how fast · 什么可解，以及能有多快</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《算法设计手册》</h4><p class="book-en"><em>The Algorithm Design Manual</em> · Steven S. Skiena</p><p class="book-why">面向真实工程场景：面对棘手问题时，如何挑出最趁手的算法。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《算法导论》（CLRS）</h4><p class="book-en"><em>Introduction to Algorithms</em> · Cormen, Leiserson, Rivest, Stein</p><p class="book-why">附带完整数学证明的全球标准算法教科书。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">8</span><div class="book-info"><h4 class="book-zh">《计算理论导引》</h4><p class="book-en"><em>Introduction to the Theory of Computation</em> · Michael Sipser</p><p class="book-why">划定计算能力的理论边界：究竟有哪些问题是任何计算机都无法求解的。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">9</span><div class="book-info"><h4 class="book-zh">《概率与计算》</h4><p class="book-en"><em>Probability and Computing</em> · Mitzenmacher and Upfal</p><p class="book-why">深入随机化算法的世界：当算法引入随机选择时能爆发出多大威力。</p></div></li>
+            </ol>
+          </div>
+
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">机器底层 <span class="branch-en">The machine</span></h3>
+              <p class="branch-desc">hardware and operating systems · 硬件体系与操作系统</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《C 程序设计语言》（K&amp;R）</h4><p class="book-en"><em>The C Programming Language</em> · Kernighan and Ritchie</p><p class="book-why">先把 C 语言学扎实，本支线后面几本书全部依赖它。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《深入理解计算机系统》（CSAPP）</h4><p class="book-en"><em>Computer Systems</em> · Bryant and O’Hallaron</p><p class="book-why">以程序员视角彻底看穿：一段 C 程序运行起来时机器内部发生了什么。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">8</span><div class="book-info"><h4 class="book-zh">《计算机组成与设计》</h4><p class="book-en"><em>Computer Organization and Design</em> · Patterson and Hennessy</p><p class="book-why">软硬件接口经典教材，详解现代处理器（含 RISC-V）如何设计实现。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">9</span><div class="book-info"><h4 class="book-zh">《操作系统导论》（OSTEP）</h4><p class="book-en"><em>Operating Systems: Three Easy Pieces</em> · Remzi and Andrea Arpaci-Dusseau</p><p class="book-why">围绕虚拟化、并发与持久化三篇，讲透一台机器如何同时运行众多程序。</p></div></li>
+            </ol>
+          </div>
+
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">编程语言 <span class="branch-en">Languages</span></h3>
+              <p class="branch-desc">how programs are written and run · 程序的编写、解释与编译</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《计算机程序的构造和解释》（SICP）</h4><p class="book-en"><em>Structure and Interpretation of Computer Programs</em> · Abelson and Sussman</p><p class="book-why">MIT 传奇紫皮书；在先学过 Python 之后再读会顺畅得多。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《Haskell 编程基础》</h4><p class="book-en"><em>Programming in Haskell</em> · Graham Hutton</p><p class="book-why">领略截然不同的函数式编程范式与严谨的静态类型系统。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">8</span><div class="book-info"><h4 class="book-zh">《手写解释器》</h4><p class="book-en"><em>Crafting Interpreters</em> · Robert Nystrom</p><p class="book-why">口碑封神之作：亲手分别用 Java 与 C 完整实现同一门编程语言两次。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">9</span><div class="book-info"><h4 class="book-zh">《编译器设计》</h4><p class="book-en"><em>Engineering a Compiler</em> · Cooper and Torczon</p><p class="book-why">揭秘现代编译器如何一步步把高级代码优化并翻译为高速机器码。</p></div></li>
+            </ol>
+          </div>
+
+          <div class="branch-card">
+            <div class="branch-head">
+              <h3 class="branch-title">网络与系统 <span class="branch-en">Networks</span></h3>
+              <p class="branch-desc">the internet, databases, security · 互联网、数据库与安全</p>
+            </div>
+            <ol class="branch-list">
+              <li class="branch-item"><span class="step-badge branch-num">6</span><div class="book-info"><h4 class="book-zh">《计算机网络：自顶向下方法》</h4><p class="book-en"><em>Computer Networking: A Top-Down Approach</em> · Kurose and Ross</p><p class="book-why">从你每天接触的应用层出发，层层下探讲清互联网如何运转。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">7</span><div class="book-info"><h4 class="book-zh">《数据库系统概念》</h4><p class="book-en"><em>Database System Concepts</em> · Silberschatz, Korth, Sudarshan</p><p class="book-why">经典「帆船书」：系统讲透海量数据如何存储、检索与可靠保护。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">8</span><div class="book-info"><h4 class="book-zh">《数据密集型应用系统设计》（DDIA）</h4><p class="book-en"><em>Designing Data-Intensive Applications</em> · Kleppmann and Riccomini</p><p class="book-why">当代分布式数据系统圣经：剖析跨越多台机器的数据库与复制共识。</p></div></li>
+              <li class="branch-item"><span class="step-badge branch-num">9</span><div class="book-info"><h4 class="book-zh">《安全工程》</h4><p class="book-en"><em>Security Engineering</em> · Ross Anderson</p><p class="book-why">从真实世界的攻防案例出发，构建高可靠、可抵御攻击的系统思维。</p></div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-block">
+        <div class="stage-head">
+          <span class="stage-badge expert">③ 专家进阶 · EXPERT</span>
+          <span class="stage-sub">按 10 → 15 蛇形衔接各支线巅峰（每部均标明了对应的前置支线）</span>
+        </div>
+        <div class="expert-grid">
+          <article class="expert-card"><span class="step-badge expert-num">10</span><div class="book-info"><h4 class="book-zh">《计算机体系结构：量化研究方法》</h4><p class="book-en"><em>Computer Architecture: A Quantitative Approach</em> · Hennessy, Patterson and Kozyrakis</p><p class="book-why">接「机器底层」支线：以量化权衡视角剖析高速处理器的核心设计。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">11</span><div class="book-info"><h4 class="book-zh">《多处理器编程的艺术》</h4><p class="book-en"><em>The Art of Multiprocessor Programming</em> · Herlihy, Shavit, Luchangco and Spear</p><p class="book-why">接「机器底层」支线：直面多个处理器共享同一块内存时的并发算法。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">12</span><div class="book-info"><h4 class="book-zh">《分布式算法》</h4><p class="book-en"><em>Distributed Algorithms</em> · Nancy A. Lynch</p><p class="book-why">接「网络与系统」支线：当部分节点失效时，多台计算机如何达成共识。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">13</span><div class="book-info"><h4 class="book-zh">《类型和程序设计语言》（TAPL）</h4><p class="book-en"><em>Types and Programming Languages</em> · Benjamin C. Pierce</p><p class="book-why">接「编程语言」支线：揭示现代编程语言类型系统背后优雅的数学理论。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">14</span><div class="book-info"><h4 class="book-zh">《计算复杂性：现代方法》</h4><p class="book-en"><em>Computational Complexity: A Modern Approach</em> · Arora and Barak</p><p class="book-why">接「算法」支线：深入探究究竟是什么让某些计算问题在本质上如此困难。</p></div></article>
+          <article class="expert-card"><span class="step-badge expert-num">15</span><div class="book-info"><h4 class="book-zh">《计算机程序设计艺术》（TAOCP）</h4><p class="book-en"><em>The Art of Computer Programming</em> · Donald E. Knuth</p><p class="book-why">接「算法」支线：图灵奖得主高德纳对基础算法做出的极致精确分析。</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 跨学科阅读总览与使用建议 ==================== -->
+    <section class="summary-section" id="starter-table">
+      <div class="chapter-header">
+        <span class="chapter-num">★</span>
+        <h2 class="chapter-title">八大学科跨学科总览与使用建议</h2>
+        <span class="topic-pill">8 部零门槛起点 · 231 部独立著作</span>
+        <span class="chapter-en">Cross-Discipline Overview &amp; Reading Guide</span>
+      </div>
+      <p style="margin: 0; color: var(--text-muted); font-size: 14.2px;">如果你想立刻开启一门全新领域，下面这 8 本正是每张路线图最顶端的 <strong>START HERE #1</strong>——篇幅节制、切入轻快、无需任何先修背景，能帮你在一个周末内建立学科的第一印象。</p>
+      <div class="summary-table-wrap">
+        <table class="summary-table">
+          <thead>
+            <tr>
+              <th>序号</th>
+              <th>学科路线</th>
+              <th>第 1 本入门书（中 / 英）</th>
+              <th>作者</th>
+              <th>为什么从它开始</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>01</td>
+              <td><a href="#d01">人工智能</a><br><span style="font-size:12px; color:var(--text-muted);">27 本 · 3 支 · 6 专家</span></td>
+              <td><strong>《人工智能简史》</strong><br><span style="font-size:12.5px; color:var(--text-muted);"><em>A Brief History of Artificial Intelligence</em></span></td>
+              <td>Michael Wooldridge</td>
+              <td>从 1950 年代梳理起，讲清历代 AI 路线为何成败。</td>
+            </tr>
+            <tr>
+              <td>02</td>
+              <td><a href="#d02">东方哲学</a><br><span style="font-size:12px; color:var(--text-muted);">28 本 · 4 支 · 9 专家</span></td>
+              <td><strong>《佛陀的启示》</strong><br><span style="font-size:12.5px; color:var(--text-muted);"><em>What the Buddha Taught</em></span></td>
+              <td>Walpola Rahula</td>
+              <td>篇幅精短清晰，零背景即可直观理解佛教核心义理。</td>
+            </tr>
+            <tr>
+              <td>03</td>
+              <td><a href="#d03">美国史</a><br><span style="font-size:12px; color:var(--text-muted);">30 本 · 4 支 · 6 专家</span></td>
+              <td><strong>《美国小史》</strong><br><span style="font-size:12.5px; color:var(--text-muted);"><em>A Little History of the United States</em></span></td>
+              <td>James West Davidson</td>
+              <td>短章串联五百年历史脉络，轻松搭起时间轴骨架。</td>
+            </tr>
+            <tr>
+              <td>04</td>
+              <td><a href="#d04">商学与管理</a><br><span style="font-size:12px; color:var(--text-muted);">30 本 · 4 支 · 6 专家</span></td>
+              <td><strong>《CEO 说》</strong><br><span style="font-size:12.5px; color:var(--text-muted);"><em>What the CEO Wants You to Know</em></span></td>
+              <td>Ram Charan</td>
+              <td>直击现金、利润率、增长与客户四大商业基本盘。</td>
+            </tr>
+            <tr>
+              <td>05</td>
+              <td><a href="#d05">神经科学</a><br><span style="font-size:12px; color:var(--text-muted);">27 本 · 4 支 · 6 专家</span></td>
+              <td><strong>《关于大脑的七堂半课》</strong><br><span style="font-size:12.5px; color:var(--text-muted);"><em>Seven and a Half Lessons About the Brain</em></span></td>
+              <td>Lisa Feldman Barrett</td>
+              <td>极短精悍，先纠偏流行误区再进入正统脑科学。</td>
+            </tr>
+            <tr>
+              <td>06</td>
+              <td><a href="#d06">英国文学</a><br><span style="font-size:12px; color:var(--text-muted);">31 本 · 4 支 · 6 专家</span></td>
+              <td><strong>《动物农场》</strong><br><span style="font-size:12.5px; color:var(--text-muted);"><em>Animal Farm</em></span></td>
+              <td>George Orwell</td>
+              <td>现代英语极简典范，借清晰寓言建立英文原著语感。</td>
+            </tr>
+            <tr>
+              <td>07</td>
+              <td><a href="#d07">第二次世界大战史</a><br><span style="font-size:12px; color:var(--text-muted);">31 本 · 4 支 · 6 专家</span></td>
+              <td><strong>《牛津通识读本：第二次世界大战》</strong><br><span style="font-size:12.5px; color:var(--text-muted);"><em>World War II: A Very Short Introduction</em></span></td>
+              <td>Gerhard L. Weinberg</td>
+              <td>约 150 页鸟瞰全球各战区，避免一上来迷失在战役细节。</td>
+            </tr>
+            <tr>
+              <td>08</td>
+              <td><a href="#d08">计算机科学</a><br><span style="font-size:12px; color:var(--text-muted);">27 本 · 4 支 · 6 专家</span></td>
+              <td><strong>《编码：隐匿在计算机软硬件背后的语言》</strong><br><span style="font-size:12.5px; color:var(--text-muted);"><em>Code</em></span></td>
+              <td>Charles Petzold</td>
+              <td>在写任何一行代码前，先用直觉看懂计算机底层原理。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="usage-grid">
+        <article class="usage-card">
+          <h3>① 顺着「起步」走，分支只选 1–2 条</h3>
+          <p>每张图的 <strong>START HERE（3–5 本）</strong>是全学科共同地基，建议严格按编号顺序读完；进入分支区后不必贪全，先锁定最吸引自己的 1–2 条支线打穿，其余分支留作日后查缺补漏。</p>
+        </article>
+        <article class="usage-card">
+          <h3>② 善用「对立视角」与「前置提示」</h3>
+          <p>本辑多张路线图刻意安排对立学派同场交锋（如美国史的保守与批判教材、AI 的忧虑派与怀疑派、神经科学的情绪与意识学说）；同时留心原图在专家区标出的前置依赖（如读 AI 专家六书前先走「动手构建」，读《尤利西斯》前先读《画像》与《哈姆雷特》）。</p>
+        </article>
+        <article class="usage-card">
+          <h3>③ 三组黄金跨学科联读组合</h3>
+          <p><strong>智能与计算轴</strong>：计算机科学（08）＋ 人工智能（01）＋ 神经科学（05）；<strong>历史与制度轴</strong>：美国史（03）＋ 第二次世界大战史（07）＋ 商学管理（04）；<strong>人文与思想轴</strong>：东方哲学（02）＋ 英国文学（06）。</p>
+        </article>
+      </div>
+
+      <div class="cross-note">
+        <strong>全辑规模与系列衔接说明：</strong>
+        本辑 8 大学科共收录 <strong>231 部次</strong>推荐书目，全部为 <strong>231 部独立著作（辑内零重复）</strong>，涵盖 31 条专业分支与 51 部次专家级原典/教材；其中「02 东方哲学」因横跨印度、中国、日本三大思想体系，专家区特别扩充为 9 部（8–16）。若与前作<a href="../51_十大学科阅读路线图_ReadingRoadmaps/十大学科阅读路线图_读书笔记.html" style="color: var(--accent-red); font-weight: 600; text-decoration: none;">《十大学科阅读路线图》（#51）</a>合读，两辑合计覆盖 <strong>18 大学科、65 条分支、486 部次</strong>，构成一套横跨文、理、工、商、史、哲的完整自学图书馆蓝图。
+      </div>
+    </section>
+
+    <!-- ==================== 8 张高清原图画廊 ==================== -->
+    <details class="originals" id="originals">
+      <summary>8 张 BookNote 高清路线图原图画廊（点击任意原图可新标签页放大查看）</summary>
+      <div class="originals-grid">
+        <figure>
+          <a href="./images/01_Haxz11wWIAAzOtY.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="./images/01_Haxz11wWIAAzOtY.jpg" alt="BookNote 原图 01/08：How to study artificial intelligence（人工智能）" loading="lazy">
+          </a>
+          <figcaption>图 01：人工智能 · How to study artificial intelligence（27 本）</figcaption>
+        </figure>
+        <figure>
+          <a href="./images/02_Haxz71oWAAArQ7L.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="./images/02_Haxz71oWAAArQ7L.jpg" alt="BookNote 原图 02/08：How to read Eastern philosophy（东方哲学）" loading="lazy">
+          </a>
+          <figcaption>图 02：东方哲学 · How to read Eastern philosophy（28 本）</figcaption>
+        </figure>
+        <figure>
+          <a href="./images/03_Haxz8TMXsAAgGC5.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="./images/03_Haxz8TMXsAAgGC5.jpg" alt="BookNote 原图 03/08：How to study American history（美国史）" loading="lazy">
+          </a>
+          <figcaption>图 03：美国史 · How to study American history（30 本）</figcaption>
+        </figure>
+        <figure>
+          <a href="./images/04_Haxz9BbWIAAo-py.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="./images/04_Haxz9BbWIAAo-py.jpg" alt="BookNote 原图 04/08：How to study business（商学与管理）" loading="lazy">
+          </a>
+          <figcaption>图 04：商学与管理 · How to study business（30 本）</figcaption>
+        </figure>
+        <figure>
+          <a href="./images/05_Hax0AxPXoAAyJY1.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="./images/05_Hax0AxPXoAAyJY1.jpg" alt="BookNote 原图 05/08：How to study neuroscience（神经科学）" loading="lazy">
+          </a>
+          <figcaption>图 05：神经科学 · How to study neuroscience（27 本）</figcaption>
+        </figure>
+        <figure>
+          <a href="./images/06_Hax0CKsWoAAMEBL.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="./images/06_Hax0CKsWoAAMEBL.jpg" alt="BookNote 原图 06/08：How to read English literature（英国文学）" loading="lazy">
+          </a>
+          <figcaption>图 06：英国文学 · How to read English literature（31 本）</figcaption>
+        </figure>
+        <figure>
+          <a href="./images/07_Hax0C7QWsAAAy1S.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="./images/07_Hax0C7QWsAAAy1S.jpg" alt="BookNote 原图 07/08：How to study the Second World War（第二次世界大战史）" loading="lazy">
+          </a>
+          <figcaption>图 07：第二次世界大战史 · How to study the Second World War（31 本）</figcaption>
+        </figure>
+        <figure>
+          <a href="./images/08_Hax0DkYXIAAWJj8.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="./images/08_Hax0DkYXIAAWJj8.jpg" alt="BookNote 原图 08/08：How to study computer science（计算机科学）" loading="lazy">
+          </a>
+          <figcaption>图 08：计算机科学 · How to study computer science（27 本）</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）《More Reading Roadmaps》8 大学科从入门到专家信息图全集 · 231 部独立著作 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

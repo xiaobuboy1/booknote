@@ -1,0 +1,2392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>第一性原理思维完全指南（How to use First Principles Thinking to solve any problem）· 读书笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Editorial Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 168px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-emblem {
+      width: 168px;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-group-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-red);
+      letter-spacing: 0.08em;
+      margin: 12px 0 7px;
+      text-transform: uppercase;
+    }
+
+    .toc-group-label:first-of-type {
+      margin-top: 4px;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Part Banner */
+    .part-banner {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 36px 0 20px;
+      padding: 16px 22px;
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--accent-red) 9%, var(--surface));
+      border: 1px solid color-mix(in srgb, var(--accent-red) 35%, var(--border));
+      scroll-margin-top: 20px;
+    }
+
+    .part-badge {
+      flex-shrink: 0;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--accent-red);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .part-banner h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 21px;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .part-banner .part-en {
+      margin-left: auto;
+      font-size: 13px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .time-pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent-orange) 16%, var(--surface-muted));
+      color: var(--accent-orange);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .prose ul,
+    .prose ol {
+      margin: 8px 0 16px;
+      padding-left: 22px;
+    }
+
+    .prose li {
+      margin-bottom: 8px;
+    }
+
+    .prose li:last-child {
+      margin-bottom: 0;
+    }
+
+    .lead-callout {
+      margin: 0 0 16px;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+      padding-left: 14px;
+      border-left: 3px solid var(--accent-orange);
+    }
+
+    /* Callout boxes */
+    .example-box {
+      margin: 16px 0 18px;
+      padding: 15px 18px;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--highlight-fill) 45%, var(--surface-muted));
+      border: 1px solid var(--border);
+      font-size: 15px;
+    }
+
+    .example-box .box-label {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-orange);
+      margin-bottom: 6px;
+    }
+
+    .example-box p {
+      margin: 0 0 10px;
+      text-align: justify;
+    }
+
+    .example-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .mistake-box {
+      margin: 16px 0 18px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--accent-red) 7%, var(--surface-muted));
+      border-left: 3.5px solid var(--accent-red);
+      font-size: 15px;
+    }
+
+    .mistake-box strong {
+      color: var(--accent-red);
+    }
+
+    .done-bar {
+      margin-top: 16px;
+      padding: 11px 16px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      border-left: 3.5px solid var(--accent-orange);
+      font-size: 14.5px;
+      color: var(--text);
+    }
+
+    .done-bar strong {
+      color: var(--accent-orange);
+    }
+
+    .quote-box {
+      margin: 16px 0 18px;
+      padding: 15px 20px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      border-left: 3.5px solid var(--rule-line);
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      line-height: 1.75;
+    }
+
+    .quote-box .quote-attr {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Two-column Comparison Grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 16px 0 18px;
+    }
+
+    .info-card {
+      padding: 15px 17px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 14.8px;
+    }
+
+    .info-card.highlight-card {
+      border-color: color-mix(in srgb, var(--accent-red) 45%, var(--border));
+      background: color-mix(in srgb, var(--highlight-fill) 28%, var(--surface-muted));
+    }
+
+    .info-card-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 16px;
+    }
+
+    .info-card p {
+      margin: 0;
+      font-size: 14.2px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* Three-column Spectrum Cards */
+    .three-rules {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 16px 0 18px;
+    }
+
+    .three-rule-card {
+      padding: 16px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--border);
+    }
+
+    .three-rule-card.highlight-card {
+      border-top-color: var(--accent-red);
+      background: color-mix(in srgb, var(--highlight-fill) 28%, var(--surface-muted));
+    }
+
+    .three-rule-card .tr-num {
+      font-family: var(--font-serif);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-red);
+      letter-spacing: 0.08em;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .three-rule-card h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    .three-rule-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* Structured Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+      background: var(--surface-muted);
+    }
+
+    .data-table th,
+    .data-table td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .data-table th {
+      background: color-mix(in srgb, var(--highlight-fill) 70%, var(--surface-muted));
+      font-weight: 700;
+      color: var(--text);
+      font-family: var(--font-serif);
+      white-space: nowrap;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .data-table td.code-col {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent-red);
+      text-align: center;
+      width: 58px;
+      font-size: 16px;
+    }
+
+    .data-table td.key-col {
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    /* Step Card inside Breakdown */
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-red);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 20px;
+      scroll-margin-top: 20px;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-tag {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--accent-red);
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+
+    .step-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 19.5px;
+      font-weight: 700;
+    }
+
+    .step-header .time-pill {
+      margin-left: auto;
+    }
+
+    /* Prompt Questions Checklist */
+    .prompt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0 16px;
+      list-style: none;
+      padding: 0;
+    }
+
+    .prompt-grid li {
+      margin: 0;
+      padding: 10px 13px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 14.2px;
+    }
+
+    .prompt-grid li strong {
+      color: var(--accent-red);
+      margin-right: 4px;
+    }
+
+    /* Filled Example & Printable Blank Worksheet */
+    .worksheet {
+      margin: 18px 0;
+      border: 1.5px solid var(--rule-line);
+      border-radius: 10px;
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .worksheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px 20px;
+      background: var(--surface-muted);
+      border-bottom: 1.5px solid var(--rule-line);
+    }
+
+    .worksheet-head h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      letter-spacing: 0.04em;
+    }
+
+    .worksheet-date {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .worksheet-body {
+      padding: 16px 20px 20px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .ws-row {
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+    }
+
+    .ws-row.ws-blank {
+      background: transparent;
+      border: 1px dashed var(--rule-line);
+      min-height: 68px;
+    }
+
+    .ws-label {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent-red);
+      margin-bottom: 4px;
+    }
+
+    .ws-hint {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .ws-val {
+      margin: 0;
+      font-size: 14.8px;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .ws-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* Diagram Figure */
+    .diagram-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 16px 14px;
+      text-align: center;
+      margin: 18px 0 18px;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      max-width: 780px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 20px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Sources list */
+    .sources-group {
+      margin: 14px 0 18px;
+    }
+
+    .sources-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .sources-group h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: var(--accent-red);
+    }
+
+    .sources-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: var(--text-muted);
+    }
+
+    .sources-list li {
+      margin-bottom: 6px;
+    }
+
+    .sources-list strong,
+    .sources-list em {
+      color: var(--text);
+    }
+
+    /* Summary Card */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 38px 156px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 780px) {
+      .container {
+        padding: 22px 16px 60px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: left;
+        padding: 22px;
+      }
+
+      .hero-emblem {
+        width: 136px;
+      }
+
+      .chapter,
+      .step-card,
+      .summary-card {
+        padding: 22px 18px;
+      }
+
+      .three-rules,
+      .info-grid,
+      .prompt-grid,
+      .ws-two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en,
+      .part-banner .part-en {
+        margin-left: 0;
+        width: 100%;
+      }
+
+      .part-banner {
+        flex-wrap: wrap;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 34px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid li > span:last-child {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc,
+      .breadcrumb {
+        display: none;
+      }
+      .chapter,
+      .step-card,
+      .worksheet {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="breadcrumb" href="../index.html">← 返回精选图文读书笔记书架</a>
+
+    <!-- Hero -->
+    <header class="hero">
+      <svg class="hero-emblem" viewBox="0 0 168 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="第一性原理思维完全指南 读书笔记徽章">
+        <rect x="0" y="0" width="168" height="220" rx="10" fill="var(--surface-muted)"/>
+        <rect x="10" y="10" width="148" height="200" rx="6" fill="none" stroke="var(--rule-line)" stroke-width="1.2" stroke-opacity="0.45"/>
+        <text x="84" y="31" text-anchor="middle" font-size="9.5" font-weight="700" letter-spacing="2" fill="var(--accent-red)" font-family="ui-monospace, monospace">X ARTICLE · #57</text>
+        <line x1="24" y1="41" x2="144" y2="41" stroke="var(--border)" stroke-width="1"/>
+        <text x="84" y="69" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)" font-family="Georgia, serif" letter-spacing="0.8">FIRST</text>
+        <text x="84" y="88" text-anchor="middle" font-size="15.5" font-weight="700" fill="var(--ink)" font-family="Georgia, serif" letter-spacing="0.8">PRINCIPLES</text>
+        <text x="84" y="106" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)" font-family="-apple-system, sans-serif">第一性原理思维完全指南</text>
+        <!-- Layered Deconstruction Pyramid -->
+        <g transform="translate(24, 118)">
+          <rect x="16" y="0" width="88" height="16" rx="3" fill="var(--surface)" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 2"/>
+          <text x="60" y="11" text-anchor="middle" font-size="8.5" fill="var(--text-muted)">标准答案 · 惯例与猜测</text>
+
+          <path d="M 60 18 L 60 25" stroke="var(--accent-orange)" stroke-width="1.4"/>
+          <polygon points="56,23 64,23 60,28" fill="var(--accent-orange)"/>
+
+          <rect x="8" y="29" width="104" height="16" rx="3" fill="var(--highlight-fill)" stroke="var(--accent-orange)" stroke-width="1.1"/>
+          <text x="60" y="40" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--ink)">剥离假设 · 追问根因</text>
+
+          <path d="M 60 47 L 60 54" stroke="var(--accent-red)" stroke-width="1.5"/>
+          <polygon points="56,52 64,52 60,57" fill="var(--accent-red)"/>
+
+          <rect x="0" y="58" width="120" height="18" rx="3" fill="var(--accent-red)"/>
+          <text x="60" y="70" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff">底层事实 → 重构新方案</text>
+        </g>
+        <line x1="24" y1="200" x2="144" y2="200" stroke="var(--border)" stroke-width="1"/>
+        <text x="84" y="212" text-anchor="middle" font-size="8.5" fill="var(--text-muted)" font-family="ui-monospace, monospace">@BookNoteApp · EXTENDED</text>
+      </svg>
+
+      <div>
+        <div class="hero-kicker">X Article 扩展版长文精读 · 思维模型与实战方法论</div>
+        <h1>第一性原理思维完全指南</h1>
+        <p class="hero-subtitle"><em>How to use First Principles Thinking to solve any problem (extended edition)</em> — 为什么人们常常在检查真相之前就放弃了自己的目标？本文分为上下两篇：上篇用 9 大理念与莱特兄弟、集装箱之父、福斯贝里跳高、丰田五个为什么、SpaceX 火箭拆解及费曼冰水实验等一手史料，彻底讲透“拆解假设—锁定事实—独立重构—小步验证”的底层逻辑；下篇给出可直接照做的 <strong>90 分钟十步纸面拆解实战（The Breakdown）</strong> 与一页纸工作模板。</p>
+        <div class="hero-meta">
+          <span>作者：<strong>BookNote（@BookNoteApp）</strong></span>
+          <span>发布：<strong>2026-12-22</strong></span>
+          <span>原文：<a href="https://x.com/BookNoteApp/status/2135364763454456047" target="_blank" rel="noopener">X Status</a> · <a href="https://x.com/i/article/2134957468060880896" target="_blank" rel="noopener">X Article</a></span>
+          <span>结构：导言 + 上篇 9 章 + 下篇 10 步实战 + 15 项史料文献</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Quick TOC -->
+    <nav class="toc" aria-label="目录导航">
+      <div class="toc-title">快速跳转 · QUICK NAVIGATION</div>
+
+      <div class="toc-group-label">导言与上篇 · 九大核心理念（Part One）</div>
+      <ul class="toc-list">
+        <li><a href="#intro"><span class="num">序</span> 为什么你差点放弃目标</a></li>
+        <li><a href="#ch-1"><span class="num">01</span> 多数时候照抄是对的</a></li>
+        <li><a href="#ch-2"><span class="num">02</span> 核实过的才是事实</a></li>
+        <li><a href="#ch-3"><span class="num">03</span> 目标与手段分离</a></li>
+        <li><a href="#ch-4"><span class="num">04</span> 真实限制与过时惯例</a></li>
+        <li><a href="#ch-5"><span class="num">05</span> 五个为什么查根因</a></li>
+        <li><a href="#ch-6"><span class="num">06</span> 成本大头不在你以为处</a></li>
+        <li><a href="#ch-7"><span class="num">07</span> 拆解只是前半场</a></li>
+        <li><a href="#ch-8"><span class="num">08</span> 短链条与小测试</a></li>
+        <li><a href="#ch-9"><span class="num">09</span> 敢问看似愚蠢的问题</a></li>
+      </ul>
+
+      <div class="toc-group-label">下篇 · 90 分钟纸面拆解实战（Part Two: The Breakdown）</div>
+      <ul class="toc-list">
+        <li><a href="#part-two"><span class="num">览</span> 规则与十步总览</a></li>
+        <li><a href="#step-0"><span class="num">S0</span> 选定问题</a></li>
+        <li><a href="#step-1"><span class="num">S1</span> 去方案化目标</a></li>
+        <li><a href="#step-2"><span class="num">S2</span> 倾倒全部信念</a></li>
+        <li><a href="#step-3"><span class="num">S3</span> F/R/H/G 贴标签</a></li>
+        <li><a href="#step-4"><span class="num">S4</span> 核查三大关键信念</a></li>
+        <li><a href="#step-5"><span class="num">S5</span> 最小可行版本</a></li>
+        <li><a href="#step-6"><span class="num">S6</span> 写出三条路径</a></li>
+        <li><a href="#step-7"><span class="num">S7</span> 比对标准答案</a></li>
+        <li><a href="#step-8"><span class="num">S8</span> 设计小规模测试</a></li>
+        <li><a href="#step-9"><span class="num">S9</span> 誊抄至一页纸</a></li>
+        <li><a href="#spacex-filled"><span class="num">例</span> SpaceX 填表范例</a></li>
+        <li><a href="#blank-page"><span class="num">表</span> 一页纸空白模板</a></li>
+        <li><a href="#sources"><span class="num">源</span> 参考文献</a></li>
+        <li><a href="#summary"><span class="num">总</span> 核心法则速览</a></li>
+      </ul>
+    </nav>
+
+    <!-- Intro -->
+    <section class="chapter" id="intro">
+      <div class="chapter-header">
+        <span class="chapter-num">导言</span>
+        <h2 class="chapter-title">拦住你的往往不是目标本身，而是标准答案附带的账单</h2>
+        <span class="chapter-en">Why People Give Up Before They Check</span>
+      </div>
+      <div class="prose">
+        <p>绝大多数人解决问题靠的是<strong>照抄（Copying）</strong>。他们看看大多数人面对同类问题是怎么处理的——本文将这种做法称为<strong>标准答案（the standard solution）</strong>——然后依样画葫芦。对于绝大多数日常决策而言，这种做法效果极佳：它速度很快，而且在你之前早已有成千上万人替你踩过坑、试过错。</p>
+        <p>但照抄有一个致命的弱点。每一个现成方案，都是建立在一整套关于该问题的隐含信念之上的：它大概该花多少钱、需要耗时多久、启动前必须具备什么条件、哪些规矩必须遵守。<strong>当你照抄那个方案时，你把背后一整套信念也一并抄了过来，而且通常根本没察觉它们的存在。</strong>只要其中任何一条在你的处境下不成立，这个方案就可能失败，而方案本身绝不会开口告诉你究竟哪里出了错。</p>
+        <p class="lead-callout">当你在某个目标面前正准备打退堂鼓时，这一点尤为致命。</p>
+        <p>人们放弃一个目标，通常是因为标准答案要花的钱超出了预算、要耗费的年头超出了承受力，或者要求某种自己手头没有的资质或特许。可仔细想想：<strong>高昂的价格、漫长的年头、严苛的资质，全都只属于“标准答案”，而不属于目标本身。</strong>或许本来就存在另一条绕开这些门槛、直达同一目标的路——只是绝大多数人还没来得及核查，就已经先认输了。</p>
+        <p><strong>第一性原理思维（First Principles Thinking）</strong>就是一套用来核查真相的方法。你不再从标准答案出发，而是回到问题本身：把它拆成最基本的组成部分，查明你对每一部分的信念里究竟哪些是真的，然后<strong>只用那些经过核实的真相，亲手搭出属于你自己的解决方案</strong>。</p>
+        <p>本文分为上下两部分。<strong>第一部分</strong>包含九个章节，每章讲透第一性原理背后的一个核心理念，并以一条简明的行动法则收尾。<strong>第二部分</strong>名为“纸面拆解（The Breakdown）”，是一场耗时 90 分钟的纸笔实战，专门针对你自己的一个真实难题。结束时，你会收获一张清爽的一页纸方案——上面写着你的问题、亲手核查过的事实，以及完全基于这些事实构建的行动计划。</p>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">CORE PREMISE</span>
+        <p class="rule-text">价格、年限与门槛属于“标准答案”，不一定属于你的目标。第一性原理思维让你在放弃之前，先查清哪些门槛只是别人留下来的假设。</p>
+      </div>
+    </section>
+
+    <!-- PART ONE BANNER -->
+    <div class="part-banner" id="part-one">
+      <span class="part-badge">PART ONE</span>
+      <h2>第一部分：九大核心理念</h2>
+      <span class="part-en">Nine Ideas Behind First Principles Thinking</span>
+    </div>
+
+    <!-- Chapter 1 -->
+    <section class="chapter" id="ch-1">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">绝大多数时候，“照抄”反而是正确答案</h2>
+        <span class="chapter-en">Copying is the right answer most of the time.</span>
+      </div>
+      <div class="prose">
+        <p>做决策有两种基本方式。第一种是照抄：沿用别人正在用的方案，因为它在别人身上看起来行得通。这被称为<strong>类比推理（Reasoning by Analogy）</strong>。第二种是从你自己处境的客观事实出发，一步步推演出解法。这被称为<strong>第一性原理推理（Reasoning from First Principles）</strong>。</p>
+        <p>绝大多数决策本来就应该用第一种方式来做。走在前面的先行者已经把能犯的错都犯过、也修补过了，沉淀下来的方案通常相当稳妥。而且，绝大多数日常难题其实与数百万其他人遇到的问题如出一辙，既然那套解法对他们管用，对你多半也管用。</p>
+        <p>照抄真正的麻烦在于：<strong>你只拿到了方案，却没拿到方案背后的理由。</strong>最初选定这套做法的人有他们的理由，那些理由在他们所处的环境里千真万确。如果你的处境和他们一致，方案照样管用；可一旦你的处境有所不同，它就可能失灵——而你事前根本无从预判，因为从来没人告诉过你背后的理由是什么。</p>
+        <p>更棘手的是，你甚至很难察觉自己正在照抄，因为被反复复制的方案在脑海里感觉就像“常识”。可以通过以下<strong>三个信号</strong>来捕捉它：</p>
+        <ul>
+          <li><strong>信号一：脱口而出，未经推演</strong>——这个解法瞬间浮现在脑海里，你完全没经过任何推导过程。</li>
+          <li><strong>信号二：知其人，不知其理</strong>——你随口就能说出谁在这么做，却说不出他们当中任何一个人当初为什么选这套做法。</li>
+          <li><strong>信号三：口头禅是“理应如此”</strong>——你在描述这个方案时，不自觉地把它说成一个人“本就应该（supposed to）”做的事。</li>
+        </ul>
+        <p>即便看到了这些信号，也不意味着你必须立刻改弦更张。第一性原理思维既耗时又耗费心神，如果连买支牙膏、选份午餐都要从底层重推一遍，你将再无余力做任何正事。它真正值得你倾注精力的，只有以下<strong>三种情形</strong>：</p>
+      </div>
+
+      <div class="three-rules">
+        <div class="three-rule-card highlight-card">
+          <span class="tr-num">SCENE 01 · 陷入僵局</span>
+          <h3>标准答案屡试屡败</h3>
+          <p>你已经不止一次尝试过标准解法，却始终行不通。此时硬着头皮加倍努力多半仍会失败，因为它依赖的某条底层信念对你并不成立。</p>
+        </div>
+        <div class="three-rule-card highlight-card">
+          <span class="tr-num">SCENE 02 · 赌注重大</span>
+          <h3>代价高昂且难以撤销</h3>
+          <p>小决策错了下周就能改，损失微乎其微；但一个将伴随你数年的重大决定，完全值得花一两个小时亲手核查它所依赖的每一条事实。</p>
+        </div>
+        <div class="three-rule-card highlight-card">
+          <span class="tr-num">SCENE 03 · 盲从共识</span>
+          <h3>人人如此却无人知为何</h3>
+          <p>周围所有人都在按同一种方式行事，却没有一个人说得出缘由。既然理由早已被遗忘，那大概率很久没人核查过它今天是否还适用。</p>
+        </div>
+      </div>
+
+      <!-- SVG 1: Analogy vs First Principles Decision Router -->
+      <figure class="diagram-box">
+        <svg viewBox="0 0 760 288" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="类比思维与第一性原理思维的决策分流模型图">
+          <defs>
+            <marker id="arr-muted-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--text-muted)"/>
+            </marker>
+            <marker id="arr-red-1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-red)"/>
+            </marker>
+          </defs>
+
+          <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="Georgia, serif">认知带宽分配：何时用类比照抄，何时启用第一性原理？</text>
+
+          <!-- Left: Problem Node -->
+          <rect x="20" y="108" width="136" height="72" rx="10" fill="var(--surface)" stroke="var(--rule-line)" stroke-width="1.6"/>
+          <text x="88" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">面对一个问题</text>
+          <text x="88" y="158" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">先做决策性质分流</text>
+
+          <!-- Branch Top: Analogy -->
+          <path d="M 156 128 C 205 128 205 78 250 78" fill="none" stroke="var(--text-muted)" stroke-width="1.8" marker-end="url(#arr-muted-1)"/>
+          <rect x="255" y="42" width="485" height="92" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+          <rect x="255" y="42" width="130" height="92" rx="10" fill="var(--surface-muted)"/>
+          <rect x="375" y="42" width="10" height="92" fill="var(--surface-muted)"/>
+          <text x="320" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">类比推理</text>
+          <text x="320" y="99" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Analogy（照抄）</text>
+          <text x="320" y="117" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-muted)">✓ 日常高频小事</text>
+
+          <text x="400" y="67" font-size="12" font-weight="700" fill="var(--ink)">优势：省时省力，借用前人排雷经验</text>
+          <text x="400" y="88" font-size="11.5" fill="var(--text-muted)">• 识别信号：瞬间想到 / 只知谁做不知为何 / “应该这么做”</text>
+          <text x="400" y="108" font-size="11.5" fill="var(--text-muted)">• 隐蔽代价：连方案背后的过期假设一起打包照抄</text>
+          <text x="400" y="124" font-size="11" fill="var(--accent-orange)">→ 错了能轻松改的小决定，直接照抄就是最优解</text>
+
+          <!-- Branch Bottom: First Principles -->
+          <path d="M 156 160 C 205 160 205 212 250 212" fill="none" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arr-red-1)"/>
+          <rect x="255" y="152" width="485" height="114" rx="10" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.8"/>
+          <rect x="255" y="152" width="130" height="114" rx="10" fill="var(--accent-red)" fill-opacity="0.13"/>
+          <rect x="375" y="152" width="10" height="114" fill="var(--accent-red)" fill-opacity="0.13"/>
+          <text x="320" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">第一性原理</text>
+          <text x="320" y="215" text-anchor="middle" font-size="10.5" fill="var(--ink)">First Principles</text>
+          <text x="320" y="235" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-red)">★ 慢而重，用在刀刃</text>
+
+          <text x="400" y="177" font-size="12" font-weight="700" fill="var(--accent-red)">三大必须启用的触发场景：</text>
+          <text x="400" y="199" font-size="11.5" fill="var(--ink)">① 陷入僵局：标准答案反复试过都不管用</text>
+          <text x="400" y="219" font-size="11.5" fill="var(--ink)">② 赌注重大：决策体量大、未来数年难以撤销</text>
+          <text x="400" y="239" font-size="11.5" fill="var(--ink)">③ 集体失忆：人人照做，却没人说得清原因</text>
+          <text x="400" y="257" font-size="11" fill="var(--text-muted)">→ 拆解零件 → 逐一核查底层事实 → 独立搭出新解法</text>
+        </svg>
+        <figcaption class="diagram-caption">图 1：第一性原理不是用来取代一切常识的，而是把有限的深度思考配额精准投向僵局、重注与盲区。</figcaption>
+      </figure>
+
+      <div class="rule-box">
+        <span class="rule-label">RULE 01 · WHEN TO USE IT</span>
+        <p class="rule-text">日常小决策直接照抄；当你陷入僵局，或者眼前赌注重大时，启用第一性原理思维。</p>
+      </div>
+    </section>
+
+    <!-- Chapter 2 -->
+    <section class="chapter" id="ch-2">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">亲自核实过的才是事实，其余全都是信念</h2>
+        <span class="chapter-en">A fact is something you have checked. Everything else is a belief.</span>
+      </div>
+      <div class="prose">
+        <p>人们自以为对某个问题了解透彻的大多数内容，其实从未经过核查。它们只是<strong>假设（Assumption）</strong>——之所以相信，不过是因为听别人这么说过，或者周围所有人都表现得仿佛它千真万确。从主观体验来看，一条假设在脑子里的感觉与一条铁打的事实一模一样，这正是假设如此难以识破的根本原因。</p>
+        <p>所谓<strong>第一性原理（First Principle）</strong>，就是一条不再依赖于任何其他信念的底层事实。两千多年前，古希腊哲学家<strong>亚里士多德（Aristotle）</strong>在《形而上学》中就将第一性原理界定为“知识的起点”——那些无需借由其他命题推导、本身即可确立的根基。</p>
+        <p>你持有的每一条信念，下面都垫着别的信念。如果你一层层追问每一条究竟建立在什么之上，终会触达一块再也无法向下拆分的事实基石——那就是第一性原理。<strong>基石之上的一切都是可以改变的</strong>，哪怕世人已经深信了千百年。</p>
+        <p>在物理学中，最底层的事实是自然定律。而在关于工作、金钱或健康的日常难题里，你最终触达的底层事实通常分为<strong>三类</strong>：</p>
+        <ul>
+          <li><strong>第一类：自然界锁定的约束</strong>——比如一天只有 24 小时，再精妙的计划也凭空变不出第 25 个小时。</li>
+          <li><strong>第二类：成文规则的白纸黑字</strong>——比如法律条文或合同条款。因为规则是写下来的，你可以亲自翻看原文；而原文的实际要求，往往比人们口口相传的宽松得多。</li>
+          <li><strong>第三类：你真正想要的东西</strong>——这一点听起来简单，锁定起来却比想象中难得多，第三章会专门讲如何剥离它。</li>
+        </ul>
+        <p>除这三类之外，人们围绕问题挂在嘴边的几乎所有东西，本质上都是<strong>习俗（Custom）</strong>——例如大多数人付的价钱、大多数人先考的证书。习俗往往不无道理，很多习俗也值得遵循；但与上述三类底层事实不同，<strong>习俗是可以被改写的</strong>。</p>
+        <p class="lead-callout">所有假设中最难识破的，是一个印在书本上、被沿用多年的数字——因为它长得活脱脱就像一条事实。</p>
+      </div>
+
+      <div class="example-box">
+        <span class="box-label">历史案例 · 莱特兄弟与被误用 140 年的斯米顿系数</span>
+        <p>1901 年，威尔伯与奥维尔·莱特兄弟（Wilbur &amp; Orville Wright）正在研制滑翔机，朝着人类首架飞机的目标迈进。为了计算一枚机翼能产生多大升力，他们沿用了当时所有航空设计师都在用的同一套公式。公式里有一个关键系数，用来描述流动空气吹在平板上会产生多大压力——这个数字出自英国工程师<strong>约翰·斯米顿（John Smeaton）</strong>写于 <strong>1759 年</strong>的一篇论文。</p>
+        <p>那个夏天，莱特兄弟的新滑翔机实际产生的升力，只有公式推算值的约<strong>三分之一</strong>。他们在飞行中做了实测，数据表明斯米顿系数定得太高了——真实数值大约只有印刷数值的<strong>三分之二</strong>。于是兄弟俩决定不再轻信公开出版的数据，而是自己动手重测。同年秋天，他们亲手造了一座风洞——一个 6 英尺长、一端装有风扇的木箱——在里面测试了约 <strong>200 种</strong>小型机翼模型。风洞实验印证了斯米顿系数偏高，并给了他们全新的可靠气动数据。1902 年，他们依据新数据造出的滑翔机飞行表现与计算完全吻合；1903 年 12 月，他们完成了人类历史上首次动力飞行。</p>
+        <p>到那时为止，斯米顿的那个错误数字已经被沿用了约 <strong>140 年</strong>。每一本新出版的教材都从上一本里原样照抄，而设计师们仅仅因为它白纸黑字印在书里，便深信不疑。</p>
+      </div>
+
+      <!-- SVG 2: Fact vs Assumption Pyramid & Wright Bros Verification -->
+      <figure class="diagram-box">
+        <svg viewBox="0 0 760 306" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="事实与假设剥离金字塔及核查源头示意图">
+          <defs>
+            <marker id="arr-red-2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-red)"/>
+            </marker>
+          </defs>
+
+          <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="Georgia, serif">层层下钻：把“听来的假设”剥离到“不可再拆的底层事实”</text>
+
+          <!-- Left: Pyramid -->
+          <g transform="translate(22, 46)">
+            <!-- Top layer -->
+            <polygon points="175,0 265,68 85,68" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="175" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text-muted)">表面方案 / 传言</text>
+            <text x="175" y="59" text-anchor="middle" font-size="10" fill="var(--text-muted)">人人照抄的“常识”</text>
+
+            <!-- Middle layer -->
+            <polygon points="85,74 265,74 310,148 40,148" fill="var(--highlight-fill)" stroke="var(--accent-orange)" stroke-width="1.5"/>
+            <text x="175" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">习俗与未核查假设（Custom &amp; Assumption）</text>
+            <text x="175" y="124" text-anchor="middle" font-size="10.5" fill="var(--ink)">主流报价 · 常见学历 · 印了 140 年的数字 · “我学不会”</text>
+            <text x="175" y="140" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-orange)">⚠ 看起来像事实，但全都可以被改变</text>
+
+            <!-- Bottom layer -->
+            <polygon points="40,154 310,154 350,236 0,236" fill="var(--accent-red)" fill-opacity="0.14" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="175" y="180" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">三类底层第一性原理（不可再拆）</text>
+            <rect x="24" y="191" width="96" height="34" rx="5" fill="var(--surface)" stroke="var(--accent-red)"/>
+            <text x="72" y="206" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">① 自然约束</text>
+            <text x="72" y="220" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">重力 / 24小时</text>
+
+            <rect x="127" y="191" width="96" height="34" rx="5" fill="var(--surface)" stroke="var(--accent-red)"/>
+            <text x="175" y="206" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">② 成文规则</text>
+            <text x="175" y="220" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">法律/合同原文</text>
+
+            <rect x="230" y="191" width="96" height="34" rx="5" fill="var(--surface)" stroke="var(--accent-red)"/>
+            <text x="278" y="206" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">③ 真实目标</text>
+            <text x="278" y="220" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">剥离手段的诉求</text>
+          </g>
+
+          <!-- Right: How to Verify -->
+          <g transform="translate(402, 46)">
+            <rect x="0" y="0" width="336" height="236" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="168" y="26" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">核查真相的唯一方式：直达一手源头</text>
+            <line x1="18" y1="38" x2="318" y2="38" stroke="var(--border)"/>
+
+            <!-- Wrong check -->
+            <rect x="18" y="50" width="300" height="54" rx="7" fill="var(--surface-muted)" stroke="var(--border)"/>
+            <text x="30" y="70" font-size="11.5" font-weight="700" fill="var(--text-muted)">✗ 伪核查：听 10 个人说出同一个数字</text>
+            <text x="30" y="90" font-size="11" fill="var(--text-muted)">10 个人可能都抄自 1759 年同一本旧书（如斯米顿系数）</text>
+
+            <!-- Arrow down -->
+            <line x1="168" y1="104" x2="168" y2="122" stroke="var(--accent-red)" stroke-width="1.8" marker-end="url(#arr-red-2)"/>
+
+            <!-- Right checks -->
+            <rect x="18" y="128" width="300" height="94" rx="7" fill="var(--accent-red)" fill-opacity="0.09" stroke="var(--accent-red)" stroke-width="1.4"/>
+            <text x="30" y="149" font-size="11.5" font-weight="700" fill="var(--accent-red)">✓ 真核查：亲自触碰源头（莱特兄弟风洞精神）</text>
+            <text x="30" y="170" font-size="11.2" fill="var(--ink)">• 数字/性能 → 自己亲手测量、算账或拿书面报价</text>
+            <text x="30" y="189" font-size="11.2" fill="var(--ink)">• 规矩/门槛 → 亲自逐字读原始条款，不听转述</text>
+            <text x="30" y="208" font-size="11.2" fill="var(--ink)">• 他人/自己 → 直接问拍板人；小规模亲测自身能力</text>
+          </g>
+        </svg>
+        <figcaption class="diagram-caption">图 2：只有亲手核验过的才配叫事实；十个人重复同一句传言，依然只是同一条未经验证的假设。</figcaption>
+      </figure>
+
+      <div class="prose">
+        <p>要核查一条信念，你必须像莱特兄弟那样<strong>直达源头</strong>：亲自测量它、亲自阅读原始文件，或者直接去问那个握有拍板权的人。听十个人异口同声说出同一个论断根本不算核查，因为这十个人很可能全都听自同一个出处。</p>
+        <p><strong>关于你自己的信念，同样需要核查。</strong>诸如“我这辈子都学不会这个”之类的念头，听起来早已盖棺定论，但追根溯源，它往往只来自多年前一次糟糕的体验，打那之后你再也没有重新测试过今天的自己。</p>
+      </div>
+
+      <div class="rule-box">
+        <span class="rule-label">RULE 02 · FACT VS ASSUMPTION</span>
+        <p class="rule-text">把你关于这个问题的全部信念写下来，逐条标上“事实”或“假设”。只有你亲手核查过的，才能算作事实。</p>
+      </div>
+    </section>
+
+    <!-- Chapter 3 -->
+    <section class="chapter" id="ch-3">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">“你想要什么”与“你打算怎么得到它”是两码事</h2>
+        <span class="chapter-en">What you want and how you planned to get it are two different things.</span>
+      </div>
+      <div class="prose">
+        <p>人们常常把“自己想要什么”和“自己脑中最初浮现的实现方式”混为一谈。一旦这两样东西搅在一起，你就只会考虑长得像最初那个点子的解法，对其他所有可能性视而不见。你的<strong>真实目标（Real Goal）</strong>，是你真正想要达成的结果——无论最终通过哪一条路径抵达它。</p>
+      </div>
+
+      <div class="example-box">
+        <span class="box-label">历史案例 · 马尔科姆·麦克莱恩与集装箱革命</span>
+        <p>20 世纪 50 年代，航运公司把自己的业务定义为“运营船只”，因此他们绞尽脑汁想的都是如何更省钱地开船。北卡罗来纳州一家卡车货运公司的老板<strong>马尔科姆·麦克莱恩（Malcom McLean）</strong>却把视线拉长到了货物从工厂到客户的整段旅程。他一眼看出，真正吞噬成本的大头在港口：当时装船全靠人工逐件搬运，工人把每一只木箱、每一袋货物从卡车上卸下、扛上甲板、码进货舱；到达目的港后，另一批工人再逐件搬出来装上另一辆卡车。一艘货轮往往要在码头空停好几天。</p>
+        <p>麦克莱恩提出的问题是：<strong>如何以更低的成本把货物从工厂送到客户手中？</strong>他的解法是——彻底停止逐件搬运货物。他把卡车拖车的车厢从底盘轮子上卸下来，当作巨大的金属箱子使用：货物在工厂里就直接装进箱子；到了港口，起重机把整只箱子从卡车直接吊上货船；到了目的港，起重机再整箱吊上另一辆卡车。在抵达客户手里之前，全程无人需要打开箱子。</p>
+        <p>1956 年 4 月，麦克莱恩用一艘改装旧油轮（Ideal-X），把 <strong>58 只</strong>这样的金属箱从新泽西州纽瓦克运往德克萨斯州休斯顿。当时人工装船的成本是<strong>每吨 5.83 美元</strong>，而麦克莱恩这艘船的装船成本骤降至<strong>每吨约 16 美分</strong>。他发明的金属大箱，就是如今遍布全球各大港口的<strong>集装箱（Shipping Container）</strong>。</p>
+      </div>
+
+      <!-- SVG 3: Real Goal Ladder + Container Cost Collapse -->
+      <figure class="diagram-box">
+        <svg viewBox="0 0 760 284" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="剥离手段寻找真实目标的阶梯法与集装箱成本坍缩对比图">
+          <defs>
+            <marker id="arr-orange-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-orange)"/>
+            </marker>
+            <marker id="arr-red-3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-red)"/>
+            </marker>
+          </defs>
+
+          <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="Georgia, serif">目标剥离测试：停在“无具体手段、但可衡量成败”的那一层</text>
+
+          <!-- Left Panel: Goal Ladder -->
+          <g transform="translate(20, 44)">
+            <rect x="0" y="0" width="376" height="222" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="188" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">连问 3–4 轮“这是为了什么？”</text>
+
+            <!-- Level 1: Too narrow -->
+            <rect x="18" y="38" width="340" height="44" rx="7" fill="var(--surface-muted)" stroke="var(--border)"/>
+            <text x="30" y="57" font-size="11.5" font-weight="700" fill="var(--text-muted)">✗ 停得太早（藏着具体手段）</text>
+            <text x="30" y="73" font-size="11" fill="var(--text-muted)">“更便宜地运营货船” → 锁死在修船/省油，看不见港口</text>
+
+            <line x1="188" y1="82" x2="188" y2="98" stroke="var(--accent-red)" stroke-width="1.8" marker-end="url(#arr-red-3)"/>
+
+            <!-- Level 2: Sweet spot -->
+            <rect x="18" y="102" width="340" height="52" rx="7" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="30" y="122" font-size="12" font-weight="700" fill="var(--accent-red)">★ 黄金停靠层（真实目标 Real Goal）</text>
+            <text x="30" y="139" font-size="11.2" font-weight="700" fill="var(--ink)">“以更低成本把货物从工厂运达客户”</text>
+            <text x="30" y="150" font-size="9.5" fill="var(--ink)">不指定运输方式 + 明确可衡量成败</text>
+
+            <line x1="188" y1="154" x2="188" y2="168" stroke="var(--accent-orange)" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#arr-orange-3)"/>
+
+            <!-- Level 3: Too abstract -->
+            <rect x="18" y="172" width="340" height="38" rx="7" fill="var(--surface-muted)" stroke="var(--border)" stroke-dasharray="4 3"/>
+            <text x="30" y="189" font-size="11" font-weight="700" fill="var(--text-muted)">✗ 追问过头（空洞不可操作）</text>
+            <text x="30" y="203" font-size="10.5" fill="var(--text-muted)">“为了更幸福 / 促进全球繁荣” → 没错，但无从下手</text>
+          </g>
+
+          <!-- Right Panel: Cost Collapse -->
+          <g transform="translate(414, 44)">
+            <rect x="0" y="0" width="326" height="222" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="163" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">1956 纽瓦克 → 休斯顿装船成本对比</text>
+
+            <!-- Bar 1: Manual -->
+            <text x="20" y="60" font-size="11.5" font-weight="700" fill="var(--text-muted)">传统标准答案：港口人工逐件搬运</text>
+            <rect x="20" y="69" width="248" height="30" rx="5" fill="var(--surface-muted)" stroke="var(--rule-line)" stroke-width="1.2"/>
+            <text x="276" y="89" font-size="13" font-weight="700" fill="var(--ink)">$5.83/吨</text>
+
+            <!-- Bar 2: Container -->
+            <text x="20" y="128" font-size="11.5" font-weight="700" fill="var(--accent-red)">第一性原理重构：麦克莱恩整箱吊装</text>
+            <rect x="20" y="137" width="12" height="30" rx="3" fill="var(--accent-red)"/>
+            <text x="42" y="157" font-size="14" font-weight="700" fill="var(--accent-red)">$0.16 / 吨（成本骤降约 97%）</text>
+
+            <!-- Insight footer -->
+            <rect x="20" y="179" width="286" height="30" rx="6" fill="var(--accent-red)" fill-opacity="0.1"/>
+            <text x="163" y="198" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-red)">换个方式定义目标，直接解锁 36 倍效率跃迁</text>
+          </g>
+        </svg>
+        <figcaption class="diagram-caption">图 3：只要目标里还藏着“开船”，你就只能优化船；剥离手段后，集装箱才能浮现出来。</figcaption>
+      </figure>
+
+      <div class="prose">
+        <p>要找到你自己的真实目标，先写下你以为自己想要的东西，然后问一句：<strong>“它是为了什么？”</strong>再对这个答案继续问：“那它又是为了什么？”一路追问下去。通常三到四轮之后，你就会抵达一个<strong>本身就值得追求的终极目的</strong>。这个目标里不再提及任何具体实现方式，于是你便重获审视所有可行路径的自由。</p>
+        <p>当然，也有可能追问得太远。如果你无休止地追问下去，最终总会落到“为了获得幸福”这类正确却空泛的答案上，根本给不了你任何行动抓手。正确的刹车点是：<strong>停在最后一个仍然能清晰告诉你“成功长什么样”的答案上</strong>。对麦克莱恩来说，这个答案就是“以更低的成本把货物送到客户手中”——他既能量化验证是否达成，又没有预先规定货物必须以何种方式运输。</p>
+      </div>
+
+      <div class="rule-box">
+        <span class="rule-label">RULE 03 · DEFINE THE REAL GOAL</span>
+        <p class="rule-text">在寻找方案之前，先写下你真正想要达成的目标，且字里行间不准提及任何具体方案。</p>
+      </div>
+    </section>
+
+    <!-- Chapter 4 -->
+    <section class="chapter" id="ch-4">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">有些限制是真实的；另一些是某人当年设的，而理由早已消失</h2>
+        <span class="chapter-en">Some limits are real. Others were set by someone, for a reason that is gone.</span>
+      </div>
+      <div class="prose">
+        <p>有些限制来自客观事实，你必须想办法绕过或顺应它们。另一些限制则来自<strong>惯例（Habit）</strong>：很久以前有人出于某种缘故立下了一条规矩，后来那个缘故不复存在了，可人们还是年复一年地照着遵守，从未问过一句为什么。</p>
+        <p>惯例之所以能存活如此之久，源于它的传承机制：后来者看得见前人<strong>在做什么</strong>，于是照单复制；却看不见前人<strong>为什么这么做</strong>，于是理由在传递途中悄然丢失。等到后来那个理由彻底消失，压根没人察觉，惯例便在失去支撑的情况下继续惯性运转。</p>
+        <p>这一点在体育界最为一目了然，因为每项运动都有公开的白纸黑字规则，任何人都可以拿规则原文去和运动员的实际做法逐条对照。</p>
+      </div>
+
+      <div class="example-box">
+        <span class="box-label">历史案例 · 迪克·福斯贝里与背越式跳高</span>
+        <p>在跳高运动的漫长历史里，运动员几乎总是双脚先过杆，或者面朝下俯卧过杆。他们当年有一个非常充分的理由：落地区是沙坑或木屑坑，如果背部朝下摔进沙坑，会非常疼甚至受伤。到了 20 世纪 60 年代，厚实的泡沫海绵垫取代了沙坑。旧姿势存在的理由一夜之间消失了，可几乎所有跳高运动员依然沿用着老动作。</p>
+        <p>事实上，跳高规则从来没有规定过必须用那些姿势。规则条文只写了“运动员必须单脚起跳”，对过杆时身体该朝向哪一面只字未提。一位名叫<strong>迪克·福斯贝里（Dick Fosbury）</strong>的美国大学生开始尝试背朝横杆、头部先过、肩背落在海绵垫上的全新姿势。1968 年墨西哥城奥运会上，他凭这一动作斩获金牌。仅仅四年之后，下一届奥运会的 40 名跳高选手中，已有 <strong>28 人</strong>改用了“福斯贝里背越式”。</p>
+      </div>
+
+      <div class="prose">
+        <p>用第二章的三类事实，就能把跳高故事里的各种限制分得清清楚楚。你同样可以用这套四维框架，为自己难题里的每一条限制做体检：</p>
+      </div>
+
+      <!-- Structured Table 1: Limit Classification -->
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>限制类别</th>
+              <th>跳高案例对应项</th>
+              <th>能否打破？</th>
+              <th>应对原则</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="key-col">自然规律</td>
+              <td>将运动员拉向地面的重力</td>
+              <td><strong>不可打破</strong></td>
+              <td>记入底层事实清单，方案必须顺应它</td>
+            </tr>
+            <tr>
+              <td class="key-col">成文规则</td>
+              <td>“必须单脚起跳”的正式赛规</td>
+              <td><strong>规则内不可破</strong></td>
+              <td>亲自核对原文条款，常比传言更宽松</td>
+            </tr>
+            <tr>
+              <td class="key-col">个人目标</td>
+              <td>越过尽可能高的横杆并安全落地</td>
+              <td><strong>由你定义</strong></td>
+              <td>作为衡量一切方案是否合格的标尺</td>
+            </tr>
+            <tr>
+              <td class="key-col" style="color: var(--accent-red);">历史惯例（Habit）</td>
+              <td>面朝下俯卧过杆（沙坑时代遗留）</td>
+              <td><strong style="color: var(--accent-red);">理由消失即可破</strong></td>
+              <td>无论多古老、多少人照做，先查最初缘由再决定取舍</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mistake-box">
+        <strong>抛弃惯例前的关键警示：</strong>在你动手废掉一条惯例之前，务必保持审慎。<strong>你找不到某条限制的理由，并不等于它真的没有理由。</strong>当初立下这条规矩的人，可能掌握着某个你尚未意识到的事实。因此第一步永远是先查清它为何存在：如果理由确实已经消失，你可以果断弃之不用；如果理由今天依然成立，那它就是一条货真价实的限制，应当老老实实记入你的事实清单。
+      </div>
+
+      <div class="rule-box">
+        <span class="rule-label">RULE 04 · CHALLENGE OUTDATED LIMITS</span>
+        <p class="rule-text">当别人对你说“向来都是这么做的”，先追问最初是谁定下的、为了什么。只要那个理由已经不复存在，你就不必再守这条规矩。</p>
+      </div>
+    </section>
+
+    <!-- Chapter 5 -->
+    <section class="chapter" id="ch-5">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">“为什么”的第一个答案，几乎从来不是真正的原因</h2>
+        <span class="chapter-en">The first answer to "why" is almost never the cause.</span>
+      </div>
+      <div class="prose">
+        <p>问题发生时，人们通常把矛头指向故障之前发生的最后一件事。那件事确实发生了，修补它也能让问题暂时消停一阵。但真正的病根依然留在原地，用不了多久，问题便会卷土重来。</p>
+        <p>揪出真正根因最快的方法，是问一句“为什么会发生这个问题”，再针对这个答案继续问“为什么”，如此层层深挖。丰田公司在汽车工厂里把这套方法定为标准流程，称为<strong>“五个为什么”（Five Whys）</strong>——因为通常追问五轮左右，就能触及病根。</p>
+      </div>
+
+      <div class="example-box">
+        <span class="box-label">经典案例 · 大野耐一与丰田工厂停机故障</span>
+        <p>丰田生产方式的缔造者<strong>大野耐一（Taiichi Ohno）</strong>在著作中，用一台突然停转的机器演示了这套方法：</p>
+        <p><strong>第 1 问：机器为什么停了？</strong>——因为过载，保险丝烧断了。<br>
+        <strong>第 2 问：为什么会过载？</strong>——因为轴承没有得到充分润滑。<br>
+        <strong>第 3 问：为什么轴承缺油？</strong>——因为油泵泵油不正常。<br>
+        <strong>第 4 问：为什么油泵泵油不正常？</strong>——因为油泵转轴磨损松动、发出异响。<br>
+        <strong>第 5 问：为什么转轴会磨损？</strong>——因为油泵没有安装滤网，细小的金属碎屑钻进了泵体。</p>
+        <p>止步于第一个答案的人，换上一根新保险丝就收工了，几个月后机器照样再次停机；追问到第五个答案的人，给油泵装上一枚滤网，机器从此持续稳定运转。</p>
+      </div>
+
+      <!-- SVG 4: Toyota Five Whys + Reverse "Therefore" Check -->
+      <figure class="diagram-box">
+        <svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="丰田五个为什么正向深挖与反向因此验算双轨示意图">
+          <defs>
+            <marker id="arr-red-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-red)"/>
+            </marker>
+            <marker id="arr-orange-4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-orange)"/>
+            </marker>
+          </defs>
+
+          <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="Georgia, serif">丰田“五个为什么”：正向追问到底层，反向用“因此”校验逻辑</text>
+
+          <!-- Top forward rail label -->
+          <text x="380" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">向下追问：为什么？（Why?） ──────────────────────────────────────────▶</text>
+
+          <!-- 5 Nodes horizontally -->
+          <!-- Node 1 -->
+          <g transform="translate(18, 62)">
+            <rect x="0" y="0" width="128" height="92" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="64" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-muted)">表面症状 · W1</text>
+            <text x="64" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">机器停转</text>
+            <text x="64" y="60" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">过载烧断保险丝</text>
+            <text x="64" y="80" text-anchor="middle" font-size="9.5" fill="var(--accent-orange)">只换保险丝 → 必复发</text>
+          </g>
+          <line x1="146" y1="108" x2="165" y2="108" stroke="var(--accent-red)" stroke-width="1.8" marker-end="url(#arr-red-4)"/>
+
+          <!-- Node 2 -->
+          <g transform="translate(168, 62)">
+            <rect x="0" y="0" width="128" height="92" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="64" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-muted)">直接诱因 · W2</text>
+            <text x="64" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">轴承缺油</text>
+            <text x="64" y="60" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">润滑不足导致过载</text>
+            <text x="64" y="80" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">仍未触及根因</text>
+          </g>
+          <line x1="296" y1="108" x2="315" y2="108" stroke="var(--accent-red)" stroke-width="1.8" marker-end="url(#arr-red-4)"/>
+
+          <!-- Node 3 -->
+          <g transform="translate(318, 62)">
+            <rect x="0" y="0" width="128" height="92" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="64" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-muted)">部件失常 · W3</text>
+            <text x="64" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">油泵异常</text>
+            <text x="64" y="60" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">未能正常供油</text>
+            <text x="64" y="80" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">继续追问原因</text>
+          </g>
+          <line x1="446" y1="108" x2="465" y2="108" stroke="var(--accent-red)" stroke-width="1.8" marker-end="url(#arr-red-4)"/>
+
+          <!-- Node 4 -->
+          <g transform="translate(468, 62)">
+            <rect x="0" y="0" width="128" height="92" rx="8" fill="var(--surface)" stroke="var(--accent-orange)" stroke-width="1.5"/>
+            <text x="64" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-orange)">机械损伤 · W4</text>
+            <text x="64" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">泵轴磨损</text>
+            <text x="64" y="60" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">松动并产生异响</text>
+            <text x="64" y="80" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">接近设计缺口</text>
+          </g>
+          <line x1="596" y1="108" x2="615" y2="108" stroke="var(--accent-red)" stroke-width="1.8" marker-end="url(#arr-red-4)"/>
+
+          <!-- Node 5: Root cause -->
+          <g transform="translate(618, 62)">
+            <rect x="0" y="0" width="124" height="92" rx="8" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="2"/>
+            <text x="62" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-red)">可控根因 · W5</text>
+            <text x="62" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">未装滤网</text>
+            <text x="62" y="60" text-anchor="middle" font-size="10.5" fill="var(--ink)">金属碎屑进入泵内</text>
+            <text x="62" y="80" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent-red)">✓ 加装滤网即根治</text>
+          </g>
+
+          <!-- Reverse "Therefore" Verification Bar -->
+          <path d="M 680 154 L 680 184 Q 680 192 670 192 L 92 192 Q 82 192 82 184 L 82 159" fill="none" stroke="var(--accent-orange)" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arr-orange-4)"/>
+          <rect x="148" y="180" width="464" height="24" rx="12" fill="var(--surface)" stroke="var(--accent-orange)" stroke-width="1.2"/>
+          <text x="380" y="196" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--accent-orange)">◀ 反向验算：“无滤网 → 因此碎屑进入 → 因此轴磨损 → 因此缺油 → 因此停机”</text>
+
+          <!-- Two Pitfalls Box -->
+          <g transform="translate(18, 222)">
+            <rect x="0" y="0" width="352" height="82" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.3"/>
+            <text x="14" y="22" font-size="11.5" font-weight="700" fill="var(--accent-red)">误区一：止步于责怪某个人</text>
+            <text x="14" y="42" font-size="11" fill="var(--ink)">“某人太粗心”只指出了离机器最近的人，没解决机制。</text>
+            <text x="14" y="62" font-size="11" fill="var(--text-muted)">→ 改问：是什么工作流程组织方式让这个错误成为可能？</text>
+
+            <rect x="372" y="0" width="352" height="82" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.3"/>
+            <text x="386" y="22" font-size="11.5" font-weight="700" fill="var(--accent-red)">误区二：止步于“大到改不了的因素”</text>
+            <text x="386" y="42" font-size="11" fill="var(--ink)">归咎于“大环境不好”或“没时间”，会让你陷入无力。</text>
+            <text x="386" y="62" font-size="11" fill="var(--text-muted)">→ 回退一步，寻找同一问题的另一条你自己能改变的分支。</text>
+          </g>
+        </svg>
+        <figcaption class="diagram-caption">图 4：只要反向“因此”链条里有一环接不上，就说明那一步的归因错了，必须回去重查。</figcaption>
+      </figure>
+
+      <div class="prose">
+        <p>使用这套方法时，有<strong>两个最常见的跑偏方式</strong>。第一，<strong>止步于某个人</strong>。“某人粗心大意”听起来像个答案，但它充其量只指出了故障发生时离机器最近的那个人。你应该追问：<strong>是什么让这个失误得以发生？</strong>答案通常指向工作的组织与流程设计——而流程设计是你能亲手改变的。</p>
+        <p>第二，<strong>止步于一个庞大到你无力撼动的原因</strong>，比如宏观经济或“根本没有时间”。一旦你的追问滑到这种死胡同，就往回退一步，给同一个问题另找一个不同的答案。绝大多数难题都不止一个成因，你不需要控制所有成因，只需要找到<strong>其中一条你自己能改变的</strong>。</p>
+        <p>全部问完之后，务必做一次<strong>反向验算</strong>：从最后一个答案倒着读回第一个，每两步之间加上<strong>“因此（therefore）”</strong>——油泵没有滤网，<em>因此</em>金属碎屑混了进去，<em>因此</em>转轴磨损，一路推回到机器停转。如果中间哪一步无法从前一步自然推出，就说明你的某个答案出了错，而那里正是你需要重新检查的地方。</p>
+      </div>
+
+      <div class="rule-box">
+        <span class="rule-label">RULE 05 · FIVE WHYS</span>
+        <p class="rule-text">当问题反复出现时，问它为何发生，再对答案继续问为什么；直到抵达一个你自己能亲手改变的根因，才停下来。</p>
+      </div>
+    </section>
+
+    <!-- Chapter 6 -->
+    <section class="chapter" id="ch-6">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">大部分成本，并不在你以为的地方</h2>
+        <span class="chapter-en">Most of the cost is not where you think it is.</span>
+      </div>
+      <div class="prose">
+        <p>一个笼统的总价只是一个孤零零的数字，面对单个数字，你除了掏钱买单或转身走开之外几乎无计可施。可一旦你把总价拆成它的各个组成部分，你手里就多了一张可以动手术的清单：哪一块占大头、哪一块只占零头、哪一块的开销压根没人说得清缘由，立刻一览无余。</p>
+      </div>
+
+      <div class="example-box">
+        <span class="box-label">历史案例 · 埃隆·马斯克拆解火箭成本（2001）</span>
+        <p>2001 年，埃隆·马斯克（Elon Musk）想往火星送一座小型温室，询价后发现买一枚足够大的火箭需要花费数千万美元。他没有接受这个报价，而是追问：<strong>一枚火箭究竟是由什么材料构成的？</strong>答案是航天级铝合金、钛、铜和碳纤维。紧接着他问：这些原材料在公开大宗商品市场上值多少钱？</p>
+        <p>算出来的数字，仅仅占成品火箭售价的约 <strong>2%</strong>。剩下高达 <strong>98%</strong> 的价格，并不来自制造火箭所需的物理材料，而来自航天业一直以来制造和售卖火箭的传统方式。</p>
+      </div>
+
+      <!-- SVG 5: Cost Deconstruction & 50x Gap -->
+      <figure class="diagram-box">
+        <svg viewBox="0 0 760 272" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="成本拆解模型与火箭原材料2%占比对比图">
+          <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="Georgia, serif">成本透视法：总价拆成零件 + 用“最小理论底价”照出惯例溢价</text>
+
+          <!-- Rocket 100% vs 2% bar -->
+          <g transform="translate(24, 48)">
+            <text x="0" y="14" font-size="12" font-weight="700" fill="var(--ink)">SpaceX 案例：成品火箭总报价（100%） vs 原材料公开市场价（≈ 2%）</text>
+
+            <!-- Track -->
+            <rect x="0" y="24" width="712" height="44" rx="8" fill="var(--surface)" stroke="var(--rule-line)" stroke-width="1.3"/>
+            <!-- 2% materials (scaled slightly to 22px for visibility with callout) -->
+            <rect x="2" y="26" width="24" height="40" rx="6" fill="var(--accent-red)"/>
+            <!-- 98% habit/process -->
+            <rect x="29" y="26" width="681" height="40" rx="6" fill="var(--highlight-fill)"/>
+            <text x="369" y="51" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">≈ 98% 来自传统制造、供应链层级与“飞一次即报废”的行业惯例（总价约原材料 50 倍）</text>
+
+            <!-- Pointer to 2% -->
+            <line x1="14" y1="68" x2="14" y2="86" stroke="var(--accent-red)" stroke-width="1.6"/>
+            <text x="14" y="100" font-size="11" font-weight="700" fill="var(--accent-red)">▲ 约 2%：铝、钛、铜、碳纤维大宗原料成本（并非就能直接造出来，但 50 倍落差极具深挖价值）</text>
+          </g>
+
+          <!-- Personal Two-Number Method -->
+          <g transform="translate(24, 168)">
+            <rect x="0" y="0" width="340" height="86" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="16" y="24" font-size="12" font-weight="700" fill="var(--ink)">① 拆解当前账单（金钱或小时）</text>
+            <text x="16" y="45" font-size="11" fill="var(--text-muted)">• 逐项分行，每个数字必须有出处（报价/收据/计时）</text>
+            <text x="16" y="65" font-size="11" fill="var(--text-muted)">• 从最大的一笔开始追问：它到底在为什么买单？</text>
+
+            <rect x="372" y="0" width="340" height="86" rx="10" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.5"/>
+            <text x="388" y="24" font-size="12" font-weight="700" fill="var(--accent-red)">② 算出“从零出发的最小版本成本”</text>
+            <text x="388" y="45" font-size="11" fill="var(--ink)">• 两数落差极大 → 大量成本来自惯例，削减空间惊人</text>
+            <text x="388" y="65" font-size="11" fill="var(--ink)">• 两数十分接近 → 成本已近底价，卡点在其他信念上</text>
+          </g>
+        </svg>
+        <figcaption class="diagram-caption">图 5：原材料价格不是最终造价，但“成品价 − 理论底价”之间的巨大落差，就是第一性原理最肥沃的矿脉。</figcaption>
+      </figure>
+
+      <div class="prose">
+        <p>面对你自己的难题，完全可以用一页纸做同样的拆解。把每一项成本单独写一行，旁边标明金额或耗时。每一个数字都必须有据可查——比如一份书面报价单、一张真实收据，或是连续一周的自我时间记录。然后<strong>从数字最大的那一项下手</strong>，追问这笔钱或这段时间究竟买来了什么。</p>
+        <p>与此同时，非常值得算出<strong>第二个基准数字</strong>：如果一切从零开始，仍然能够达成你目标的<strong>最小可行方案</strong>需要花多少成本？这个数字与你当前支出之间的落差，清晰地标示出了现有成本里有多少可能源于惯例，而非真实刚需。</p>
+        <p>在火箭案例里，这第二个数字就是原材料成本。当然，没人能只花那 2% 的材料钱就把火箭造出来，因为总得有人加工金属、完成精密装配。但成品火箭比原材料贵了足足<strong>约五十倍</strong>——单凭这道鸿沟，就足以证明这里面大有文章可做。</p>
+      </div>
+
+      <div class="rule-box">
+        <span class="rule-label">RULE 06 · DISSECT THE COST</span>
+        <p class="rule-text">把问题拆成一个个组成部分逐项审视。真正吞掉最多成本的那一块，往往并不是你原先以为的那一块。</p>
+      </div>
+    </section>
+
+    <!-- Chapter 7 -->
+    <section class="chapter" id="ch-7">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2 class="chapter-title">拆解问题，只完成了一半工作</h2>
+        <span class="chapter-en">Taking a problem apart is only half the work.</span>
+      </div>
+      <div class="prose">
+        <p>把问题拆开之后，你手里得到了一张事实清单。而工作的另一半叫做<strong>重构（Rebuild）</strong>——不照抄标准答案，仅凭这些底层事实，亲手重新拼出一套全新方案。</p>
+        <p>许多人干完前半段就停步了。拆解问题会给人带来强烈的推进感，因为你揭穿了好几条自己过去误以为真的假设。但光拆不建，问题依然横在原地，直到你拿出一套新解法它才会真正消失。</p>
+        <p>后半段也比看上去困难得多。<strong>一旦你见过标准答案，大脑就很难想出一个长得不像它的新方案。</strong>很多人把清单上的每条信念都盘问了个底朝天，转过身来还是拼出了同一个老方案，顶多便宜了一点点。</p>
+      </div>
+
+      <div class="example-box">
+        <span class="box-label">案例延续 · 马斯克与 SpaceX 的独立重构（2002）</span>
+        <p>算清火箭原材料的低廉价格之后，马斯克放弃了购买成品火箭的念头。2002 年，他创办了自己的航天公司 <strong>SpaceX</strong>，直接采购原材料，并自行制造了绝大部分核心部件。在随后的岁月里，SpaceX 更攻克了火箭发射后垂直着陆回收、重复飞行的技术——这是所有老牌火箭制造商从未做过的事。</p>
+      </div>
+
+      <div class="prose">
+        <p>要想把重构做好，有一条非常管用的纪律：<strong>构思期间，把标准答案彻底挪出视线。</strong>你面前只准摆放两样东西：你的真实目标，以及你亲手核查过的事实。然后强迫自己从这些事实出发，找出<strong>不止一条</strong>通往目标的路径——因为你脑海里冒出的第一个念头，十有八九还是换了件马甲的标准答案。</p>
+        <p>等你的全新方案彻底成型之后，再把它和标准答案并排放在一起逐项比对。凡是两套方案出现差异的地方，背后只存在两种可能：要么标准答案那么做纯属沿袭惯例，要么它那么做是为了防范某个你尚未发现的真实风险。在投入任何真金白银或宝贵时间之前，你必须先弄清每一处差异究竟属于哪一种。</p>
+      </div>
+
+      <div class="rule-box">
+        <span class="rule-label">RULE 07 · REBUILD BLIND, THEN COMPARE</span>
+        <p class="rule-text">拿到事实之后，只基于这些事实独立设计方案；直到新方案成型，才把它拿出来与标准答案并排比对。</p>
+      </div>
+    </section>
+
+    <!-- Chapter 8 -->
+    <section class="chapter" id="ch-8">
+      <div class="chapter-header">
+        <span class="chapter-num">08</span>
+        <h2 class="chapter-title">计划的牢固程度，取决于你唯一没核查的那个事实</h2>
+        <span class="chapter-en">A plan is only as strong as the one fact you did not check.</span>
+      </div>
+      <div class="prose">
+        <p>用第一性原理搭出来的新方案，其可靠程度完全受制于垫在底下的那些事实。只要其中哪怕只有一条“事实”事后被证明其实是一条未经验证的假设，无论你其余部分的推理有多滴水不漏，架在它上面的整座大厦都可能轰然倒塌。</p>
+        <p>此外，新方案还有<strong>第二个结构性弱点——来自步骤的数量</strong>。任何新计划本质上都是一条由多个环节串起来的链条，而你对其中任何一个环节都无法做到百分之百有把握。概率是相乘的：如果一个计划包含 <strong>10 个步骤</strong>，哪怕你对每一步都有高达 <strong>90%</strong> 的把握，整套计划顺利跑通的把握也只剩下约 <strong>35%</strong>（0.9<sup>10</sup> ≈ 34.9%）。此时再怎么绞尽脑汁打磨每一步，对整体胜算的改善也十分有限，因为脆弱性根植于链条太长。</p>
+        <p>既然计划包含多少步是由你决定的，让方案更稳妥最直接的办法就是<strong>削减步骤数量</strong>。如果两套方案都能抵达同一个目标，步骤更短的那套通常更胜一筹——哪怕步骤更长的那套在纸面上显得更精巧漂亮。</p>
+        <p>标准答案在这两个弱点上都要扛造得多，这也是照抄往往行得通的重要原因：成千上万人用过一套方案，就等于替它做了成千上万次压力测试。而你昨天刚亲手拼出来的新计划，世界上还没有任何人测试过，你必须自己动手测。做法是：找出整套计划最依赖的那一条信念，针对它设计一次<strong>小规模验证（Small Test）</strong>。</p>
+      </div>
+
+      <div class="example-box">
+        <span class="box-label">历史案例 · “挑战者号”灾难与理查德·费曼的冰水实验（1986）</span>
+        <p>1986 年 1 月，美国“挑战者号”航天飞机在升空仅仅 <strong>73 秒</strong>后在空中解体，机上七名宇航员全部遇难。其固体火箭助推器各节段之间的接缝，是靠橡胶 O 型密封圈封死的。发射当天早晨的气温创下了历次航天飞机发射的最低纪录，严寒让橡胶圈变硬失去了弹性，其中一处接缝未能封严，助推器内部的高温燃气喷涌而出，酿成惨剧。</p>
+        <p>诺贝尔物理学奖得主<strong>理查德·费曼（Richard Feynman）</strong>是事故调查委员会成员。在公开听证会上，他当众用一只小夹子夹住一块同款橡胶材料，浸入一杯冰水中。几分钟后松开夹子，那块橡胶僵在被压扁的状态长达数秒，没有像常温下那样立刻回弹。整场耗资巨大的发射，暗中押注在“密封圈在低温下依然有效”这一信念上——而一个像费曼那样简单到只需一杯冰水的小测试，本就可以在发射前彻底揭穿它。</p>
+      </div>
+
+      <!-- SVG 6: Chain Probability Decay + Feynman Small Test 3 Pillars -->
+      <figure class="diagram-box">
+        <svg viewBox="0 0 760 296" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="链式步骤概率衰减曲线与小规模验证三要素示意图">
+          <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="Georgia, serif">防崩塌双保险：缩短计划链条 × 事前设计“冰水杯”小测试</text>
+
+          <!-- Left Panel: 0.9^n Decay Chart -->
+          <g transform="translate(22, 46)">
+            <rect x="0" y="0" width="380" height="232" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="190" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">每步把握 90% 时，总成功率随步骤数衰减</text>
+
+            <!-- Axes -->
+            <line x1="48" y1="186" x2="352" y2="186" stroke="var(--rule-line)" stroke-width="1.2"/>
+            <line x1="48" y1="48" x2="48" y2="186" stroke="var(--rule-line)" stroke-width="1.2"/>
+            <!-- Grid dashed -->
+            <line x1="48" y1="62" x2="352" y2="62" stroke="var(--border)" stroke-dasharray="3 3"/>
+            <line x1="48" y1="124" x2="352" y2="124" stroke="var(--border)" stroke-dasharray="3 3"/>
+
+            <!-- Y ticks -->
+            <text x="42" y="66" text-anchor="end" font-size="9.5" fill="var(--text-muted)" font-family="ui-monospace, monospace">90%</text>
+            <text x="42" y="128" text-anchor="end" font-size="9.5" fill="var(--text-muted)" font-family="ui-monospace, monospace">50%</text>
+            <text x="42" y="189" text-anchor="end" font-size="9.5" fill="var(--text-muted)" font-family="ui-monospace, monospace">0%</text>
+
+            <!-- Bars for 1, 3, 5, 7, 10 steps -->
+            <!-- 1 step: 90% -> height 124 (y=62) -->
+            <rect x="66" y="62" width="36" height="124" rx="4" fill="var(--accent-orange)" fill-opacity="0.75"/>
+            <text x="84" y="56" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">90%</text>
+            <text x="84" y="202" text-anchor="middle" font-size="10" fill="var(--text-muted)">1 步</text>
+
+            <!-- 3 steps: 73% -> height 100 (y=86) -->
+            <rect x="124" y="86" width="36" height="100" rx="4" fill="var(--accent-orange)" fill-opacity="0.58"/>
+            <text x="142" y="80" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">73%</text>
+            <text x="142" y="202" text-anchor="middle" font-size="10" fill="var(--text-muted)">3 步</text>
+
+            <!-- 5 steps: 59% -> height 81 (y=105) -->
+            <rect x="182" y="105" width="36" height="81" rx="4" fill="var(--accent-red)" fill-opacity="0.55"/>
+            <text x="200" y="99" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">59%</text>
+            <text x="200" y="202" text-anchor="middle" font-size="10" fill="var(--text-muted)">5 步</text>
+
+            <!-- 7 steps: 48% -> height 66 (y=120) -->
+            <rect x="240" y="120" width="36" height="66" rx="4" fill="var(--accent-red)" fill-opacity="0.78"/>
+            <text x="258" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">48%</text>
+            <text x="258" y="202" text-anchor="middle" font-size="10" fill="var(--text-muted)">7 步</text>
+
+            <!-- 10 steps: 35% -> height 48 (y=138) -->
+            <rect x="298" y="138" width="36" height="48" rx="4" fill="var(--accent-red)"/>
+            <text x="316" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-red)">35%</text>
+            <text x="316" y="202" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-red)">10 步</text>
+
+            <text x="190" y="222" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">同样能达标时，更短的方案远比精密长链更可靠</text>
+          </g>
+
+          <!-- Right Panel: 3 Features of a Good Small Test -->
+          <g transform="translate(420, 46)">
+            <rect x="0" y="0" width="318" height="232" rx="10" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.5"/>
+            <text x="159" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">合格“小规模测试”的三大硬标准</text>
+
+            <rect x="16" y="38" width="286" height="54" rx="7" fill="var(--surface-muted)"/>
+            <text x="28" y="57" font-size="11.5" font-weight="700" fill="var(--ink)">① 瞄准最致命的核心假设</text>
+            <text x="28" y="76" font-size="10.5" fill="var(--text-muted)">别挑最好测的边缘假设充数，直击最怕错的那一环</text>
+
+            <rect x="16" y="102" width="286" height="54" rx="7" fill="var(--surface-muted)"/>
+            <text x="28" y="121" font-size="11.5" font-weight="700" fill="var(--ink)">② 体量极小、输得起</text>
+            <text x="28" y="140" font-size="10.5" fill="var(--text-muted)">最坏结果只损失几天和少量预算，绝不赌上积蓄</text>
+
+            <rect x="16" y="166" width="286" height="54" rx="7" fill="var(--highlight-fill)" stroke="var(--accent-orange)"/>
+            <text x="28" y="185" font-size="11.5" font-weight="700" fill="var(--accent-red)">③ 事前写死“认输标准”</text>
+            <text x="28" y="204" font-size="10.5" fill="var(--ink)">提前约定何种结果就改弦更张，防事后自我欺骗</text>
+          </g>
+        </svg>
+        <figcaption class="diagram-caption">图 6：步骤越多，概率连乘掉得越快；先削减步骤，再用低成本小测试击穿最关键的假设。</figcaption>
+      </figure>
+
+      <div class="prose">
+        <p>一个合格的小测试必须具备<strong>三个特征</strong>。第一，<strong>它验证的是计划最依赖的核心信念</strong>，即便另一条边缘信念更容易测试也不能偷换。第二，<strong>它的代价足够小</strong>，即便结果糟糕，你损失的也只是几天时间，而不是半生积蓄。第三，<strong>你在测试开始前就先定好：出现什么结果会让你改变主意。</strong></p>
+        <p>第三点最容易被跳过，却恰恰在结果不理想时最为关键。当你为了一个计划倾注了好几周心血之后，人性会驱使你找出一百个借口，论证“这次失败的测试不算数”。只有事先把“何为失败”白纸黑字写下来，事后才不容易自己把自己糊弄过去。</p>
+      </div>
+
+      <div class="rule-box">
+        <span class="rule-label">RULE 08 · TEST THE LOAD-BEARING BELIEF</span>
+        <p class="rule-text">找出新计划最依赖的那一条核心信念，在全面押注之前，用小而廉价的方式先把它测一遍。</p>
+      </div>
+    </section>
+
+    <!-- Chapter 9 -->
+    <section class="chapter" id="ch-9">
+      <div class="chapter-header">
+        <span class="chapter-num">09</span>
+        <h2 class="chapter-title">最基础的问题，问出口总让人觉得自己很蠢</h2>
+        <span class="chapter-en">The basic question feels stupid to ask.</span>
+      </div>
+      <div class="prose">
+        <p>核查一条信念，往往意味着要向别人抛出一个非常基础的问题，而这通常会让人浑身不自在。在会议室里开口问一句“我们为什么非得这么做？”，听上去总显得有点天真外行，仿佛全屋子只有你一个人漏掉了显而易见的常识。</p>
+        <p>可真相常常是：<strong>坐在你周围的那些人其实也不知道答案。</strong>他们只是在重复前任留下的做法。但每一个不知道原因的人，都暗自以为其他所有人都知道，于是谁也不好意思开口。就这样，一个最基础的问题可能沉睡好几年无人问津，而一整支团队却在齐刷刷地执行着一套没人解释得清的流程。</p>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-card highlight-card">
+          <span class="info-card-label">✓ 高效提问句式（邀请信息）</span>
+          <h3>“当初决定这么做的原因是什么？”</h3>
+          <p><em>“What was the reason for doing it this way?”</em> — 语气中立、探求来龙去脉，对方通常很乐意分享背景。最好去问最可能知情的人，往往是在这里待得最久的老员工。</p>
+        </div>
+        <div class="info-card">
+          <span class="info-card-label">✗ 低效提问句式（触发防御）</span>
+          <h3>“我们怎么到现在还在这么干？”</h3>
+          <p><em>“Why are we still doing this?”</em> — 听起来像当面指责或攻击，对方会本能地开启防御模式，把精力全花在替旧做法辩护上，而不是告诉你真相。</p>
+        </div>
+      </div>
+
+      <div class="prose">
+        <p>问出口之后，你只会得到<strong>三种回答</strong>之一：要么对方给出一个今天依然成立的好理由，那你就学到了一条关于问题的真实事实；要么那个理由早已过时失效，那你便当场揪出了一条惯例；要么谁都说不出个所以然，这恰恰告诉你——这套做法多年来一直是在无人核查的状态下惯性滑行的。</p>
+        <p>哪怕是一个人独处时，同样的别扭感也会冒出来：给你深信了十年的某条个人信念旁边打上一个大大的问号，多少会让人觉得有点傻气。这正是为什么接下来的<strong>纸面拆解（The Breakdown）</strong>要你独自关起门来在纸上完成——没人围观，你就能坦荡地向自己提出所有最“蠢”却最关键的问题。</p>
+      </div>
+
+      <div class="rule-box">
+        <span class="rule-label">RULE 09 · ASK THE BASIC QUESTION</span>
+        <p class="rule-text">不知道某项做法为何存在时，即便觉得别扭，也要开口问一句“当初这么做的原因是什么？”——去问待得最久的那个人。</p>
+      </div>
+    </section>
+
+    <!-- PART TWO BANNER -->
+    <div class="part-banner" id="part-two">
+      <span class="part-badge">PART TWO</span>
+      <h2>第二部分：90 分钟纸面拆解实战（The Breakdown）</h2>
+      <span class="part-en">Ten Steps on Paper · From Problem to One-Page Plan</span>
+    </div>
+
+    <!-- Part Two Overview -->
+    <section class="chapter">
+      <div class="chapter-header">
+        <span class="chapter-num">总览</span>
+        <h2 class="chapter-title">为什么必须在纸上做？三条铁律与 90 分钟全流程</h2>
+        <span class="chapter-en">The Session at a Glance</span>
+      </div>
+      <div class="prose">
+        <p>在“纸面拆解”实战中，你将挑选自己遇到的一个真实难题，在纸上一步步走完十个步骤。全程大约耗时 <strong>90 分钟</strong>，结束时你会拿到一张可以直接付诸行动的一页纸方案。</p>
+        <p><strong>之所以必须在纸上做</strong>，是因为摊在纸上，你可以同时看见关于这个问题的<strong>每一条信念</strong>。而在大脑里，人一次最多只能同时装下三四条念头——那些此刻不在你脑海里的隐含信念，你压根不会想到去质疑它们。</p>
+        <p>你需要准备的东西极简：一支笔、几张白纸，以及一个没人会打扰你的安静角落。用电脑屏幕上的文档也可以，前提是把全部过程都放进同一份文档里，随时一览全局。</p>
+      </div>
+
+      <div class="three-rules">
+        <div class="three-rule-card highlight-card">
+          <span class="tr-num">SESSION RULE 01</span>
+          <h3>一次只攻克一个问题</h3>
+          <p>如果中途冒出第二个难题，先记在一旁，改天专门给它安排另一场 90 分钟拆解，绝不串台。</p>
+        </div>
+        <div class="three-rule-card highlight-card">
+          <span class="tr-num">SESSION RULE 02</span>
+          <h3>把“废话”也全部写下来</h3>
+          <p>连那些看似显而易见、不值一提的信念也要落笔——恰恰是那些没人觉得需要质疑的念头，最容易从未被核查过。</p>
+        </div>
+        <div class="three-rule-card highlight-card">
+          <span class="tr-num">SESSION RULE 03</span>
+          <h3>今天绝不直接大干快上</h3>
+          <p>最后几步会为你设计一个小规模测试。在那个测试跑出结果之前，你的新方案按兵不动。</p>
+        </div>
+      </div>
+
+      <!-- SVG 7: 90-Minute 10-Step Breakdown Roadmap -->
+      <figure class="diagram-box">
+        <svg viewBox="0 0 760 284" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="90分钟十步第一性原理纸面拆解全景路线图">
+          <defs>
+            <marker id="arr-red-7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-red)"/>
+            </marker>
+          </defs>
+
+          <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)" font-family="Georgia, serif">90 分钟十步拆解全景图（Step 0 → Step 9）</text>
+
+          <!-- Phase 1 banner -->
+          <text x="18" y="50" font-size="11.5" font-weight="700" fill="var(--accent-red)">第一阶段：剥离问题与核查真相（55 分钟）</text>
+
+          <!-- Row 1: Steps 0..4 -->
+          <g transform="translate(18, 60)">
+            <rect x="0" y="0" width="132" height="72" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="66" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-red)">STEP 0 · 5m</text>
+            <text x="66" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">选定问题</text>
+            <text x="66" y="58" text-anchor="middle" font-size="10" fill="var(--text-muted)">一句大白话锁定卡点</text>
+
+            <line x1="132" y1="36" x2="146" y2="36" stroke="var(--accent-red)" stroke-width="1.6" marker-end="url(#arr-red-7)"/>
+
+            <rect x="148" y="0" width="132" height="72" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="214" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-red)">STEP 1 · 10m</text>
+            <text x="214" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">写纯目标</text>
+            <text x="214" y="58" text-anchor="middle" font-size="10" fill="var(--text-muted)">剥离一切具体方案词</text>
+
+            <line x1="280" y1="36" x2="294" y2="36" stroke="var(--accent-red)" stroke-width="1.6" marker-end="url(#arr-red-7)"/>
+
+            <rect x="296" y="0" width="132" height="72" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="362" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-red)">STEP 2 · 10m</text>
+            <text x="362" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">倾倒信念</text>
+            <text x="362" y="58" text-anchor="middle" font-size="10" fill="var(--text-muted)">不评判，写满 15+ 条</text>
+
+            <line x1="428" y1="36" x2="442" y2="36" stroke="var(--accent-red)" stroke-width="1.6" marker-end="url(#arr-red-7)"/>
+
+            <rect x="444" y="0" width="132" height="72" rx="8" fill="var(--highlight-fill)" stroke="var(--accent-orange)" stroke-width="1.5"/>
+            <text x="510" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-red)">STEP 3 · 15m</text>
+            <text x="510" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">四类贴标</text>
+            <text x="510" y="58" text-anchor="middle" font-size="10" fill="var(--ink)">F 事实 / R 规则 / H 惯例 / G 猜</text>
+
+            <line x1="576" y1="36" x2="590" y2="36" stroke="var(--accent-red)" stroke-width="1.6" marker-end="url(#arr-red-7)"/>
+
+            <rect x="592" y="0" width="132" height="72" rx="8" fill="var(--accent-red)" fill-opacity="0.13" stroke="var(--accent-red)" stroke-width="1.6"/>
+            <text x="658" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-red)">STEP 4 · 15m</text>
+            <text x="658" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">核查三关键</text>
+            <text x="658" y="58" text-anchor="middle" font-size="10" fill="var(--ink)">直达源头或定截止日</text>
+          </g>
+
+          <!-- Connector from Step 4 to Step 5 -->
+          <path d="M 676 132 L 676 150 L 84 150 L 84 176" fill="none" stroke="var(--accent-red)" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-red-7)"/>
+
+          <!-- Phase 2 banner -->
+          <text x="104" y="168" font-size="11.5" font-weight="700" fill="var(--accent-red)">第二阶段：独立重构、比对校验与设计小测试（35 分钟）</text>
+
+          <!-- Row 2: Steps 5..9 -->
+          <g transform="translate(18, 180)">
+            <rect x="0" y="0" width="132" height="76" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="66" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-orange)">STEP 5 · 10m</text>
+            <text x="66" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">算最小版本</text>
+            <text x="66" y="58" text-anchor="middle" font-size="10" fill="var(--text-muted)">标准价 vs 最小底价</text>
+
+            <line x1="132" y1="38" x2="146" y2="38" stroke="var(--accent-red)" stroke-width="1.6" marker-end="url(#arr-red-7)"/>
+
+            <rect x="148" y="0" width="132" height="76" rx="8" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.6"/>
+            <text x="214" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-red)">STEP 6 · 10m</text>
+            <text x="214" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">盲写三条路</text>
+            <text x="214" y="58" text-anchor="middle" font-size="10" fill="var(--ink)">扣住标准案，只用 F/R</text>
+
+            <line x1="280" y1="38" x2="294" y2="38" stroke="var(--accent-red)" stroke-width="1.6" marker-end="url(#arr-red-7)"/>
+
+            <rect x="296" y="0" width="132" height="76" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+            <text x="362" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-orange)">STEP 7 · 5m</text>
+            <text x="362" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">差异排雷</text>
+            <text x="362" y="58" text-anchor="middle" font-size="10" fill="var(--text-muted)">查标准答案在防什么</text>
+
+            <line x1="428" y1="38" x2="442" y2="38" stroke="var(--accent-red)" stroke-width="1.6" marker-end="url(#arr-red-7)"/>
+
+            <rect x="444" y="0" width="132" height="76" rx="8" fill="var(--surface)" stroke="var(--accent-orange)" stroke-width="1.5"/>
+            <text x="510" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-orange)">STEP 8 · 5m</text>
+            <text x="510" y="40" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">设计小测试</text>
+            <text x="510" y="58" text-anchor="middle" font-size="10" fill="var(--text-muted)">事前定死通过/放弃线</text>
+
+            <line x1="576" y1="38" x2="590" y2="38" stroke="var(--accent-red)" stroke-width="1.6" marker-end="url(#arr-red-7)"/>
+
+            <rect x="592" y="0" width="132" height="76" rx="8" fill="var(--accent-red)"/>
+            <text x="658" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">STEP 9 · 5m</text>
+            <text x="658" y="40" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">一页纸定稿</text>
+            <text x="658" y="58" text-anchor="middle" font-size="10" fill="#ffffff">写日期，跑完测试再动</text>
+          </g>
+        </svg>
+        <figcaption class="diagram-caption">图 7：90 分钟拆解不是头脑风暴，而是一套环环相扣、带有明确时间盒与验收标准的认知流水线。</figcaption>
+      </figure>
+    </section>
+
+    <!-- Step 0 -->
+    <article class="step-card" id="step-0">
+      <div class="step-header">
+        <span class="step-tag">STEP 0</span>
+        <h3 class="step-title">选定问题</h3>
+        <span class="time-pill">5 分钟</span>
+      </div>
+      <div class="prose">
+        <p>第一章列出了值得动用第一性原理的三种情形：你陷入僵局且标准答案不管用；这是一个代价高昂、难以撤销的重大决策；或者周围人人都在这么做却无人能解释原因。请挑出一个<strong>至少符合其中一条</strong>的难题。如果手头有好几个，优先选那个“一旦做错代价最大”的。如果眼前的问题一条也不符合，直接照抄标准答案，把这 90 分钟省下来。</p>
+        <p>在白纸最上方，用一句话写下这个问题——就像平时跟朋友聊天那样说出来，<strong>不要润色措辞</strong>。如果这句话里已经夹杂着你脑中原先设想的解法，先原样留着，因为下一步专门就是用来拆解它的。</p>
+        <p>避开过于宏大的题目，比如“我的职业生涯”或“我的整个生意”——那会牵扯出远超单次拆解所能核查的信念数量。如果你的句子描述的是一项耗时一整年的大变革，请从中切出<strong>这个月正在卡住你的那一小块</strong>，改写这一块。</p>
+      </div>
+      <div class="done-bar"><strong>完成标志：</strong>纸上写好了一句话的问题描述，并且你清楚它符合三种适用情形中的哪一种。</div>
+    </article>
+
+    <!-- Step 1 -->
+    <article class="step-card" id="step-1">
+      <div class="step-header">
+        <span class="step-tag">STEP 1</span>
+        <h3 class="step-title">写出不含任何方案的真实目标</h3>
+        <span class="time-pill">10 分钟</span>
+      </div>
+      <div class="prose">
+        <p>看着 Step 0 写下的那句话，问一句：<strong>“它是为了什么？”</strong>把答案写在下方。再问这个答案：“那它又是为了什么？”继续写下来。一路追问，直到抵达一个你单纯为了它本身而追求的目标。通常三到四轮就足够了。</p>
+        <p>接着另起一行，以<strong>“目标：”</strong>开头写下最终定稿。这句话只能说明你想要达成什么结果，绝不能提及任何实现途径。检验方法很简单——<strong>逐个排查里面的名词</strong>：只要句子里出现了某种产品、方法、地点、资质或特定人物，就说明里面依然藏着一个具体方案。回顾第三章的航运故事：“更便宜地开船”藏着具体方法，而“以更低成本把货物从工厂运达客户”则彻底干净。</p>
+        <p>还要警惕<strong>早停了一轮</strong>——写出来的目标只是换了种说法的最初点子。抓出这个破绽的检验题是：<strong>“假如我最初想的那个点子彻底被证明不可能，我还想要这个目标吗？”</strong>如果答案是“不”，那就再向下追问一轮。</p>
+      </div>
+      <div class="done-bar"><strong>完成标志：</strong>你的“目标”那一行同时通过了“名词不含方案”和“原方案失效仍想要”两项检验。</div>
+    </article>
+
+    <!-- Step 2 -->
+    <article class="step-card" id="step-2">
+      <div class="step-header">
+        <span class="step-tag">STEP 2</span>
+        <h3 class="step-title">列出关于问题的所有信念</h3>
+        <span class="time-pill">10 分钟</span>
+      </div>
+      <div class="prose">
+        <p>在目标行下方，把你关于这个问题的全部想法与信念逐条写下来，一行一条。<strong>此刻不要分类，也不要评判对错。</strong>尽量写快一点——因为那些经不起推敲的隐蔽信念，往往只有在你不假思索快速倾倒时才会浮出水面。</p>
+        <p>写到词穷时，用下面 <strong>8 个启发问题</strong>把残余的隐含前提全逼出来，目标至少写满 <strong>15 条</strong>：</p>
+      </div>
+
+      <ul class="prompt-grid">
+        <li><strong>01</strong> 这件事要花多少钱？你是怎么知道的？</li>
+        <li><strong>02</strong> 它需要耗时多久？</li>
+        <li><strong>03</strong> 启动之前必须先完成什么前提？</li>
+        <li><strong>04</strong> 必须经过谁的点头同意？</li>
+        <li><strong>05</strong> 哪些事情是明文不允许做的？</li>
+        <li><strong>06</strong> 万一搞砸了会发生什么后果？</li>
+        <li><strong>07</strong> 处在你这个位置的人通常会怎么做？</li>
+        <li><strong>08</strong> 你对自己抱有哪些会影响此事的看法？</li>
+      </ul>
+
+      <div class="prose">
+        <p>动笔时要警惕那些<strong>伪装成信念的“结论”</strong>。比如“这事根本做不成”或“我压根没时间”，它们都是结论，每一条下面都垫着好几条具体信念——那些垫在底下的具体念头，才是你真正需要写进清单的。一旦发现自己写下了结论，立刻追问“是什么让它成立的？”，把每个答案单独拆成一行。</p>
+      </div>
+      <div class="done-bar"><strong>完成标志：</strong>你已经把脑海中关于这个问题的全部信念彻底掏空，再也挤不出新的一条。</div>
+    </article>
+
+    <!-- Step 3 -->
+    <article class="step-card" id="step-3">
+      <div class="step-header">
+        <span class="step-tag">STEP 3</span>
+        <h3 class="step-title">给每条信念贴上 F / R / H / G 标签</h3>
+        <span class="time-pill">15 分钟</span>
+      </div>
+      <div class="prose">
+        <p>回到清单顶部，在每一行信念旁边标上以下四个字母中的一个：</p>
+      </div>
+
+      <!-- Structured Table 2: F/R/H/G Marking System -->
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>代码</th>
+              <th>含义</th>
+              <th>严格判定标准</th>
+              <th>后续去向</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="code-col">F</td>
+              <td class="key-col">亲测事实（Fact）</td>
+              <td>你亲自核实过的事实：亲眼看过原始数字、读过文件或亲手测过。<strong>旁边必须写明如何核实</strong>，写不出就改标。</td>
+              <td>保留为 Step 6 重构的底层基石</td>
+            </tr>
+            <tr>
+              <td class="code-col">R</td>
+              <td class="key-col">成文规则（Rule）</td>
+              <td>法律、合同或官方公布条款，且<strong>你亲自读过实际原文</strong>（道听途说的规则不算 R，算 G）。</td>
+              <td>保留为 Step 6 重构的硬边界</td>
+            </tr>
+            <tr>
+              <td class="code-col">H</td>
+              <td class="key-col">惯例习惯（Habit）</td>
+              <td>问“我怎么知道它是真的”，答案是“大家向来都这么干”——这是你相信它的唯一理由。</td>
+              <td>Step 4 重点核查与松绑对象</td>
+            </tr>
+            <tr>
+              <td class="code-col">G</td>
+              <td class="key-col">未经核查的猜测（Guess）</td>
+              <td>问“我怎么知道它是真的”，答案是“我觉得是这样”，或者只听人转述过一条规矩却没读过原文。</td>
+              <td>Step 4 重点核查与求证对象</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="prose">
+        <p>对字母 <strong>F</strong> 务必极其苛刻——<strong>内心觉得“千真万确”绝不等于“亲手核查过”</strong>。在每一条 F 旁边注明你的核查方式；如果写不出来，就老老实实把字母改成 H 或 G。做好心理准备：整张清单里最终能保住 F 的往往寥寥无几，而标上 H 和 G 的那些行，正是下一步动刀的对象。</p>
+      </div>
+      <div class="done-bar"><strong>完成标志：</strong>清单上的每一行信念都已经贴上了四个字母中的一个，且所有 F 均附有核查出处。</div>
+    </article>
+
+    <!-- Step 4 -->
+    <article class="step-card" id="step-4">
+      <div class="step-header">
+        <span class="step-tag">STEP 4</span>
+        <h3 class="step-title">核查最关键的三条信念</h3>
+        <span class="time-pill">15 分钟</span>
+      </div>
+      <div class="prose">
+        <p>你不可能在一次拆解里把二十条信念全核查一遍，也完全没那个必要——绝大多数条目就算被证明是错的，也不会改变你的行动。通读整张清单，挑出<strong>一旦错了就会彻底改变你做法的那三条</strong>。它们通常标着 G 或 H，且往往集中在三大领域：<strong>方案要花多少钱、必须经过谁批准、或者对方究竟会接受什么条件</strong>。</p>
+        <p>不同性质的信念，对应四种不同的直达源头核查方式：</p>
+        <ul>
+          <li><strong>价格或具体数字</strong>：直接查数字源头——官方价目表、书面报价单、你自己的银行账单，或亲手计时测量。</li>
+          <li><strong>规则或门槛</strong>：找出规则原文逐字阅读。别人口头流传的要求，常常与白纸黑字写的大相径庭。</li>
+          <li><strong>关于他人会接受什么的判断</strong>：直接去问那个人本人。问一群替他瞎猜的旁观者不算核查。</li>
+          <li><strong>关于自己能力的判断</strong>：切出一小块任务亲手试做一下，并用表计个时。</li>
+        </ul>
+        <p>如果三条关键信念中有一条涉及“某个问题为何反复发作”，请直接启用第五章的<strong>五个为什么</strong>，一直追问到你自己能亲手改变的根因为止。</p>
+        <p>在每条信念旁边，记下你的核查方式和查到的结果。有些核查无法在书桌前 15 分钟内完成——遇到这种情况，就在旁边写明<strong>具体怎么查、去问谁、截止到哪一天</strong>，标上<strong>“待核实（Open）”</strong>，然后继续走完本次拆解。</p>
+        <p>有些信念经核查后确实是真的，这些工夫一点也没白费：这条线正式晋升为 <strong>F</strong>，你现在明确知道了它是任何新方案都必须正视的真实硬约束。切记：<strong>千万不要通过去问同样没核查过的人来“核查”信念</strong>——他们只会把同一句旧信念原封不动地复述给你听，徒增你的盲目笃定，却没带来任何新信息。</p>
+      </div>
+      <div class="done-bar"><strong>完成标志：</strong>三条最关键的信念旁边，要么已经写下核查结果，要么写明了带截止日期的核查计划。</div>
+    </article>
+
+    <!-- Step 5 -->
+    <article class="step-card" id="step-5">
+      <div class="step-header">
+        <span class="step-tag">STEP 5</span>
+        <h3 class="step-title">找出能达成目标的最小版本</h3>
+        <span class="time-pill">10 分钟</span>
+      </div>
+      <div class="prose">
+        <p>另取一张新纸。把你这个问题的<strong>标准答案</strong>拆解成各个组成部分，一行一项写下来。在每一项旁边标出它的金钱成本、耗时成本（或两者兼写）。凡是 Step 4 已经核查过的数字就直接填入，还没查清靠猜的在旁边打一个问号。最后把整列数字加总。</p>
+        <p>接下来，推演出<strong>仍然能够达成 Step 1 真实目标的最小版本</strong>。把标准答案的组成部分逐行过一遍，逐一拷问：“去掉这一块，或者把它大幅缩减，我还能达成那个目标吗？”把最终非留不可的部分列出来，同样求和。</p>
+        <p>现在你手里握着两个总账数字，<strong>两者之间的落差揭示了标准答案里有多少成本可能纯属惯例</strong>。如果两个数字相距甚远，说明眼前藏着巨大的降本空间；如果两个数字非常接近，说明标准答案本身已经压缩到了接近底价，成本并非真正卡住你的瓶颈——此时应当把注意力转回清单上的其他信念。</p>
+        <p>注意：此刻<strong>还不要直接把“最小版本”当成最终计划</strong>。你刚才删掉的某些零件，说不定其实暗藏关键作用，而 Step 7 专门负责把它们筛出来。</p>
+      </div>
+      <div class="done-bar"><strong>完成标志：</strong>“标准答案总成本”与“最小版本总成本”两个数字都已算清并写在纸上。</div>
+    </article>
+
+    <!-- Step 6 -->
+    <article class="step-card" id="step-6">
+      <div class="step-header">
+        <span class="step-tag">STEP 6</span>
+        <h3 class="step-title">仅凭已核实事实，写出三条新路径</h3>
+        <span class="time-pill">10 分钟</span>
+      </div>
+      <div class="prose">
+        <p>把 Step 5 的那张纸<strong>正面朝下扣在桌上</strong>，让标准答案彻底从视线里消失。现在你面前只准留两样东西：Step 1 写下的那行目标，以及清单里标着 <strong>F</strong> 和 <strong>R</strong> 的条目。</p>
+        <p>不借助任何其他东西，写出<strong>三条截然不同的路径</strong>去抵达你的目标（其中一条可以是 Step 5 算出的最小版本）。写的时候不要急着评判好坏。前两条往往是你坐下来之前脑子里早就转过的念头，通常要逼出<strong>第三条</strong>，才会真正迫使你单纯依靠纸面上的事实来重构。</p>
+        <p>接着，<strong>大声用大白话把每一条路径讲一遍</strong>，仿佛讲给一个对你的问题一无所知的外行听。凡是你讲着讲着卡壳了，或者忍不住拽出高大上专业术语的地方，恰恰暴露了你还没真正想透的盲区——立刻把那一处标为<strong>“尚未想透”</strong>。</p>
+        <p>最后，给三条路径做一次<strong>原创性测验</strong>：逐条反问，“一个从来没见过标准答案的人，单凭我纸上这些 F 和 R 事实，有可能想出这条路径吗？”如果答案是不能，说明它本质上还是换汤不换药的标准答案，你必须重新再写一条。全部测完后，挑出你决定推进的<strong>一条路径</strong>，用两三句大白话写清楚。</p>
+      </div>
+      <div class="done-bar"><strong>完成标志：</strong>你已选定一条经得起考验的新路径，并用两三句清晰的大白话落在了纸上。</div>
+    </article>
+
+    <!-- Step 7 -->
+    <article class="step-card" id="step-7">
+      <div class="step-header">
+        <span class="step-tag">STEP 7</span>
+        <h3 class="step-title">把新路径与标准答案并排比对</h3>
+        <span class="time-pill">5 分钟</span>
+      </div>
+      <div class="prose">
+        <p>把 Step 5 的纸重新翻回正面，列出你的新路径与标准答案之间<strong>每一处不同的地方</strong>。针对每一处差异，问一个问题：<strong>“标准答案之所以要这么做，是在防范什么？”</strong>这正是第四章的核查机制——在扔掉一条规矩之前，先搞清楚它当初为什么立在那里。把同一个问题解决过千百次的人，很可能知道某个尚未登上你清单的真实事实。</p>
+        <p>每一处差异，都会落入以下<strong>三种结论</strong>之一：</p>
+        <ul>
+          <li><strong>查到了理由，且今天依然成立</strong> → 将其补录为一条新事实，并修改你的新路径把这项风险兜住。</li>
+          <li><strong>查到了理由，但理由已经过时失效</strong> → 放心保留你的新路径不变。</li>
+          <li><strong>查不到任何理由</strong> → 千万别直接假设它毫无意义。去问一位按标准方法干了多年的资深人士；如果连他也说不出缘由，就把这处差异记为一项<strong>待测风险</strong>，留到 Step 8 验证。</li>
+        </ul>
+        <p>这一步要避开两个极端误区：一是刚看见一处差异就打退堂鼓、缩回看似安全的标准答案；二是迷恋自己亲手想出来的新方案，把所有差异都一笔勾销、拒不审视。</p>
+      </div>
+      <div class="done-bar"><strong>完成标志：</strong>每一处差异旁边，都已明确写下上述三种结论之一。</div>
+    </article>
+
+    <!-- Step 8 -->
+    <article class="step-card" id="step-8">
+      <div class="step-header">
+        <span class="step-tag">STEP 8</span>
+        <h3 class="step-title">设计一个小规模直接测试</h3>
+        <span class="time-pill">5 分钟</span>
+      </div>
+      <div class="prose">
+        <p>审视你选定的路径，揪出它<strong>最依赖的那一条核心信念</strong>——通常就是你最不希望出错的那一条。</p>
+        <p>围绕这条信念设计一个只需耗费<strong>几天时间、少量金钱</strong>的小测试。测试必须<strong>直接验证信念本身</strong>：如果你的路径押注在“客户愿意为我的服务付钱”，那么真正的测试是<strong>请他们现在就掏钱</strong>；跑去问他们“如果我做出来你愿不愿意买”是极其软弱的测试，因为口头说“愿意”对他们而言零成本。</p>
+        <p><strong>在启动测试之前，先白纸黑字写下两个结果阈值：</strong>出现什么结果意味着你继续推进，出现什么结果意味着你果断放弃这条路径。现在就写，绝不要等测完再定——一旦测试结束，你内心会迫切盼望它成功，极容易把一个含糊其辞的惨淡结果强行解读成“还不错”。</p>
+        <p>有些核心信念天生无法小规模测试，因为检验它的唯一方式就是把整个大计划全部干完。如果你的路径最依赖的就是这种信念，<strong>千万不要退而求其次去测一条更容易的边缘信念来糊弄自己</strong>。这说明该路径的实际风险远高于表面观感——请立刻退回 Step 6 写下的另外两条路径，看看其中有没有哪一条的核心信念是可以小规模直接验证的。</p>
+      </div>
+      <div class="done-bar"><strong>完成标志：</strong>测试方案、执行日期，以及“通过继续”与“失败放弃”两道结果线均已落笔。</div>
+    </article>
+
+    <!-- Step 9 -->
+    <article class="step-card" id="step-9">
+      <div class="step-header">
+        <span class="step-tag">STEP 9</span>
+        <h3 class="step-title">誊抄到一页纸上</h3>
+        <span class="time-pill">5 分钟</span>
+      </div>
+      <div class="prose">
+        <p>取一张全新的干净白纸，按照文末空白模板的栏目，把本次 90 分钟拆解的精华成果工整誊抄上去，并在最顶部写上<strong>今天的日期</strong>。</p>
+        <p>把这页纸贴在你日常抬眼就能看见的地方。等 Step 8 的小测试跑出结果后，把真实结果补写在这页纸上。如果结果触发了“继续推进”，你手里就握有一套建立在亲手核验事实之上的扎实方案；如果触发了“放弃路径”，你的全部损失也仅限于那次小测试的微小成本——更棒的是，你另外两条备选路径早已躺在纸上，底层事实也依然核查完毕，<strong>下一轮重新开工时，直接从 Step 6 接着跑就行</strong>。</p>
+        <p><strong>拆解之后的持续复利：</strong>即便眼下的问题顺利解决，这页纸依然极具价值。下次遇到同一个问题或类似难题时，你可以直接站在已核实的事实肩膀上起步。不过要牢记，<strong>事实是会过期的</strong>——物价会波动、规则会被修订、他人的想法也会改变。这正是页眉必须标注日期的原因：每次复用它来做新决定之前，先重新核查新决策所依赖的那几条事实。</p>
+      </div>
+      <div class="done-bar"><strong>完成标志：</strong>一页纸方案已誊抄完毕、标明日期，并放在看得见的位置等待测试结果回填。</div>
+    </article>
+
+    <!-- Filled Example: SpaceX -->
+    <section class="chapter" id="spacex-filled">
+      <div class="chapter-header">
+        <span class="chapter-num">范例</span>
+        <h2 class="chapter-title">填好的一页纸实战示范：SpaceX 火箭拆解</h2>
+        <span class="chapter-en">The Page, Filled In</span>
+      </div>
+      <div class="prose">
+        <p>下面将第六、七章中的火箭故事按“一页纸模板”完整填入。由于它是事后根据公开史料整理还原的，在“备选路径”一栏中记录了历史上的两条路径（实战中建议按 Step 6 写出三条）：</p>
+      </div>
+
+      <div class="worksheet" role="region" aria-label="SpaceX 第一性原理一页纸实战填表范例">
+        <div class="worksheet-head">
+          <h3>第一性原理一页纸拆解单 · 实战范例（SpaceX）</h3>
+          <span class="worksheet-date">案例背景：2001–2008 · 公开史料整理</span>
+        </div>
+        <div class="worksheet-body">
+          <div class="ws-row">
+            <span class="ws-label">1. 问题最初呈现的样子（The problem as it first looked）</span>
+            <p class="ws-val">购买一枚能把有效载荷送往火星的现成火箭，需要花费数千万美元。</p>
+          </div>
+          <div class="ws-row">
+            <span class="ws-label">2. 剥离手段后的真实目标（Goal）</span>
+            <p class="ws-val">以远低于购买成品火箭的价格，将有效载荷送往火星。</p>
+          </div>
+          <div class="ws-row">
+            <span class="ws-label">3. 已亲手核查的底层事实（Checked facts）</span>
+            <p class="ws-val">一枚火箭由铝、钛、铜和碳纤维制成；这些原材料在公开大宗商品市场上的采购价，仅占成品火箭售价的约 <strong>2%</strong>。</p>
+          </div>
+          <div class="ws-row">
+            <span class="ws-label">4. 曾伪装成硬限制的历史惯例（Habits that had looked like limits）</span>
+            <p class="ws-val">火箭必须向极少数老牌巨头直接买成品；火箭只能发射一次，用完即报废丢弃。</p>
+          </div>
+          <div class="ws-row">
+            <span class="ws-label">5. 标准答案成本 vs 最小版本底价（The standard solution and the smallest version）</span>
+            <p class="ws-val">标准答案成本：数千万美元。原材料最小底价：约为成品总价的 2%。</p>
+          </div>
+          <div class="ws-row">
+            <span class="ws-label">6. 备选路径与选定方案（Routes）</span>
+            <p class="ws-val">路径 A：向俄罗斯采购退役旧导弹改造（对方报价每枚 800 万美元）。路径 B：直接采购原材料，创立新公司自主研制火箭。<strong>最终选定路径 B。</strong></p>
+          </div>
+          <div class="ws-row">
+            <span class="ws-label">7. 标准答案做对的地方（What the standard solution gets right）</span>
+            <p class="ws-val">火箭工程极其艰难，老牌制造商确实积累了长达数十年的实战经验。</p>
+          </div>
+          <div class="ws-row">
+            <span class="ws-label">8. 新路径最依赖的核心信念（The belief the route depends on most）</span>
+            <p class="ws-val">一家白手起家的新公司，真的能造出一枚成功进入轨道的火箭。</p>
+          </div>
+          <div class="ws-row">
+            <span class="ws-label">9. 小规模测试与结果（The test）</span>
+            <p class="ws-val">在造重型大火箭之前，先造一枚小型火箭（猎鹰 1 号）试飞验证。它在 2006 年、2007 年以及 2008 年 8 月接连三次试飞失败，最终于 <strong>2008 年 9 月第四次飞行成功入轨</strong>。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blank Printable Page + Where to Start -->
+    <section class="chapter" id="blank-page">
+      <div class="chapter-header">
+        <span class="chapter-num">模板</span>
+        <h2 class="chapter-title">一页纸空白工作单 &amp; 从哪里迈出第一步</h2>
+        <span class="chapter-en">The Blank Page &amp; Where to Start</span>
+      </div>
+
+      <div class="worksheet" role="region" aria-label="可打印一页纸第一性原理空白拆解工作单">
+        <div class="worksheet-head">
+          <h3>第一性原理一页纸拆解工作单（The Breakdown Sheet）</h3>
+          <span class="worksheet-date">日期 DATE：____ 年 ____ 月 ____ 日</span>
+        </div>
+        <div class="worksheet-body">
+          <div class="ws-row ws-blank">
+            <span class="ws-label">1. 问题最初的样子（Step 0）</span>
+            <span class="ws-hint">用一句大白话写下卡住你的问题，注明符合哪种触发情形（僵局 / 重注 / 盲从）。</span>
+          </div>
+          <div class="ws-row ws-blank">
+            <span class="ws-label">2. 不含任何具体方案的真实目标（Step 1）</span>
+            <span class="ws-hint">目标：＿＿＿＿（检查名词中是否藏着方法/产品/资质，且原方案失效仍想要）。</span>
+          </div>
+          <div class="ws-two-col">
+            <div class="ws-row ws-blank">
+              <span class="ws-label">3. 已核查的底层事实 F &amp; R（Steps 2–4）</span>
+              <span class="ws-hint">仅填入亲测事实与亲读规则，附核查出处或待核实截止日。</span>
+            </div>
+            <div class="ws-row ws-blank">
+              <span class="ws-label">4. 伪装成限制的历史惯例 H（Steps 3–4）</span>
+              <span class="ws-hint">列出理由已失效、可被绕开的旧习惯与“向来如此”。</span>
+            </div>
+          </div>
+          <div class="ws-row ws-blank">
+            <span class="ws-label">5. 标准答案成本 vs 最小版本成本（Step 5）</span>
+            <span class="ws-hint">标准总成本：＿＿＿＿ ｜ 最小版本底价：＿＿＿＿ ｜ 落差结论：＿＿＿＿</span>
+          </div>
+          <div class="ws-row ws-blank">
+            <span class="ws-label">6. 仅凭事实写出的三条路径 &amp; 选定路径（Step 6）</span>
+            <span class="ws-hint">路径 ①：＿＿＿＿ ｜ 路径 ②：＿＿＿＿ ｜ 路径 ③：＿＿＿＿ ｜ ★ 选定：＿＿＿＿</span>
+          </div>
+          <div class="ws-row ws-blank">
+            <span class="ws-label">7. 与标准答案的差异及防范风险排查（Step 7）</span>
+            <span class="ws-hint">逐项标注：理由仍在（修正方案）/ 理由失效（保留）/ 未知风险（转入测试）。</span>
+          </div>
+          <div class="ws-two-col">
+            <div class="ws-row ws-blank">
+              <span class="ws-label">8. 路径最依赖的核心信念（Step 8）</span>
+              <span class="ws-hint">写出你最怕错、一旦出错全盘皆输的那一条。</span>
+            </div>
+            <div class="ws-row ws-blank">
+              <span class="ws-label">9. 小测试、日期与事前判定线（Steps 8–9）</span>
+              <span class="ws-hint">测试动作与日期：＿＿＿＿ ｜ 继续线：＿＿＿＿ ｜ 放弃线：＿＿＿＿ ｜ 实测结果：＿＿＿＿</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prose" style="margin-top: 20px;">
+        <p><strong>从哪里开始？</strong>本文开头提到了那些人们因标准答案太贵、太耗年头或缺少资质许可而放弃的目标。如果你心里正好搁置着这样一个曾经放弃、如今却依然很在意的目标，它就是你第一场 90 分钟拆解最完美的练手题。</p>
+        <p>这场拆解并不会每次都变魔术般地送你一条更便宜、更快捷的捷径。有些时候，经过逐项核查，你会发现<strong>标准答案确实就是最适合你的解法</strong>。可即便如此，这 90 分钟也绝不白费——因为从此你清清楚楚地知道它为什么对、依赖哪几条事实，以及未来什么条件发生变化时才值得你重新审视它。</p>
+        <p>而另一些时候，清单上的好几条“铁律”会被证伪成过时的惯例——其中某一条，说不定恰恰就是当年逼你放弃的罪魁祸首。</p>
+        <p class="lead-callout">选定一个问题，用一句话写下来，现在就从 Step 0 开始。</p>
+      </div>
+    </section>
+
+    <!-- Sources -->
+    <section class="chapter" id="sources">
+      <div class="chapter-header">
+        <span class="chapter-num">文献</span>
+        <h2 class="chapter-title">原文参考文献与一手史料</h2>
+        <span class="chapter-en">Sources</span>
+      </div>
+
+      <div class="sources-group">
+        <h3>经典著作 · Books</h3>
+        <ul class="sources-list">
+          <li>Aristotle, <em>Metaphysics</em>, Book V — 亚里士多德《形而上学》第五卷，关于第一性原理作为“知识起点”的哲学渊源。</li>
+          <li>Taiichi Ohno, <em>Toyota Production System: Beyond Large-Scale Production</em> (1988) — 大野耐一《丰田生产方式》，油泵滤网停机故障与“五个为什么”经典出处。</li>
+          <li>Marc Levinson, <em>The Box: How the Shipping Container Made the World Smaller and the World Economy Bigger</em> (2006) — 马克·莱文森《集装箱改变世界》，详述马尔科姆·麦克莱恩 1956 年集装箱革命。</li>
+        </ul>
+      </div>
+
+      <div class="sources-group">
+        <h3>官方报告与参考档案 · Reports and reference pages</h3>
+        <ul class="sources-list">
+          <li>Report of the Presidential Commission on the Space Shuttle Challenger Accident (1986), Volume 1, Chapters 3 and 4 — 总统“挑战者号”航天飞机事故调查委员会报告第 1 卷第 3、4 章。</li>
+          <li>The same report, Volume 4, transcript of the public hearing of February 11, 1986 — 同份报告第 4 卷，1986 年 2 月 11 日公开听证会实录（费曼冰水实验）。</li>
+          <li>NASA Glenn Research Center, "Smeaton Coefficient" and "1901 Wind Tunnel Tests" — NASA 格伦研究中心关于斯米顿系数与 1901 年风洞实验档案。</li>
+          <li>Smithsonian National Air and Space Museum, "Researching the Wright Way" — 史密森尼国家航空航天博物馆莱特兄弟研究专页。</li>
+          <li>U.S. Centennial of Flight Commission, "Smeaton's Coefficient" — 美国百年飞行委员会斯米顿系数史料。</li>
+          <li>Jean-Paul Rodrigue, <em>The Geography of Transport Systems</em>, "First Containership, Ideal-X, 1956" — 运输系统地理学关于首艘集装箱船 Ideal-X 的装船成本数据。</li>
+          <li>Lean Enterprise Institute, "5 Whys" — 精益企业研究院关于“五个为什么”的方法论条目。</li>
+        </ul>
+      </div>
+
+      <div class="sources-group">
+        <h3>报道与专题文章 · Articles</h3>
+        <ul class="sources-list">
+          <li>Chris Anderson, "Elon Musk's Mission to Mars", <em>Wired</em>, October 2012 — 克里斯·安德森发表于《连线》的马斯克火星计划与火箭材料占比访谈。</li>
+          <li>Ashlee Vance, "Elon Musk's Space Dream Almost Killed Tesla", <em>Bloomberg Businessweek</em>, May 2015 — 阿什利·万斯关于 SpaceX 早期赴俄询价及自研历程报道。</li>
+          <li>"SpaceX Successfully Launches Falcon 1 Rocket Into Orbit", <em>Space.com</em>, September 2008 — 2008 年 9 月猎鹰 1 号第四次发射成功入轨新闻报道。</li>
+          <li>World Athletics, "50 years since the day Dick Fosbury revolutionised the high jump", October 2018 — 世界田联纪念福斯贝里革新跳高五十周年专题。</li>
+          <li>Olympics.com, "When high jumper Dick Fosbury changed the game forever" — 国际奥委会官网关于 1968 与 1972 奥运会背越式普及数据。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Summary Card -->
+    <section class="summary-card" id="summary">
+      <h2>核心法则速览 · Core Laws of First Principles</h2>
+      <ul class="rules-grid">
+        <li>
+          <span class="r-num">01</span>
+          <span class="r-topic">精准分配带宽</span>
+          <span>日常小决策直接照抄标准答案；陷入僵局、赌注重大难撤销或人人盲从不知缘由时，才动用第一性原理。</span>
+        </li>
+        <li>
+          <span class="r-num">02</span>
+          <span class="r-topic">亲查方为事实</span>
+          <span>写下全部信念并逐条标明“事实”或“假设”；只有亲测、亲读原文或亲问拍板人的，才能算作事实。</span>
+        </li>
+        <li>
+          <span class="r-num">03</span>
+          <span class="r-topic">剥离手段定目标</span>
+          <span>找方案前先写清想要达成的最终结果，字里行间不得出现任何具体手段、产品或路径名词。</span>
+        </li>
+        <li>
+          <span class="r-num">04</span>
+          <span class="r-topic">审视过时惯例</span>
+          <span>遇到“向来如此”，先查清最初是谁立的、为了什么；理由已消失便果断弃用，理由仍在则记入事实。</span>
+        </li>
+        <li>
+          <span class="r-num">05</span>
+          <span class="r-topic">五问直达可控因</span>
+          <span>问题反复发作时连续追问“为什么”，避开怪人与宏大借口，停在你能亲手改变的根因，并倒推“因此”验算。</span>
+        </li>
+        <li>
+          <span class="r-num">06</span>
+          <span class="r-topic">拆账寻找大头</span>
+          <span>把笼统总价拆成逐项可追溯的成本明细，算出“最小可行版本”底价，用两数落差照出惯例溢价。</span>
+        </li>
+        <li>
+          <span class="r-num">07</span>
+          <span class="r-topic">盲构后再比对</span>
+          <span>重构时把标准答案扣起来，仅凭目标与 F/R 事实写出三条路径；成型后再并排比对，排查对方防范的真实风险。</span>
+        </li>
+        <li>
+          <span class="r-num">08</span>
+          <span class="r-topic">短链与小测试</span>
+          <span>尽量缩短计划步骤数以防概率连乘崩塌；锁定最怕错的核心信念，事前写死通过/放弃线，用小成本直接验证。</span>
+        </li>
+        <li>
+          <span class="r-num">09</span>
+          <span class="r-topic">敢问基础问题</span>
+          <span>不知缘由时即便尴尬，也要礼貌地向待得最久的人问一句“当初这么做的原因是什么？”——打破群体沉默。</span>
+        </li>
+        <li>
+          <span class="r-num">实战</span>
+          <span class="r-topic">90 分钟一页纸</span>
+          <span>独自用纸笔一次只拆一个难题，走完 Step 0–9 誊抄成带日期的一页纸方案，跑完小测试再全面投入。</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="footer">
+      整理自 <strong>BookNote（@BookNoteApp）</strong> 的 X Article《<a href="https://x.com/i/article/2134957468060880896" target="_blank" rel="noopener">How to use First Principles Thinking to solve any problem (extended edition)</a>》（原帖：<a href="https://x.com/BookNoteApp/status/2135364763454456047" target="_blank" rel="noopener">X Status</a>） · 纯长文离线精译版（0 张本地原图，含 8 幅定制中文矢量图解） · <a href="../index.html">返回精选图文读书笔记书架</a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>概率思维：《How to Use Probabilistic Thinking to Make Better Bets in Life》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chapter-body.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Diagram Figure */
+    .diagram-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 14px 12px;
+      text-align: center;
+      margin: 0;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Prediction Scorecard Table (Chapter 11) */
+    .score-table {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: var(--surface);
+      border: 1.5px solid var(--ink);
+      text-align: left;
+    }
+
+    .score-table th,
+    .score-table td {
+      padding: 7px 10px;
+      border-bottom: 1px dashed var(--border);
+      border-right: 1px solid var(--border);
+    }
+
+    .score-table th:last-child,
+    .score-table td:last-child {
+      border-right: none;
+      text-align: center;
+      width: 62px;
+    }
+
+    .score-table th:nth-child(2),
+    .score-table td:nth-child(2) {
+      text-align: center;
+      width: 68px;
+    }
+
+    .score-table thead th {
+      font-weight: 700;
+      color: var(--text);
+      background: var(--surface-muted);
+      border-bottom: 1.5px solid var(--ink);
+    }
+
+    .score-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .score-odds {
+      font-weight: 700;
+      color: var(--accent-red);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .score-yes {
+      font-weight: 700;
+      color: var(--accent-red);
+      font-size: 15px;
+    }
+
+    .score-no {
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 140px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回精选图文读书笔记书架</a>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HZgS7ZBW0AAQzvc.jpg" alt="How to Use Probabilistic Thinking to Make Better Bets in Life 首页">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>概率思维：如何用概率思维做出更好的人生押注</h1>
+        <p class="hero-subtitle">
+          <em>How to Use Probabilistic Thinking to Make Better Bets in Life</em><br>
+          告别非黑即白的确定性错觉，用基础比率、贝叶斯更新、期望值、防毁灭原则与小额试错做出高质量重大决策
+        </p>
+        <div class="hero-meta">
+          <span>结构：导言 + 15 个核心模块（含 2 个实战案例与 13 条行动法则）</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2138628740901216309" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-12-31</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#intro"><span class="num">导</span> 导言</a></li>
+        <li><a href="#ch-01"><span class="num">01</span> 确定性 vs 赔率</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 好决策 vs 好结果</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 给概率标上数字</a></li>
+        <li><a href="#ch-04"><span class="num">04</span> 从基础比率出发</a></li>
+        <li><a href="#ch-05"><span class="num">05</span> 随事实更新判断</a></li>
+        <li><a href="#ch-06"><span class="num">06</span> 期望值</a></li>
+        <li><a href="#ch-07"><span class="num">07</span> 先避开毁灭出局</a></li>
+        <li><a href="#ch-08"><span class="num">08</span> 小概率会累积</a></li>
+        <li><a href="#ch-09"><span class="num">09</span> 多下小注试错</a></li>
+        <li><a href="#ch-10"><span class="num">10</span> 用区间思考</a></li>
+        <li><a href="#ch-11"><span class="num">11</span> 给预测记分</a></li>
+        <li><a href="#ch-12"><span class="num">12</span> 何时不用概率</a></li>
+        <li><a href="#ch-13"><span class="num">13</span> 案例：创业 Offer</a></li>
+        <li><a href="#ch-14"><span class="num">14</span> 案例：开烘焙店</a></li>
+        <li><a href="#ch-15"><span class="num">15</span> 为何感觉不自在</a></li>
+        <li><a href="#summary"><span class="num">★</span> 核心法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- Intro -->
+    <section class="chapter" id="intro">
+      <div class="chapter-header">
+        <span class="chapter-num">导言</span>
+        <h2 class="chapter-title">人生的每一个重大选择，本质上都是一场押注</h2>
+        <span class="chapter-en">Introduction</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>大多数人看待未来的方式非黑即白：一件事要么会发生，要么不会发生。一旦他们在心里选定了其中一种答案，就会表现得仿佛尘埃落定；而当事情朝相反方向发展时，便被打得措手不及。</p>
+          <p>然而，人生中很少有事情如此确定。你做出的几乎每一个重大决定，本质上都是一场<strong>押注（bet）</strong>：你放弃当下的某种确定代价，去换取一个可能到来、也可能不会到来的结果。<strong>概率思维（Probabilistic Thinking）</strong>是一种习惯——不去假装自己知道哪一种结局一定会发生，而是追问每一种结果发生的可能性究竟有多大。用这种方式思考的人依然会输掉其中的一些押注，但拉长到一生来看，他们做出的选择要明智得多。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">确定性 vs 赔率</h2>
+        <span class="chapter-en">Certainty vs. Odds</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>面对尚未发生的事情，有两种截然不同的思考方式。第一种，是把它当成“会”或“不会”的二元判断题；第二种，是追问它发生的可能性有多大，并坦然接受——最诚实的答案通常落在<strong>两者之间</strong>。</p>
+          <p>气象预报员早就采用第二种思维。一位优秀的预报员不会断言“明天一定会下雨”，而是说“明天的降雨概率是 <strong>40%</strong>”——意思是，在历史上类似的气象条件下，每 10 天里大约有 4 天会下雨。但大多数人听到这个数字，会直接在脑中把它向下取整成“不会下雨”，于是把伞留在家里，每隔几天就被淋成落汤鸡，回头还怪天气预报不准，却不怪自己的粗暴取整。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 140" role="img" aria-label="40% 降雨概率数轴：从不会到会，40% 落在中间地带，人生大多数事情发生在两者之间">
+            <defs>
+              <pattern id="hatch-01" width="6" height="5" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="2.5" x2="6" y2="2.5" stroke="var(--accent-red)" stroke-width="1" opacity="0.65"/>
+              </pattern>
+            </defs>
+            <!-- Label -->
+            <text x="142" y="28" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent-red)">40% 降雨概率</text>
+            <!-- Pin -->
+            <circle cx="142" cy="44" r="5" fill="var(--accent-red)"/>
+            <line x1="142" y1="49" x2="142" y2="96" stroke="var(--accent-red)" stroke-width="2.2"/>
+            <!-- Full bar: x=38..298 (width=260; 40% = 104 => x=142) -->
+            <rect x="38" y="60" width="260" height="24" rx="2" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <rect x="38" y="60" width="104" height="24" fill="var(--highlight-fill)"/>
+            <rect x="38" y="60" width="104" height="24" fill="url(#hatch-01)"/>
+            <line x1="142" y1="58" x2="142" y2="86" stroke="var(--accent-red)" stroke-width="2.2"/>
+            <!-- Endpoint labels -->
+            <text x="38" y="108" text-anchor="start" font-size="12.5" font-weight="600" fill="var(--ink)">不会（0%）</text>
+            <text x="298" y="108" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--ink)">一定会（100%）</text>
+            <text x="168" y="130" text-anchor="middle" font-size="11.5" font-style="italic" fill="var(--text-muted)">人生的大多数事情都发生在两者之间</text>
+          </svg>
+          <figcaption class="diagram-caption">介于“绝对不会”与“必然发生”之间的概率光谱（most of life happens in between）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">每当你发现自己脱口而出某件事“一定会”或“绝不会”发生时，立刻停下来，问问自己它发生的可能性到底有多大。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">好决策 vs 好结果</h2>
+        <span class="chapter-en">Good Decisions vs. Good Outcomes</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>职业扑克选手安妮·杜克（Annie Duke）发现，人们几乎完全按“最终结果怎么样”来评判一个决策的好坏：事情成了，就是英明决策；事情砸了，就是愚蠢决定。她把这种思维习惯称为<strong>结果论（resulting）</strong>，这也是人类思考中最常见的错误之一。</p>
+          <p>结果论的问题在于，几乎每一个结果里都掺杂着<strong>运气（luck）</strong>。想象一个人在派对上喝了好几杯酒，依然坚持自己开车回家。一路平安，什么都没发生，第二天早上他觉得“昨晚这么做挺好的”。结果确实不错，但这个决定依然糟透了——他冒的风险真实存在，只是靠运气躲过了一劫。如果他按结果来评判这次决定，下一次他还会照做不误。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 190" role="img" aria-label="决策质量与结果好坏四象限矩阵：好决策好结果是实至名归，坏决策好结果是侥幸而已（酒驾回家案例），好决策坏结果是运气不佳，坏决策坏结果是咎由自取">
+            <!-- Column headers -->
+            <text x="148" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">好决策</text>
+            <text x="256" y="24" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">坏决策</text>
+            <!-- Row headers -->
+            <text x="82" y="64" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--ink)">好结果</text>
+            <text x="82" y="130" text-anchor="end" font-size="12.5" font-weight="700" fill="var(--text-muted)">坏结果</text>
+            <!-- 2x2 Grid: x=94..310 (w=216, half=108), y=34..160 (h=126, half=63) -->
+            <!-- Top-left: deserved win -->
+            <rect x="94" y="34" width="108" height="63" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="148" y="64" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">实至名归</text>
+            <text x="148" y="82" text-anchor="middle" font-size="11" font-style="italic" fill="var(--text-muted)">deserved win</text>
+            <!-- Top-right: dumb luck (highlighted) -->
+            <rect x="202" y="34" width="108" height="63" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="256" y="64" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent-red)">侥幸而已</text>
+            <text x="256" y="82" text-anchor="middle" font-size="11" font-style="italic" fill="var(--accent-red)">dumb luck</text>
+            <!-- Bottom-left: bad luck -->
+            <rect x="94" y="97" width="108" height="63" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="148" y="127" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--ink)">运气不佳</text>
+            <text x="148" y="145" text-anchor="middle" font-size="11" font-style="italic" fill="var(--text-muted)">bad luck</text>
+            <!-- Bottom-right: deserved loss -->
+            <rect x="202" y="97" width="108" height="63" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="256" y="127" text-anchor="middle" font-size="13.5" font-weight="600" fill="var(--ink)">咎由自取</text>
+            <text x="256" y="145" text-anchor="middle" font-size="11" font-style="italic" fill="var(--text-muted)">deserved loss</text>
+            <!-- Callout under Bad decision -->
+            <text x="256" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">↑ 酒驾平安回家（The drive home）</text>
+          </svg>
+          <figcaption class="diagram-caption">决策质量 × 结果好坏四象限矩阵（Resulting 陷阱）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">评判一个决策，要看你在做决定那一刻已经知道什么、以及本可以查清什么，而不是看最后的结果如何。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">给概率标上数字</h2>
+        <span class="chapter-en">Put a Number on It</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>“大概”（probably）、“很可能”（likely）、“机会不小”（a good chance）这类词语听起来很清楚，但在不同人脑海里的含义天差地别。两个人可以点头同意同一句话，内心对未来走势的判断却南辕北辙。</p>
+          <p>1951 年，一组美国情报分析师向政府提交了一份评估报告，研判苏联是否可能入侵南斯拉夫。报告里写着，入侵是一种<strong>“严重可能性”（serious possibility）</strong>。牵头这份报告的谢尔曼·肯特（Sherman Kent）事后逐一询问批准报告的官员：看到这个词时，你们心里想的概率是多少？结果答案横跨 <strong>20% 到 80%</strong>！所有人都在同一份报告上签了字，理解的却完全不是一回事。此后，肯特用尽余生都在推动情报界为概率措辞标上清晰的数字。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 155" role="img" aria-label="“严重可能性”一词在读者心中的理解分布：从 20% 横跨到 80%">
+            <!-- Title & bracket from 20% to 80% -->
+            <!-- Axis: x=30..310 (w=280; 0%=30, 25%=100, 50%=170, 75%=240, 100%=310; 20%=86, 80%=254) -->
+            <text x="170" y="24" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">“严重可能性”（serious possibility）</text>
+            <path d="M 86 42 L 86 34 L 254 34 L 254 42" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+            <!-- Scattered reader dots between 20% (86) and 80% (254) -->
+            <g fill="var(--accent-red)">
+              <circle cx="86" cy="84" r="5"/>
+              <circle cx="114" cy="70" r="5"/>
+              <circle cx="128" cy="56" r="5"/>
+              <circle cx="156" cy="84" r="5"/>
+              <circle cx="170" cy="70" r="5"/>
+              <circle cx="184" cy="56" r="5"/>
+              <circle cx="198" cy="84" r="5"/>
+              <circle cx="212" cy="70" r="5"/>
+              <circle cx="226" cy="56" r="5"/>
+              <circle cx="254" cy="84" r="5"/>
+            </g>
+            <!-- Number line -->
+            <line x1="30" y1="102" x2="310" y2="102" stroke="var(--ink)" stroke-width="1.6"/>
+            <g stroke="var(--ink)" stroke-width="1.5">
+              <line x1="30" y1="96" x2="30" y2="108"/>
+              <line x1="100" y1="96" x2="100" y2="108"/>
+              <line x1="170" y1="96" x2="170" y2="108"/>
+              <line x1="240" y1="96" x2="240" y2="108"/>
+              <line x1="310" y1="96" x2="310" y2="108"/>
+            </g>
+            <!-- Tick labels -->
+            <text x="30" y="124" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">0%</text>
+            <text x="100" y="124" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">25%</text>
+            <text x="170" y="124" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">50%</text>
+            <text x="240" y="124" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">75%</text>
+            <text x="310" y="124" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">100%</text>
+            <text x="170" y="145" text-anchor="middle" font-size="11.5" font-style="italic" fill="var(--text-muted)">不同读者心中的真实含义（20% ~ 80%）</text>
+          </svg>
+          <figcaption class="diagram-caption">模糊措辞对应的真实理解跨度（what each reader thought it meant）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">每当你说一件事“很可能”发生时，在旁边附上一个大致的百分比。不必追求精确，只需要把你心里真正相信的概率说清楚。</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="ch-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">从基础比率出发</h2>
+        <span class="chapter-en">Start With the Base Rate</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>人们评估自己的胜算时，总习惯从自身个案的细节讲起：自己有多拼命、创意有多绝妙、内心有多渴望成功。却跳过了那个更简单的问题——<strong>同类事情在普通人身上成功的频率有多高？</strong>这个普遍性的统计数字叫做<strong>基础比率（base rate）</strong>，它是最好的思考起点，因为它已经悄悄囊括了无数与你处境相同的人当年未能预见的种种意外。</p>
+          <p>设想有人想开一家餐厅：他挑中了绝佳地段，手握祖传秘方，觉得肯定稳赢。但美国某城市一项著名的新开餐厅追踪研究发现，大约<strong>每十家新餐厅里就有六家在三年内倒闭</strong>。这并不意味着他的餐厅一定会关门，而是提醒他：这项生意的起跑线胜率比抛硬币还低，在投入之前，他必须拿出非常清晰的理由，说明自己凭什么能打败大盘。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 160" role="img" aria-label="10 家新开餐厅三年后的存活情况：6 家已倒闭，4 家仍在营业">
+            <!-- Headers -->
+            <text x="42" y="24" text-anchor="start" font-size="12" font-weight="600" fill="var(--text-muted)">已倒闭（6 家）</text>
+            <text x="298" y="24" text-anchor="end" font-size="12" font-weight="700" fill="var(--accent-red)">仍在营业（4 家）</text>
+            <!-- Row 1: 5 closed shops (x=42, 96, 150, 204, 258; width=38, height=38, y=36) -->
+            <g stroke="var(--ink)" stroke-width="1.4" fill="var(--surface)">
+              <!-- Shop 1 closed -->
+              <rect x="42" y="36" width="38" height="36"/><line x1="42" y1="45" x2="80" y2="45"/><rect x="55" y="54" width="12" height="18"/>
+              <line x1="40" y1="74" x2="82" y2="34" stroke="var(--text-muted)" stroke-width="2"/>
+              <!-- Shop 2 closed -->
+              <rect x="96" y="36" width="38" height="36"/><line x1="96" y1="45" x2="134" y2="45"/><rect x="109" y="54" width="12" height="18"/>
+              <line x1="94" y1="74" x2="136" y2="34" stroke="var(--text-muted)" stroke-width="2"/>
+              <!-- Shop 3 closed -->
+              <rect x="150" y="36" width="38" height="36"/><line x1="150" y1="45" x2="188" y2="45"/><rect x="163" y="54" width="12" height="18"/>
+              <line x1="148" y1="74" x2="190" y2="34" stroke="var(--text-muted)" stroke-width="2"/>
+              <!-- Shop 4 closed -->
+              <rect x="204" y="36" width="38" height="36"/><line x1="204" y1="45" x2="242" y2="45"/><rect x="217" y="54" width="12" height="18"/>
+              <line x1="202" y1="74" x2="244" y2="34" stroke="var(--text-muted)" stroke-width="2"/>
+              <!-- Shop 5 closed -->
+              <rect x="258" y="36" width="38" height="36"/><line x1="258" y1="45" x2="296" y2="45"/><rect x="271" y="54" width="12" height="18"/>
+              <line x1="256" y1="74" x2="298" y2="34" stroke="var(--text-muted)" stroke-width="2"/>
+              <!-- Row 2 Shop 6 closed -->
+              <rect x="42" y="88" width="38" height="36"/><line x1="42" y1="97" x2="80" y2="97"/><rect x="55" y="106" width="12" height="18"/>
+              <line x1="40" y1="126" x2="82" y2="86" stroke="var(--text-muted)" stroke-width="2"/>
+            </g>
+            <!-- Row 2: 4 open shops (highlighted in accent-red) -->
+            <g stroke="var(--accent-red)" stroke-width="1.5">
+              <!-- Shop 7 open -->
+              <rect x="96" y="88" width="38" height="36" fill="var(--highlight-fill)"/>
+              <rect x="96" y="88" width="38" height="10" fill="var(--accent-red)"/>
+              <rect x="109" y="106" width="12" height="18" fill="var(--accent-red)"/>
+              <!-- Shop 8 open -->
+              <rect x="150" y="88" width="38" height="36" fill="var(--highlight-fill)"/>
+              <rect x="150" y="88" width="38" height="10" fill="var(--accent-red)"/>
+              <rect x="163" y="106" width="12" height="18" fill="var(--accent-red)"/>
+              <!-- Shop 9 open -->
+              <rect x="204" y="88" width="38" height="36" fill="var(--highlight-fill)"/>
+              <rect x="204" y="88" width="38" height="10" fill="var(--accent-red)"/>
+              <rect x="217" y="106" width="12" height="18" fill="var(--accent-red)"/>
+              <!-- Shop 10 open -->
+              <rect x="258" y="88" width="38" height="36" fill="var(--highlight-fill)"/>
+              <rect x="258" y="88" width="38" height="10" fill="var(--accent-red)"/>
+              <rect x="271" y="106" width="12" height="18" fill="var(--accent-red)"/>
+            </g>
+            <text x="170" y="148" text-anchor="middle" font-size="11.5" font-style="italic" fill="var(--text-muted)">开业三年后，十家约有六家倒闭</text>
+          </svg>
+          <figcaption class="diagram-caption">新开餐厅三年存活基础比率（about six in ten, three years on）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在评估自己的胜算之前，先去查清这件事在其他人身上成功的频率。从那个数字起步，然后再根据你的独特之处做微调。</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" id="ch-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">事实变了，就更新判断</h2>
+        <span class="chapter-en">Update When the Facts Change</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>信念不该是一旦拍板就誓死捍卫的立场，而应是随着新事实不断调整的<strong>当前最佳估计</strong>。18 世纪，英国牧师托马斯·贝叶斯（Thomas Bayes）推导出了这一更新过程的数学方法，后人将其命名为<strong>贝叶斯定理</strong>。你在生活中并不需要背公式，只需要掌握背后的核心思想：每出现一条新事实，就顺着它指向的方向把你的判断挪动一点；证据越强，挪动的幅度越大。</p>
+          <p>假设有人刚入职一份新工作，觉得非常合拍，把握高达 <strong>90%</strong>。第二个月，经理在会议上把他的成果据为己有。一次糟糕的经历还说明不了太多问题，所以他没有冲动离职，只是把把握稍微调低了一点。接下来几个月，同样的事又发生了两次，同事还告诉他这位经理一向如此。每多一次证据，他的判断就往下掉一截；到了年底，把握跌到了接近 <strong>30%</strong>。于是他带着清晰的理由从容开始寻找新工作，而不是在第一个糟糕的日子里意气用事摔门而去。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="贝叶斯更新阶梯图：从第 1 周 90% 把握出发，随一条条新事实出现逐步下调，年底降至 30%">
+            <!-- 50% dashed reference line -->
+            <line x1="34" y1="84" x2="306" y2="84" stroke="var(--text-muted)" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <text x="34" y="78" font-size="11" fill="var(--text-muted)">50%</text>
+            <!-- Step-down path: 90%(y=34) -> 66%(y=62) -> 48%(y=84) -> 30%(y=106) -->
+            <polyline points="38,34 106,34 106,62 174,62 174,84 242,84 242,102 296,102 296,112"
+                      fill="none" stroke="var(--accent-red)" stroke-width="2.6" stroke-linejoin="round"/>
+            <!-- Update fact nodes -->
+            <circle cx="106" cy="62" r="4.5" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="2.2"/>
+            <circle cx="174" cy="84" r="4.5" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="2.2"/>
+            <circle cx="242" cy="102" r="4.5" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="2.2"/>
+            <!-- Annotation pointer to first fact -->
+            <line x1="110" y1="68" x2="132" y2="104" stroke="var(--ink)" stroke-width="1.1"/>
+            <text x="148" y="116" text-anchor="middle" font-size="11.5" font-style="italic" fill="var(--ink)">每出现一条新事实</text>
+            <!-- Start & end percentages -->
+            <text x="40" y="24" font-size="13" font-weight="700" fill="var(--accent-red)">90%</text>
+            <text x="296" y="128" text-anchor="end" font-size="13" font-weight="700" fill="var(--accent-red)">30%</text>
+            <!-- Baseline -->
+            <line x1="34" y1="140" x2="306" y2="140" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="38" y="156" text-anchor="start" font-size="11.5" fill="var(--text-muted)">第 1 周</text>
+            <text x="302" y="156" text-anchor="end" font-size="11.5" fill="var(--text-muted)">年底</text>
+          </svg>
+          <figcaption class="diagram-caption">随新事实逐次修正主观概率（one new fact at a time）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">每当有新情况发生，问问自己它应该在多大程度上改变你原有的判断。一点一点修正想法，顺着事实指向的方向持续前进。</p>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="chapter" id="ch-06">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">期望值</h2>
+        <span class="chapter-en">Expected Value</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>知道一件事有多大概率发生，只掌握了一半信息。另一半同样关键：<strong>赢了能赚多少，输了会亏多少</strong>。只要赢时的回报远大于输时的代价，哪怕一场押注大多数时候都会输，它依然可能是一笔极好的买卖。把“发生概率”与“盈亏幅度”结合起来计算，就得到了<strong>期望值（expected value）</strong>。</p>
+          <p>假设有人邀请你玩一个简单游戏：抛一枚硬币，正面朝上赢 <strong>300 美元</strong>，反面朝上输 <strong>100 美元</strong>。因为有一半的几率输钱，游戏听起来颇有风险。但如果你连续抛上 <strong>100 次</strong>，大约会赢 50 次、输 50 次，最终净赚约 <strong>+10,000 美元</strong>（单次期望值 = 50% × $300 − 50% × $100 = +$100）。单看任何一次抛掷都是赌博，但从整体来看，这是一笔非常划算的押注，因为赢的幅度是输的三倍。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 170" role="img" aria-label="抛硬币期望值柱状图：50% 概率正面赢 +$300，50% 概率反面亏 -$100，抛 100 次期望净赚约 +$10,000">
+            <defs>
+              <pattern id="hatch-06" width="6" height="5" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="2.5" x2="6" y2="2.5" stroke="var(--ink)" stroke-width="1" opacity="0.6"/>
+              </pattern>
+            </defs>
+            <!-- Baseline -->
+            <line x1="34" y1="104" x2="306" y2="104" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Positive bar: +$300 (height=72, y=32..104) -->
+            <rect x="76" y="32" width="64" height="72" fill="var(--accent-red)"/>
+            <text x="108" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-red)">+$300</text>
+            <text x="108" y="122" text-anchor="middle" font-size="12" fill="var(--ink)">正面 · 50%</text>
+            <!-- Negative bar: -$100 (height=24, y=104..128) -->
+            <rect x="200" y="104" width="64" height="24" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+            <rect x="200" y="104" width="64" height="24" fill="url(#hatch-06)"/>
+            <text x="232" y="96" text-anchor="middle" font-size="12" fill="var(--text-muted)">反面 · 50%</text>
+            <text x="232" y="145" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">−$100</text>
+            <!-- Summary caption -->
+            <text x="170" y="164" text-anchor="middle" font-size="11.5" font-style="italic" fill="var(--text-muted)">连续抛 100 次：期望净收益约 +$10,000</text>
+          </svg>
+          <figcaption class="diagram-caption">胜率与盈亏比共同决定期望值（over a hundred tosses: about +$10,000）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">面对任何重大选择，都要问两个问题：成功的概率有多大？赢了能赚多少、输了会亏多少？小概率赢得巨额回报，往往胜过大概率只赚一点小钱。</p>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="chapter" id="ch-07">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2 class="chapter-title">先避开毁灭性出局</h2>
+        <span class="chapter-en">Avoid Ruin First</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>期望值有一个至关重要的前提限制：<strong>你得能继续留在牌桌上才行</strong>。上一章的硬币游戏之所以是好押注，是因为即便连输好几次，你依然有资本抛下一次。但一场可能让你彻底归零的赌注完全不同——无论纸面赔率多么诱人，只要输掉就再也没有下一次机会。</p>
+          <p>作家纳西姆·塔勒布（Nassim Taleb）用过一个极端例子：假如有人出价 <strong>1,000 万美元</strong>，请你玩一轮六发左轮手枪装一发子弹的俄罗斯轮盘赌。六分之五的几率你能腰缠万贯地走开，从纸面期望值看堪称绝佳机会。但没有一个理智的人会答应，因为那六分之一的结果<strong>无法挽回</strong>。塔勒布想说的是：<strong>毁灭（ruin）</strong>不只是一个“很糟糕的结果”，它会终结你未来所有的押注机会，因此在权衡其他一切之前，必须先把出局风险排除掉。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 170" role="img" aria-label="六发左轮弹巢示意图：5 个弹仓为赢钱（$），1 个实心弹仓为彻底出局（Game over）">
+            <!-- Cylinder outer ring: center (114, 84), R=56 -->
+            <circle cx="114" cy="84" r="56" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+            <!-- Center axle -->
+            <circle cx="114" cy="84" r="7" fill="var(--ink)"/>
+            <!-- 6 chambers at radius 34 from (114, 84): angles -90, -30, 30, 90, 150, 210 deg -->
+            <!-- Top (-90): (114, 50) $ -->
+            <circle cx="114" cy="50" r="12.5" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.4"/>
+            <text x="114" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">$</text>
+            <!-- Top-right (-30): (143.4, 67) BULLET / Game over -->
+            <circle cx="143.4" cy="67" r="12.5" fill="var(--accent-red)" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Bottom-right (30): (143.4, 101) $ -->
+            <circle cx="143.4" cy="101" r="12.5" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.4"/>
+            <text x="143.4" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">$</text>
+            <!-- Bottom (90): (114, 118) $ -->
+            <circle cx="114" cy="118" r="12.5" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.4"/>
+            <text x="114" y="123" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">$</text>
+            <!-- Bottom-left (150): (84.6, 101) $ -->
+            <circle cx="84.6" cy="101" r="12.5" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.4"/>
+            <text x="84.6" y="106" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">$</text>
+            <!-- Top-left (210): (84.6, 67) $ -->
+            <circle cx="84.6" cy="67" r="12.5" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.4"/>
+            <text x="84.6" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">$</text>
+            <!-- Pointer line to Game over -->
+            <line x1="154" y1="61" x2="206" y2="38" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="212" y="42" font-size="13.5" font-weight="700" fill="var(--accent-red)">彻底出局</text>
+            <text x="212" y="57" font-size="11" fill="var(--text-muted)">Game over（1/6）</text>
+            <!-- Five ways to win -->
+            <text x="212" y="102" font-size="13" font-weight="600" fill="var(--ink)">5 种赢钱可能</text>
+            <text x="212" y="118" font-size="11" fill="var(--text-muted)">Five ways to win</text>
+            <!-- Bottom caption -->
+            <text x="170" y="160" text-anchor="middle" font-size="11.5" font-style="italic" fill="var(--text-muted)">六分之一的子弹，就能终结一切</text>
+          </svg>
+          <figcaption class="diagram-caption">只要存在毁灭性出局，再高的期望值也不值得下注（one chamber in six ends it all）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在查看任何一场押注的赔率之前，先问自己：万一输了，我还能不能翻身？如果不能，无论赔率有多诱人，都不要下注。</p>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="chapter" id="ch-08">
+      <div class="chapter-header">
+        <span class="chapter-num">08</span>
+        <h2 class="chapter-title">小概率风险会不断累积</h2>
+        <span class="chapter-en">Rare Events Add Up</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>人们常常把“很小的概率”当成“零概率”。百分之一的风险听起来像只会发生在别人身上的事——如果只试一次，这种直觉几乎没错。但生活中有许多风险并不是只冒一次，而是<strong>年复一年地重复暴露</strong>；一个小概率一旦重复足够多次，就会滚成一个巨大的概率。</p>
+          <p>比如有人买了一栋房子，当地每年发生洪水的概率是<strong>百分之一（1%）</strong>。听起来很安全，于是他省掉了洪水保险。但他打算在这里住上 <strong>30 年</strong>，而这份风险每年都会卷土重来。拉长到三十年，至少遭遇一次洪水的累积概率其实高达<strong>约四分之一（26%）</strong>（即 1 − 0.99<sup>30</sup> ≈ 26%）。当初听起来微不足道的风险，其实就跟连抛两次硬币、两次都正面朝上一样常见。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 160" role="img" aria-label="年均 1% 洪水风险在 30 年内的累积概率：第 1 年 1%，第 30 年升至 26%">
+            <defs>
+              <pattern id="hatch-08" width="6" height="5" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="2.5" x2="6" y2="2.5" stroke="var(--accent-red)" stroke-width="1" opacity="0.55"/>
+              </pattern>
+            </defs>
+            <!-- Shaded area under curve: (44,119) -> (288,42) slightly concave -->
+            <path d="M 44 122 L 44 118 Q 160 86, 288 42 L 288 122 Z" fill="var(--highlight-fill)"/>
+            <path d="M 44 122 L 44 118 Q 160 86, 288 42 L 288 122 Z" fill="url(#hatch-08)"/>
+            <!-- Curve -->
+            <path d="M 44 118 Q 160 86, 288 42" fill="none" stroke="var(--accent-red)" stroke-width="2.6"/>
+            <!-- End point -->
+            <circle cx="288" cy="42" r="5" fill="var(--accent-red)"/>
+            <!-- Labels -->
+            <text x="52" y="108" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">1%</text>
+            <text x="278" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-red)">26%</text>
+            <!-- Baseline -->
+            <line x1="36" y1="122" x2="296" y2="122" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="44" y="140" text-anchor="start" font-size="11.5" fill="var(--text-muted)">第 1 年</text>
+            <text x="292" y="140" text-anchor="end" font-size="11.5" fill="var(--text-muted)">第 30 年</text>
+            <text x="170" y="156" text-anchor="middle" font-size="11.5" font-style="italic" fill="var(--text-muted)">至少遭遇一次洪水的累积概率</text>
+          </svg>
+          <figcaption class="diagram-caption">每年 1% 的罕见事件在 30 年内的累积效应（chance of at least one flood）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">面对一个小概率风险，先问问自己总共会暴露在它面前多少次。把所有次数的风险累加起来之后，再决定要不要忽略它。</p>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="chapter" id="ch-09">
+      <div class="chapter-header">
+        <span class="chapter-num">09</span>
+        <h2 class="chapter-title">多下小注，低成本试错</h2>
+        <span class="chapter-en">Many Small Bets</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>当你无法预知一件事的结果时，把全部身家押在一把大赌注上非常危险——只要一次失手，就可能毁掉多年的积累。更好的做法是<strong>先下一个你输得起的小注</strong>，用它换回来的真实反馈，再决定要不要继续加码。</p>
+          <p>设想一位办公室白领，最近觉得当老师会让自己更快乐。他可以直接辞职、花两年时间进修考证，等真正站上讲台才发现自己到底喜不喜欢教学；但也可以保留现有工作，先花几个月时间<strong>每周抽出一天去当助教</strong>。如果干下来发现很讨厌，他几乎没损失什么；如果干下来满心欢喜，他就可以带着笃定的判断辞职深造，届时成功的胜算将远超第一天盲目梭哈。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="小额试错决策路径图：从坐班工作出发，每周一天助教试错；喜欢则辞职进修转行，不喜欢则损失极小">
+            <defs>
+              <marker id="arrow-ink-09" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+              <marker id="arrow-red-09" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="var(--accent-red)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+            </defs>
+            <!-- Start node: Office job -->
+            <circle cx="44" cy="74" r="9" fill="var(--ink)"/>
+            <text x="44" y="102" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">坐班工作</text>
+            <!-- Arrow to Small bet -->
+            <line x1="58" y1="74" x2="112" y2="74" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrow-ink-09)"/>
+            <!-- Small bet square -->
+            <rect x="120" y="60" width="28" height="28" rx="3" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="2"/>
+            <text x="134" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">小额试错</text>
+            <text x="134" y="122" text-anchor="middle" font-size="11" fill="var(--text-muted)">每周一天助教</text>
+            <!-- Upper path: loves it -> Retrain -->
+            <path d="M 152 66 Q 192 28, 250 32" fill="none" stroke="var(--accent-red)" stroke-width="2.2" marker-end="url(#arrow-red-09)"/>
+            <text x="206" y="24" text-anchor="middle" font-size="11.5" font-style="italic" fill="var(--accent-red)">如果喜欢</text>
+            <circle cx="276" cy="36" r="15" fill="var(--accent-red)"/>
+            <text x="276" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">辞职进修转行</text>
+            <!-- Lower path: hates it -> lost very little -->
+            <path d="M 152 84 Q 194 124, 248 128" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrow-ink-09)"/>
+            <text x="196" y="138" text-anchor="middle" font-size="11.5" font-style="italic" fill="var(--text-muted)">如果不喜欢</text>
+            <!-- Circled X -->
+            <circle cx="272" cy="128" r="9" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <line x1="267" y1="123" x2="277" y2="133" stroke="var(--ink)" stroke-width="1.6"/>
+            <line x1="277" y1="123" x2="267" y2="133" stroke="var(--ink)" stroke-width="1.6"/>
+            <text x="272" y="152" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">损失极小</text>
+          </svg>
+          <figcaption class="diagram-caption">用低成本试错换取真实信息后再重仓（Small bet first）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">当你不确定一条路对不对时，先试跑一个体量小、成本低的版本。只有当这个小版本向你证明它行得通时，再追加更多投入。</p>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="chapter" id="ch-10">
+      <div class="chapter-header">
+        <span class="chapter-num">10</span>
+        <h2 class="chapter-title">用区间思考，而非单一数字</h2>
+        <span class="chapter-en">Think in Ranges</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>做计划时，人们习惯只给出一个孤零零的数字：“项目三周做完”“装修预算两万美元”。单一数字掩盖了背后真实存在的不确定性，也让人在意外发生时毫无防备。</p>
+          <p>设想有人要翻新厨房，施工方报价 <strong>20,000 美元</strong>。他没有死盯着这一个数字，而是追问对方三个情景：一切极其顺利时要花多少？正常情况下通常花多少？砸开墙面遇到最糟状况时又会花多少？得到的答案分别是 <strong>18,000 美元（最乐观）</strong>、<strong>24,000 美元（最可能）</strong>和 <strong>32,000 美元（最坏情况）</strong>。于是他心里有了底，提前多备出约 <strong>12,000 美元</strong>应急资金。当最终账单开出 <strong>26,000 美元</strong>时，这一切都在预案之中，而不是一场突如其来的财务危机。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 155" role="img" aria-label="厨房装修费用区间图：最乐观 1.8 万美元，最可能 2.4 万美元，最坏情况 3.2 万美元；初始报价 2 万，最终账单 2.6 万">
+            <defs>
+              <pattern id="hatch-10" width="6" height="5" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="2.5" x2="6" y2="2.5" stroke="var(--accent-red)" stroke-width="1" opacity="0.45"/>
+              </pattern>
+            </defs>
+            <!-- Scale: $18k = x=54, $32k = x=286 (width=232 for $14k => 16.57 px per $1k)
+                 $20k = 54 + 2*16.57 = 87
+                 $24k = 54 + 6*16.57 = 153
+                 $26k = 54 + 8*16.57 = 187 -->
+            <!-- Range band -->
+            <rect x="54" y="48" width="232" height="22" fill="var(--highlight-fill)"/>
+            <rect x="54" y="48" width="232" height="22" fill="url(#hatch-10)"/>
+            <!-- Horizontal axis -->
+            <line x1="26" y1="59" x2="314" y2="59" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Best / Likely / Worst ticks -->
+            <line x1="54" y1="44" x2="54" y2="74" stroke="var(--accent-red)" stroke-width="2.4"/>
+            <line x1="153" y1="44" x2="153" y2="74" stroke="var(--accent-red)" stroke-width="2.4"/>
+            <line x1="286" y1="44" x2="286" y2="74" stroke="var(--accent-red)" stroke-width="2.4"/>
+            <!-- Top labels -->
+            <text x="54" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">最乐观</text>
+            <text x="153" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">最可能</text>
+            <text x="286" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">最坏情况</text>
+            <!-- Dollar values -->
+            <text x="54" y="92" text-anchor="middle" font-size="12" fill="var(--text-muted)">$18k</text>
+            <text x="153" y="92" text-anchor="middle" font-size="12" fill="var(--text-muted)">$24k</text>
+            <text x="286" y="92" text-anchor="middle" font-size="12" fill="var(--text-muted)">$32k</text>
+            <!-- Quote: $20k (dashed vertical line at x=87) -->
+            <line x1="87" y1="44" x2="87" y2="118" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="3 3"/>
+            <text x="87" y="136" text-anchor="middle" font-size="11.5" font-style="italic" fill="var(--ink)">报价：$20k</text>
+            <!-- Final bill: $26k (solid arrow at x=187) -->
+            <line x1="187" y1="118" x2="187" y2="76" stroke="var(--ink)" stroke-width="1.8"/>
+            <polygon points="187,72 182,81 192,81" fill="var(--ink)"/>
+            <text x="218" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">最终账单：$26k</text>
+          </svg>
+          <figcaption class="diagram-caption">三情景区间规划让超支变成可控预案（Best / Likely / Worst）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">凡是涉及时间或金钱的计划，都同时写下最乐观、最可能和最坏三种情景。只有当你能承受最坏情景时，再启动计划。</p>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="chapter" id="ch-11">
+      <div class="chapter-header">
+        <span class="chapter-num">11</span>
+        <h2 class="chapter-title">给自己的预测记分</h2>
+        <span class="chapter-en">Keep Score</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>大多数人一辈子都不知道自己的预测到底准不准，因为他们从未白纸黑字记下来。猜对了就念念不忘，猜错了就自动遗忘，或者在心里改口“其实我当时也没真信”。</p>
+          <p>2011 年至 2015 年间，美国政府举办了一场大型预测竞赛，想找出谁最擅长预测选举、战争等世界大事。心理学家菲利普·泰特洛克（Philip Tetlock）组织了一批普通志愿者参赛，结果其中一小群人的准确度竟然击败了手握机密情报的职业分析师！让他们脱颖而出的并非什么独门内幕，而是四个朴素的习惯：<strong>把每一次预测都量化成数字、白纸黑字记下来、随新消息动态更新、并在事后复盘自己错在哪里</strong>——靠着这套记分反馈，他们每一轮都在进步一点点。</p>
+        </div>
+        <figure class="diagram-box">
+          <table class="score-table" aria-label="个人预测记分表样例">
+            <thead>
+              <tr>
+                <th>预测事项（Prediction）</th>
+                <th>概率</th>
+                <th>应验？</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>交易在三月前成交</td>
+                <td class="score-odds">70%</td>
+                <td class="score-yes">✓</td>
+              </tr>
+              <tr>
+                <td>房租会上涨</td>
+                <td class="score-odds">80%</td>
+                <td class="score-yes">✓</td>
+              </tr>
+              <tr>
+                <td>今年会搬家</td>
+                <td class="score-odds">40%</td>
+                <td class="score-no">×</td>
+              </tr>
+              <tr>
+                <td>项目按时交付</td>
+                <td class="score-odds">60%</td>
+                <td class="score-no">×</td>
+              </tr>
+              <tr>
+                <td>团队达成目标</td>
+                <td class="score-odds">55%</td>
+                <td class="score-yes">✓</td>
+              </tr>
+            </tbody>
+          </table>
+          <figcaption class="diagram-caption">量化预测、事后复盘校准（Prediction Scorecard）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">把你重要的预测连同百分比和验证日期一起写下来。到期时对照核验，找出自己反复犯的偏差。</p>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="chapter" id="ch-12">
+      <div class="chapter-header">
+        <span class="chapter-num">12</span>
+        <h2 class="chapter-title">什么时候不该用概率思维</h2>
+        <span class="chapter-en">When Not to Use It</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>概率思维需要耗费时间和精力，而日常生活中绝大多数小决定根本不值得大动干戈。比如中午吃什么——决定很小，明天还能重选，选错了几乎零代价；如果连点份午饭都要算赔率，花的时间比吃饭还长。</p>
+          <p>真正值得动用概率思维的时刻，是那些<strong>体量很大、难以撤销、且一生只会做寥寥数次</strong>的重大选择——在这些节点上，一次失误可能让你付出数年代价。此外，每当你对某件大事感到<strong>“百分之百确定”</strong>时，也最该启动概率思维，因为那往往正是你停止审视赔率的危险信号。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 135" role="img" aria-label="决策光谱：午饭、看哪部电影属于快速决定区间；换新工作、搬家迁居属于动用概率思维区间">
+            <defs>
+              <pattern id="hatch-12" width="6" height="5" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="2.5" x2="6" y2="2.5" stroke="var(--accent-red)" stroke-width="1" opacity="0.5"/>
+              </pattern>
+            </defs>
+            <!-- Right half highlight band -->
+            <rect x="176" y="26" width="132" height="40" fill="var(--highlight-fill)"/>
+            <rect x="176" y="26" width="132" height="40" fill="url(#hatch-12)"/>
+            <!-- Dashed vertical divider -->
+            <line x1="176" y1="14" x2="176" y2="74" stroke="var(--ink)" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <!-- Zone labels -->
+            <text x="104" y="50" text-anchor="middle" font-size="13" font-style="italic" fill="var(--text-muted)">快速决定</text>
+            <rect x="190" y="34" width="104" height="24" rx="4" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.4"/>
+            <text x="242" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">动用概率思维</text>
+            <!-- Spectrum arrow line -->
+            <line x1="26" y1="68" x2="310" y2="68" stroke="var(--ink)" stroke-width="2"/>
+            <polyline points="302,62 312,68 302,74" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Ticks -->
+            <g stroke="var(--ink)" stroke-width="1.5">
+              <line x1="56" y1="62" x2="56" y2="74"/>
+              <line x1="126" y1="62" x2="126" y2="74"/>
+              <line x1="208" y1="62" x2="208" y2="74"/>
+              <line x1="274" y1="62" x2="274" y2="74"/>
+            </g>
+            <!-- Example labels -->
+            <text x="56" y="94" text-anchor="middle" font-size="12" fill="var(--text-muted)">吃午饭</text>
+            <text x="126" y="114" text-anchor="middle" font-size="12" fill="var(--text-muted)">看哪部电影</text>
+            <text x="208" y="94" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">换新工作</text>
+            <text x="274" y="114" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">搬家迁居</text>
+          </svg>
+          <figcaption class="diagram-caption">按代价大小与可逆性分配思考精力（decide fast vs. Use the odds）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">日常的小决定要快刀斩乱麻，把概率思维留给那些代价高昂、难以撤回的人生大事。</p>
+      </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="chapter" id="ch-13">
+      <div class="chapter-header">
+        <span class="chapter-num">13</span>
+        <h2 class="chapter-title">实战案例一：创业公司的 Offer</h2>
+        <span class="chapter-en">Worked Case: The Job Offer</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>汤姆（Tom）在一家大公司拿着稳定的薪水。这时，一家初创公司向他抛来橄榄枝：薪水更低，但附带公司股权。有些日子，他确信这家创业公司会一飞冲天；另一些日子，他又确信它肯定会倒闭。这两种情绪都是“确定性幻想”，哪一种都帮不了他做决定。</p>
+          <p>于是他改用概率思维，先从<strong>基础比率</strong>入手：大多数早期创业公司几年内就会倒闭，因此他把这家公司大获成功的概率定在<strong>十分之一（10%）</strong>。接着权衡两端的筹码：如果成了，手里的股权可能值好几年的薪水；如果失败了，他只是少赚了一些薪水、再花几个月重新找工作，而且还攒下了更丰富的经验。这是完全可以恢复的损失，<strong>不存在毁灭风险</strong>。</p>
+          <p>最后，汤姆接下了这份 Offer，但前提是<strong>先攒够 6 个月的房租储备金</strong>，确保即便最坏结果出现也依然稳得住。他还把“十分之一”的初始估计和一年后的复盘日期写进本子，到时间再对照公司实际进展重新检验。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 185" role="img" aria-label="汤姆创业 Offer 盈亏与概率拆解：1/10 成功赢得数年薪水，9/10 失败仅损失数月收入，下方由 6 个月房租储备金兜底">
+            <defs>
+              <pattern id="hatch-13" width="6" height="5" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="2.5" x2="6" y2="2.5" stroke="var(--ink)" stroke-width="1" opacity="0.55"/>
+              </pattern>
+            </defs>
+            <!-- Baseline -->
+            <line x1="34" y1="106" x2="306" y2="106" stroke="var(--ink)" stroke-width="1.6"/>
+            <!-- Left bar: 1 in 10 -> years of salary (h=76, y=30..106) -->
+            <rect x="64" y="30" width="76" height="76" fill="var(--accent-red)"/>
+            <text x="102" y="21" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent-red)">1/10 胜算</text>
+            <text x="102" y="125" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">数年薪水回报</text>
+            <!-- Right bar: 9 in 10 -> a few lost months (h=22, y=106..128) -->
+            <text x="234" y="96" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">9/10 失败</text>
+            <rect x="196" y="106" width="76" height="22" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+            <rect x="196" y="106" width="76" height="22" fill="url(#hatch-13)"/>
+            <text x="234" y="146" text-anchor="middle" font-size="11.5" font-style="italic" fill="var(--text-muted)">损失数月收入与求职期</text>
+            <!-- Safety floor: Six months saved -->
+            <line x1="184" y1="158" x2="284" y2="158" stroke="var(--accent-red)" stroke-width="2" stroke-dasharray="5 3"/>
+            <text x="234" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">兜底：6 个月房租储备</text>
+          </svg>
+          <figcaption class="diagram-caption">基础比率 + 非对称盈亏 + 现金缓冲 + 写下复盘日期</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="chapter" id="ch-14">
+      <div class="chapter-header">
+        <span class="chapter-num">14</span>
+        <h2 class="chapter-title">实战案例二：开一家烘焙店</h2>
+        <span class="chapter-en">Worked Case: The Bakery</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>克拉拉（Clara）一直想开一家烘焙店。她相中了一间心仪的临街铺面，准备<strong>用自己的房子做抵押，贷款 15 万美元</strong>来装修开业。她觉得肯定能火，因为凡是尝过她蛋糕的朋友全都赞不绝口。</p>
+          <p>但当她停下来查看<strong>基础比率</strong>时，发现大量新开餐饮店都在短短几年内倒闭了。接着她审视自己输不起的代价：因为这笔贷款以房产作抵押，一旦烘焙店失败，她就会<strong>失去自己的家</strong>。哪怕成功的概率看起来不错，糟糕的结果也意味着彻底毁灭——单凭这一点，这就绝不是一场该下的注。</p>
+          <p>于是克拉拉改走<strong>先下小注</strong>的路线：她花了 <strong>3 个月</strong>时间，只在周末集市上租个小摊位卖蛋糕。三个月下来，她清清楚楚知道了大家究竟愿意买多少块蛋糕、能接受什么价位、以及下周有多少回头客。这些真实成交数据比朋友们的客套夸奖有价值得多，而且整个验证过程<strong>完全没有拿她的房子去冒险</strong>。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 165" role="img" aria-label="开烘焙店两种方案对比：孤注一掷抵押房产借 15 万美元面临失房风险；先下小注在周末集市摆摊三个月验证真实销量">
+            <defs>
+              <pattern id="hatch-14" width="6" height="5" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="2.5" x2="6" y2="2.5" stroke="var(--ink)" stroke-width="1" opacity="0.45"/>
+              </pattern>
+              <marker id="arrow-ink-14" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+              <marker id="arrow-red-14" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="var(--accent-red)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </marker>
+            </defs>
+            <!-- Row 1: One big bet -->
+            <text x="24" y="24" font-size="12.5" font-weight="700" fill="var(--ink)">孤注一掷（One big bet）</text>
+            <rect x="24" y="34" width="128" height="32" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+            <rect x="24" y="34" width="128" height="32" fill="url(#hatch-14)"/>
+            <rect x="44" y="40" width="88" height="20" rx="2" fill="var(--surface)"/>
+            <text x="88" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">$150,000</text>
+            <line x1="156" y1="50" x2="226" y2="50" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrow-ink-14)"/>
+            <circle cx="248" cy="50" r="14" fill="var(--ink)"/>
+            <text x="270" y="46" font-size="12" font-weight="700" fill="var(--ink)">房产面临</text>
+            <text x="270" y="61" font-size="12" font-weight="700" fill="var(--ink)">失守风险</text>
+
+            <!-- Row 2: Small bet first -->
+            <text x="24" y="98" font-size="12.5" font-weight="700" fill="var(--accent-red)">先下小注（Small bet first）</text>
+            <rect x="24" y="108" width="76" height="26" rx="2" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.6"/>
+            <text x="62" y="125" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">集市摊位</text>
+            <text x="62" y="150" text-anchor="middle" font-size="11" font-style="italic" fill="var(--text-muted)">试运营 3 个月</text>
+            <line x1="104" y1="121" x2="226" y2="121" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arrow-red-14)"/>
+            <circle cx="248" cy="121" r="14" fill="var(--accent-red)"/>
+            <text x="270" y="117" font-size="12" font-weight="700" fill="var(--accent-red)">验证真实</text>
+            <text x="270" y="132" font-size="12" font-weight="700" fill="var(--accent-red)">销量复购</text>
+          </svg>
+          <figcaption class="diagram-caption">排除毁灭性赌注，用周末集市低成本验证市场</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="chapter" id="ch-15">
+      <div class="chapter-header">
+        <span class="chapter-num">15</span>
+        <h2 class="chapter-title">为什么概率思维让人感觉不自在</h2>
+        <span class="chapter-en">Why It Feels Uncomfortable</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>说出“我觉得有 60% 的机会”听起来显得底气不足。人们天生更倾向于信任斩钉截铁的自信，所以用概率说话的人，哪怕实际上懂得更多，旁人听起来也可能觉得他不如那些打包票的人有把握。</p>
+          <p>但那个信誓旦旦喊着“这事肯定成”的人，并不会因此就更容易是对的；他只是在事情翻车时<strong>更加措手不及</strong>罢了。真正用概率思考的人，早就提前推演过坏结局，确认其中没有一个会让自己彻底出局，并且清楚一旦发生该怎么应对。为了换取这份从容与安全，“听起来没那么笃定”实在是一笔微不足道的代价。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 160" role="img" aria-label="概率仪表盘：实线指针指向 60%（概率所指），虚线指针指向 100%（主观感觉）">
+            <!-- Semicircle arc centered at (170, 122), r=86 -->
+            <path d="M 84 122 A 86 86 0 0 1 256 122" fill="none" stroke="var(--ink)" stroke-width="2"/>
+            <!-- Ticks along semicircle (0%, 20%, 40%, 50%, 60%, 80%, 100%) -->
+            <g stroke="var(--ink)" stroke-width="1.5">
+              <!-- 0% (180 deg) -->
+              <line x1="84" y1="122" x2="94" y2="122"/>
+              <!-- 20% (144 deg): cos=-0.809, sin=0.588 -> outer(100.4,71.4), inner(108.5,77.3) -->
+              <line x1="100.4" y1="71.4" x2="108.5" y2="77.3"/>
+              <!-- 40% (108 deg): cos=-0.309, sin=0.951 -> outer(143.4,40.2), inner(146.5,49.7) -->
+              <line x1="143.4" y1="40.2" x2="146.5" y2="49.7"/>
+              <!-- 50% (90 deg) -->
+              <line x1="170" y1="36" x2="170" y2="46"/>
+              <!-- 60% (72 deg): cos=0.309, sin=0.951 -> outer(196.6,40.2), inner(193.5,49.7) -->
+              <line x1="196.6" y1="40.2" x2="193.5" y2="49.7"/>
+              <!-- 80% (36 deg): cos=0.809, sin=0.588 -> outer(239.6,71.4), inner(231.5,77.3) -->
+              <line x1="239.6" y1="71.4" x2="231.5" y2="77.3"/>
+              <!-- 100% (0 deg) -->
+              <line x1="256" y1="122" x2="246" y2="122"/>
+            </g>
+            <!-- Dashed needle: how it feels -> 100% -->
+            <line x1="170" y1="122" x2="244" y2="122" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="212" y="112" text-anchor="middle" font-size="11.5" font-style="italic" fill="var(--text-muted)">主观感觉</text>
+            <!-- Solid needle: what the odds say -> 60% (angle 72 deg, length 72 -> x=192.2, y=53.5) -->
+            <line x1="170" y1="122" x2="192" y2="54" stroke="var(--accent-red)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="170" cy="122" r="6.5" fill="var(--ink)"/>
+            <!-- Labels -->
+            <text x="200" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-red)">60%</text>
+            <text x="84" y="142" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">0%</text>
+            <text x="256" y="142" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">100%</text>
+            <text x="170" y="150" text-anchor="middle" font-size="12" font-weight="600" fill="var(--accent-red)">概率真实所指（what the odds say）</text>
+          </svg>
+          <figcaption class="diagram-caption">主观笃定感往往远高于真实概率（60% vs. 100%）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">每当你对某件大事感到百分之百确定时，把这种感觉当成警报。给它标上一个具体数字，并追问自己：什么情况下我可能是错的？</p>
+      </div>
+    </section>
+
+    <!-- Core Rules Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 概率思维核心法则速览（13 条行动法则）</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">确定性 vs 赔率</span><span class="r-desc">每当脱口而出“一定会”或“绝不会”时立刻停下来，追问它发生的真实可能性。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">好决策 vs 好结果</span><span class="r-desc">按决策时已知和本可查清的信息来评判决策，而不是事后以成败论英雄。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">给概率标上数字</span><span class="r-desc">说“很可能”时在旁边标上大致百分比，不必精确，但要把真实信念说清。</span></li>
+        <li><span class="r-num">04</span><span class="r-topic">从基础比率出发</span><span class="r-desc">评估胜算前先查同类事在他人身上的成功率，以此为起点再结合自身微调。</span></li>
+        <li><span class="r-num">05</span><span class="r-topic">随事实更新判断</span><span class="r-desc">每出现新事实，就顺着证据方向一点点修正判断，持续随事实迭代。</span></li>
+        <li><span class="r-num">06</span><span class="r-topic">期望值</span><span class="r-desc">重大选择必问两件事：胜率多大、盈亏多大？小概率赢大钱常胜过大概率赚小钱。</span></li>
+        <li><span class="r-num">07</span><span class="r-topic">先避开毁灭出局</span><span class="r-desc">看赔率前先问输了能否翻身；若会彻底出局，赔率再诱人也绝不下注。</span></li>
+        <li><span class="r-num">08</span><span class="r-topic">小概率会累积</span><span class="r-desc">面对小风险先算清总共会暴露多少次，把全部次数累加后再决定是否忽略。</span></li>
+        <li><span class="r-num">09</span><span class="r-topic">多下小注试错</span><span class="r-desc">不确定方向时先跑小而便宜的版本，等小版本验证有效后再追加投入。</span></li>
+        <li><span class="r-num">10</span><span class="r-topic">用区间思考</span><span class="r-desc">涉及时间或金钱的计划都写下最乐观、最可能和最坏情景，能承受最坏再启动。</span></li>
+        <li><span class="r-num">11</span><span class="r-topic">给预测记分</span><span class="r-desc">写下重要预测的百分比和验证日期，到期复盘核对，揪出反复出现的偏差。</span></li>
+        <li><span class="r-num">12</span><span class="r-topic">何时不用概率</span><span class="r-desc">日常小事快速决断，把概率思维留给体量大、难撤销的人生关键决策。</span></li>
+        <li><span class="r-num">15</span><span class="r-topic">警惕绝对确定</span><span class="r-desc">对大事感到百分之百确定时当作警报：标上数字，并追问什么会让你的判断落空。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（8 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HZgS7ZBW0AAQzvc.jpg" alt="How to Use Probabilistic Thinking to Make Better Bets in Life Page 1" loading="lazy">
+          <figcaption>第 1 页：导言 / 01 确定性 vs 赔率 / 02 好决策 vs 好结果（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HZgS77EX0AA83dO.jpg" alt="How to Use Probabilistic Thinking to Make Better Bets in Life Page 2" loading="lazy">
+          <figcaption>第 2 页：02 好决策 vs 好结果（下） / 03 给概率标上数字 / 04 基础比率（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HZgS8WDW8AAKUo2.jpg" alt="How to Use Probabilistic Thinking to Make Better Bets in Life Page 3" loading="lazy">
+          <figcaption>第 3 页：04 基础比率（下） / 05 随事实更新判断 / 06 期望值（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HZgS8z1WkAA7cjo.jpg" alt="How to Use Probabilistic Thinking to Make Better Bets in Life Page 4" loading="lazy">
+          <figcaption>第 4 页：06 期望值（下） / 07 先避开毁灭出局 / 08 小概率会累积（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/05_HZgS9RyW0AAt09d.jpg" alt="How to Use Probabilistic Thinking to Make Better Bets in Life Page 5" loading="lazy">
+          <figcaption>第 5 页：08 小概率会累积（下） / 09 多下小注试错 / 10 用区间思考（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/06_HZgS9tUXEAApKbk.jpg" alt="How to Use Probabilistic Thinking to Make Better Bets in Life Page 6" loading="lazy">
+          <figcaption>第 6 页：10 用区间思考（下） / 11 给预测记分 / 12 何时不用概率（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/07_HZgS-LmW0AAJbby.jpg" alt="How to Use Probabilistic Thinking to Make Better Bets in Life Page 7" loading="lazy">
+          <figcaption>第 7 页：12 何时不用概率（下） / 13 案例：创业 Offer / 14 案例：开烘焙店（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/08_HZgS-m3W8AAbiU9.jpg" alt="How to Use Probabilistic Thinking to Make Better Bets in Life Page 8" loading="lazy">
+          <figcaption>第 8 页：14 案例：开烘焙店（下） / 15 为何感觉不自在</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）《How to Use Probabilistic Thinking to Make Better Bets in Life》图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

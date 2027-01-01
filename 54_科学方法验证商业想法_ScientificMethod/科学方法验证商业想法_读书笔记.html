@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>科学方法验证商业想法：《How to Use the Scientific Method to Test a Business Idea》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover {
+      width: 160px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.3;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter.worked-case {
+      border-left: 4px solid var(--accent-orange);
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .chapter-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .chapter-body.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .prose p {
+      margin: 0 0 14px;
+      text-align: justify;
+    }
+
+    .prose p:last-child {
+      margin-bottom: 0;
+    }
+
+    .prose strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Diagram Figure */
+    .diagram-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 14px 12px;
+      text-align: center;
+      margin: 0;
+    }
+
+    .diagram-box svg {
+      width: 100%;
+      max-width: 360px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-caption {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Worked Case Tag */
+    .case-outcome {
+      margin-top: 20px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .case-outcome strong {
+      color: var(--accent-red);
+    }
+
+    /* Summary Rules Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 18px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .rules-grid li {
+      display: grid;
+      grid-template-columns: 36px 148px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14.5px;
+    }
+
+    .rules-grid .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .rules-grid .r-topic {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-grid figcaption {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 140px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter {
+        padding: 22px 18px;
+      }
+
+      .chapter-body {
+        grid-template-columns: 1fr;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .rules-grid li {
+        grid-template-columns: 32px 1fr;
+      }
+
+      .rules-grid .r-topic {
+        grid-column: 2;
+      }
+
+      .rules-grid .r-desc {
+        grid-column: 2;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc, details.originals {
+        display: none;
+      }
+      .chapter {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回精选图文读书笔记书架</a>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HZ-5aEeW0AEuuPm.jpg" alt="How to Use the Scientific Method to Test a Business Idea 首页">
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文整理版</div>
+        <h1>科学方法验证商业想法：如何用实验思维检验创业点子</h1>
+        <p class="hero-subtitle">
+          <em>How to Use the Scientific Method to Test a Business Idea</em><br>
+          在押上真金白银与宝贵时间之前，把模糊信念变成可证伪假设，用 13 条实验法则与 2 个实战案例低成本、诚实地验证需求真伪
+        </p>
+        <div class="hero-meta">
+          <span>核心结构：导言 + 15 章节（13 条行动法则 + 2 个完整实战案例）</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2138273918485991513" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-12-30</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="toc" aria-label="章节目录">
+      <p class="toc-title">快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#intro"><span class="num">导</span> 导言</a></li>
+        <li><a href="#ch-01"><span class="num">01</span> 信念与可测断言</a></li>
+        <li><a href="#ch-02"><span class="num">02</span> 先测致命假设</a></li>
+        <li><a href="#ch-03"><span class="num">03</span> 先写及格线</a></li>
+        <li><a href="#ch-04"><span class="num">04</span> 寻找反证结果</a></li>
+        <li><a href="#ch-05"><span class="num">05</span> 口头与真掏钱</a></li>
+        <li><a href="#ch-06"><span class="num">06</span> 先卖再造</a></li>
+        <li><a href="#ch-07"><span class="num">07</span> 设置对照组</a></li>
+        <li><a href="#ch-08"><span class="num">08</span> 单变量改动</a></li>
+        <li><a href="#ch-09"><span class="num">09</span> 警惕小样本运气</a></li>
+        <li><a href="#ch-10"><span class="num">10</span> 问对目标人群</a></li>
+        <li><a href="#ch-11"><span class="num">11</span> 重复验证</a></li>
+        <li><a href="#ch-12"><span class="num">12</span> 止损还是微调</a></li>
+        <li><a href="#ch-13"><span class="num">13</span> 案例：母婴租赁</a></li>
+        <li><a href="#ch-14"><span class="num">14</span> 案例：桌游咖啡馆</a></li>
+        <li><a href="#ch-15"><span class="num">15</span> 记录反面证据</a></li>
+        <li><a href="#summary"><span class="num">★</span> 核心法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- Intro -->
+    <section class="chapter" id="intro">
+      <div class="chapter-header">
+        <span class="chapter-num">导言</span>
+        <h2 class="chapter-title">在掏钱投入之前，先像科学家一样检验想法</h2>
+        <span class="chapter-en">Introduction</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>大多数人测试一个商业想法的方式，就是把它讲给亲朋好友听。每个人都说“听起来太棒了”，于是他们掏出积蓄、搭上整整一年的业余夜晚埋头苦干。等到开业那天，才发现几乎没人愿意买单。他们的努力千真万确，只是这个想法在真金白银投进去之前，从来没有被真正检验过。</p>
+          <p>科学家有一套更好的方法来查明一件事究竟是不是真的：他们把一种信念改写成一个<strong>可能被证明为错的预测</strong>，然后设计一场实验，一旦预测错了就能当场现形。这就是<strong>科学方法（scientific method）</strong>——它用在商业想法上，和用在实验室里的科学理论一样有效。本指南将带你学会如何在押上金钱与时间之前，低成本且诚实地检验一个商业想法。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 -->
+    <section class="chapter" id="ch-01">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">模糊的信念 vs. 可检验的断言</h2>
+        <span class="chapter-en">A Belief vs. a Claim You Can Test</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>像“大家一定会喜欢这个”这样的信念，永远不可能被证明是错的。就算没人买，你总能安慰自己说“时机不对”或者“真正需要的人还没看到”。1934 年，哲学家<strong>卡尔·波普尔（Karl Popper）</strong>提出：一个理论只有当存在某种可能的结果能证明它为假时，才算得上是科学的。<strong>可检验的断言（testable claim）</strong>遵循同样的原则——它必须说清<strong>谁会做什么、会有多少人这么做，以及截止到什么时候</strong>。</p>
+          <p>假设有人想做按周配送的健康备餐生意。他们最初的信念是“忙碌的家长想要健康晚餐”，这个说法没有任何结果能证伪。于是他们把它改写成一条断言：<strong>在第一个月内，孩子所在学校的 40 个家庭里，至少会有 10 个家庭愿意每周花 60 美元订购五份现成晚餐</strong>。现在，这个想法就有可能失败了——如果最终只有两户家庭报名，他们就真切地学到了有价值的事实。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 172" role="img" aria-label="信念与可检验断言对比：模糊信念无法证伪，改写为包含对象、数量、行为、截止时间的四栏断言后即可被结果证伪">
+            <!-- Belief row -->
+            <text x="16" y="20" font-size="11.5" font-style="italic" fill="var(--text-muted)">信念（belief）</text>
+            <text x="16" y="42" font-size="13" fill="var(--text-muted)">忙碌的家长想要健康晚餐</text>
+            <line x1="14" y1="38" x2="180" y2="38" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <text x="192" y="42" font-size="11.5" font-style="italic" fill="var(--accent-red)">永远无法证伪</text>
+
+            <!-- Claim table -->
+            <text x="16" y="68" font-size="11.5" font-style="italic" font-weight="700" fill="var(--ink)">可检验断言（claim）</text>
+            <rect x="14" y="76" width="312" height="68" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+            <!-- Header band -->
+            <rect x="14" y="76" width="312" height="24" rx="4" fill="var(--highlight-fill)"/>
+            <line x1="14" y1="100" x2="326" y2="100" stroke="var(--ink)" stroke-width="1.2"/>
+            <!-- Vertical dividers (4 cols of 78px: 14, 92, 170, 248, 326) -->
+            <line x1="92" y1="76" x2="92" y2="144" stroke="var(--ink)" stroke-width="1"/>
+            <line x1="170" y1="76" x2="170" y2="144" stroke="var(--ink)" stroke-width="1"/>
+            <line x1="248" y1="76" x2="248" y2="144" stroke="var(--ink)" stroke-width="1"/>
+            <!-- Headers -->
+            <text x="53" y="92" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">谁（Who）</text>
+            <text x="131" y="92" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">多少人</text>
+            <text x="209" y="92" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">做什么</text>
+            <text x="287" y="92" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">截止时间</text>
+            <!-- Values -->
+            <text x="53" y="119" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">孩子学校的</text>
+            <text x="53" y="135" text-anchor="middle" font-size="11.5" fill="var(--ink)">家长家庭</text>
+            <text x="131" y="122" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">40 户中的</text>
+            <text x="131" y="137" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">至少 10 户</text>
+            <text x="209" y="119" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">每周付费 $60</text>
+            <text x="209" y="135" text-anchor="middle" font-size="11" fill="var(--text-muted)">订 5 份晚餐</text>
+            <text x="287" y="119" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">第一个月</text>
+            <text x="287" y="135" text-anchor="middle" font-size="11" fill="var(--text-muted)">以内</text>
+
+            <text x="170" y="163" text-anchor="middle" font-size="11.5" font-style="italic" fill="var(--text-muted)">现在，一个真实结果就能证明它是错的</text>
+          </svg>
+          <figcaption class="diagram-caption">把无法证伪的信念改写成四要素断言（Belief vs. Testable Claim）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">把你的想法改写成一句话，明确写清“谁会做什么、多少人会做、以及截止时间”，好让真实结果有可能证明它是错的。</p>
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section class="chapter" id="ch-02">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">先测那个最可能让你沉船的假设</h2>
+        <span class="chapter-en">Test the Guess That Could Sink You</span>
+      </div>
+      <div class="chapter-body single-col">
+        <div class="prose">
+          <p>每一个商业想法都同时建立在好几个猜测之上：人们必须真的有你以为的那个痛点；他们必须愿意按你的定价买单；你必须能触达他们；而且你的交付成本必须低于售价。只要其中<strong>任意一条猜错了</strong>，不管其余几条有多正确，这门生意都会失败。你最该先测的，是<strong>风险最高的假设（riskiest guess）</strong>——也就是整门生意最依赖它、但你手上证据最少的那一条。遗憾的是，大多数人偏偏先去测自己最拿手、最舒服的那一项。</p>
+          <p>举个例子：一位软件开发者想给宠物美容店做一款预约 App。写代码开发 App 是他最有把握的事，于是他埋头干了<strong>八个月</strong>。等他拿着成品拜访前十家宠物美容师时，大多数人却说：他们用纸质日程本加一部电话就已经很顺手了。那个真正能让整盘生意沉船的假设，其实是“美容师到底愿不愿意改变现有的预约方式”——这件事，最开始花<strong>一周时间</strong>聊一聊就能测出来。</p>
+        </div>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">列出这门生意成立所必须为真的每一条信念，然后优先测试那条“一旦出错就会毁掉生意、且你目前证据最少”的假设。</p>
+      </div>
+    </section>
+
+    <!-- 03 -->
+    <section class="chapter" id="ch-03">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">测试开始前，先写下及格线</h2>
+        <span class="chapter-en">Write Down the Pass Mark First</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>一旦实验数据出来，人就非常容易“挪动球门柱”。一个测试前你会觉得令人失望的数字，落到自己头上之后，往往瞬间显得“很有希望”。因此，区分成功与失败的<strong>及格线（pass mark）</strong>必须提前画好。医学研究者深谙这个陷阱：自 <strong>2005 年</strong>起，全球顶尖医学期刊的编辑一致拒绝审稿任何未预先注册的临床试验——研究团队必须在第一位患者入组前，就登记好打算衡量什么指标。这样一来，就没有人能在看到数据后再临时决定“什么才算成功”。</p>
+          <p>假设有人想做在线辅导服务。他们打算花 <strong>500 美元</strong>投广告，预计给免费试听课页面带来约 <strong>1,000 名访客</strong>。广告上线前，他们白纸黑字写下标准：至少拿到 <strong>20 个报名</strong>才算通过，低于这个数就是失败。最终广告带来了 <strong>12 个报名</strong>。如果没有提前写下的及格线，12 个报名很容易让人觉得“这是个值得继续投入的起点”；但有了它，就能清醒地看到：这场测试没有通过。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 178" role="img" aria-label="及格线对比柱状图：事前设定的及格线为 20 人，实际 $500 广告带来约 1,000 名访客与 12 个报名，低于及格线判定为测试未通过">
+            <!-- Axes -->
+            <line x1="48" y1="26" x2="48" y2="136" stroke="var(--ink)" stroke-width="1.4"/>
+            <line x1="48" y1="136" x2="314" y2="136" stroke="var(--ink)" stroke-width="1.4"/>
+            <!-- Y ticks: 0..25, 20px per 5 => 4px per unit -->
+            <text x="40" y="40" text-anchor="end" font-size="11" fill="var(--text-muted)">25</text>
+            <text x="40" y="60" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-red)">20</text>
+            <text x="40" y="80" text-anchor="end" font-size="11" fill="var(--text-muted)">15</text>
+            <text x="40" y="100" text-anchor="end" font-size="11" fill="var(--text-muted)">10</text>
+            <text x="40" y="120" text-anchor="end" font-size="11" fill="var(--text-muted)">5</text>
+            <text x="40" y="139" text-anchor="end" font-size="11" fill="var(--text-muted)">0</text>
+            <!-- Pass mark line at 20 (y=56) -->
+            <line x1="48" y1="56" x2="314" y2="56" stroke="var(--accent-red)" stroke-width="1.8" stroke-dasharray="5 3"/>
+            <text x="310" y="48" text-anchor="end" font-size="11.5" font-weight="700" font-style="italic" fill="var(--accent-red)">及格线：20（事前写下）</text>
+            <!-- Bar: 12 sign-ups (h=48, y=88) -->
+            <rect x="112" y="88" width="58" height="48" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="141" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">12</text>
+            <!-- Right annotation -->
+            <text x="200" y="96" font-size="11.5" font-style="italic" fill="var(--accent-red)">低于及格线：</text>
+            <text x="200" y="114" font-size="11.5" font-weight="700" font-style="italic" fill="var(--accent-red)">测试未通过</text>
+            <!-- X label & footnote -->
+            <text x="141" y="153" text-anchor="middle" font-size="11.5" fill="var(--ink)">实际报名人数</text>
+            <text x="181" y="171" text-anchor="middle" font-size="11" font-style="italic" fill="var(--text-muted)">$500 广告费 · 约 1,000 名访客</text>
+          </svg>
+          <figcaption class="diagram-caption">事前写清及格线，杜绝事后挪动标准（Pass mark written first）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在任何测试开始前，先写下什么结果算通过、什么结果算失败；一旦看到数据，两者都不得更改。</p>
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section class="chapter" id="ch-04">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">主动寻找能证明你错的结果</h2>
+        <span class="chapter-en">Look for the Result That Proves You Wrong</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>人们天生喜欢去那些能听到“赞同”的地方测试想法。这看起来像是在做测试，但一场<strong>只会迎合你的测试，根本教不会你任何新东西</strong>。</p>
+          <p>1960 年，心理学家<strong>彼得·沃森（Peter Wason）</strong>给了 <strong>29 名学生</strong>三个数字——<code>2, 4, 6</code>，并告诉他们这组数遵循着一条隐藏规则。学生需要不断提出新的三元数组，由沃森回答“符合”或“不符合”，以此猜出规则。大多数人很快猜出类似“每次加 2 的数字”这样的规律，接着不断提交符合自己猜想的数组，比如 <code>8, 10, 12</code>、<code>20, 22, 24</code>、<code>100, 102, 104</code>。每次得到的回复都是“符合”，他们也就越来越笃定。然而真正的规则其实简单得多——<strong>任意三个递增的数字</strong>。结果，29 人中有 <strong>22 人</strong>第一次都报出了错误规则，因为他们几乎从未尝试提交一组能推翻自己猜想的数字（例如 <code>1, 2, 3</code>）。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 198" role="img" aria-label="沃森 2-4-6 实验表：学生不断测试 8-10-12、20-22-24、100-102-104 均获通过，却从未尝试 1-2-3 或 9-7-5 来证伪猜想，导致 29 人中 22 人报出错误规则">
+            <!-- Outer frame -->
+            <rect x="16" y="12" width="308" height="162" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+            <!-- Header row -->
+            <rect x="16" y="12" width="308" height="24" rx="4" fill="var(--highlight-fill)"/>
+            <line x1="16" y1="36" x2="324" y2="36" stroke="var(--ink)" stroke-width="1.2"/>
+            <line x1="186" y1="12" x2="186" y2="174" stroke="var(--ink)" stroke-width="1.1"/>
+            <text x="101" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">尝试的数组</text>
+            <text x="255" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">符合隐藏规则？</text>
+            <!-- Row lines (23px each: 59, 82, 105, 128, 151) -->
+            <g stroke="var(--border)" stroke-width="1">
+              <line x1="16" y1="59" x2="324" y2="59"/>
+              <line x1="16" y1="82" x2="324" y2="82"/>
+              <line x1="16" y1="105" x2="324" y2="105"/>
+              <line x1="16" y1="128" x2="324" y2="128"/>
+              <line x1="16" y1="151" x2="324" y2="151"/>
+            </g>
+            <!-- Row 1: 2, 4, 6 -->
+            <text x="32" y="52" font-size="12.5" font-weight="700" fill="var(--ink)">2, 4, 6</text>
+            <text x="200" y="52" font-size="11.5" font-style="italic" fill="var(--text-muted)">初始示例</text>
+            <!-- Row 2: 8, 10, 12 -->
+            <text x="32" y="75" font-size="12.5" font-weight="700" fill="var(--ink)">8, 10, 12</text>
+            <text x="200" y="75" font-size="13" font-weight="700" fill="var(--ink)">✓</text>
+            <!-- Row 3: 20, 22, 24 -->
+            <text x="32" y="98" font-size="12.5" font-weight="700" fill="var(--ink)">20, 22, 24</text>
+            <text x="200" y="98" font-size="13" font-weight="700" fill="var(--ink)">✓</text>
+            <!-- Row 4: 100, 102, 104 -->
+            <text x="32" y="121" font-size="12.5" font-weight="700" fill="var(--ink)">100, 102, 104</text>
+            <text x="200" y="121" font-size="13" font-weight="700" fill="var(--ink)">✓</text>
+            <!-- Row 5: 1, 2, 3 (circled!) -->
+            <ellipse cx="55" cy="140" rx="31" ry="9.5" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.5"/>
+            <text x="55" y="144" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">1, 2, 3</text>
+            <text x="200" y="144" font-size="11.5" font-style="italic" font-weight="700" fill="var(--accent-red)">从未尝试（关键反证）</text>
+            <!-- Row 6: 9, 7, 5 -->
+            <text x="32" y="167" font-size="12.5" fill="var(--text-muted)">9, 7, 5</text>
+            <text x="200" y="167" font-size="11.5" font-style="italic" fill="var(--text-muted)">从未尝试</text>
+            <!-- Footer -->
+            <text x="170" y="191" text-anchor="middle" font-size="11.5" font-style="italic" font-weight="600" fill="var(--accent-red)">29 人中有 22 人首次报出了错误规则</text>
+          </svg>
+          <figcaption class="diagram-caption">沃森 2-4-6 确认偏误实验（Wason's 2-4-6 Rule Discovery Task）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">把测试设计成“有可能失败”的样子。如果无论出现哪种结果都会让你高兴，那这场测试根本什么也没检验。</p>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section class="chapter" id="ch-05">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">人们口头说的 vs. 实际掏钱的</h2>
+        <span class="chapter-en">What People Say vs. What They Pay</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>当你问别人“你会买这个吗”，大多数人都会回答“会”。口头答应既不花一分钱，又显得客气礼貌，而且他们说出口的那一刻也许真是这么想的。但只有<strong>当行动需要付出真实代价时</strong>，人们的表现才真正能预测他们以后会怎么做。</p>
+          <p>想象有人打算开办周末少儿编程班。他们在校门口询问家长，足足有 <strong>30 位家长</strong>表示自己肯定会报名。随后他们正式开放预订，并要求缴纳 <strong>50 美元定金</strong>来保留名额。结果只有 <strong>4 位家长</strong>真的付了钱。真实的需求是 4 个家庭，而不是 30 个——从定金里认清这个现实，可比对着一间空荡荡的教室明白过来划算得多。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 150" role="img" aria-label="计数符号对比：口头说会报名的家长有 30 位，但实际支付 50 美元定金的仅 4 位">
+            <!-- Row 1: 30 -->
+            <text x="18" y="26" font-size="12" fill="var(--text-muted)">口头说肯定会报名</text>
+            <!-- 6 tally groups of 5 -->
+            <g stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round">
+              <!-- G1 x=20 -->
+              <line x1="20" y1="36" x2="20" y2="58"/><line x1="26" y1="36" x2="26" y2="58"/><line x1="32" y1="36" x2="32" y2="58"/><line x1="38" y1="36" x2="38" y2="58"/><line x1="17" y1="54" x2="41" y2="40"/>
+              <!-- G2 x=56 -->
+              <line x1="56" y1="36" x2="56" y2="58"/><line x1="62" y1="36" x2="62" y2="58"/><line x1="68" y1="36" x2="68" y2="58"/><line x1="74" y1="36" x2="74" y2="58"/><line x1="53" y1="54" x2="77" y2="40"/>
+              <!-- G3 x=92 -->
+              <line x1="92" y1="36" x2="92" y2="58"/><line x1="98" y1="36" x2="98" y2="58"/><line x1="104" y1="36" x2="104" y2="58"/><line x1="110" y1="36" x2="110" y2="58"/><line x1="89" y1="54" x2="113" y2="40"/>
+              <!-- G4 x=128 -->
+              <line x1="128" y1="36" x2="128" y2="58"/><line x1="134" y1="36" x2="134" y2="58"/><line x1="140" y1="36" x2="140" y2="58"/><line x1="146" y1="36" x2="146" y2="58"/><line x1="125" y1="54" x2="149" y2="40"/>
+              <!-- G5 x=164 -->
+              <line x1="164" y1="36" x2="164" y2="58"/><line x1="170" y1="36" x2="170" y2="58"/><line x1="176" y1="36" x2="176" y2="58"/><line x1="182" y1="36" x2="182" y2="58"/><line x1="161" y1="54" x2="185" y2="40"/>
+              <!-- G6 x=200 -->
+              <line x1="200" y1="36" x2="200" y2="58"/><line x1="206" y1="36" x2="206" y2="58"/><line x1="212" y1="36" x2="212" y2="58"/><line x1="218" y1="36" x2="218" y2="58"/><line x1="197" y1="54" x2="221" y2="40"/>
+            </g>
+            <text x="238" y="54" font-size="18" font-weight="700" fill="var(--ink)">30</text>
+            <text x="266" y="53" font-size="11.5" fill="var(--text-muted)">位家长</text>
+
+            <!-- Divider -->
+            <line x1="18" y1="76" x2="322" y2="76" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3"/>
+
+            <!-- Row 2: 4 -->
+            <text x="18" y="98" font-size="12" font-weight="700" fill="var(--accent-red)">实际支付 $50 定金</text>
+            <g stroke="var(--accent-red)" stroke-width="2.2" stroke-linecap="round">
+              <line x1="20" y1="108" x2="20" y2="132"/><line x1="28" y1="108" x2="28" y2="132"/><line x1="36" y1="108" x2="36" y2="132"/><line x1="44" y1="108" x2="44" y2="132"/>
+            </g>
+            <text x="64" y="127" font-size="19" font-weight="700" fill="var(--accent-red)">4</text>
+            <text x="84" y="126" font-size="11.5" font-weight="600" fill="var(--accent-red)">位家长（真实需求）</text>
+          </svg>
+          <figcaption class="diagram-caption">零成本的口头赞美 vs. 真金白银的定金（Said vs. Paid）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">不要把赞美和口头承诺算作证据；只统计那些让对方付出金钱、时间或精力的真实行动，比如支付定金。</p>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section class="chapter" id="ch-06">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">先卖出去，再动手把系统搭起来</h2>
+        <span class="chapter-en">Sell It Before You Build It</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>大多数人以为，必须先把整套业务搭起来，才能知道有没有人买。其实往往不必如此：你可以先把方案摆到真实顾客面前，<strong>在幕后靠纯手工完成交付</strong>，直到确认需求真的存在再规模化投入。</p>
+          <p>1999 年，<strong>尼克·斯温默恩（Nick Swinmurn）</strong>想在网上卖鞋——在那个年代，很多人都怀疑根本没人会不试穿就网购鞋子。他没有先建仓库囤货，而是走进加州森尼维尔（Sunnyvale）的一家鞋店，和店主谈妥合作：他把店里的鞋子拍下来放到网上，只要有人下单，他就立刻到店里<strong>按原价买下那双鞋</strong>寄给顾客。因为每双鞋都是原价进货，这些订单几乎没让他赚到钱，甚至零利润；但他收获了一批真实订单，证明了人们确实愿意在网上买鞋。这家公司后来成长为 <strong>Zappos</strong>，并在十年后被亚马逊以约 <strong>12 亿美元</strong>收购。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 194" role="img" aria-label="Zappos 先卖再造流程图：顾客在网页看到鞋款照片并下单，创始人到 Sunnyvale 鞋店原价买鞋并手动打包寄给顾客">
+            <defs>
+              <marker id="arr-ink-06" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--ink)"/>
+              </marker>
+              <marker id="arr-red-06" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--accent-red)"/>
+              </marker>
+            </defs>
+            <!-- Browser Window -->
+            <rect x="14" y="16" width="126" height="90" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+            <line x1="14" y1="30" x2="140" y2="30" stroke="var(--ink)" stroke-width="1"/>
+            <circle cx="23" cy="23" r="2.2" fill="var(--text-muted)"/>
+            <circle cx="31" cy="23" r="2.2" fill="var(--text-muted)"/>
+            <circle cx="39" cy="23" r="2.2" fill="var(--text-muted)"/>
+            <!-- Shoe photo cards -->
+            <rect x="23" y="38" width="48" height="30" rx="3" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
+            <path d="M 30 61 L 64 61 L 64 56 L 54 54 L 46 47 L 36 47 L 30 56 Z" fill="var(--ink)"/>
+            <rect x="81" y="38" width="48" height="30" rx="3" fill="var(--surface-muted)" stroke="var(--border)" stroke-width="1"/>
+            <path d="M 88 61 L 122 61 L 122 56 L 112 54 L 104 47 L 94 47 L 88 56 Z" fill="none" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="47" y="79" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">商品照片</text>
+            <text x="105" y="79" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">商品照片</text>
+            <!-- Order button -->
+            <rect x="40" y="85" width="74" height="15" rx="3" fill="var(--ink)"/>
+            <text x="77" y="96" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--surface)">立即下单</text>
+            <text x="77" y="121" text-anchor="middle" font-size="11" font-style="italic" fill="var(--text-muted)">顾客看到的网站</text>
+
+            <!-- Arrow: order -->
+            <path d="M 142 58 Q 168 48, 192 44" fill="none" stroke="var(--accent-red)" stroke-width="1.8" marker-end="url(#arr-red-06)"/>
+            <text x="167" y="40" text-anchor="middle" font-size="11" font-weight="700" font-style="italic" fill="var(--accent-red)">收到订单</text>
+
+            <!-- Shoe shop -->
+            <path d="M 198 22 L 260 12 L 322 22 L 322 72 L 198 72 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+            <text x="260" y="37" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">本地鞋店</text>
+            <text x="260" y="51" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Sunnyvale</text>
+            <rect x="210" y="57" width="14" height="15" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="0.9"/>
+            <rect x="228" y="57" width="14" height="15" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="0.9"/>
+            <rect x="246" y="57" width="14" height="15" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="0.9"/>
+            <rect x="264" y="57" width="14" height="15" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="0.9"/>
+            <rect x="296" y="57" width="16" height="15" fill="var(--surface-muted)" stroke="var(--ink)" stroke-width="0.9"/>
+
+            <!-- Arrow down: buys at full price -->
+            <line x1="260" y1="74" x2="260" y2="114" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arr-ink-06)"/>
+            <text x="268" y="92" font-size="10.5" fill="var(--ink)">到店原价</text>
+            <text x="268" y="106" font-size="10.5" fill="var(--ink)">买下该鞋</text>
+
+            <!-- Parcel box -->
+            <rect x="224" y="118" width="72" height="30" rx="3" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.3"/>
+            <line x1="224" y1="126" x2="296" y2="126" stroke="var(--ink)" stroke-width="0.9"/>
+            <text x="260" y="142" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">打包邮寄</text>
+
+            <!-- Arrow back to customer -->
+            <path d="M 222 138 Q 152 158, 88 144" fill="none" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arr-ink-06)"/>
+            <text x="155" y="164" text-anchor="middle" font-size="11" font-style="italic" fill="var(--ink)">寄送到顾客手中</text>
+            <text x="260" y="182" text-anchor="middle" font-size="11" font-style="italic" font-weight="700" fill="var(--accent-red)">幕后全程纯手工完成</text>
+          </svg>
+          <figcaption class="diagram-caption">Zappos 零库存冷启动模型（Manual Concierge MVP）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在动手建造任何产品或系统之前，先找到最省钱的方式验证人们是否愿意掏钱——哪怕初期全靠人工完成。</p>
+      </div>
+    </section>
+
+    <!-- 07 -->
+    <section class="chapter" id="ch-07">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2 class="chapter-title">绝不孤立评判，一定要有对照组</h2>
+        <span class="chapter-en">Compare It With Something</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>孤零零的一个数字说明不了太多问题。如果访问你页面的人里有 <strong>3%</strong> 注册了，这究竟是很棒还是很差？在把它放进参照系、跟另一个版本并排对比之前，你根本无从判断。在相同条件下把一个版本和另一个版本做对比，是科学界最古老的习惯之一。</p>
+          <p>1747 年，苏格兰海军军医<strong>詹姆斯·林德（James Lind）</strong>在“索尔兹伯里号”（HMS Salisbury）军舰上航行，船上许多水手患上了坏血病。他挑选了 <strong>12 名</strong>病情尽可能相似的水手，让他们住在船上同一舱室、吃完全相同的伙食，然后分成 <strong>6 组（每组 2 人）</strong>，分别给予不同疗法：苹果酒、硫酸酏剂、食醋、海水、柑橘类水果和香料糊。林德记录道：短短<strong>六天内</strong>，服用橙子和柠檬的那组中就有一人康复到可以重返执勤，另一人也明显好转，而其余各组几乎毫无起色。因为 12 人的起点和生活条件完全一致，结果的差异几乎可以肯定就是疗法本身造成的。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 208" role="img" aria-label="1747 年林德坏血病对照实验表：12 名水手相同饮食和船舱，6 种疗法中仅橙子与柠檬组在 6 天后恢复执勤">
+            <text x="170" y="18" text-anchor="middle" font-size="11.5" font-style="italic" fill="var(--text-muted)">12 名水手 · 相同饮食 · 相同船舱</text>
+            <!-- Table box -->
+            <rect x="14" y="26" width="312" height="170" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+            <rect x="14" y="26" width="312" height="24" rx="4" fill="var(--surface-muted)"/>
+            <line x1="14" y1="50" x2="326" y2="50" stroke="var(--ink)" stroke-width="1.2"/>
+            <line x1="158" y1="26" x2="158" y2="196" stroke="var(--ink)" stroke-width="1"/>
+            <text x="26" y="42" font-size="11.5" font-weight="700" fill="var(--ink)">疗法（每组 2 人）</text>
+            <text x="170" y="42" font-size="11.5" font-weight="700" fill="var(--ink)">6 天后的结果</text>
+            <!-- Highlight row 5 (Oranges & lemons: y=146..170) -->
+            <rect x="15" y="146" width="310" height="24" fill="var(--highlight-fill)"/>
+            <!-- Horizontal grid lines -->
+            <g stroke="var(--border)" stroke-width="1">
+              <line x1="14" y1="74" x2="326" y2="74"/>
+              <line x1="14" y1="98" x2="326" y2="98"/>
+              <line x1="14" y1="122" x2="326" y2="122"/>
+              <line x1="14" y1="146" x2="326" y2="146"/>
+              <line x1="14" y1="170" x2="326" y2="170"/>
+            </g>
+            <!-- Row 1: Cider -->
+            <text x="26" y="66" font-size="12" fill="var(--ink)">苹果酒</text>
+            <text x="170" y="66" font-size="11.5" font-style="italic" fill="var(--text-muted)">略有好转</text>
+            <circle cx="292" cy="62" r="4" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
+            <circle cx="305" cy="62" r="4" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
+            <!-- Row 2: Elixir of vitriol -->
+            <text x="26" y="90" font-size="12" fill="var(--ink)">硫酸酏剂</text>
+            <text x="170" y="90" font-size="11.5" font-style="italic" fill="var(--text-muted)">几乎无变化</text>
+            <circle cx="292" cy="86" r="4" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
+            <circle cx="305" cy="86" r="4" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
+            <!-- Row 3: Vinegar -->
+            <text x="26" y="114" font-size="12" fill="var(--ink)">食醋</text>
+            <text x="170" y="114" font-size="11.5" font-style="italic" fill="var(--text-muted)">几乎无变化</text>
+            <circle cx="292" cy="110" r="4" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
+            <circle cx="305" cy="110" r="4" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
+            <!-- Row 4: Seawater -->
+            <text x="26" y="138" font-size="12" fill="var(--ink)">海水</text>
+            <text x="170" y="138" font-size="11.5" font-style="italic" fill="var(--text-muted)">几乎无变化</text>
+            <circle cx="292" cy="134" r="4" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
+            <circle cx="305" cy="134" r="4" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
+            <!-- Row 5: Oranges and lemons -->
+            <text x="26" y="162" font-size="12" font-weight="700" fill="var(--accent-red)">橙子与柠檬</text>
+            <ellipse cx="212" cy="158" rx="44" ry="10" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.5"/>
+            <text x="212" y="162" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">恢复执勤</text>
+            <circle cx="292" cy="158" r="4.2" fill="var(--accent-red)"/>
+            <circle cx="305" cy="158" r="4.2" fill="var(--accent-red)"/>
+            <!-- Row 6: Spice paste -->
+            <text x="26" y="186" font-size="12" fill="var(--ink)">香料糊</text>
+            <text x="170" y="186" font-size="11.5" font-style="italic" fill="var(--text-muted)">几乎无变化</text>
+            <circle cx="292" cy="182" r="4" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
+            <circle cx="305" cy="182" r="4" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
+          </svg>
+          <figcaption class="diagram-caption">1747 年詹姆斯·林德坏血病对照实验（Controlled Comparison）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">永远不要孤立地评判一个结果。把它和另一个版本放在同一时间、展示给同一类人群做并行对比。</p>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section class="chapter" id="ch-08">
+      <div class="chapter-header">
+        <span class="chapter-num">08</span>
+        <h2 class="chapter-title">每次只改一个变量</h2>
+        <span class="chapter-en">Change One Thing at a Time</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>当一个方案的两个版本在好几个地方同时存在差异时，就算结果拉开了差距，你也无法知道究竟是哪项改动起了作用。你只知道其中一个版本表现更好，却不知道该保留什么、该删掉什么。</p>
+          <p>想象有人在网上卖皮夹。他们做了一版全新的商品页，<strong>同时调低了价格、换了新照片，还加上了包邮</strong>，结果新页面的销量是旧页面的<strong>两倍</strong>。可他们根本无从判断：顾客看中的到底是更低的价格、更好看的照片，还是包邮服务？如果他们一开始只改价格，下一轮再单独换照片，那么每一次测试都会给出一个真正能指导后续决策的明确答案。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 184" role="img" aria-label="旧页面与新页面同时改动 3 项变量：新照片、降价、包邮，销量虽然翻倍却无法判断是哪一项改动导致的">
+            <defs>
+              <marker id="arr-ink-08" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--ink)"/>
+              </marker>
+            </defs>
+            <!-- Old Page -->
+            <text x="74" y="18" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-muted)">旧页面</text>
+            <rect x="16" y="25" width="116" height="126" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+            <rect x="30" y="37" width="88" height="44" rx="3" fill="var(--surface-muted)"/>
+            <path d="M 52 70 L 96 70 L 96 63 L 82 60 L 72 51 L 58 51 L 52 63 Z" fill="var(--ink)"/>
+            <text x="30" y="106" font-size="12" font-weight="700" fill="var(--ink)">$ 原价</text>
+            <line x1="74" y1="102" x2="116" y2="102" stroke="var(--border)" stroke-width="2"/>
+            <text x="30" y="132" font-size="11.5" fill="var(--text-muted)">运费另算</text>
+            <line x1="84" y1="128" x2="116" y2="128" stroke="var(--border)" stroke-width="2"/>
+
+            <!-- Middle: x2 and 1, 2, 3 -->
+            <text x="169" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">销量 ×2</text>
+            <line x1="146" y1="62" x2="192" y2="62" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arr-ink-08)"/>
+            <circle cx="195" cy="48" r="8" fill="var(--accent-red)"/>
+            <text x="195" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">1</text>
+            <circle cx="195" cy="102" r="8" fill="var(--accent-red)"/>
+            <text x="195" y="106" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">2</text>
+            <circle cx="195" cy="129" r="8" fill="var(--accent-red)"/>
+            <text x="195" y="133" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">3</text>
+
+            <!-- New Page -->
+            <text x="266" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">新页面</text>
+            <rect x="208" y="25" width="116" height="126" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+            <rect x="222" y="37" width="88" height="44" rx="3" fill="var(--highlight-fill)"/>
+            <ellipse cx="266" cy="59" rx="40" ry="19" fill="none" stroke="var(--accent-red)" stroke-width="1.5"/>
+            <path d="M 244 68 L 288 68 L 288 62 L 274 59 L 264 50 L 250 50 L 244 62 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+            <!-- Highlighted $ lower -->
+            <ellipse cx="256" cy="102" rx="38" ry="11" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.4"/>
+            <text x="256" y="106" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">$ 价格更低</text>
+            <!-- Highlighted Free shipping -->
+            <ellipse cx="262" cy="129" rx="42" ry="11" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.4"/>
+            <text x="262" y="133" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">全场包邮</text>
+
+            <!-- Caption -->
+            <text x="170" y="172" text-anchor="middle" font-size="11.5" font-style="italic" font-weight="600" fill="var(--ink)">销量翻倍——究竟是 1、2、3 里的哪项起了作用？</text>
+          </svg>
+          <figcaption class="diagram-caption">多变量同时改动会导致无法归因（Twice the sales — which change did it?）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">对比两个版本时，让它们只在一个要素上有所不同，这样你才能确切知道究竟是什么带来了结果差异。</p>
+      </div>
+    </section>
+
+    <!-- 09 -->
+    <section class="chapter" id="ch-09">
+      <div class="chapter-header">
+        <span class="chapter-num">09</span>
+        <h2 class="chapter-title">寥寥几单的差距，很可能只是运气</h2>
+        <span class="chapter-en">A Handful of Results Can Be Luck</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>小样本下的数字会因为纯粹的偶然性而剧烈摇摆。在只有寥寥几笔成交时，即便两个版本实际上毫无差别，其中一个看起来也完全可能比另一个好上一倍。</p>
+          <p>假设有人卖在线课程并测试两种定价，分别展示给 <strong>50 名访客</strong>。定价 A 成交了 <strong>3 单</strong>，定价 B 成交了 <strong>6 单</strong>，看起来定价 B 的效果翻了一倍。但实际上，就算两个定价真实转化率完全相等，<strong>仅凭运气，大约有一半的时间也会随机跑出这么悬殊的分差</strong>。只有当较弱的一方累积到至少 <strong>12 单（一打）</strong>、较强的一方达到 <strong>24 单（两打）</strong>时，同样 2:1 的差距由纯运气造成的概率才会降到大约只有 <strong>十五分之一</strong>。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 192" role="img" aria-label="小样本与足量样本对比：50 名访客中 3 单对 6 单的差距有一半概率纯属运气；12 单对 24 单时由运气造成的概率仅约十五分之一">
+            <!-- Small sample dashed box -->
+            <rect x="14" y="14" width="312" height="78" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <text x="26" y="30" font-size="11" font-style="italic" fill="var(--text-muted)">各展示给 50 名访客</text>
+            <!-- Price A: 3 -->
+            <text x="26" y="53" font-size="12" font-weight="600" fill="var(--ink)">定价 A</text>
+            <g stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round">
+              <line x1="80" y1="40" x2="80" y2="57"/><line x1="86" y1="40" x2="86" y2="57"/><line x1="92" y1="40" x2="92" y2="57"/>
+            </g>
+            <text x="108" y="54" font-size="13.5" font-weight="700" fill="var(--ink)">3</text>
+            <!-- Price B: 6 -->
+            <text x="26" y="79" font-size="12" font-weight="600" fill="var(--ink)">定价 B</text>
+            <g stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round">
+              <line x1="80" y1="66" x2="80" y2="83"/><line x1="86" y1="66" x2="86" y2="83"/><line x1="92" y1="66" x2="92" y2="83"/><line x1="98" y1="66" x2="98" y2="83"/><line x1="77" y1="80" x2="101" y2="69"/>
+              <line x1="110" y1="66" x2="110" y2="83"/>
+            </g>
+            <text x="124" y="80" font-size="13.5" font-weight="700" fill="var(--ink)">6</text>
+            <!-- Right note inside box -->
+            <line x1="158" y1="32" x2="158" y2="82" stroke="var(--border)" stroke-width="1"/>
+            <text x="170" y="52" font-size="11.5" font-style="italic" fill="var(--text-muted)">仅凭运气，</text>
+            <text x="170" y="69" font-size="11.5" font-style="italic" font-weight="700" fill="var(--accent-red)">约有一半概率出现此分差</text>
+
+            <!-- Larger sample: 12 vs 24 -->
+            <text x="22" y="122" font-size="12" fill="var(--ink)">较弱版本</text>
+            <g stroke="var(--ink)" stroke-width="1.7" stroke-linecap="round">
+              <line x1="82" y1="109" x2="82" y2="126"/><line x1="87" y1="109" x2="87" y2="126"/><line x1="92" y1="109" x2="92" y2="126"/><line x1="97" y1="109" x2="97" y2="126"/><line x1="79" y1="123" x2="100" y2="112"/>
+              <line x1="110" y1="109" x2="110" y2="126"/><line x1="115" y1="109" x2="115" y2="126"/><line x1="120" y1="109" x2="120" y2="126"/><line x1="125" y1="109" x2="125" y2="126"/><line x1="107" y1="123" x2="128" y2="112"/>
+              <line x1="138" y1="109" x2="138" y2="126"/><line x1="143" y1="109" x2="143" y2="126"/>
+            </g>
+            <text x="158" y="123" font-size="14" font-weight="700" fill="var(--ink)">12</text>
+
+            <text x="22" y="152" font-size="12" font-weight="700" fill="var(--accent-red)">较强版本</text>
+            <g stroke="var(--accent-red)" stroke-width="1.7" stroke-linecap="round">
+              <line x1="82" y1="139" x2="82" y2="156"/><line x1="87" y1="139" x2="87" y2="156"/><line x1="92" y1="139" x2="92" y2="156"/><line x1="97" y1="139" x2="97" y2="156"/><line x1="79" y1="153" x2="100" y2="142"/>
+              <line x1="110" y1="139" x2="110" y2="156"/><line x1="115" y1="139" x2="115" y2="156"/><line x1="120" y1="139" x2="120" y2="156"/><line x1="125" y1="139" x2="125" y2="156"/><line x1="107" y1="153" x2="128" y2="142"/>
+              <line x1="138" y1="139" x2="138" y2="156"/><line x1="143" y1="139" x2="143" y2="156"/><line x1="148" y1="139" x2="148" y2="156"/><line x1="153" y1="139" x2="153" y2="156"/><line x1="135" y1="153" x2="156" y2="142"/>
+              <line x1="166" y1="139" x2="166" y2="156"/><line x1="171" y1="139" x2="171" y2="156"/><line x1="176" y1="139" x2="176" y2="156"/><line x1="181" y1="139" x2="181" y2="156"/><line x1="163" y1="153" x2="184" y2="142"/>
+              <line x1="194" y1="139" x2="194" y2="156"/><line x1="199" y1="139" x2="199" y2="156"/><line x1="204" y1="139" x2="204" y2="156"/><line x1="209" y1="139" x2="209" y2="156"/>
+            </g>
+            <text x="224" y="153" font-size="14" font-weight="700" fill="var(--accent-red)">24</text>
+
+            <text x="170" y="181" text-anchor="middle" font-size="11.5" font-style="italic" fill="var(--text-muted)">达到此规模，纯靠运气跑出该差距的概率仅约 1/15</text>
+          </svg>
+          <figcaption class="diagram-caption">样本量过小时，2:1 的胜出仍可能纯属随机波动（Small numbers vs. Sufficient sample）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">让测试持续运行，直到较弱的版本也至少拿到 12 笔成交或报名。低于这个门槛，哪怕 2:1 的领先也可能是运气。</p>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section class="chapter" id="ch-10">
+      <div class="chapter-header">
+        <span class="chapter-num">10</span>
+        <h2 class="chapter-title">你问了谁，就决定了你会得到什么答案</h2>
+        <span class="chapter-en">Who You Asked Decides the Answer</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>一场测试只能反映<strong>参与测试的那批人</strong>的想法。如果这批人和你真正要卖给的目标客户不是同一类人，那么无论样本量有多庞大，结果都会误导你——向错误的人群收集更多回答，只会让你对错误的结论更加深信不疑。</p>
+          <p>1936 年美国总统大选前，杂志《文学文摘》（<em>Literary Digest</em>）发起了一场史上最大规模之一的民调：寄出约 <strong>1,000 万张</strong>选票，回收约 <strong>240 万份</strong>，并据此预测阿尔夫·兰登（Alf Landon）将以 <strong>57%</strong> 的得票率击败富兰克林·罗斯福（Franklin Roosevelt，43%）。结果大选揭晓，罗斯福以接近 <strong>61%（60.8%）</strong>的得票率大胜，拿下了全国 48 个州中的 <strong>46 个州</strong>（兰登仅 36.6%）。原因在于，《文学文摘》的名单主要取自自家订户、电话簿和汽车登记册（当时偏向富裕阶层），而且主动寄回选票的群体明显倾向兰登。反观民调专家<strong>乔治·盖洛普（George Gallup）</strong>，他询问的人数少得多，却精心按全国人口结构抽样，准确预测了罗斯福胜选。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 186" role="img" aria-label="1936 年美国大选民调与实际结果对比：《文学文摘》240 万份回执预测罗斯福 43%、兰登 57%；实际大选罗斯福 60.8% 赢下 46 州、兰登仅 36.6%">
+            <!-- Legend -->
+            <rect x="26" y="14" width="11" height="11" fill="var(--ink)"/>
+            <text x="42" y="24" font-size="11.5" fill="var(--ink)">罗斯福（Roosevelt）</text>
+            <rect x="176" y="14" width="11" height="11" fill="var(--accent-red)"/>
+            <text x="192" y="24" font-size="11.5" fill="var(--accent-red)">兰登（Landon）</text>
+
+            <!-- Baseline -->
+            <line x1="22" y1="138" x2="318" y2="138" stroke="var(--ink)" stroke-width="1.5"/>
+            <!-- Scale: 1.35px per 1% -->
+            <!-- Group 1: Literary Digest poll (43% -> 58px, y=80; 57% -> 77px, y=61) -->
+            <rect x="46" y="80" width="46" height="58" fill="var(--ink)"/>
+            <text x="69" y="73" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">43%</text>
+            <rect x="98" y="61" width="46" height="77" fill="var(--accent-red)"/>
+            <text x="121" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">57%</text>
+            <text x="95" y="156" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">《文学文摘》民调</text>
+            <text x="95" y="173" text-anchor="middle" font-size="10.5" font-style="italic" fill="var(--text-muted)">240 万份回执</text>
+
+            <!-- Group 2: Election result (60.8% -> 82px, y=56; 36.6% -> 49px, y=89) -->
+            <rect x="196" y="56" width="46" height="82" fill="var(--ink)"/>
+            <text x="219" y="49" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">60.8%</text>
+            <rect x="248" y="89" width="46" height="49" fill="var(--accent-red)"/>
+            <text x="271" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">36.6%</text>
+            <text x="245" y="156" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">实际大选结果</text>
+            <text x="245" y="173" text-anchor="middle" font-size="10.5" font-style="italic" fill="var(--text-muted)">赢下 48 州中的 46 州</text>
+          </svg>
+          <figcaption class="diagram-caption">样本偏差的经典教训（1936 Literary Digest Poll vs. Election Result）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">只向你未来真正要卖给的那类目标客户做测试，而不要图省事去问最容易触达的人——比如朋友、家人或你的粉丝。</p>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section class="chapter" id="ch-11">
+      <div class="chapter-header">
+        <span class="chapter-num">11</span>
+        <h2 class="chapter-title">好结果要再跑一次</h2>
+        <span class="chapter-en">Run It Again</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>一次漂亮的结果很可能只是侥幸——也许碰巧赶上运气好的一周、遇到了几个非典型顾客，或者纯靠你当天的满腔热情打动了对方。科学家在某项发现被重复验证（最好由别人独立复现）之前，绝不会完全相信它。这被称为<strong>可重复性（replication）</strong>。</p>
+          <p>2015 年，一支由 <strong>270 名研究者</strong>组成的团队着手复现发表在三本顶尖心理学期刊上的 <strong>100 项研究</strong>。在原始论文中，有 <strong>97 项</strong>报告了明确显著的结论；但当用新一批受试者重跑同样的实验时，只有大约<strong>三分之一（36 项）</strong>复现出了原结果。一次复现失败并不一定证明首次结果是假的，但它足以说明：<strong>单凭一次实验，哪怕看起来再有说服力，也不足以押上重注</strong>。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 176" role="img" aria-label="100 项心理学研究复现对比点阵图：原始研究中有 97 项得出显著结果，重跑实验后仅 36 项复现">
+            <text x="84" y="18" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">原始研究（100 项）</text>
+            <text x="256" y="18" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">重跑复现（100 项）</text>
+
+            <!-- Left 10x10 grid: 97 filled (rows 0-8 full = 90, row 9 first 7 filled), cell=9.5, step=11.5, x0=27, y0=28 -->
+            <defs>
+              <pattern id="grid-10x10-ink" width="11.5" height="11.5" patternUnits="userSpaceOnUse">
+                <rect x="0.5" y="0.5" width="9.5" height="9.5" rx="1" fill="var(--ink)"/>
+              </pattern>
+              <pattern id="grid-10x10-empty" width="11.5" height="11.5" patternUnits="userSpaceOnUse">
+                <rect x="0.5" y="0.5" width="9.5" height="9.5" rx="1" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+              </pattern>
+              <pattern id="grid-10x10-red" width="11.5" height="11.5" patternUnits="userSpaceOnUse">
+                <rect x="0.5" y="0.5" width="9.5" height="9.5" rx="1" fill="var(--accent-red)"/>
+              </pattern>
+            </defs>
+
+            <!-- Left grid (origin 27, 28, size 115x115) -->
+            <g transform="translate(27, 28)">
+              <rect x="0" y="0" width="115" height="103.5" fill="url(#grid-10x10-ink)"/>
+              <rect x="0" y="103.5" width="80.5" height="11.5" fill="url(#grid-10x10-ink)"/>
+              <rect x="80.5" y="103.5" width="34.5" height="11.5" fill="url(#grid-10x10-empty)"/>
+            </g>
+            <text x="84" y="164" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">97</text>
+
+            <!-- Arrow -->
+            <text x="170" y="92" text-anchor="middle" font-size="22" font-weight="700" fill="var(--text-muted)">→</text>
+
+            <!-- Right grid (origin 199, 28): 36 filled (3 rows = 30, row 4 first 6 filled) -->
+            <g transform="translate(199, 28)">
+              <rect x="0" y="0" width="115" height="34.5" fill="url(#grid-10x10-red)"/>
+              <rect x="0" y="34.5" width="69" height="11.5" fill="url(#grid-10x10-red)"/>
+              <rect x="69" y="34.5" width="46" height="11.5" fill="url(#grid-10x10-empty)"/>
+              <rect x="0" y="46" width="115" height="69" fill="url(#grid-10x10-empty)"/>
+            </g>
+            <text x="256" y="164" text-anchor="middle" font-size="16" font-weight="700" fill="var(--accent-red)">36</text>
+          </svg>
+          <figcaption class="diagram-caption">2015 年 100 项心理学研究复现结果（Original studies vs. Run again）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">在为一次漂亮结果投入真金白银之前，先换一批新用户把同一个测试再跑一遍；只有第二次依然站得住脚，才值得信任。</p>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section class="chapter" id="ch-12">
+      <div class="chapter-header">
+        <span class="chapter-num">12</span>
+        <h2 class="chapter-title">失败后该止损，还是该微调？</h2>
+        <span class="chapter-en">Stop or Change</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>测试失败并不意味着整个点子都死掉了，而是说明<strong>某一条假设猜错了</strong>。第一步要搞清楚究竟是哪一条错了：如果人们压根没有这个痛点、或者毫不在乎，那就果断<strong>止损（stop）</strong>；如果他们明显想要你提供的东西，只是拒绝了当前的报价或方案条款，那就<strong>只改其中一个要素</strong>（例如价格）再测一次。务必在动工前就定好自己最多愿意调整几次，免得永远在给一个死掉的想法打补丁。</p>
+          <p>假设有人在测试按月配送的咖啡订阅服务。广告带来了 <strong>300 名访客</strong>，其中 <strong>90 人</strong>加入了候补名单；但当订阅以每月 <strong>30 美元</strong>开放时，90 人里只有 <strong>3 人</strong>付了钱。300 人里有 90 人登记，说明兴趣是真实的，出问题的假设是方案条款（很可能是定价或咖啡分量）。反过来，如果当初只有 <strong>5 个人</strong>加入候补名单，那就证明痛点本身不成立，正确的决定就是立刻止损。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 198" role="img" aria-label="止损或微调决策流程图：先看人们是否想要，若仅 5/300 候补则止损；若 90/300 候补再看是否付费，若仅 3/90 付费则只改一个条件再测一次">
+            <defs>
+              <marker id="arr-ink-12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--ink)"/>
+              </marker>
+              <marker id="arr-red-12" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--accent-red)"/>
+              </marker>
+            </defs>
+            <!-- Top box -->
+            <rect x="98" y="12" width="144" height="34" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="170" y="34" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">人们真的想要吗？</text>
+
+            <!-- Left branch: No -> Stop -->
+            <line x1="132" y1="46" x2="76" y2="82" stroke="var(--accent-red)" stroke-width="1.7" marker-end="url(#arr-red-12)"/>
+            <text x="88" y="62" text-anchor="end" font-size="11.5" font-style="italic" font-weight="700" fill="var(--accent-red)">否</text>
+            <text x="68" y="106" text-anchor="middle" font-size="16" font-weight="700" fill="var(--accent-red)">果断止损</text>
+            <text x="68" y="125" text-anchor="middle" font-size="11" font-style="italic" fill="var(--text-muted)">如 300 人仅 5 人候补</text>
+
+            <!-- Right branch: Yes -> Did they pay? -->
+            <line x1="208" y1="46" x2="254" y2="78" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arr-ink-12)"/>
+            <text x="242" y="58" font-size="11" font-style="italic" fill="var(--ink)">是：90 / 300</text>
+            <rect x="184" y="82" width="140" height="34" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="254" y="104" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">他们愿意掏钱吗？</text>
+
+            <!-- Down branch: No -> Change one part -->
+            <line x1="254" y1="116" x2="254" y2="146" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#arr-ink-12)"/>
+            <text x="246" y="135" text-anchor="end" font-size="11" font-style="italic" fill="var(--text-muted)">否：仅 3 / 90 付费</text>
+            <rect x="174" y="150" width="154" height="38" rx="5" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="251" y="167" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">只改一个方案条件</text>
+            <text x="251" y="182" text-anchor="middle" font-size="11.5" fill="var(--ink)">再跑一次测试</text>
+          </svg>
+          <figcaption class="diagram-caption">区分“无需求”与“条款不合适”的决策树（Stop or Change）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">测试失败时，先查清究竟证伪了哪一条假设。如果人们压根不想要，就立刻止损；如果他们想要但不接受现有条件，就只改一个要素再测一次。</p>
+      </div>
+    </section>
+
+    <!-- 13: Worked Case 1 -->
+    <section class="chapter worked-case" id="ch-13">
+      <div class="chapter-header">
+        <span class="chapter-num">13</span>
+        <h2 class="chapter-title">实战案例 1：游客母婴用品租赁</h2>
+        <span class="chapter-en">Worked Case: Baby Gear for Visitors</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>汉娜（Hannah）住在一座四季游客络绎不绝的城市。她发现带着幼儿坐飞机来旅游的家庭，随身搬运婴儿床、儿童安全座椅和婴儿车非常麻烦，于是想按周向来访家庭出租这套装备。那个最可能让她沉船的假设是：<strong>父母到底愿不愿意花钱给孩子租用陌生人的母婴用品？</strong></p>
+          <p>她没有提前花钱囤货，而是搭了一个简单的预订网页，花 <strong>400 美元</strong>投放广告，精准面向已经预订了本市度假民宿的游客（而不是自己的朋友）。广告上线前，她先写下及格线：<strong>八周内，至少有 15 个家庭愿意以每周 90 美元的价格预订，否则测试失败</strong>。一旦有真实订单进来，她再去买二手装备交付。结果在每周 90 美元（含婴儿床、安全座椅、婴儿车三件套）的报价下，她收到了 <strong>60 次咨询</strong>，却只有 <strong>4 个订单</strong>，大多数咨询者都说价格太高。</p>
+          <p>60 次咨询证明痛点真实存在，失败的只是报价。于是她<strong>只改动了价格</strong>，降到<strong>每周 60 美元</strong>，用同样的广告再跑八周。这一次她拿到了 <strong>19 个订单</strong>，顺利越过及格线。为了确认这不是侥幸，她又跑了<strong>第三次测试</strong>，依然拿到 <strong>17 个订单</strong>。直到这时，她才掏出 <strong>3,000 美元</strong>正式采购了一整套全新装备。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 186" role="img" aria-label="母婴用品租赁三轮测试柱状图：及格线为 15 单，测试 1（$90/周）仅 4 单未通过，测试 2（$60/周）19 单通过，测试 3（$60/周）复现 17 单通过">
+            <!-- Axes -->
+            <line x1="46" y1="22" x2="46" y2="138" stroke="var(--ink)" stroke-width="1.4"/>
+            <line x1="46" y1="138" x2="316" y2="138" stroke="var(--ink)" stroke-width="1.4"/>
+            <!-- Y ticks: 0..20, 26px per 5 => 5.2px per unit -->
+            <text x="38" y="38" text-anchor="end" font-size="11" fill="var(--text-muted)">20</text>
+            <text x="38" y="64" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-red)">15</text>
+            <text x="38" y="90" text-anchor="end" font-size="11" fill="var(--text-muted)">10</text>
+            <text x="38" y="116" text-anchor="end" font-size="11" fill="var(--text-muted)">5</text>
+            <text x="38" y="141" text-anchor="end" font-size="11" fill="var(--text-muted)">0</text>
+
+            <!-- Pass mark at 15 (y=60) -->
+            <line x1="46" y1="60" x2="316" y2="60" stroke="var(--accent-red)" stroke-width="1.8" stroke-dasharray="5 3"/>
+            <text x="54" y="52" font-size="11.5" font-weight="700" font-style="italic" fill="var(--accent-red)">及格线：15 单</text>
+
+            <!-- Bar 1: 4 (h=21, y=117) -->
+            <rect x="74" y="117" width="46" height="21" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+            <text x="97" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">4</text>
+            <text x="97" y="94" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-red)">✗</text>
+            <text x="97" y="154" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">$90 / 周</text>
+            <text x="97" y="168" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">测试 1</text>
+
+            <!-- Bar 2: 19 (h=99, y=39) -->
+            <rect x="160" y="39" width="46" height="99" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.4"/>
+            <text x="183" y="32" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">19</text>
+            <text x="183" y="84" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">✓</text>
+            <text x="183" y="154" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">$60 / 周</text>
+            <text x="183" y="168" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">测试 2</text>
+
+            <!-- Bar 3: 17 (h=88, y=50) -->
+            <rect x="246" y="50" width="46" height="88" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.4"/>
+            <text x="269" y="43" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)">17</text>
+            <text x="269" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">✓</text>
+            <text x="269" y="154" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">$60 / 周</text>
+            <text x="269" y="168" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">测试 3（复现）</text>
+
+            <text x="181" y="182" text-anchor="middle" font-size="10.5" font-style="italic" fill="var(--text-muted)">每轮 8 周内的真实预订量</text>
+          </svg>
+          <figcaption class="diagram-caption">单变量调价 + 重复验证后再投入资本（Bookings in eight weeks）</figcaption>
+        </figure>
+      </div>
+      <div class="case-outcome">
+        <strong>案例要点：</strong>零库存启动（先卖再买二手）→ 精准投放游客而非熟人 → 事前设定 15 单及格线 → 60 咨询证明需求真、4 单定位定价高 → 单变量降价至 $60 过线 → 第三轮复现 17 单后才投入 $3,000 采购。
+      </div>
+    </section>
+
+    <!-- 14: Worked Case 2 -->
+    <section class="chapter worked-case" id="ch-14">
+      <div class="chapter-header">
+        <span class="chapter-num">14</span>
+        <h2 class="chapter-title">实战案例 2：桌游咖啡馆</h2>
+        <span class="chapter-en">Worked Case: The Board-Game Café</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>奥斯卡（Oscar）想开一家按桌位收费的桌游咖啡馆。签约租店加装修大概需要投入 <strong>12 万美元</strong>。他算了一笔账：平均每晚必须有大约 <strong>30 位不是自己朋友的付费顾客</strong>，而且还得有足够多的回头客周复一周地坐满桌子，这门生意才能转得起来。</p>
+          <p>他没有直接签租约，而是以每晚 <strong>100 美元</strong>的价格租下一家酒吧的后厅，连续 <strong>6 个周四晚上</strong>自带桌游开局。开始前，他写下了明确的及格线：<strong>每晚平均 30 名付费陌生客（每人 8 美元），且其中三分之一在一个月内复购回头</strong>。第一晚乍看像场大胜利，屋里足足来了 38 个人；但其中 <strong>31 人都是他的朋友</strong>，按事前规矩他只统计陌生客。六周下来，陌生客场均只有约 <strong>9 人</strong>，且回头率大约只有<strong>十分之一</strong>。</p>
+          <p>实验前他只允许自己调整一次变量：把场次改到<strong>周六晚上连办三周</strong>。结果陌生客也只涨到每晚约 <strong>11 人</strong>。来的陌生人玩得都很开心，但人数远远不够，回头客更是寥寥无几。这正是整门生意生死攸关的核心假设，所以奥斯卡果断<strong>止损放弃</strong>。他总共只花了 <strong>900 美元</strong>和九个晚上，省下了 <strong>12 万美元</strong>和好几年的光阴。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 194" role="img" aria-label="桌游咖啡馆九晚测试柱状图：及格线为每晚 30 名陌生客，首晚虽有 38 人但含 31 名朋友；6 个周四场均约 9 名陌生客，3 个周六场均约 11 名陌生客，仅花 900 美元即果断止损">
+            <!-- Axes -->
+            <line x1="42" y1="22" x2="42" y2="140" stroke="var(--ink)" stroke-width="1.4"/>
+            <line x1="42" y1="140" x2="318" y2="140" stroke="var(--ink)" stroke-width="1.4"/>
+            <!-- Y ticks: 0..40, 28px per 10 => 2.8px per person -->
+            <text x="34" y="32" text-anchor="end" font-size="11" fill="var(--text-muted)">40</text>
+            <text x="34" y="60" text-anchor="end" font-size="11" font-weight="700" fill="var(--accent-red)">30</text>
+            <text x="34" y="88" text-anchor="end" font-size="11" fill="var(--text-muted)">20</text>
+            <text x="34" y="116" text-anchor="end" font-size="11" fill="var(--text-muted)">10</text>
+            <text x="34" y="143" text-anchor="end" font-size="11" fill="var(--text-muted)">0</text>
+
+            <!-- Pass mark at 30 (y=56) -->
+            <line x1="42" y1="56" x2="318" y2="56" stroke="var(--accent-red)" stroke-width="1.8" stroke-dasharray="5 3"/>
+            <text x="314" y="48" text-anchor="end" font-size="11.5" font-weight="700" font-style="italic" fill="var(--accent-red)">及格线：30 名陌生客</text>
+
+            <!-- Night 1 stacked: 7 strangers (h=20, y=120) + 31 friends (h=87, y=33) -->
+            <rect x="52" y="33" width="18" height="87" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <rect x="52" y="120" width="18" height="20" fill="var(--ink)"/>
+            <text x="76" y="72" font-size="10.5" font-style="italic" fill="var(--text-muted)">朋友：31 人</text>
+            <text x="76" y="85" font-size="10" fill="var(--text-muted)">（不计入）</text>
+
+            <!-- Nights 2-6 Thursdays: 9, 10, 8, 11, 9 -->
+            <rect x="78" y="115" width="18" height="25" fill="var(--ink)"/>
+            <rect x="104" y="112" width="18" height="28" fill="var(--ink)"/>
+            <rect x="130" y="118" width="18" height="22" fill="var(--ink)"/>
+            <rect x="156" y="109" width="18" height="31" fill="var(--ink)"/>
+            <rect x="182" y="115" width="18" height="25" fill="var(--ink)"/>
+
+            <!-- Divider between Thu & Sat -->
+            <line x1="214" y1="88" x2="214" y2="168" stroke="var(--border)" stroke-width="1.3"/>
+
+            <!-- Nights 7-9 Saturdays: 10, 12, 11 -->
+            <rect x="226" y="112" width="18" height="28" fill="var(--accent-red)"/>
+            <rect x="252" y="106" width="18" height="34" fill="var(--accent-red)"/>
+            <rect x="278" y="109" width="18" height="31" fill="var(--accent-red)"/>
+
+            <!-- Group labels -->
+            <text x="126" y="156" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink)">周四场</text>
+            <text x="126" y="170" text-anchor="middle" font-size="10.5" font-style="italic" fill="var(--text-muted)">均约 9 人</text>
+            <text x="261" y="156" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">周六场</text>
+            <text x="261" y="170" text-anchor="middle" font-size="10.5" font-style="italic" fill="var(--accent-red)">均约 11 人</text>
+
+            <text x="180" y="188" text-anchor="middle" font-size="11" font-weight="700" font-style="italic" fill="var(--ink)">仅花费 $900（而非 $120,000）</text>
+          </svg>
+          <figcaption class="diagram-caption">剔除熟人水分、严格执行止损线（$900 spent instead of $120,000）</figcaption>
+        </figure>
+      </div>
+      <div class="case-outcome">
+        <strong>案例要点：</strong>租酒吧后厅 $100/晚替代 $120,000 重资产开店 → 严格排除 31 名熟人、只计陌生客与复购率 → 仅允许 1 次变量调整（周四改周六）→ 核心假设依然证伪，果断止损。
+      </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="chapter" id="ch-15">
+      <div class="chapter-header">
+        <span class="chapter-num">15</span>
+        <h2 class="chapter-title">把对你不利的证据立刻记下来</h2>
+        <span class="chapter-en">Write Down What Goes Against You</span>
+      </div>
+      <div class="chapter-body">
+        <div class="prose">
+          <p>当你珍视一个想法时，<strong>反对它的证据是最容易被遗忘的东西</strong>。你会牢牢记住那个夸它好用的顾客，记住那个说“我会买”的朋友；但那个嫌太贵的人，或者整周无人报名的尴尬记录，不出几天就会从记忆里悄然淡去。</p>
+          <p><strong>查尔斯·达尔文（Charles Darwin）</strong>非常清楚自己的这个弱点。他在自传中写道，自己多年来始终恪守一条“黄金法则”：每当遇到与自己理论相悖的事实或观察时，他都会<strong>立刻动手写下来</strong>——因为他发现，这些反面事实比支持自己的证据更容易从记忆中溜走。正因如此，等到他的理论正式出版时，外界提出的绝大多数反对意见，他早已注意到并设法回应过了。</p>
+        </div>
+        <figure class="diagram-box">
+          <svg viewBox="0 0 340 194" role="img" aria-label="支持与反对证据记录本对照：支持想法的赞美天生容易记住，反对想法的批评与零报名必须当场写下">
+            <rect x="14" y="12" width="312" height="170" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+            <!-- Header -->
+            <rect x="14" y="12" width="150" height="26" fill="var(--surface-muted)"/>
+            <rect x="164" y="12" width="162" height="26" fill="var(--highlight-fill)"/>
+            <line x1="14" y1="38" x2="326" y2="38" stroke="var(--ink)" stroke-width="1.3"/>
+            <line x1="164" y1="12" x2="164" y2="182" stroke="var(--ink)" stroke-width="1.4"/>
+            <text x="89" y="29" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-muted)">支持想法的证据</text>
+            <text x="245" y="29" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">反对想法的证据</text>
+
+            <!-- Notebook lines (24px per row: 62, 86, 110, 134, 158) -->
+            <g stroke="var(--border)" stroke-width="1">
+              <line x1="14" y1="62" x2="326" y2="62"/>
+              <line x1="14" y1="86" x2="326" y2="86"/>
+              <line x1="14" y1="110" x2="326" y2="110"/>
+              <line x1="14" y1="134" x2="326" y2="134"/>
+              <line x1="14" y1="158" x2="326" y2="158"/>
+            </g>
+
+            <!-- Left entries -->
+            <text x="26" y="55" font-size="11.5" font-style="italic" fill="var(--text-muted)">朋友很喜欢</text>
+            <text x="26" y="79" font-size="11.5" font-style="italic" fill="var(--text-muted)">“我会买的”</text>
+
+            <!-- Right entries -->
+            <text x="176" y="55" font-size="12" font-weight="600" fill="var(--ink)">“太贵了”</text>
+            <text x="176" y="79" font-size="12" font-weight="600" fill="var(--ink)">这周零报名</text>
+            <text x="176" y="103" font-size="12" font-weight="600" fill="var(--ink)">没有再回头</text>
+            <text x="176" y="127" font-size="12" font-weight="600" fill="var(--ink)">选了竞争对手</text>
+            <text x="176" y="151" font-size="12" font-weight="600" fill="var(--ink)">来的都是朋友</text>
+
+            <!-- Footer row -->
+            <text x="89" y="174" text-anchor="middle" font-size="11" font-style="italic" fill="var(--text-muted)">天生容易记住</text>
+            <text x="245" y="174" text-anchor="middle" font-size="11.5" font-style="italic" font-weight="700" fill="var(--accent-red)">必须当场写下</text>
+          </svg>
+          <figcaption class="diagram-caption">达尔文的反证记录黄金法则（For the idea vs. Against the idea）</figcaption>
+        </figure>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">RULE · 行动法则</span>
+        <p class="rule-text">专门留出一页纸，用来记录所有对你想法不利的结果——每出现一条就当场写下，绝不给自己留时间去替它找借口圆场。</p>
+      </div>
+    </section>
+
+    <!-- 13 Rules Summary -->
+    <section class="summary-card" id="summary">
+      <h2>★ 科学验证商业想法 · 13 条核心法则速览</h2>
+      <ol class="rules-grid">
+        <li><span class="r-num">01</span><span class="r-topic">信念与可测断言</span><span class="r-desc">用一句话写清“谁会做什么、多少人做、截止何时”，让真实结果有机会证明你错。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">先测致命假设</span><span class="r-desc">列出所有必要前提，优先验证“一旦出错就沉船且目前证据最少”的那条假设。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">先写及格线</span><span class="r-desc">测试开始前白纸黑字定好通过与失败的门槛，看到数据后绝不挪动标准。</span></li>
+        <li><span class="r-num">04</span><span class="r-topic">寻找反证结果</span><span class="r-desc">把测试设计成有可能失败；若每种结果都让你满意，它什么也没检验。</span></li>
+        <li><span class="r-num">05</span><span class="r-topic">口头与真掏钱</span><span class="r-desc">不统计赞美和口头承诺，只统计付出金钱、时间或精力的真实行动（如定金）。</span></li>
+        <li><span class="r-num">06</span><span class="r-topic">先卖再造</span><span class="r-desc">动手搭建前，用最省钱的方式验证付费意愿——哪怕早期全靠幕后手工交付。</span></li>
+        <li><span class="r-num">07</span><span class="r-topic">设置对照组</span><span class="r-desc">不孤立评判单一数据，将两个版本同时展示给同类人群做并行对照。</span></li>
+        <li><span class="r-num">08</span><span class="r-topic">单变量改动</span><span class="r-desc">对比版本时每次只改一个要素，才能确切知道究竟是什么带来了变化。</span></li>
+        <li><span class="r-num">09</span><span class="r-topic">警惕小样本运气</span><span class="r-desc">持续跑到较弱版本也至少有 12 单成交或报名，否则 2:1 领先也可能是运气。</span></li>
+        <li><span class="r-num">10</span><span class="r-topic">问对目标人群</span><span class="r-desc">只在真正会买单的目标客户群中测试，而非顺手问亲友或既有粉丝。</span></li>
+        <li><span class="r-num">11</span><span class="r-topic">重复验证</span><span class="r-desc">投真金白银前，换一批新用户重跑同样测试；二次依然成立才值得下注。</span></li>
+        <li><span class="r-num">12</span><span class="r-topic">止损还是微调</span><span class="r-desc">失败后先定位错的是哪条假设：无需求就果断止损，条款不合则单变量微调再测。</span></li>
+        <li><span class="r-num">15</span><span class="r-topic">记录反面证据</span><span class="r-desc">专设一页当场记下所有不利结果，在替它找借口圆场之前把反证锁进纸面。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Images -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（8 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure>
+          <img src="./images/01_HZ-5aEeW0AEuuPm.jpg" alt="How to Use the Scientific Method to Test a Business Idea Page 1" loading="lazy">
+          <figcaption>第 1 页：导言 / 01 信念与可检验断言</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/02_HZ-5agnWcAAjmyG.jpg" alt="How to Use the Scientific Method to Test a Business Idea Page 2" loading="lazy">
+          <figcaption>第 2 页：02 先测致命假设 / 03 先写及格线 / 04 寻找反证（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/03_HZ-5a9aWkAAru84.jpg" alt="How to Use the Scientific Method to Test a Business Idea Page 3" loading="lazy">
+          <figcaption>第 3 页：04 寻找反证（下） / 05 口头与真掏钱 / 06 先卖再造（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/04_HZ-5bZRXsAAWiK9.jpg" alt="How to Use the Scientific Method to Test a Business Idea Page 4" loading="lazy">
+          <figcaption>第 4 页：06 先卖再造（下） / 07 设置对照组 / 08 单变量改动（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/05_HZ-5b3KWoAAKjWq.jpg" alt="How to Use the Scientific Method to Test a Business Idea Page 5" loading="lazy">
+          <figcaption>第 5 页：08 单变量改动（下） / 09 警惕小样本运气 / 10 问对目标人群（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/06_HZ-5cTLWIAARsmY.jpg" alt="How to Use the Scientific Method to Test a Business Idea Page 6" loading="lazy">
+          <figcaption>第 6 页：10 问对目标人群（下） / 11 重复验证 / 12 止损还是微调（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/07_HZ-5cw3XkAE6-1e.jpg" alt="How to Use the Scientific Method to Test a Business Idea Page 7" loading="lazy">
+          <figcaption>第 7 页：12 止损还是微调（下） / 13 案例：母婴租赁 / 14 案例：桌游咖啡馆（上）</figcaption>
+        </figure>
+        <figure>
+          <img src="./images/08_HZ-5dMkXcAAn-r3.jpg" alt="How to Use the Scientific Method to Test a Business Idea Page 8" loading="lazy">
+          <figcaption>第 8 页：14 案例：桌游咖啡馆（下） / 15 记录反面证据</figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）《How to Use the Scientific Method to Test a Business Idea》图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>

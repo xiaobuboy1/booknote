@@ -1,0 +1,2592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>一页看完 40 个思维模型：《40 Mental Models on One Page》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-orange-light: #e57a1f;
+      --accent-orange-dark: #f29a4b;
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-orange: var(--accent-orange-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-orange: var(--accent-orange-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-orange: light-dark(var(--accent-orange-light), var(--accent-orange-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent-red);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 36px 24px 80px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .breadcrumb:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    /* Header / Book Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 168px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .hero-cover-link {
+      display: block;
+    }
+
+    .hero-cover {
+      width: 168px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      transition: transform 0.2s ease;
+    }
+
+    .hero-cover:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 31px;
+      line-height: 1.28;
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    .hero-meta a {
+      color: var(--accent-red);
+      text-decoration: none;
+    }
+
+    .hero-meta a:hover {
+      text-decoration: underline;
+    }
+
+    /* Quick TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+    }
+
+    .toc-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+      letter-spacing: 0.06em;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-list a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .toc-list a .num {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .toc-list a:hover {
+      background: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .toc-list a:hover .num {
+      color: #ffffff;
+    }
+
+    /* Section Cards */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 30px;
+      margin-bottom: 26px;
+      scroll-margin-top: 20px;
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .chapter-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .chapter-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-left: auto;
+      font-style: italic;
+    }
+
+    .group-intro {
+      margin: 0 0 14px;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    .group-subnav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .group-subnav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      padding: 3px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .group-subnav a span {
+      color: var(--accent-red);
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .group-subnav a:hover {
+      border-color: var(--accent-red);
+      color: var(--accent-red);
+    }
+
+    /* Interactive Wheel Section */
+    .wheel-layout {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .wheel-stage {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    #models-wheel {
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      user-select: none;
+    }
+
+    .wheel-chord {
+      fill: none;
+      stroke: var(--ink);
+      stroke-width: 0.9;
+      opacity: 0.24;
+      transition: opacity 0.16s ease, stroke 0.16s ease, stroke-width 0.16s ease;
+    }
+
+    .wheel-chord.dim {
+      opacity: 0.05;
+    }
+
+    .wheel-chord.active {
+      stroke: var(--accent-red);
+      stroke-width: 2.1;
+      opacity: 0.92;
+    }
+
+    .wheel-node {
+      cursor: pointer;
+    }
+
+    .wheel-node circle {
+      fill: var(--ink);
+      transition: r 0.14s ease, fill 0.14s ease;
+    }
+
+    .wheel-node text {
+      fill: var(--text);
+      font-size: 9.2px;
+      font-family: var(--font-sans);
+      transition: fill 0.14s ease, opacity 0.14s ease;
+    }
+
+    .wheel-node.dim text {
+      opacity: 0.3;
+    }
+
+    .wheel-node.active circle,
+    .wheel-node.peer circle {
+      fill: var(--accent-red);
+    }
+
+    .wheel-node.active text {
+      fill: var(--accent-red);
+      font-weight: 700;
+    }
+
+    .wheel-node.peer text {
+      fill: var(--accent-orange);
+      font-weight: 700;
+    }
+
+    .wheel-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .wheel-inspector {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--accent-red);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .wheel-inspector-kicker {
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      color: var(--accent-red);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .wheel-inspector h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 18px;
+    }
+
+    .wheel-inspector p {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .wheel-inspector-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .combo-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .combo-list li {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    .combo-list strong {
+      color: var(--accent-red);
+    }
+
+    /* 40 Model Cards Grid */
+    .models-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .model-card {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      scroll-margin-top: 24px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .model-card:target {
+      border-color: var(--accent-red);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-red) 18%, transparent);
+    }
+
+    .model-card:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    .model-head {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .model-num {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--accent-red);
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .model-titles {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 10px;
+    }
+
+    .model-titles h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .model-en {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .model-diagram {
+      margin: 0 0 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .model-diagram svg {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .model-orig {
+      margin: 0 0 8px;
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    .model-detail {
+      margin: 0 0 12px;
+      font-size: 13.8px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      flex-grow: 1;
+    }
+
+    .model-rule {
+      font-size: 13.2px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      background: var(--surface);
+      border-left: 3px solid var(--accent-red);
+      margin-bottom: 10px;
+      line-height: 1.55;
+    }
+
+    .model-rule .tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-red);
+      margin-right: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    .model-partners {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .partners-label {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .partner-pill {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 11.8px;
+      transition: all 0.15s ease;
+    }
+
+    .partner-pill:hover {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #ffffff;
+    }
+
+    /* Rule Box - BookNote style */
+    .rule-box {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-top: 1.5px solid var(--rule-line);
+      border-bottom: 1.5px solid var(--rule-line);
+      text-align: center;
+      background: color-mix(in srgb, var(--surface-muted) 55%, transparent);
+    }
+
+    .rule-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+
+    .rule-text {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Summary Table */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 30px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+      scroll-margin-top: 20px;
+    }
+
+    .summary-card h2 {
+      margin: 0 0 14px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .summary-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12.5px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #ffffff;
+    }
+
+    .rules-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .summary-40 li {
+      display: grid;
+      grid-template-columns: 34px 86px 175px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      font-size: 14px;
+    }
+
+    .summary-40 li.hidden {
+      display: none;
+    }
+
+    .summary-40 .r-num {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    .summary-40 .r-group {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 1px 8px;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .summary-40 .r-topic {
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      line-height: 1.35;
+    }
+
+    .summary-40 .r-topic:hover {
+      color: var(--accent-red);
+      text-decoration: underline;
+    }
+
+    .summary-40 .r-topic small {
+      display: block;
+      font-weight: 400;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .summary-40 .r-desc {
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    /* Original Images Collapsible */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 28px;
+      scroll-margin-top: 20px;
+    }
+
+    details.originals summary {
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.originals summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.originals summary::after {
+      content: "展开原图 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+
+    details.originals[open] summary::after {
+      content: "收起原图 ▴";
+    }
+
+    .originals-note {
+      margin: 12px 0 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .originals-single figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .originals-single img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .originals-single figcaption {
+      padding: 12px 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .originals-single figcaption a {
+      color: var(--accent-red);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .originals-single figcaption a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 840px) {
+      .wheel-layout {
+        grid-template-columns: 1fr;
+      }
+      .models-grid {
+        grid-template-columns: 1fr;
+      }
+      .model-card:last-child:nth-child(odd) {
+        grid-column: auto;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-cover {
+        margin: 0 auto;
+        width: 148px;
+      }
+
+      .hero-meta {
+        justify-content: center;
+      }
+
+      .chapter,
+      .summary-card {
+        padding: 22px 16px;
+      }
+
+      .chapter-en {
+        display: none;
+      }
+
+      .summary-40 li {
+        grid-template-columns: 30px 1fr;
+      }
+
+      .summary-40 .r-group {
+        justify-self: start;
+      }
+
+      .summary-40 .r-topic,
+      .summary-40 .r-desc {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111111;
+      }
+      .toc, .summary-filters, details.originals {
+        display: none;
+      }
+      .chapter, .model-card {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回精选图文读书笔记书架</a>
+
+    <!-- Hero -->
+    <header class="hero">
+      <a class="hero-cover-link" href="#originals" title="查看高清原图">
+        <img class="hero-cover" src="./images/01_Ha4uAqYWMAAcZXK.jpg" alt="40 Mental Models on One Page 原图缩略图">
+      </a>
+      <div>
+        <div class="hero-kicker">BookNote 读书笔记 · 中文精译版</div>
+        <h1>一页看完 40 个思维模型</h1>
+        <p class="hero-subtitle">
+          <em>40 Mental Models on One Page</em><br>
+          推理思维、证据概率、决策制定、判断误区、系统思维、增长规律、群体市场与自然法则——8 大跨学科领域 40 个核心模型与协同关系轮盘全景精解
+        </p>
+        <div class="hero-meta">
+          <span>结构：8 大主题 × 5 个模型 = 40 个思维模型</span>
+          <span>笔记来源：<a href="https://x.com/BookNoteApp/status/2138697469995130931" target="_blank" rel="noopener">@BookNoteApp（X 帖子）</a></span>
+          <span>发布时间：2026-12-31</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Quick TOC -->
+    <nav class="toc" aria-label="章节与分类目录">
+      <p class="toc-title">全景快速导航</p>
+      <ul class="toc-list">
+        <li><a href="#wheel-section"><span class="num">◎</span> 40 模型关系轮盘</a></li>
+        <li><a href="#group-1"><span class="num">01</span> 推理与思维</a></li>
+        <li><a href="#group-2"><span class="num">02</span> 证据与概率</a></li>
+        <li><a href="#group-3"><span class="num">03</span> 决策制定</a></li>
+        <li><a href="#group-4"><span class="num">04</span> 判断误区</a></li>
+        <li><a href="#group-5"><span class="num">05</span> 系统思维</a></li>
+        <li><a href="#group-6"><span class="num">06</span> 增长规律</a></li>
+        <li><a href="#group-7"><span class="num">07</span> 群体与市场</a></li>
+        <li><a href="#group-8"><span class="num">08</span> 自然法则</a></li>
+        <li><a href="#summary"><span class="num">★</span> 40 模型速查总表</a></li>
+        <li><a href="#originals"><span class="num">🖼</span> 英文高清原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- Interactive Wheel Overview -->
+    <section class="chapter" id="wheel-section">
+      <div class="chapter-header">
+        <span class="chapter-num">◎</span>
+        <h2 class="chapter-title">40 个思维模型协同关系轮盘</h2>
+        <span class="chapter-en">Each line in the wheel joins two models that work well together.</span>
+      </div>
+      <p class="group-intro">原图中央的核心设计在于：<strong>轮盘中的每一条连线，都连接着两个组合使用威力倍增的模型</strong>。真正的高手不会孤立地套用单个概念，而是将跨学科模型编织成格栅（查理·芒格称之为「多元思维模型格栅」）。悬停或点击轮盘上任意节点，即可高亮它的协同搭档并直达详解卡片。</p>
+      <div class="wheel-layout">
+        <div class="wheel-stage">
+          <svg id="models-wheel" viewBox="-265 -265 530 530" role="img" aria-label="40 个思维模型协同关系轮盘图"></svg>
+        </div>
+        <div class="wheel-sidebar">
+          <div class="wheel-inspector" id="wheel-inspector">
+            <div class="wheel-inspector-kicker">交互提示 · 悬停或点击节点查看配对</div>
+            <h3 id="wi-title">点亮你的思维模型格栅</h3>
+            <p id="wi-desc">将鼠标移至左侧轮盘的任意模型名称，即可高亮显示原图中与它相连的协同模型，点击节点直接滚动至该模型精讲卡片。</p>
+            <div class="wheel-inspector-links" id="wi-links"></div>
+          </div>
+          <ul class="combo-list">
+            <li><strong>防灾铁三角：</strong>逆向思维 + 安全边际 + 幸存者偏差——先看清失败者如何出局，再预留不被击垮的缓冲。</li>
+            <li><strong>动态系统组：</strong>二阶思维 + 反馈回路 + 激励机制——看懂规则奖励什么，以及它在多轮循环后如何自我放大。</li>
+            <li><strong>破局增长组：</strong>临界质量 + 活化能 + 网络效应——集中火力跨过初始门槛，让系统进入自我维持的正反馈。</li>
+            <li><strong>理性校准组：</strong>基础比率 + 贝叶斯更新 + 地图不是疆域——用统计基准打底，随真实世界新证据持续修正判断。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    
+    <!-- Group 01: Reasoning -->
+    <section class="chapter" id="group-1">
+      <div class="chapter-header">
+        <span class="chapter-num">01</span>
+        <h2 class="chapter-title">推理与思维</h2>
+        <span class="chapter-en">Reasoning · 5 Models</span>
+      </div>
+      <p class="group-intro">一切高质量决策的起点都是清晰的思考。这 5 个模型帮你剥离噪音与成见、预演连锁后果，并不断用真实世界校准头脑中的假设。</p>
+      <div class="group-subnav" aria-label="推理与思维模型快捷跳转">
+          <a href="#m01"><span>01</span>第一性原理</a>
+          <a href="#m02"><span>02</span>逆向思维</a>
+          <a href="#m03"><span>03</span>二阶思维</a>
+          <a href="#m04"><span>04</span>奥卡姆剃刀</a>
+          <a href="#m05"><span>05</span>地图不是疆域</a>
+      </div>
+      <div class="models-grid">
+        
+        <article class="model-card" id="m01">
+          <div class="model-head">
+            <span class="model-num">01</span>
+            <div class="model-titles">
+              <h3>第一性原理</h3>
+              <span class="model-en">First principles</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="第一性原理：拆解为底层基石事实再重构答案">
+          <rect x="18" y="16" width="66" height="34" rx="5" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.3" stroke-dasharray="3 2"/>
+          <text x="51" y="37" text-anchor="middle" font-size="11" fill="var(--text-muted)">复杂表象</text>
+          <path d="M 88 33 L 106 33 M 102 29 L 107 33 L 102 37" fill="none" stroke="var(--ink)" stroke-width="1.4"/>
+          <rect x="112" y="68" width="38" height="22" rx="4" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.3"/>
+          <text x="131" y="83" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">事实1</text>
+          <rect x="156" y="68" width="38" height="22" rx="4" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.3"/>
+          <text x="175" y="83" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">事实2</text>
+          <rect x="200" y="68" width="38" height="22" rx="4" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.3"/>
+          <text x="219" y="83" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">事实3</text>
+          <path d="M 131 66 L 175 44 L 219 66 M 175 66 L 175 44" fill="none" stroke="var(--accent-red)" stroke-width="1.4"/>
+          <rect x="138" y="14" width="74" height="28" rx="5" fill="var(--accent-red)"/>
+          <text x="175" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">重构新解</text>
+          <text x="51" y="72" text-anchor="middle" font-size="10" fill="var(--text-muted)">层层剥离假设</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>把一个问题拆解到你确信为真的最基本事实，再仅仅从这些事实出发重新构建你的答案。</p>
+          <p class="model-detail">拒绝「别人一直这么做」的类比思维，剥离惯例、包装和未经检验的前提，回归物理、经济或逻辑上不可再分的基石重新推导。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 遇到僵局时先问：撇开行业惯例，这件事绝对成立的底层事实究竟是什么？</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m04" title="Occam&#x27;s razor">04 奥卡姆剃刀</a> <a class="partner-pill" href="#m05" title="The map is not the territory">05 地图不是疆域</a>
+          </div>
+        </article>
+        <article class="model-card" id="m02">
+          <div class="model-head">
+            <span class="model-num">02</span>
+            <div class="model-titles">
+              <h3>逆向思维</h3>
+              <span class="model-en">Inversion</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="逆向思维：先识别失败雷区，再绕开直达目标">
+          <circle cx="30" cy="56" r="6" fill="var(--ink)"/>
+          <text x="30" y="78" text-anchor="middle" font-size="10" fill="var(--text-muted)">起点</text>
+          <circle cx="228" cy="56" r="8" fill="none" stroke="var(--accent-red)" stroke-width="2"/>
+          <circle cx="228" cy="56" r="3.5" fill="var(--accent-red)"/>
+          <text x="228" y="78" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-red)">目标</text>
+          <path d="M 38 56 Q 130 12, 218 52" fill="none" stroke="var(--ink)" stroke-width="2"/>
+          <path d="M 213 46 L 219 52 L 211 54" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+          <text x="130" y="24" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink)">避雷路径</text>
+          <path d="M 38 58 Q 128 96, 174 78" fill="none" stroke="var(--accent-red)" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <g stroke="var(--accent-red)" stroke-width="2">
+            <line x1="94" y1="68" x2="104" y2="78"/><line x1="104" y1="68" x2="94" y2="78"/>
+            <line x1="148" y1="74" x2="158" y2="84"/><line x1="158" y1="74" x2="148" y2="84"/>
+          </g>
+          <text x="130" y="100" text-anchor="middle" font-size="10" fill="var(--accent-red)">反向标出必败陷阱 ×</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>先问什么会导致你在这个目标上彻底失败，然后再制定计划去避开那些事。</p>
+          <p class="model-detail">很多时候「如何成功」模糊不清，但「如何搞砸」一清二楚。把所有确定导致失败的雷区提前列出来并逐一排除，剩下的路自然通向稳健结果。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 立目标前先写一份《必败清单》：避开愚蠢，往往比追求聪明更有效。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m15" title="Margin of safety">15 安全边际</a> <a class="partner-pill" href="#m20" title="Survivorship bias">20 幸存者偏差</a>
+          </div>
+        </article>
+        <article class="model-card" id="m03">
+          <div class="model-head">
+            <span class="model-num">03</span>
+            <div class="model-titles">
+              <h3>二阶思维</h3>
+              <span class="model-en">Second-order thinking</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="二阶思维：从决策看到一阶结果再推演二阶与三阶后果">
+          <rect x="14" y="40" width="44" height="28" rx="5" fill="var(--ink)"/>
+          <text x="36" y="58" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--surface)">决策</text>
+          <line x1="60" y1="54" x2="86" y2="54" stroke="var(--ink)" stroke-width="1.6"/>
+          <polygon points="86,50 93,54 86,58" fill="var(--ink)"/>
+          <rect x="95" y="38" width="54" height="32" rx="5" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.3"/>
+          <text x="122" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">一阶结果</text>
+          <text x="122" y="64" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">短期甜头</text>
+          <path d="M 151 48 L 182 28 M 151 60 L 182 80" fill="none" stroke="var(--accent-red)" stroke-width="1.6"/>
+          <rect x="184" y="14" width="64" height="28" rx="5" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.5"/>
+          <text x="216" y="32" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-red)">二阶连锁 A</text>
+          <rect x="184" y="66" width="64" height="28" rx="5" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.5"/>
+          <text x="216" y="84" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-red)">二阶反弹 B</text>
+          <text x="167" y="58" text-anchor="middle" font-size="9.5" fill="var(--accent-red)">然后呢?</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>不要只盯着决策带来的第一个直接结果，还要继续追问：这个结果接下来又会引发什么？</p>
+          <p class="model-detail">一阶结果往往立竿见影且诱人（比如靠大幅降价冲量），但二阶、三阶后果（品牌贬值、对手价格战、老客流失）才决定长期成败。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 做完任何判断后，强制多问一句：「然后呢？」至少往后推演两步。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m21" title="Feedback loops">21 反馈回路</a> <a class="partner-pill" href="#m31" title="Incentives">31 激励机制</a> <a class="partner-pill" href="#m13" title="Reversible decisions">13 可逆决策</a>
+          </div>
+        </article>
+        <article class="model-card" id="m04">
+          <div class="model-head">
+            <span class="model-num">04</span>
+            <div class="model-titles">
+              <h3>奥卡姆剃刀</h3>
+              <span class="model-en">Occam&#x27;s razor</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="奥卡姆剃刀：剔除多余复杂假设，优先选择最简路径">
+          <circle cx="28" cy="64" r="6" fill="var(--ink)"/>
+          <text x="28" y="86" text-anchor="middle" font-size="10" fill="var(--text-muted)">现象</text>
+          <circle cx="230" cy="64" r="6" fill="var(--accent-red)"/>
+          <text x="230" y="86" text-anchor="middle" font-size="10" fill="var(--accent-red)">结论</text>
+          <path d="M 34 60 C 56 14, 90 14, 114 44 C 138 14, 182 14, 224 60" fill="none" stroke="var(--text-muted)" stroke-width="1.3" stroke-dasharray="4 3"/>
+          <circle cx="74" cy="24" r="3" fill="var(--text-muted)"/>
+          <circle cx="114" cy="44" r="3" fill="var(--text-muted)"/>
+          <circle cx="162" cy="24" r="3" fill="var(--text-muted)"/>
+          <line x1="108" y1="14" x2="150" y2="48" stroke="var(--accent-red)" stroke-width="1.8"/>
+          <text x="130" y="14" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">多重复杂假设（先剃除）</text>
+          <line x1="36" y1="64" x2="220" y2="64" stroke="var(--ink)" stroke-width="2.4"/>
+          <text x="130" y="84" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">最少假设 · 优先验证</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>当多种解释同样贴合现有事实时，优先从需要假设最少的那一个开始。</p>
+          <p class="model-detail">每多叠加一个未经证实的假设，推理链条出错的概率就会成倍放大。先验证最简洁、直接的解释，别在排除简单原因前就编造复杂阴谋。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 如无必要，勿增实体：先排查最简单的解释，验证失败后再引入复杂假设。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m01" title="First principles">01 第一性原理</a> <a class="partner-pill" href="#m10" title="Correlation and causation">10 相关与因果</a> <a class="partner-pill" href="#m16" title="Confirmation bias">16 确认偏误</a>
+          </div>
+        </article>
+        <article class="model-card" id="m05">
+          <div class="model-head">
+            <span class="model-num">05</span>
+            <div class="model-titles">
+              <h3>地图不是疆域</h3>
+              <span class="model-en">The map is not the territory</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="地图不是疆域：简化网格地图不等同于复杂起伏的真实世界">
+          <g transform="translate(18,22)">
+            <rect x="0" y="0" width="84" height="58" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+            <line x1="28" y1="0" x2="28" y2="58" stroke="var(--border)" stroke-width="1"/>
+            <line x1="56" y1="0" x2="56" y2="58" stroke="var(--border)" stroke-width="1"/>
+            <line x1="0" y1="29" x2="84" y2="29" stroke="var(--border)" stroke-width="1"/>
+            <polyline points="12,44 38,24 72,18" fill="none" stroke="var(--accent-red)" stroke-width="2"/>
+            <text x="42" y="74" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">简化地图 / 模型</text>
+          </g>
+          <text x="128" y="57" text-anchor="middle" font-size="18" font-weight="700" fill="var(--accent-red)">≠</text>
+          <g transform="translate(152,22)">
+            <rect x="0" y="0" width="90" height="58" rx="4" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.4"/>
+            <path d="M 4 50 L 22 24 L 38 38 L 56 14 L 74 34 L 86 26 L 86 54 L 4 54 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+            <circle cx="70" cy="14" r="5" fill="var(--accent-orange)"/>
+            <text x="45" y="74" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">真实复杂疆域</text>
+          </g>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>每一份计划、模型或描述都会省略某些细节，因此必须不断拿它去和真实情况核对。</p>
+          <p class="model-detail">地图之所以有用，恰恰因为它做了简化；但也正因简化，它会遗漏坑洼、变化与例外。报表、KPI、商业计划书都是地图，一线现实才是疆域。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 尊重模型但别迷信模型——当地图与实地冲突时，永远相信实地。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m01" title="First principles">01 第一性原理</a> <a class="partner-pill" href="#m07" title="Bayesian updating">07 贝叶斯更新</a> <a class="partner-pill" href="#m14" title="Circle of competence">14 能力圈</a>
+          </div>
+        </article>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">GROUP PRINCIPLE · 本组心法</span>
+        <p class="rule-text">先拆到底层事实再建方案，顺推后果也反推败因，并永远记住：纸面推演不能代替真实反馈。</p>
+      </div>
+    </section>
+
+    <!-- Group 02: Evidence and Odds -->
+    <section class="chapter" id="group-2">
+      <div class="chapter-header">
+        <span class="chapter-num">02</span>
+        <h2 class="chapter-title">证据与概率</h2>
+        <span class="chapter-en">Evidence and Odds · 5 Models</span>
+      </div>
+      <p class="group-intro">世界充满不确定性，单凭直觉与个案极易误判。这 5 个概率工具教你用基础概率打底、随新证据动态更新，并区分运气、相关与真正的因果。</p>
+      <div class="group-subnav" aria-label="证据与概率模型快捷跳转">
+          <a href="#m06"><span>06</span>基础比率</a>
+          <a href="#m07"><span>07</span>贝叶斯更新</a>
+          <a href="#m08"><span>08</span>期望值</a>
+          <a href="#m09"><span>09</span>均值回归</a>
+          <a href="#m10"><span>10</span>相关与因果</a>
+      </div>
+      <div class="models-grid">
+        
+        <article class="model-card" id="m06">
+          <div class="model-head">
+            <span class="model-num">06</span>
+            <div class="model-titles">
+              <h3>基础比率</h3>
+              <span class="model-en">Base rates</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="基础比率：在 20 个同类案例中统计真实发生比例">
+          <g transform="translate(24,20)">
+            <circle cx="10" cy="12" r="6" fill="var(--accent-red)"/><circle cx="32" cy="12" r="6" fill="var(--accent-red)"/><circle cx="54" cy="12" r="6" fill="var(--accent-red)"/><circle cx="76" cy="12" r="6" fill="var(--border)"/><circle cx="98" cy="12" r="6" fill="var(--border)"/>
+            <circle cx="10" cy="34" r="6" fill="var(--border)"/><circle cx="32" cy="34" r="6" fill="var(--border)"/><circle cx="54" cy="34" r="6" fill="var(--border)"/><circle cx="76" cy="34" r="6" fill="var(--border)"/><circle cx="98" cy="34" r="6" fill="var(--border)"/>
+            <circle cx="10" cy="56" r="6" fill="var(--border)"/><circle cx="32" cy="56" r="6" fill="var(--border)"/><circle cx="54" cy="56" r="6" fill="var(--border)"/><circle cx="76" cy="56" r="6" fill="var(--border)"/><circle cx="98" cy="56" r="6" fill="var(--border)"/>
+          </g>
+          <text x="150" y="34" font-size="11" font-weight="700" fill="var(--accent-red)">先看基准：3 / 15</text>
+          <text x="150" y="54" font-size="10.5" fill="var(--ink)">历史同类发生率 20%</text>
+          <line x1="150" y1="64" x2="244" y2="64" stroke="var(--border)" stroke-width="1"/>
+          <text x="150" y="80" font-size="10" fill="var(--text-muted)">再结合眼前个案微调</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>在评判单个案例之前，先查清楚同类情况在过去一般多久发生一次。</p>
+          <p class="model-detail">人们天生偏爱生动的故事细节（内部视角），却忽略统计上的平均发生率（外部视角）。创业成功率、项目延期率、疾病患病率，都该先看基础比率。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 评估任何个案前，先查历史同类样本的基准成功率，别默认自己就是例外。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m07" title="Bayesian updating">07 贝叶斯更新</a> <a class="partner-pill" href="#m17" title="Availability bias">17 可得性偏差</a> <a class="partner-pill" href="#m18" title="Anchoring">18 锚定效应</a> <a class="partner-pill" href="#m20" title="Survivorship bias">20 幸存者偏差</a>
+          </div>
+        </article>
+        <article class="model-card" id="m07">
+          <div class="model-head">
+            <span class="model-num">07</span>
+            <div class="model-titles">
+              <h3>贝叶斯更新</h3>
+              <span class="model-en">Bayesian updating</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="贝叶斯更新：新证据推动先验分布向更聚焦的后验分布移动">
+          <line x1="20" y1="86" x2="242" y2="86" stroke="var(--ink)" stroke-width="1.4"/>
+          <path d="M 30 86 Q 82 28, 134 86" fill="none" stroke="var(--text-muted)" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <text x="72" y="36" text-anchor="middle" font-size="10" fill="var(--text-muted)">先验估计</text>
+          <path d="M 104 48 L 146 48 M 141 44 L 147 48 L 141 52" fill="none" stroke="var(--accent-orange)" stroke-width="1.8"/>
+          <text x="125" y="42" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--accent-orange)">+ 新证据</text>
+          <path d="M 128 86 Q 178 14, 226 86" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="2.2"/>
+          <text x="180" y="24" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent-red)">后验更新</text>
+          <text x="130" y="102" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">证据越强，曲线偏移越大、越聚焦</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>从你目前最好的估计出发，每当新证据出现就随之调整；证据越强，调整幅度越大。</p>
+          <p class="model-detail">理性思考不是非黑即白的立场站队，而是概率信念的持续迭代。既不固守旧判断无视新事实，也不因为一条弱噪音就彻底推翻先验认知。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 把观点标上置信度（例如 60%），每来一条硬证据，就诚实地调高或调低它。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m05" title="The map is not the territory">05 地图不是疆域</a> <a class="partner-pill" href="#m06" title="Base rates">06 基础比率</a> <a class="partner-pill" href="#m16" title="Confirmation bias">16 确认偏误</a>
+          </div>
+        </article>
+        <article class="model-card" id="m08">
+          <div class="model-head">
+            <span class="model-num">08</span>
+            <div class="model-titles">
+              <h3>期望值</h3>
+              <span class="model-en">Expected value</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="期望值：不同概率与对应损益加权求和得到期望结果">
+          <circle cx="30" cy="54" r="6" fill="var(--ink)"/>
+          <line x1="36" y1="50" x2="100" y2="28" stroke="var(--ink)" stroke-width="1.6"/>
+          <line x1="36" y1="58" x2="100" y2="80" stroke="var(--text-muted)" stroke-width="1.6"/>
+          <rect x="102" y="16" width="70" height="24" rx="4" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.2"/>
+          <text x="137" y="32" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">60% × +100</text>
+          <rect x="102" y="68" width="70" height="24" rx="4" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.2"/>
+          <text x="137" y="84" text-anchor="middle" font-size="10" fill="var(--text-muted)">40% × −50</text>
+          <path d="M 174 28 L 194 50 M 174 80 L 194 58" fill="none" stroke="var(--accent-red)" stroke-width="1.4"/>
+          <rect x="196" y="38" width="52" height="32" rx="6" fill="var(--accent-red)"/>
+          <text x="222" y="52" text-anchor="middle" font-size="9.5" fill="#ffffff">期望值</text>
+          <text x="222" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">+40</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>把每种可能结果乘以它发生的概率，再全部相加，算出一个选择在平均意义上究竟值多少。</p>
+          <p class="model-detail">高赔率但低概率的选择，有时远胜看似稳妥却收益微薄的选择；但若单次失败会导致彻底出局（破产），则不能只看期望值，需结合安全边际。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 用「概率 × 损益」量化不确定选项，同时避开任何会带来毁灭性亏损的赌局。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m15" title="Margin of safety">15 安全边际</a> <a class="partner-pill" href="#m19" title="Loss aversion">19 损失厌恶</a>
+          </div>
+        </article>
+        <article class="model-card" id="m09">
+          <div class="model-head">
+            <span class="model-num">09</span>
+            <div class="model-titles">
+              <h3>均值回归</h3>
+              <span class="model-en">Regression to the mean</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="均值回归：异常高峰与低谷之后大概率向长期均值线回落">
+          <line x1="20" y1="56" x2="244" y2="56" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="5 3"/>
+          <text x="242" y="50" text-anchor="end" font-size="9.5" fill="var(--text-muted)">长期均值</text>
+          <polyline points="26,58 58,20 96,52 134,88 176,58 214,48" fill="none" stroke="var(--ink)" stroke-width="2"/>
+          <circle cx="58" cy="20" r="4.5" fill="var(--accent-red)"/>
+          <circle cx="134" cy="88" r="4.5" fill="var(--accent-orange)"/>
+          <path d="M 62 24 L 84 44" fill="none" stroke="var(--accent-red)" stroke-width="1.6" stroke-dasharray="2 2"/>
+          <path d="M 138 84 L 164 64" fill="none" stroke="var(--accent-orange)" stroke-width="1.6" stroke-dasharray="2 2"/>
+          <text x="58" y="13" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent-red)">极端好运</text>
+          <text x="134" y="103" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent-orange)">极端低谷</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>只要运气参与其中，一次异常出色或异常糟糕的结果之后，往往会跟着一个更接近平均水平的表现。</p>
+          <p class="model-detail">极端成绩通常叠加了实力与极端运气。下次运气大概率恢复常态，因此切忌把一次暴涨当成新常态，也别因一次失常就过度奖惩或自我怀疑。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 面对异常大涨或暴跌时保持冷静：先把「运气回归均值」算进去再归因。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m10" title="Correlation and causation">10 相关与因果</a> <a class="partner-pill" href="#m20" title="Survivorship bias">20 幸存者偏差</a>
+          </div>
+        </article>
+        <article class="model-card" id="m10">
+          <div class="model-head">
+            <span class="model-num">10</span>
+            <div class="model-titles">
+              <h3>相关与因果</h3>
+              <span class="model-en">Correlation and causation</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="相关与因果：隐藏第三变量同时驱动 A 与 B，二者并非直接因果">
+          <rect x="86" y="12" width="88" height="26" rx="5" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.4"/>
+          <text x="130" y="29" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">第三变量 C</text>
+          <line x1="112" y1="38" x2="66" y2="66" stroke="var(--ink)" stroke-width="1.6"/>
+          <line x1="148" y1="38" x2="194" y2="66" stroke="var(--ink)" stroke-width="1.6"/>
+          <rect x="24" y="68" width="74" height="28" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+          <text x="61" y="86" text-anchor="middle" font-size="10.5" fill="var(--ink)">现象 A</text>
+          <rect x="162" y="68" width="74" height="28" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+          <text x="199" y="86" text-anchor="middle" font-size="10.5" fill="var(--ink)">现象 B</text>
+          <line x1="102" y1="82" x2="158" y2="82" stroke="var(--accent-red)" stroke-width="1.5" stroke-dasharray="3 3"/>
+          <text x="130" y="77" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent-red)">相关 ≠ 因果</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>两件事可以同涨同跌而互不为因果，因为背后可能存在第三个因素同时在驱动它们。</p>
+          <p class="model-detail">经典例子：冰淇淋销量与溺水人数高度正相关，但吃冰淇淋并不会导致溺水——真正驱动两者同步上升的是第三变量「夏日高温」。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 看到两个指标同步变化时，先问：有没有一个隐藏的「第三变量」同时推高了它们？</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m04" title="Occam&#x27;s razor">04 奥卡姆剃刀</a> <a class="partner-pill" href="#m09" title="Regression to the mean">09 均值回归</a> <a class="partner-pill" href="#m16" title="Confirmation bias">16 确认偏误</a>
+          </div>
+        </article>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">GROUP PRINCIPLE · 本组心法</span>
+        <p class="rule-text">先看同类历史概率再看眼前特例；用期望值权衡风险收益，不被极端好运或表面相关牵着走。</p>
+      </div>
+    </section>
+
+    <!-- Group 03: Decisions -->
+    <section class="chapter" id="group-3">
+      <div class="chapter-header">
+        <span class="chapter-num">03</span>
+        <h2 class="chapter-title">决策制定</h2>
+        <span class="chapter-en">Decisions · 5 Models</span>
+      </div>
+      <p class="group-intro">好决策不只关乎「选什么」，更关乎「放弃了什么」「能不能反悔」以及「错了会不会出局」。这 5 个模型构建起稳健的行动框架。</p>
+      <div class="group-subnav" aria-label="决策制定模型快捷跳转">
+          <a href="#m11"><span>11</span>机会成本</a>
+          <a href="#m12"><span>12</span>沉没成本</a>
+          <a href="#m13"><span>13</span>可逆决策</a>
+          <a href="#m14"><span>14</span>能力圈</a>
+          <a href="#m15"><span>15</span>安全边际</a>
+      </div>
+      <div class="models-grid">
+        
+        <article class="model-card" id="m11">
+          <div class="model-head">
+            <span class="model-num">11</span>
+            <div class="model-titles">
+              <h3>机会成本</h3>
+              <span class="model-en">Opportunity cost</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="机会成本：选择路径 A 的成本包含放弃最佳替代路径 B 的价值">
+          <circle cx="30" cy="56" r="6" fill="var(--ink)"/>
+          <path d="M 36 52 Q 86 28, 126 28 L 222 28" fill="none" stroke="var(--ink)" stroke-width="2.2"/>
+          <polygon points="220,24 228,28 220,32" fill="var(--ink)"/>
+          <text x="166" y="21" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">选中的方案 A</text>
+          <path d="M 36 60 Q 86 84, 126 84 L 222 84" fill="none" stroke="var(--accent-red)" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <text x="166" y="77" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--accent-red)">放弃的最佳替代 B</text>
+          <text x="166" y="98" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">↑ 这部分价值 = 你的机会成本</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>任何选择的真实成本，都包含你为了做这件事而放弃的「次优替代方案」的价值。</p>
+          <p class="model-detail">资源（时间、注意力、资金）永远有限。说「好」的同时必然在对其他选项说「不」——一个方案哪怕本身为正，只要远不如最佳替代方案，它就是昂贵的。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 做取舍时别只问「值不值」，要问：「如果把同样的时间和钱拿去做别的事，最好的回报是什么？」</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m12" title="Sunk costs">12 沉没成本</a> <a class="partner-pill" href="#m27" title="Diminishing returns">27 边际收益递减</a> <a class="partner-pill" href="#m33" title="Comparative advantage">33 比较优势</a>
+          </div>
+        </article>
+        <article class="model-card" id="m12">
+          <div class="model-head">
+            <span class="model-num">12</span>
+            <div class="model-titles">
+              <h3>沉没成本</h3>
+              <span class="model-en">Sunk costs</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="沉没成本：竖线隔断已无法收回的过去，只看未来净值">
+          <rect x="16" y="24" width="84" height="58" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <text x="58" y="48" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">已花费的时间</text>
+          <text x="58" y="64" text-anchor="middle" font-size="10" fill="var(--text-muted)">与资金（已沉没）</text>
+          <line x1="116" y1="14" x2="116" y2="96" stroke="var(--accent-red)" stroke-width="2.4"/>
+          <text x="116" y="106" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent-red)">当下切片</text>
+          <path d="M 130 54 L 234 54" fill="none" stroke="var(--ink)" stroke-width="2.2"/>
+          <polygon points="232,49 242,54 232,59" fill="var(--ink)"/>
+          <rect x="140" y="24" width="90" height="22" rx="4" fill="var(--highlight-fill)"/>
+          <text x="185" y="39" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">只看未来净收益</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>已经花出去的钱和时间无法追回，因此它们不应该决定你下一步该怎么做。</p>
+          <p class="model-detail">「已经投入三年了放弃太可惜」是最昂贵的错觉。过去的花费无论继续还是止损都已消失；真正相关的只有从今天起继续投入的边际成本与未来收益。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 用「从零重启测试」自问：如果今天还没投一分钱，我还会重新选择这件事吗？</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m11" title="Opportunity cost">11 机会成本</a> <a class="partner-pill" href="#m19" title="Loss aversion">19 损失厌恶</a>
+          </div>
+        </article>
+        <article class="model-card" id="m13">
+          <div class="model-head">
+            <span class="model-num">13</span>
+            <div class="model-titles">
+              <h3>可逆决策</h3>
+              <span class="model-en">Reversible decisions</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="可逆决策：双向门可快速往返试错，单向门需谨慎决策">
+          <rect x="18" y="18" width="100" height="70" rx="8" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.4"/>
+          <text x="68" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">双向门（可逆）</text>
+          <text x="68" y="58" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">⇄</text>
+          <text x="68" y="76" text-anchor="middle" font-size="10" fill="var(--text-muted)">快速决定 · 边做边调</text>
+          <rect x="142" y="18" width="100" height="70" rx="8" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.6"/>
+          <text x="192" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-red)">单向门（不可逆）</text>
+          <text x="192" y="58" text-anchor="middle" font-size="16" font-weight="700" fill="var(--accent-red)">→ |</text>
+          <text x="192" y="76" text-anchor="middle" font-size="10" fill="var(--text-muted)">慢下来 · 充分验证</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>如果一个选择事后可以撤回，就快速做决定；如果一旦做出就无法挽回，就要放慢脚步仔细权衡。</p>
+          <p class="model-detail">贝索斯著名的「双向门 vs 单向门」原则：用对待单向门的冗长流程处理双向门，会拖垮组织速度；反之，草率迈过单向门则可能酿成永久灾难。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 决策前先分类：能低成本反悔的立刻动手试，不可逆的留足时间反复推演。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m03" title="Second-order thinking">03 二阶思维</a> <a class="partner-pill" href="#m15" title="Margin of safety">15 安全边际</a>
+          </div>
+        </article>
+        <article class="model-card" id="m14">
+          <div class="model-head">
+            <span class="model-num">14</span>
+            <div class="model-titles">
+              <h3>能力圈</h3>
+              <span class="model-en">Circle of competence</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="能力圈：内部实心圈是真正掌握的领域，外部虚线圈需警惕或求助">
+          <circle cx="130" cy="55" r="46" fill="none" stroke="var(--text-muted)" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <circle cx="130" cy="55" r="26" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="2"/>
+          <text x="130" y="52" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">能力圈</text>
+          <text x="130" y="65" text-anchor="middle" font-size="9" fill="var(--ink)">真正懂</text>
+          <text x="40" y="34" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">未知领域</text>
+          <text x="220" y="34" text-anchor="middle" font-size="9.5" fill="var(--accent-red)">求助 / 远离</text>
+          <line x1="176" y1="40" x2="196" y2="34" stroke="var(--accent-red)" stroke-width="1.2"/>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>清楚自己真正精通哪些领域；当决策落在这个圈子之外时，要么寻求专家帮助，要么干脆不碰。</p>
+          <p class="model-detail">能力圈的大小不如「看清边界在哪里」重要。在圈内，你能识别别人看不见的细节与风险；跨出圈外还以为自己懂，就会成为专业对手的猎物。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 诚实画清自己的边界：圈内果断下注，圈外要么求助行家、要么克制旁观。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m05" title="The map is not the territory">05 地图不是疆域</a> <a class="partner-pill" href="#m15" title="Margin of safety">15 安全边际</a>
+          </div>
+        </article>
+        <article class="model-card" id="m15">
+          <div class="model-head">
+            <span class="model-num">15</span>
+            <div class="model-titles">
+              <h3>安全边际</h3>
+              <span class="model-en">Margin of safety</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="安全边际：实际承载能力远高于预期需求，中间留足缓冲冗余">
+          <rect x="26" y="42" width="208" height="24" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+          <rect x="26" y="42" width="124" height="24" rx="4" fill="var(--ink)"/>
+          <text x="88" y="58" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--surface)">预期需求 (60%)</text>
+          <rect x="150" y="42" width="84" height="24" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.5"/>
+          <text x="192" y="58" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent-red)">安全边际</text>
+          <text x="130" y="28" text-anchor="middle" font-size="10" fill="var(--text-muted)">总承压能力 / 预留时间与现金</text>
+          <text x="192" y="84" text-anchor="middle" font-size="9.5" fill="var(--accent-red)">吸收误判与黑天鹅</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>在时间、资金或承重能力上预留超出预期所需的余量，以免一次误算就把你彻底击垮。</p>
+          <p class="model-detail">工程师造一座只需承重 10 吨的桥，会按 30 吨标准设计；投资与规划同理。预测几乎总会出错，安全边际就是让你在看错时依然能留在牌桌上的护城河。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 永远为意外留出缓冲带——预算加余量、工期留弹性、杠杆别打满。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m02" title="Inversion">02 逆向思维</a> <a class="partner-pill" href="#m08" title="Expected value">08 期望值</a> <a class="partner-pill" href="#m13" title="Reversible decisions">13 可逆决策</a> <a class="partner-pill" href="#m14" title="Circle of competence">14 能力圈</a>
+          </div>
+        </article>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">GROUP PRINCIPLE · 本组心法</span>
+        <p class="rule-text">向前看而非向沉没成本看；可逆小事快跑试错，不可逆大事守住能力圈并留足安全边际。</p>
+      </div>
+    </section>
+
+    <!-- Group 04: Errors in Judgement -->
+    <section class="chapter" id="group-4">
+      <div class="chapter-header">
+        <span class="chapter-num">04</span>
+        <h2 class="chapter-title">判断误区</h2>
+        <span class="chapter-en">Errors in Judgement · 5 Models</span>
+      </div>
+      <p class="group-intro">人类大脑演化出的快捷启发式在现代复杂环境中常常失灵。识别这 5 种高频认知偏差，是避免系统性愚蠢的第一道防线。</p>
+      <div class="group-subnav" aria-label="判断误区模型快捷跳转">
+          <a href="#m16"><span>16</span>确认偏误</a>
+          <a href="#m17"><span>17</span>可得性偏差</a>
+          <a href="#m18"><span>18</span>锚定效应</a>
+          <a href="#m19"><span>19</span>损失厌恶</a>
+          <a href="#m20"><span>20</span>幸存者偏差</a>
+      </div>
+      <div class="models-grid">
+        
+        <article class="model-card" id="m16">
+          <div class="model-head">
+            <span class="model-num">16</span>
+            <div class="model-titles">
+              <h3>确认偏误</h3>
+              <span class="model-en">Confirmation bias</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="确认偏误：心理滤网只放行支持旧观念的证据，挡住反面证据">
+          <circle cx="38" cy="30" r="6" fill="var(--ink)"/>
+          <circle cx="38" cy="54" r="6" fill="var(--ink)"/>
+          <rect x="32" y="72" width="12" height="12" fill="var(--accent-red)"/>
+          <text x="38" y="100" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">全部事实</text>
+          <polygon points="88,18 148,18 128,58 108,58" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="118" y="40" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--ink)">偏见滤网</text>
+          <path d="M 50 30 L 90 30 M 50 54 L 98 46" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
+          <path d="M 50 78 L 88 78 L 76 90" fill="none" stroke="var(--accent-red)" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <text x="118" y="88" text-anchor="middle" font-size="9.5" fill="var(--accent-red)">反证被拒之门外</text>
+          <path d="M 148 38 L 190 38" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+          <rect x="194" y="22" width="52" height="32" rx="5" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.2"/>
+          <text x="220" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">旧信念</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>人们倾向于搜寻支持自己原有信念的证据，同时忽略或贬低反对它的证据。</p>
+          <p class="model-detail">一旦先有了结论，大脑就会从「科学家」变成「辩护律师」，只挑顺眼的事实来证明自己正确。克制它的方法，是主动给反对派发话筒。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 越是坚信一个观点，越要强制自己写出三条「它可能是错的」最强理由。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m04" title="Occam&#x27;s razor">04 奥卡姆剃刀</a> <a class="partner-pill" href="#m07" title="Bayesian updating">07 贝叶斯更新</a> <a class="partner-pill" href="#m10" title="Correlation and causation">10 相关与因果</a> <a class="partner-pill" href="#m17" title="Availability bias">17 可得性偏差</a>
+          </div>
+        </article>
+        <article class="model-card" id="m17">
+          <div class="model-head">
+            <span class="model-num">17</span>
+            <div class="model-titles">
+              <h3>可得性偏差</h3>
+              <span class="model-en">Availability bias</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="可得性偏差：鲜活个案在脑海中占据巨大画面，扭曲真实低概率">
+          <rect x="20" y="18" width="108" height="62" rx="8" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+          <text x="74" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">鲜活个案 / 热搜</text>
+          <text x="74" y="62" text-anchor="middle" font-size="9.5" fill="var(--ink)">脑海印象：极大</text>
+          <text x="148" y="54" text-anchor="middle" font-size="12" fill="var(--text-muted)">vs</text>
+          <rect x="172" y="48" width="66" height="32" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+          <text x="205" y="68" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">真实概率</text>
+          <text x="205" y="38" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">往往微乎其微</text>
+          <text x="130" y="98" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">记忆越鲜活，越容易高估发生频率</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>容易浮现在脑海里的事件，会显得比实际更常见，因此鲜活耸动的新闻会扭曲你的风险感。</p>
+          <p class="model-detail">一次轰动全网的空难报道会让人不敢坐飞机，却忽略了日常开车事故高出百倍的真实概率。越容易被回忆起，不等于越容易发生。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 凡是刚刷到震撼新闻就让你焦虑的事，先查真实统计数据再评估风险。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m06" title="Base rates">06 基础比率</a> <a class="partner-pill" href="#m16" title="Confirmation bias">16 确认偏误</a> <a class="partner-pill" href="#m35" title="Social proof">35 社会认同</a>
+          </div>
+        </article>
+        <article class="model-card" id="m18">
+          <div class="model-head">
+            <span class="model-num">18</span>
+            <div class="model-titles">
+              <h3>锚定效应</h3>
+              <span class="model-en">Anchoring</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="锚定效应：最初听到的数字像铁锚一样把后续估算拉偏">
+          <line x1="22" y1="68" x2="238" y2="68" stroke="var(--ink)" stroke-width="1.5"/>
+          <circle cx="54" cy="68" r="7" fill="var(--accent-red)"/>
+          <line x1="54" y1="30" x2="54" y2="60" stroke="var(--accent-red)" stroke-width="2"/>
+          <text x="54" y="23" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent-red)">首个数字（锚）</text>
+          <circle cx="114" cy="68" r="5" fill="var(--ink)"/>
+          <path d="M 108 62 Q 84 46, 60 62" fill="none" stroke="var(--accent-red)" stroke-width="1.4" stroke-dasharray="3 2"/>
+          <text x="114" y="88" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">被拉偏的估算</text>
+          <circle cx="204" cy="68" r="5" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.6"/>
+          <text x="204" y="88" text-anchor="middle" font-size="10" fill="var(--text-muted)">真实合理值</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>你最先听到的那个数字会把你随后的估算拉向它，哪怕这个数字和问题本身毫无关系。</p>
+          <p class="model-detail">商场先标高额「原价」再打折、谈判对手先报夸张底价，都是在往你脑子里抛锚。即使明知对方数字离谱，你的调整幅度也常常远远不够。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 进入谈判或估价前，先独立算好自己的底线数值，遇到离谱报价直接彻底重设锚点。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m06" title="Base rates">06 基础比率</a> <a class="partner-pill" href="#m19" title="Loss aversion">19 损失厌恶</a>
+          </div>
+        </article>
+        <article class="model-card" id="m19">
+          <div class="model-head">
+            <span class="model-num">19</span>
+            <div class="model-titles">
+              <h3>损失厌恶</h3>
+              <span class="model-en">Loss aversion</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="损失厌恶：等额损失带来的痛苦深度约为等额收益快感的两倍">
+          <line x1="26" y1="48" x2="234" y2="48" stroke="var(--text-muted)" stroke-width="1.2"/>
+          <line x1="130" y1="12" x2="130" y2="98" stroke="var(--text-muted)" stroke-width="1.2"/>
+          <path d="M 130 48 Q 168 24, 220 20" fill="none" stroke="var(--ink)" stroke-width="2.4"/>
+          <path d="M 130 48 Q 96 86, 44 94" fill="none" stroke="var(--accent-red)" stroke-width="2.6"/>
+          <text x="194" y="16" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">赚 +100（快乐 1×）</text>
+          <text x="74" y="99" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-red)">亏 −100（痛苦 2×）</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>亏掉一笔钱带来的痛苦，远大于赚到同样一笔钱带来的快乐，因此人们避免损失的动力强于获取同等收益。</p>
+          <p class="model-detail">心理学实验表明，损失的心理痛感大约是等额收益快感的 2 倍。这解释了为何人们常死扛亏损资产不愿割肉，却在刚回本或小赚时急忙落袋为安。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 当你在「死守现状」和「尝试新机会」间犹豫时，检查自己是不是被放大的失落感吓住了。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m08" title="Expected value">08 期望值</a> <a class="partner-pill" href="#m12" title="Sunk costs">12 沉没成本</a> <a class="partner-pill" href="#m18" title="Anchoring">18 锚定效应</a>
+          </div>
+        </article>
+        <article class="model-card" id="m20">
+          <div class="model-head">
+            <span class="model-num">20</span>
+            <div class="model-titles">
+              <h3>幸存者偏差</h3>
+              <span class="model-en">Survivorship bias</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="幸存者偏差：可见的少数成功者之下，隐藏着大量沉默的失败样本">
+          <line x1="18" y1="44" x2="242" y2="44" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <text x="240" y="38" text-anchor="end" font-size="9.5" fill="var(--accent-red)">可见视野</text>
+          <circle cx="84" cy="24" r="8" fill="var(--accent-red)"/>
+          <circle cx="132" cy="24" r="8" fill="var(--accent-red)"/>
+          <circle cx="176" cy="24" r="8" fill="var(--accent-red)"/>
+          <text x="130" y="12" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent-red)">少数幸存成功者</text>
+          <g fill="none" stroke="var(--text-muted)" stroke-width="1.3" stroke-dasharray="2 2">
+            <circle cx="48" cy="64" r="7"/><circle cx="76" cy="64" r="7"/><circle cx="104" cy="64" r="7"/><circle cx="132" cy="64" r="7"/><circle cx="160" cy="64" r="7"/><circle cx="188" cy="64" r="7"/><circle cx="216" cy="64" r="7"/>
+            <circle cx="62" cy="84" r="7"/><circle cx="90" cy="84" r="7"/><circle cx="118" cy="84" r="7"/><circle cx="146" cy="84" r="7"/><circle cx="174" cy="84" r="7"/><circle cx="202" cy="84" r="7"/>
+          </g>
+          <text x="130" y="104" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">看不见的沉默失败样本（缺失数据）</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>只研究那些成功的人或公司会误导你，因为所有失败的案例都从视野里消失了。</p>
+          <p class="model-detail">二战统计学家沃尔德发现，返航轰炸机弹孔密布的地方其实不用加厚装甲——真正致命的是那些「没能飞回来」的飞机被打中的引擎部位。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 听成功学故事前，先补齐沉默的墓碑数据：同样这么做却失败的人有多少？</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m02" title="Inversion">02 逆向思维</a> <a class="partner-pill" href="#m06" title="Base rates">06 基础比率</a> <a class="partner-pill" href="#m09" title="Regression to the mean">09 均值回归</a>
+          </div>
+        </article>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">GROUP PRINCIPLE · 本组心法</span>
+        <p class="rule-text">主动寻找反证，警惕鲜活个案与首个数字的牵引，并且永远追问：那些失败者去哪儿了？</p>
+      </div>
+    </section>
+
+    <!-- Group 05: Systems -->
+    <section class="chapter" id="group-5">
+      <div class="chapter-header">
+        <span class="chapter-num">05</span>
+        <h2 class="chapter-title">系统思维</h2>
+        <span class="chapter-en">Systems · 5 Models</span>
+      </div>
+      <p class="group-intro">现实问题很少是孤立的线性事件，而是相互咬合的动态系统。看清反馈回路、存量流量、瓶颈与临界点，才能找到真正的杠杆位置。</p>
+      <div class="group-subnav" aria-label="系统思维模型快捷跳转">
+          <a href="#m21"><span>21</span>反馈回路</a>
+          <a href="#m22"><span>22</span>存量与流量</a>
+          <a href="#m23"><span>23</span>瓶颈效应</a>
+          <a href="#m24"><span>24</span>涌现现象</a>
+          <a href="#m25"><span>25</span>临界质量</a>
+      </div>
+      <div class="models-grid">
+        
+        <article class="model-card" id="m21">
+          <div class="model-head">
+            <span class="model-num">21</span>
+            <div class="model-titles">
+              <h3>反馈回路</h3>
+              <span class="model-en">Feedback loops</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="反馈回路：左侧正反馈自我放大，右侧负反馈调节平衡">
+          <g transform="translate(64,52)">
+            <circle cx="0" cy="0" r="28" fill="none" stroke="var(--accent-red)" stroke-width="2" stroke-dasharray="140 24"/>
+            <polygon points="24,-10 31,-2 22,2" fill="var(--accent-red)"/>
+            <text x="0" y="-2" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-red)">正反馈 +</text>
+            <text x="0" y="13" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">自我加速</text>
+          </g>
+          <g transform="translate(194,52)">
+            <circle cx="0" cy="0" r="28" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="140 24"/>
+            <polygon points="-24,10 -31,2 -22,-2" fill="var(--ink)"/>
+            <text x="0" y="-2" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">负反馈 −</text>
+            <text x="0" y="13" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">回归稳态</text>
+          </g>
+          <text x="130" y="98" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">输出反过来重塑下一轮输入</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>一个过程的输出结果会反过来影响过程本身，要么让变化越来越快（正反馈），要么把它拉回稳态（负反馈）。</p>
+          <p class="model-detail">口碑裂变、滚雪球是正反馈（放大变化）；空调恒温、市场供需纠偏是负反馈（抑制偏离）。理解系统，本质上是画清其中的反馈环。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 想让好习惯自动运转，就设计正反馈飞轮；想防系统失控，就装上灵敏的负反馈刹车。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m03" title="Second-order thinking">03 二阶思维</a> <a class="partner-pill" href="#m25" title="Critical mass">25 临界质量</a> <a class="partner-pill" href="#m26" title="Compounding">26 复利效应</a> <a class="partner-pill" href="#m30" title="Network effects">30 网络效应</a> <a class="partner-pill" href="#m38" title="Entropy">38 熵增定律</a>
+          </div>
+        </article>
+        <article class="model-card" id="m22">
+          <div class="model-head">
+            <span class="model-num">22</span>
+            <div class="model-titles">
+              <h3>存量与流量</h3>
+              <span class="model-en">Stocks and flows</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="存量与流量：流入大于流出时，蓄水池中的存量才会上升">
+          <path d="M 32 34 L 84 34" fill="none" stroke="var(--accent-red)" stroke-width="3.2"/>
+          <polygon points="82,28 92,34 82,40" fill="var(--accent-red)"/>
+          <text x="54" y="24" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent-red)">流入 (+)</text>
+          <rect x="96" y="24" width="76" height="58" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+          <rect x="98" y="48" width="72" height="32" rx="4" fill="var(--highlight-fill)"/>
+          <text x="134" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">存量池</text>
+          <path d="M 176 66 L 222 66" fill="none" stroke="var(--text-muted)" stroke-width="1.8"/>
+          <polygon points="220,62 228,66 220,70" fill="var(--text-muted)"/>
+          <text x="204" y="56" text-anchor="middle" font-size="10" fill="var(--text-muted)">流出 (−)</text>
+          <text x="134" y="99" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">流入 &gt; 流出 ⇒ 存量持续上升</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>你所拥有的任何东西的总量（例如存款），只有当「流入」大于「流出」时才会增长。</p>
+          <p class="model-detail">存量是某个时刻的快照（存款、用户池、信任度、体重），流量是一段时间的变化速率（收入与支出、拉新与流失）。存量变化总有滞后，盯着流量差才能预判未来。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 别只看当下余额高低：同时管好「开源（增流入）」与「节流（减流出）」，存量自然水涨船高。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m23" title="Bottlenecks">23 瓶颈效应</a> <a class="partner-pill" href="#m26" title="Compounding">26 复利效应</a> <a class="partner-pill" href="#m38" title="Entropy">38 熵增定律</a>
+          </div>
+        </article>
+        <article class="model-card" id="m23">
+          <div class="model-head">
+            <span class="model-num">23</span>
+            <div class="model-titles">
+              <h3>瓶颈效应</h3>
+              <span class="model-en">Bottlenecks</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="瓶颈效应：宽管道中间的极窄瓶颈卡住了整体流速">
+          <path d="M 22 26 L 94 26 L 116 44 L 146 44 L 168 26 L 238 26" fill="none" stroke="var(--ink)" stroke-width="2"/>
+          <path d="M 22 76 L 94 76 L 116 58 L 146 58 L 168 76 L 238 76" fill="none" stroke="var(--ink)" stroke-width="2"/>
+          <rect x="116" y="45" width="30" height="12" fill="var(--accent-red)" opacity="0.85"/>
+          <text x="131" y="34" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent-red)">最慢瓶颈</text>
+          <text x="58" y="55" text-anchor="middle" font-size="10" fill="var(--text-muted)">上游堆积</text>
+          <text x="202" y="55" text-anchor="middle" font-size="10" fill="var(--text-muted)">下游受限</text>
+          <text x="130" y="98" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">其他环节再快，总产出仍受限于最窄处</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>最慢的那个环节决定了整个流程的速度，因此在任何其他环节提速都不会提高最终产出。</p>
+          <p class="model-detail">来自约束理论（TOC）：在非瓶颈处拼命加班、扩产能，只会制造半成品堆积与内耗。提升整条链路的唯一办法，是先找到并拓宽最窄的那段管口。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 想提升系统产出，把 100% 精力砸在最慢的唯一瓶颈上，别在顺畅环节空忙。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m22" title="Stocks and flows">22 存量与流量</a> <a class="partner-pill" href="#m28" title="The Pareto principle">28 帕累托法则</a>
+          </div>
+        </article>
+        <article class="model-card" id="m24">
+          <div class="model-head">
+            <span class="model-num">24</span>
+            <div class="model-titles">
+              <h3>涌现现象</h3>
+              <span class="model-en">Emergence</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="涌现现象：分散简单个体通过互动形成全新的整体秩序">
+          <g fill="var(--text-muted)">
+            <circle cx="32" cy="34" r="4"/><circle cx="56" cy="24" r="4"/><circle cx="44" cy="54" r="4"/>
+            <circle cx="28" cy="70" r="4"/><circle cx="62" cy="68" r="4"/>
+          </g>
+          <text x="46" y="94" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">简单个体</text>
+          <path d="M 82 52 L 118 52 M 113 47 L 120 52 L 113 57" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+          <text x="100" y="42" text-anchor="middle" font-size="9.5" fill="var(--ink)">协同交互</text>
+          <g transform="translate(184,50)">
+            <polygon points="0,-28 24,-14 24,14 0,28 -24,14 -24,-14" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+            <circle cx="0" cy="-28" r="3.5" fill="var(--accent-red)"/><circle cx="24" cy="-14" r="3.5" fill="var(--accent-red)"/>
+            <circle cx="24" cy="14" r="3.5" fill="var(--accent-red)"/><circle cx="0" cy="28" r="3.5" fill="var(--accent-red)"/>
+            <circle cx="-24" cy="14" r="3.5" fill="var(--accent-red)"/><circle cx="-24" cy="-14" r="3.5" fill="var(--accent-red)"/>
+            <text x="0" y="4" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent-red)">新秩序</text>
+          </g>
+          <text x="184" y="94" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--accent-red)">整体涌现特性</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>许多简单个体相互作用，会产生任何一个个体单独都不具备的整体行为，就像蚁群一样。</p>
+          <p class="model-detail">单只蚂蚁没有宏观地图，只遵循简单的信息素规则，但百万只蚂蚁协同却能修筑精巧巢穴、规划最优觅食路径。城市、语言、市场与意识皆源于涌现。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 管理复杂团队或社区时，与其事无巨细微观控制，不如设计好简单的底层交互规则。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m30" title="Network effects">30 网络效应</a> <a class="partner-pill" href="#m35" title="Social proof">35 社会认同</a> <a class="partner-pill" href="#m36" title="Natural selection">36 自然选择</a>
+          </div>
+        </article>
+        <article class="model-card" id="m25">
+          <div class="model-head">
+            <span class="model-num">25</span>
+            <div class="model-titles">
+              <h3>临界质量</h3>
+              <span class="model-en">Critical mass</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="临界质量：越过临界门槛后变化自动加速持续运转">
+          <line x1="20" y1="86" x2="240" y2="86" stroke="var(--ink)" stroke-width="1.4"/>
+          <path d="M 24 80 L 128 72 Q 160 68, 178 46 T 234 18" fill="none" stroke="var(--ink)" stroke-width="2.4"/>
+          <line x1="138" y1="16" x2="138" y2="86" stroke="var(--accent-red)" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <circle cx="138" cy="70" r="5" fill="var(--accent-red)"/>
+          <text x="138" y="13" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-red)">临界质量点</text>
+          <text x="76" y="64" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">艰难蓄力</text>
+          <text x="200" y="54" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-red)">自我维持爆发</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>有些变化必须先积累到一定规模，跨过那个临界点之后，它就会靠自身力量持续运转下去。</p>
+          <p class="model-detail">核裂变、社交产品冷启动、社区文化成型、冰融化成水都需要跨越临界规模。在此之前推力极沉，绝不可在 99°C 时误以为努力无效而放弃。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 聚焦资源先在局部打穿临界点，而不是把力量摊薄在十个永远达不到沸点的战场。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m21" title="Feedback loops">21 反馈回路</a> <a class="partner-pill" href="#m30" title="Network effects">30 网络效应</a> <a class="partner-pill" href="#m35" title="Social proof">35 社会认同</a> <a class="partner-pill" href="#m40" title="Activation energy">40 活化能</a>
+          </div>
+        </article>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">GROUP PRINCIPLE · 本组心法</span>
+        <p class="rule-text">不要只盯着局部优化：找到拖慢全局的瓶颈、理清存量流入流出，并识别正在自我放大的反馈回路。</p>
+      </div>
+    </section>
+
+    <!-- Group 06: Growth -->
+    <section class="chapter" id="group-6">
+      <div class="chapter-header">
+        <span class="chapter-num">06</span>
+        <h2 class="chapter-title">增长规律</h2>
+        <span class="chapter-en">Growth · 5 Models</span>
+      </div>
+      <p class="group-intro">增长从来不是匀速直线。它有时在复利、规模经济与网络效应下爆发，有时受制于二八分布与边际递减——看懂曲线拐点才能把资源投在刀刃上。</p>
+      <div class="group-subnav" aria-label="增长规律模型快捷跳转">
+          <a href="#m26"><span>26</span>复利效应</a>
+          <a href="#m27"><span>27</span>边际收益递减</a>
+          <a href="#m28"><span>28</span>帕累托法则</a>
+          <a href="#m29"><span>29</span>规模经济</a>
+          <a href="#m30"><span>30</span>网络效应</a>
+      </div>
+      <div class="models-grid">
+        
+        <article class="model-card" id="m26">
+          <div class="model-head">
+            <span class="model-num">26</span>
+            <div class="model-titles">
+              <h3>复利效应</h3>
+              <span class="model-en">Compounding</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="复利效应：指数曲线后期远超线性增长">
+          <line x1="26" y1="88" x2="238" y2="88" stroke="var(--ink)" stroke-width="1.4"/>
+          <line x1="26" y1="88" x2="230" y2="50" stroke="var(--text-muted)" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <text x="196" y="66" font-size="9.5" fill="var(--text-muted)">线性增长</text>
+          <path d="M 26 88 Q 140 84, 226 16" fill="none" stroke="var(--accent-red)" stroke-width="2.6"/>
+          <circle cx="226" cy="16" r="4" fill="var(--accent-red)"/>
+          <text x="164" y="28" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent-red)">复利指数跃升</text>
+          <text x="82" y="80" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">前期平缓</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>每一期的收益都会并入总基数，于是下一期的收益是在更大的体量上产生的。</p>
+          <p class="model-detail">复利不仅存在于财富，更存在于知识、信任、代码资产与人脉。它的反直觉之处在于前期极其平缓枯燥，绝大部分惊人回报都集中在最后阶段。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 尽早起步、选对正期望的方向，最关键的是：绝不要在中途轻易打断复利进程。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m21" title="Feedback loops">21 反馈回路</a> <a class="partner-pill" href="#m22" title="Stocks and flows">22 存量与流量</a> <a class="partner-pill" href="#m29" title="Economies of scale">29 规模经济</a>
+          </div>
+        </article>
+        <article class="model-card" id="m27">
+          <div class="model-head">
+            <span class="model-num">27</span>
+            <div class="model-titles">
+              <h3>边际收益递减</h3>
+              <span class="model-en">Diminishing returns</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="边际收益递减：投入等量增加时，新增收益越来越小">
+          <line x1="26" y1="88" x2="238" y2="88" stroke="var(--ink)" stroke-width="1.4"/>
+          <path d="M 26 88 Q 68 24, 230 22" fill="none" stroke="var(--ink)" stroke-width="2.4"/>
+          <rect x="44" y="54" width="24" height="34" fill="var(--accent-red)" opacity="0.8"/>
+          <rect x="104" y="34" width="24" height="16" fill="var(--accent-orange)" opacity="0.8"/>
+          <rect x="168" y="23" width="24" height="5" fill="var(--text-muted)" opacity="0.7"/>
+          <text x="56" y="48" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent-red)">+大</text>
+          <text x="116" y="29" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--accent-orange)">+中</text>
+          <text x="180" y="18" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">+微</text>
+          <text x="130" y="102" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">同等新增投入 → 增量回报渐趋饱和</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>在其他条件不变的情况下，你额外投入的每一小时或每一块钱，最终带来的增量都会少于前一次。</p>
+          <p class="model-detail">喝第一杯水救命、第二杯解渴、第五杯反而难受；加班第 1 小时高效、第 6 小时只剩返工。识别饱和拐点，才知道何时该停止加码、转向新杠杆。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 持续观察「再多投入一单位的增量回报」：一旦曲线趋平，果断把资源转投新赛道。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m11" title="Opportunity cost">11 机会成本</a> <a class="partner-pill" href="#m28" title="The Pareto principle">28 帕累托法则</a> <a class="partner-pill" href="#m29" title="Economies of scale">29 规模经济</a>
+          </div>
+        </article>
+        <article class="model-card" id="m28">
+          <div class="model-head">
+            <span class="model-num">28</span>
+            <div class="model-titles">
+              <h3>帕累托法则</h3>
+              <span class="model-en">The Pareto principle</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="帕累托法则：20% 关键投入撬动 80% 核心产出">
+          <text x="24" y="28" font-size="10" fill="var(--text-muted)">原因 / 投入</text>
+          <rect x="24" y="34" width="42" height="18" rx="3" fill="var(--accent-red)"/>
+          <text x="45" y="47" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">20%</text>
+          <rect x="70" y="34" width="166" height="18" rx="3" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+          <text x="153" y="47" text-anchor="middle" font-size="10" fill="var(--text-muted)">其余 80% 琐事</text>
+          <text x="24" y="70" font-size="10" fill="var(--text-muted)">结果 / 产出</text>
+          <rect x="24" y="76" width="168" height="18" rx="3" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.4"/>
+          <text x="108" y="89" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent-red)">80% 核心成果</text>
+          <rect x="196" y="76" width="40" height="18" rx="3" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+          <text x="216" y="89" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">20%</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>在许多领域里，大约 80% 的结果是由大约 20% 的关键原因带来的。</p>
+          <p class="model-detail">又称「二八定律」：20% 的核心功能满足 80% 需求、20% 的客户贡献 80% 利润、20% 的缺陷引发 80% 投诉。投入与产出天生不均衡。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 每天开工前先圈出那 20% 决定全局的关键任务，优先把最好的状态给它们。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m23" title="Bottlenecks">23 瓶颈效应</a> <a class="partner-pill" href="#m27" title="Diminishing returns">27 边际收益递减</a>
+          </div>
+        </article>
+        <article class="model-card" id="m29">
+          <div class="model-head">
+            <span class="model-num">29</span>
+            <div class="model-titles">
+              <h3>规模经济</h3>
+              <span class="model-en">Economies of scale</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="规模经济：产量越大，分摊到单件的成本越低">
+          <line x1="30" y1="84" x2="236" y2="84" stroke="var(--ink)" stroke-width="1.4"/>
+          <rect x="44" y="22" width="28" height="62" rx="3" fill="var(--text-muted)" opacity="0.55"/>
+          <rect x="92" y="42" width="28" height="42" rx="3" fill="var(--text-muted)" opacity="0.7"/>
+          <rect x="140" y="58" width="28" height="26" rx="3" fill="var(--accent-orange)"/>
+          <rect x="188" y="70" width="28" height="14" rx="3" fill="var(--accent-red)"/>
+          <path d="M 58 18 Q 130 44, 202 64" fill="none" stroke="var(--accent-red)" stroke-width="1.8" stroke-dasharray="3 2"/>
+          <text x="58" y="98" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">小量</text>
+          <text x="202" y="98" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent-red)">大规模 → 低单价</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>扩大一种产品的产量往往会降低单件成本，因为固定成本被分摊到了更多单位上。</p>
+          <p class="model-detail">研发、工厂、品牌与软件开发的固定投入极其高昂，一旦销量放大，边际成本迅速趋近于零，头部玩家便能以更低价格获得更高利润率。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 寻找那些「一次构建、千百次零成本复用」的杠杆载体（代码、媒体、标准化产品）。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m26" title="Compounding">26 复利效应</a> <a class="partner-pill" href="#m27" title="Diminishing returns">27 边际收益递减</a> <a class="partner-pill" href="#m30" title="Network effects">30 网络效应</a> <a class="partner-pill" href="#m32" title="Supply and demand">32 供给与需求</a>
+          </div>
+        </article>
+        <article class="model-card" id="m30">
+          <div class="model-head">
+            <span class="model-num">30</span>
+            <div class="model-titles">
+              <h3>网络效应</h3>
+              <span class="model-en">Network effects</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="网络效应：节点数增加带来连接数的指数级增长">
+          <g transform="translate(44,50)">
+            <line x1="-14" y1="0" x2="14" y2="0" stroke="var(--ink)" stroke-width="1.6"/>
+            <circle cx="-14" cy="0" r="4.5" fill="var(--ink)"/><circle cx="14" cy="0" r="4.5" fill="var(--ink)"/>
+            <text x="0" y="34" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">2人 = 1连线</text>
+          </g>
+          <text x="92" y="54" text-anchor="middle" font-size="14" fill="var(--text-muted)">→</text>
+          <g transform="translate(182,50)">
+            <g stroke="var(--accent-red)" stroke-width="1.2" opacity="0.75">
+              <line x1="0" y1="-26" x2="25" y2="-8"/><line x1="0" y1="-26" x2="16" y2="22"/><line x1="0" y1="-26" x2="-16" y2="22"/><line x1="0" y1="-26" x2="-25" y2="-8"/>
+              <line x1="25" y1="-8" x2="16" y2="22"/><line x1="25" y1="-8" x2="-16" y2="22"/><line x1="25" y1="-8" x2="-25" y2="-8"/>
+              <line x1="16" y1="22" x2="-16" y2="22"/><line x1="16" y1="22" x2="-25" y2="-8"/><line x1="-16" y1="22" x2="-25" y2="-8"/>
+            </g>
+            <circle cx="0" cy="-26" r="4.5" fill="var(--accent-red)"/><circle cx="25" cy="-8" r="4.5" fill="var(--accent-red)"/>
+            <circle cx="16" cy="22" r="4.5" fill="var(--accent-red)"/><circle cx="-16" cy="22" r="4.5" fill="var(--accent-red)"/>
+            <circle cx="-25" cy="-8" r="4.5" fill="var(--accent-red)"/>
+            <text x="0" y="42" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent-red)">5人 = 10连线（价值暴增）</text>
+          </g>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>像电话这样的产品，随着使用它的人越来越多，对每一位现有用户而言都会变得更有价值。</p>
+          <p class="model-detail">如果只有一个人有电话，它毫无用处；当连接数从 n 增至 n(n−1)/2，网络价值呈平方级跃升。这是互联网平台最难被轻易复制的护城河。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 评估产品或平台壁垒时问一句：每多来一个新用户，老用户的体验是变好还是变差？</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m21" title="Feedback loops">21 反馈回路</a> <a class="partner-pill" href="#m24" title="Emergence">24 涌现现象</a> <a class="partner-pill" href="#m25" title="Critical mass">25 临界质量</a> <a class="partner-pill" href="#m29" title="Economies of scale">29 规模经济</a> <a class="partner-pill" href="#m35" title="Social proof">35 社会认同</a>
+          </div>
+        </article>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">GROUP PRINCIPLE · 本组心法</span>
+        <p class="rule-text">把精力集中到贡献 80% 产出的关键 20%，尽早站上复利与网络效应曲线，同时警惕边际递减的信号。</p>
+      </div>
+    </section>
+
+    <!-- Group 07: People and Markets -->
+    <section class="chapter" id="group-7">
+      <div class="chapter-header">
+        <span class="chapter-num">07</span>
+        <h2 class="chapter-title">群体与市场</h2>
+        <span class="chapter-en">People and Markets · 5 Models</span>
+      </div>
+      <p class="group-intro">只要涉及人与人的协作或竞争，结果就不再只由个体意愿决定。这 5 个经济学与博弈论模型揭示激励、供需、分工、博弈与从众的底层规律。</p>
+      <div class="group-subnav" aria-label="群体与市场模型快捷跳转">
+          <a href="#m31"><span>31</span>激励机制</a>
+          <a href="#m32"><span>32</span>供给与需求</a>
+          <a href="#m33"><span>33</span>比较优势</a>
+          <a href="#m34"><span>34</span>囚徒困境</a>
+          <a href="#m35"><span>35</span>社会认同</a>
+      </div>
+      <div class="models-grid">
+        
+        <article class="model-card" id="m31">
+          <div class="model-head">
+            <span class="model-num">31</span>
+            <div class="model-titles">
+              <h3>激励机制</h3>
+              <span class="model-en">Incentives</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="激励机制：所有行为箭头都会自然朝向获得奖励的方向汇聚">
+          <circle cx="38" cy="26" r="5" fill="var(--ink)"/>
+          <circle cx="38" cy="54" r="5" fill="var(--ink)"/>
+          <circle cx="38" cy="82" r="5" fill="var(--ink)"/>
+          <path d="M 48 28 L 166 50 M 48 54 L 166 54 M 48 80 L 166 58" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+          <polygon points="165,50 174,54 165,58" fill="var(--ink)"/>
+          <rect x="178" y="34" width="64" height="40" rx="8" fill="var(--highlight-fill)" stroke="var(--accent-red)" stroke-width="1.8"/>
+          <text x="210" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-red)">★ 激励点</text>
+          <text x="210" y="66" text-anchor="middle" font-size="9" fill="var(--ink)">奖什么来什么</text>
+          <text x="98" y="98" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">先看奖励结构，再预测行为</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>人们倾向于多做能获得回报的事，因此在预测别人会怎么做之前，先看清楚什么行为会被奖励。</p>
+          <p class="model-detail">查理·芒格说：「给我看激励机制，我就告诉你结果。」如果你用代码行数考核工程师、用短期交易额考核顾问，人们必然会按指标而非按长期价值行动。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 永远别跟利益驱动唱反调；要改变群体行为，最治本的方法是重设激励规则。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m03" title="Second-order thinking">03 二阶思维</a> <a class="partner-pill" href="#m32" title="Supply and demand">32 供给与需求</a> <a class="partner-pill" href="#m34" title="The prisoner&#x27;s dilemma">34 囚徒困境</a> <a class="partner-pill" href="#m35" title="Social proof">35 社会认同</a>
+          </div>
+        </article>
+        <article class="model-card" id="m32">
+          <div class="model-head">
+            <span class="model-num">32</span>
+            <div class="model-titles">
+              <h3>供给与需求</h3>
+              <span class="model-en">Supply and demand</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="供给与需求：供给曲线与需求曲线交点决定均衡价格">
+          <line x1="36" y1="88" x2="226" y2="88" stroke="var(--ink)" stroke-width="1.4"/>
+          <line x1="36" y1="16" x2="36" y2="88" stroke="var(--ink)" stroke-width="1.4"/>
+          <line x1="54" y1="24" x2="206" y2="80" stroke="var(--accent-red)" stroke-width="2.2"/>
+          <line x1="54" y1="80" x2="206" y2="24" stroke="var(--ink)" stroke-width="2.2"/>
+          <circle cx="130" cy="52" r="5" fill="var(--accent-red)"/>
+          <text x="64" y="22" font-size="10" font-weight="700" fill="var(--accent-red)">需求 D</text>
+          <text x="204" y="20" text-anchor="end" font-size="10" font-weight="700" fill="var(--ink)">供给 S</text>
+          <text x="130" y="42" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent-red)">均衡价格</text>
+          <text x="24" y="54" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">价</text>
+          <text x="130" y="102" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">数量 Q</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>当买家想买的数量超过卖家提供的数量时，价格趋于上涨；反之，当供给大于需求时，价格趋于下跌。</p>
+          <p class="model-detail">价格是稀缺性的信号灯：高价会吸引更多供给涌入并抑制部分需求，低价则会出清过剩库存并刺激消费，市场在动态拉扯中寻找均衡。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 想提升个人或产品议价权，核心只有两条路：进入稀缺供给区，或创造难以替代的需求。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m29" title="Economies of scale">29 规模经济</a> <a class="partner-pill" href="#m31" title="Incentives">31 激励机制</a> <a class="partner-pill" href="#m33" title="Comparative advantage">33 比较优势</a>
+          </div>
+        </article>
+        <article class="model-card" id="m33">
+          <div class="model-head">
+            <span class="model-num">33</span>
+            <div class="model-titles">
+              <h3>比较优势</h3>
+              <span class="model-en">Comparative advantage</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="比较优势：甲乙各自专注相对最擅长的任务，通过交换实现双赢">
+          <rect x="20" y="24" width="76" height="48" rx="6" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.4"/>
+          <text x="58" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">甲专攻 A</text>
+          <text x="58" y="60" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">代价最小</text>
+          <rect x="164" y="24" width="76" height="48" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+          <text x="202" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">乙专攻 B</text>
+          <text x="202" y="60" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">代价最小</text>
+          <path d="M 102 42 L 158 42 M 158 54 L 102 54" fill="none" stroke="var(--accent-red)" stroke-width="1.8"/>
+          <polygon points="154,38 161,42 154,46" fill="var(--accent-red)"/>
+          <polygon points="106,50 99,54 106,58" fill="var(--accent-red)"/>
+          <text x="130" y="92" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-red)">分工 + 贸易 = 总产出双赢</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>当两个人或两个国家各自专攻自己放弃机会成本最小的工作，再彼此交换其余所需时，双方都会变得更富裕。</p>
+          <p class="model-detail">即使你在两件事上都比别人强（拥有绝对优势），依然应该把时间花在「领先幅度最大」的那件事上，把另一件事外包或交换——分工让总蛋糕变大。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 别因为自己「也能做」就事必躬亲：专攻你机会成本最低的核心长板，其余用协作交换。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m11" title="Opportunity cost">11 机会成本</a> <a class="partner-pill" href="#m32" title="Supply and demand">32 供给与需求</a>
+          </div>
+        </article>
+        <article class="model-card" id="m34">
+          <div class="model-head">
+            <span class="model-num">34</span>
+            <div class="model-titles">
+              <h3>囚徒困境</h3>
+              <span class="model-en">The prisoner&#x27;s dilemma</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="囚徒困境：个体最优导致双背叛陷阱，劣于双合作共赢">
+          <g transform="translate(56,16)">
+            <rect x="0" y="16" width="74" height="34" fill="var(--highlight-fill)" stroke="var(--ink)" stroke-width="1.2"/>
+            <text x="37" y="37" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">双合作 (+3,+3)</text>
+            <rect x="74" y="16" width="74" height="34" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+            <text x="111" y="37" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">单背叛 (+5,0)</text>
+            <rect x="0" y="50" width="74" height="34" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+            <text x="37" y="71" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">单背叛 (0,+5)</text>
+            <rect x="74" y="50" width="74" height="34" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="2"/>
+            <text x="111" y="71" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-red)">双背叛 (+1,+1)</text>
+            <text x="37" y="10" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">合作</text>
+            <text x="111" y="10" text-anchor="middle" font-size="9.5" fill="var(--accent-red)">背叛</text>
+          </g>
+          <text x="28" y="50" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">合作</text>
+          <text x="28" y="84" text-anchor="middle" font-size="9.5" fill="var(--accent-red)">背叛</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>对博弈中的每一方而言，背叛对方都能让自己占便宜；但如果双方都选择背叛，两人的下场反而都比合作更糟。</p>
+          <p class="model-detail">恶性价格战、军备竞赛、公地悲剧都是现实中的囚徒困境：个体理性叠加出集体非理性。破局之道在于把一次性博弈变为重复博弈，并用契约与声誉惩罚背叛。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 想跳出内卷互害，单靠道德呼吁没用：要建立长期重复合作与透明的违约成本。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m31" title="Incentives">31 激励机制</a> <a class="partner-pill" href="#m37" title="The Red Queen effect">37 红皇后效应</a>
+          </div>
+        </article>
+        <article class="model-card" id="m35">
+          <div class="model-head">
+            <span class="model-num">35</span>
+            <div class="model-titles">
+              <h3>社会认同</h3>
+              <span class="model-en">Social proof</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="社会认同：不确定时人们倾向跟随周围人群的行为">
+          <circle cx="44" cy="44" r="10" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.8"/>
+          <text x="44" y="48" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-red)">?</text>
+          <text x="44" y="70" text-anchor="middle" font-size="9.5" fill="var(--accent-red)">犹豫者</text>
+          <path d="M 60 44 L 100 44 M 95 40 L 102 44 L 95 48" fill="none" stroke="var(--accent-red)" stroke-width="1.6" stroke-dasharray="3 2"/>
+          <g fill="var(--ink)">
+            <circle cx="126" cy="44" r="8"/><circle cx="152" cy="44" r="8"/><circle cx="178" cy="44" r="8"/><circle cx="204" cy="44" r="8"/>
+          </g>
+          <path d="M 218 44 L 238 44 M 233 40 L 240 44 L 233 48" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+          <text x="166" y="70" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">周围人群统一方向 →</text>
+          <text x="130" y="96" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">越不确定，从众模仿的心理引力越强</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>当人们拿不准该怎么做时，往往会模仿周围大多数人正在做的事。</p>
+          <p class="model-detail">排队最长的餐厅、高赞评论、行业热捧的风口都利用了社会认同。它在信息不足时省去探索成本，但也容易引发盲目跟风、资产泡沫与群体性误判。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 当全场都在冲向同一个方向时，先停下来确认：这是真价值，还是彼此模仿的回声室？</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m17" title="Availability bias">17 可得性偏差</a> <a class="partner-pill" href="#m24" title="Emergence">24 涌现现象</a> <a class="partner-pill" href="#m25" title="Critical mass">25 临界质量</a> <a class="partner-pill" href="#m30" title="Network effects">30 网络效应</a> <a class="partner-pill" href="#m31" title="Incentives">31 激励机制</a>
+          </div>
+        </article>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">GROUP PRINCIPLE · 本组心法</span>
+        <p class="rule-text">预测人的行为别听口号，要看激励结构；用比较优势做交换，用制度设计破解囚徒困境。</p>
+      </div>
+    </section>
+
+    <!-- Group 08: Nature -->
+    <section class="chapter" id="group-8">
+      <div class="chapter-header">
+        <span class="chapter-num">08</span>
+        <h2 class="chapter-title">自然法则</h2>
+        <span class="chapter-en">Nature · 5 Models</span>
+      </div>
+      <p class="group-intro">物理、化学与生物学经过亿万年检验的普适法则，同样支配着组织、习惯与商业竞争。借用自然规律思考，能让你少与规律对抗、多顺势借力。</p>
+      <div class="group-subnav" aria-label="自然法则模型快捷跳转">
+          <a href="#m36"><span>36</span>自然选择</a>
+          <a href="#m37"><span>37</span>红皇后效应</a>
+          <a href="#m38"><span>38</span>熵增定律</a>
+          <a href="#m39"><span>39</span>惯性定律</a>
+          <a href="#m40"><span>40</span>活化能</a>
+      </div>
+      <div class="models-grid">
+        
+        <article class="model-card" id="m36">
+          <div class="model-head">
+            <span class="model-num">36</span>
+            <div class="model-titles">
+              <h3>自然选择</h3>
+              <span class="model-en">Natural selection</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="自然选择：适应环境的特征经代际筛选逐渐占据主导">
+          <g transform="translate(36,24)">
+            <circle cx="0" cy="0" r="5" fill="var(--border)"/><circle cx="0" cy="18" r="5" fill="var(--accent-red)"/>
+            <circle cx="0" cy="36" r="5" fill="var(--border)"/><circle cx="0" cy="54" r="5" fill="var(--border)"/>
+            <text x="0" y="72" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">第 1 代</text>
+          </g>
+          <text x="80" y="54" text-anchor="middle" font-size="12" fill="var(--text-muted)">→</text>
+          <g transform="translate(126,24)">
+            <circle cx="0" cy="0" r="5" fill="var(--accent-red)"/><circle cx="0" cy="18" r="5" fill="var(--accent-red)"/>
+            <circle cx="0" cy="36" r="5" fill="var(--border)"/><circle cx="0" cy="54" r="5" fill="var(--border)"/>
+            <text x="0" y="72" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">筛选繁衍</text>
+          </g>
+          <text x="172" y="54" text-anchor="middle" font-size="12" fill="var(--text-muted)">→</text>
+          <g transform="translate(216,24)">
+            <circle cx="0" cy="0" r="5" fill="var(--accent-red)"/><circle cx="0" cy="18" r="5" fill="var(--accent-red)"/>
+            <circle cx="0" cy="36" r="5" fill="var(--accent-red)"/><circle cx="0" cy="54" r="5" fill="var(--accent-red)"/>
+            <text x="0" y="72" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent-red)">适者主导</text>
+          </g>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>有助于生物生存和繁衍的可遗传特征，会在一代又一代的演替中变得越来越普遍。</p>
+          <p class="model-detail">演化没有预先写好的蓝图，只有「变异 + 环境筛选 + 保留复制」。商业模式、产品功能和观念亦然：适者生存，而不是最强或最完美者生存。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 用小步快跑的「变异试错」拥抱环境筛选，快速保留活下来的有效打法。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m24" title="Emergence">24 涌现现象</a> <a class="partner-pill" href="#m37" title="The Red Queen effect">37 红皇后效应</a>
+          </div>
+        </article>
+        <article class="model-card" id="m37">
+          <div class="model-head">
+            <span class="model-num">37</span>
+            <div class="model-titles">
+              <h3>红皇后效应</h3>
+              <span class="model-en">The Red Queen effect</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="红皇后效应：自己与对手同步进化，拼命奔跑只为保住相对位置">
+          <path d="M 28 84 L 226 24" fill="none" stroke="var(--ink)" stroke-width="2.2"/>
+          <path d="M 28 96 L 226 36" fill="none" stroke="var(--accent-red)" stroke-width="2.2" stroke-dasharray="5 3"/>
+          <circle cx="226" cy="24" r="4" fill="var(--ink)"/>
+          <circle cx="226" cy="36" r="4" fill="var(--accent-red)"/>
+          <text x="92" y="42" font-size="10" font-weight="700" fill="var(--ink)">你的持续进化 ↗</text>
+          <text x="150" y="76" font-size="10" font-weight="700" fill="var(--accent-red)">对手同步进化 ↗</text>
+          <text x="130" y="104" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">双方同速奔跑，相对领先优势仍未拉开</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>一个物种必须不断进化，才能仅仅保住原地的位置，因为它的竞争对手和天敌同样在不断进化。</p>
+          <p class="model-detail">出自《爱丽丝镜中奇遇》：红皇后说「你必须拼命奔跑，才能留在原地」。在激烈竞争行业，只跟昨天的自己比进步还不够，你必须比对手进化得更快，或换条赛道。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 处于同质化红海时，警惕「拼命升级却毫无超额利润」的跑步机陷阱，寻找差异化生态位。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m34" title="The prisoner&#x27;s dilemma">34 囚徒困境</a> <a class="partner-pill" href="#m36" title="Natural selection">36 自然选择</a>
+          </div>
+        </article>
+        <article class="model-card" id="m38">
+          <div class="model-head">
+            <span class="model-num">38</span>
+            <div class="model-titles">
+              <h3>熵增定律</h3>
+              <span class="model-en">Entropy</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="熵增定律：缺乏外部做功时，整齐有序必然滑向杂乱无序">
+          <g fill="var(--ink)" transform="translate(26,26)">
+            <rect x="0" y="0" width="12" height="12" rx="2"/><rect x="16" y="0" width="12" height="12" rx="2"/><rect x="32" y="0" width="12" height="12" rx="2"/>
+            <rect x="0" y="16" width="12" height="12" rx="2"/><rect x="16" y="16" width="12" height="12" rx="2"/><rect x="32" y="16" width="12" height="12" rx="2"/>
+            <rect x="0" y="32" width="12" height="12" rx="2"/><rect x="16" y="32" width="12" height="12" rx="2"/><rect x="32" y="32" width="12" height="12" rx="2"/>
+          </g>
+          <text x="48" y="88" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">低熵有序</text>
+          <path d="M 88 48 L 154 48 M 149 44 L 156 48 L 149 52" fill="none" stroke="var(--text-muted)" stroke-width="1.6"/>
+          <text x="121" y="42" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">自然演化</text>
+          <path d="M 154 64 Q 121 80, 88 64" fill="none" stroke="var(--accent-red)" stroke-width="1.6" stroke-dasharray="3 2"/>
+          <text x="121" y="86" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent-red)">← 持续做功</text>
+          <g fill="var(--text-muted)" transform="translate(174,22)">
+            <rect x="4" y="6" width="10" height="10" rx="2" transform="rotate(18 9 11)"/>
+            <rect x="32" y="2" width="10" height="10" rx="2" transform="rotate(-24 37 7)"/>
+            <rect x="52" y="18" width="10" height="10" rx="2" transform="rotate(35 57 23)"/>
+            <rect x="16" y="30" width="10" height="10" rx="2" transform="rotate(-15 21 35)"/>
+            <rect x="40" y="38" width="10" height="10" rx="2" transform="rotate(28 45 43)"/>
+            <rect x="2" y="46" width="10" height="10" rx="2" transform="rotate(-30 7 51)"/>
+          </g>
+          <text x="206" y="88" text-anchor="middle" font-size="10" fill="var(--text-muted)">高熵无序</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>如果没有来自外部的能量输入，万物都会自发从有序滑向无序，因此维持任何事物的井然有序都需要持续付出努力。</p>
+          <p class="model-detail">房间不打扫就会变乱、代码不重构就会腐化、关系不维护就会疏远、组织不改革就会官僚化。无序是默认重力，秩序才是逆流而上的成果。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 把定期整理、复盘与维护写进固定日程——停止做功的那一刻，退化就已经开始。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m21" title="Feedback loops">21 反馈回路</a> <a class="partner-pill" href="#m22" title="Stocks and flows">22 存量与流量</a> <a class="partner-pill" href="#m39" title="Inertia">39 惯性定律</a>
+          </div>
+        </article>
+        <article class="model-card" id="m39">
+          <div class="model-head">
+            <span class="model-num">39</span>
+            <div class="model-titles">
+              <h3>惯性定律</h3>
+              <span class="model-en">Inertia</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="惯性定律：物体保持原有运动状态，直到明确外力介入转向">
+          <line x1="20" y1="68" x2="152" y2="68" stroke="var(--ink)" stroke-width="2.2"/>
+          <circle cx="48" cy="56" r="10" fill="var(--ink)"/>
+          <path d="M 64 56 L 136 56" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <text x="86" y="44" text-anchor="middle" font-size="10" fill="var(--ink)">匀速保持原方向</text>
+          <path d="M 152 88 L 152 62 M 147 67 L 152 60 L 157 67" fill="none" stroke="var(--accent-red)" stroke-width="2.2"/>
+          <text x="152" y="100" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-red)">外力介入</text>
+          <path d="M 154 56 L 228 24" fill="none" stroke="var(--accent-red)" stroke-width="2.2"/>
+          <polygon points="222,22 232,22 226,30" fill="var(--accent-red)"/>
+          <text x="206" y="50" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-red)">新轨迹</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>静止的物体会保持静止，运动的物体会保持原有的速度和方向，直到有外力作用于它。</p>
+          <p class="model-detail">惯性是把双刃剑：习惯、流程与既得利益一旦固化，转向阻力极大；但反过来，只要把飞轮推转起来，好的节奏也会靠动量带你轻松前行。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 用仪式和外力打破坏惯性，同时借助自动化和固定节律放大好习惯的动量。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m38" title="Entropy">38 熵增定律</a> <a class="partner-pill" href="#m40" title="Activation energy">40 活化能</a>
+          </div>
+        </article>
+        <article class="model-card" id="m40">
+          <div class="model-head">
+            <span class="model-num">40</span>
+            <div class="model-titles">
+              <h3>活化能</h3>
+              <span class="model-en">Activation energy</span>
+            </div>
+          </div>
+          <figure class="model-diagram">
+            <svg viewBox="0 0 260 110" role="img" aria-label="活化能：翻越初始能量门槛后，反应便可顺势释放更大能量">
+          <line x1="20" y1="90" x2="242" y2="90" stroke="var(--border)" stroke-width="1.2"/>
+          <path d="M 24 60 L 62 60 Q 100 10, 134 52 T 234 84" fill="none" stroke="var(--ink)" stroke-width="2.4"/>
+          <line x1="98" y1="26" x2="98" y2="60" stroke="var(--accent-red)" stroke-width="2"/>
+          <text x="98" y="18" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent-red)">启动活化能</text>
+          <text x="42" y="52" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">初始状态</text>
+          <text x="196" y="64" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">自发释放能量 ↘</text>
+        </svg>
+          </figure>
+          <p class="model-orig"><strong>原图定义：</strong>化学反应需要最初的一股启动能量才能开始，哪怕它一旦运转起来就会持续释放能量。</p>
+          <p class="model-detail">划亮一根火柴需要摩擦生热，写文章最难的是打开文档敲下第一段，锻炼最难的是换上跑鞋出门。降低启动摩擦，或找个「催化剂」，反应就能自发推进。</p>
+          <div class="model-rule"><span class="tag">行动法则</span> 把启动动作拆小到 2 分钟就能完成——给好习惯装催化剂，给坏习惯堆高活化能门槛。</div>
+          <div class="model-partners">
+            <span class="partners-label">轮盘协同：</span><a class="partner-pill" href="#m25" title="Critical mass">25 临界质量</a> <a class="partner-pill" href="#m39" title="Inertia">39 惯性定律</a>
+          </div>
+        </article>
+      </div>
+      <div class="rule-box">
+        <span class="rule-label">GROUP PRINCIPLE · 本组心法</span>
+        <p class="rule-text">对抗熵增需要持续输入能量，启动新变化必须跨过活化能门槛，而在竞争中停步就意味着倒退。</p>
+      </div>
+    </section>
+
+    <!-- 40 Models Quick Reference Table -->
+    <section class="summary-card" id="summary">
+      <h2>★ 40 个思维模型速查总表</h2>
+      <div class="summary-filters" role="tablist" aria-label="按分组筛选"><button type="button" class="filter-btn active" data-group="all">全部 (40)</button><button type="button" class="filter-btn" data-group="group-1">01 推理与思维</button><button type="button" class="filter-btn" data-group="group-2">02 证据与概率</button><button type="button" class="filter-btn" data-group="group-3">03 决策制定</button><button type="button" class="filter-btn" data-group="group-4">04 判断误区</button><button type="button" class="filter-btn" data-group="group-5">05 系统思维</button><button type="button" class="filter-btn" data-group="group-6">06 增长规律</button><button type="button" class="filter-btn" data-group="group-7">07 群体与市场</button><button type="button" class="filter-btn" data-group="group-8">08 自然法则</button></div>
+      <ol class="rules-grid summary-40">
+        <li data-group="group-1"><span class="r-num">01</span><span class="r-group">推理与思维</span><a class="r-topic" href="#m01">第一性原理<small>First principles</small></a><span class="r-desc">把一个问题拆解到你确信为真的最基本事实，再仅仅从这些事实出发重新构建你的答案。</span></li>
+        <li data-group="group-1"><span class="r-num">02</span><span class="r-group">推理与思维</span><a class="r-topic" href="#m02">逆向思维<small>Inversion</small></a><span class="r-desc">先问什么会导致你在这个目标上彻底失败，然后再制定计划去避开那些事。</span></li>
+        <li data-group="group-1"><span class="r-num">03</span><span class="r-group">推理与思维</span><a class="r-topic" href="#m03">二阶思维<small>Second-order thinking</small></a><span class="r-desc">不要只盯着决策带来的第一个直接结果，还要继续追问：这个结果接下来又会引发什么？</span></li>
+        <li data-group="group-1"><span class="r-num">04</span><span class="r-group">推理与思维</span><a class="r-topic" href="#m04">奥卡姆剃刀<small>Occam&#x27;s razor</small></a><span class="r-desc">当多种解释同样贴合现有事实时，优先从需要假设最少的那一个开始。</span></li>
+        <li data-group="group-1"><span class="r-num">05</span><span class="r-group">推理与思维</span><a class="r-topic" href="#m05">地图不是疆域<small>The map is not the territory</small></a><span class="r-desc">每一份计划、模型或描述都会省略某些细节，因此必须不断拿它去和真实情况核对。</span></li>
+        <li data-group="group-2"><span class="r-num">06</span><span class="r-group">证据与概率</span><a class="r-topic" href="#m06">基础比率<small>Base rates</small></a><span class="r-desc">在评判单个案例之前，先查清楚同类情况在过去一般多久发生一次。</span></li>
+        <li data-group="group-2"><span class="r-num">07</span><span class="r-group">证据与概率</span><a class="r-topic" href="#m07">贝叶斯更新<small>Bayesian updating</small></a><span class="r-desc">从你目前最好的估计出发，每当新证据出现就随之调整；证据越强，调整幅度越大。</span></li>
+        <li data-group="group-2"><span class="r-num">08</span><span class="r-group">证据与概率</span><a class="r-topic" href="#m08">期望值<small>Expected value</small></a><span class="r-desc">把每种可能结果乘以它发生的概率，再全部相加，算出一个选择在平均意义上究竟值多少。</span></li>
+        <li data-group="group-2"><span class="r-num">09</span><span class="r-group">证据与概率</span><a class="r-topic" href="#m09">均值回归<small>Regression to the mean</small></a><span class="r-desc">只要运气参与其中，一次异常出色或异常糟糕的结果之后，往往会跟着一个更接近平均水平的表现。</span></li>
+        <li data-group="group-2"><span class="r-num">10</span><span class="r-group">证据与概率</span><a class="r-topic" href="#m10">相关与因果<small>Correlation and causation</small></a><span class="r-desc">两件事可以同涨同跌而互不为因果，因为背后可能存在第三个因素同时在驱动它们。</span></li>
+        <li data-group="group-3"><span class="r-num">11</span><span class="r-group">决策制定</span><a class="r-topic" href="#m11">机会成本<small>Opportunity cost</small></a><span class="r-desc">任何选择的真实成本，都包含你为了做这件事而放弃的「次优替代方案」的价值。</span></li>
+        <li data-group="group-3"><span class="r-num">12</span><span class="r-group">决策制定</span><a class="r-topic" href="#m12">沉没成本<small>Sunk costs</small></a><span class="r-desc">已经花出去的钱和时间无法追回，因此它们不应该决定你下一步该怎么做。</span></li>
+        <li data-group="group-3"><span class="r-num">13</span><span class="r-group">决策制定</span><a class="r-topic" href="#m13">可逆决策<small>Reversible decisions</small></a><span class="r-desc">如果一个选择事后可以撤回，就快速做决定；如果一旦做出就无法挽回，就要放慢脚步仔细权衡。</span></li>
+        <li data-group="group-3"><span class="r-num">14</span><span class="r-group">决策制定</span><a class="r-topic" href="#m14">能力圈<small>Circle of competence</small></a><span class="r-desc">清楚自己真正精通哪些领域；当决策落在这个圈子之外时，要么寻求专家帮助，要么干脆不碰。</span></li>
+        <li data-group="group-3"><span class="r-num">15</span><span class="r-group">决策制定</span><a class="r-topic" href="#m15">安全边际<small>Margin of safety</small></a><span class="r-desc">在时间、资金或承重能力上预留超出预期所需的余量，以免一次误算就把你彻底击垮。</span></li>
+        <li data-group="group-4"><span class="r-num">16</span><span class="r-group">判断误区</span><a class="r-topic" href="#m16">确认偏误<small>Confirmation bias</small></a><span class="r-desc">人们倾向于搜寻支持自己原有信念的证据，同时忽略或贬低反对它的证据。</span></li>
+        <li data-group="group-4"><span class="r-num">17</span><span class="r-group">判断误区</span><a class="r-topic" href="#m17">可得性偏差<small>Availability bias</small></a><span class="r-desc">容易浮现在脑海里的事件，会显得比实际更常见，因此鲜活耸动的新闻会扭曲你的风险感。</span></li>
+        <li data-group="group-4"><span class="r-num">18</span><span class="r-group">判断误区</span><a class="r-topic" href="#m18">锚定效应<small>Anchoring</small></a><span class="r-desc">你最先听到的那个数字会把你随后的估算拉向它，哪怕这个数字和问题本身毫无关系。</span></li>
+        <li data-group="group-4"><span class="r-num">19</span><span class="r-group">判断误区</span><a class="r-topic" href="#m19">损失厌恶<small>Loss aversion</small></a><span class="r-desc">亏掉一笔钱带来的痛苦，远大于赚到同样一笔钱带来的快乐，因此人们避免损失的动力强于获取同等收益。</span></li>
+        <li data-group="group-4"><span class="r-num">20</span><span class="r-group">判断误区</span><a class="r-topic" href="#m20">幸存者偏差<small>Survivorship bias</small></a><span class="r-desc">只研究那些成功的人或公司会误导你，因为所有失败的案例都从视野里消失了。</span></li>
+        <li data-group="group-5"><span class="r-num">21</span><span class="r-group">系统思维</span><a class="r-topic" href="#m21">反馈回路<small>Feedback loops</small></a><span class="r-desc">一个过程的输出结果会反过来影响过程本身，要么让变化越来越快（正反馈），要么把它拉回稳态（负反馈）。</span></li>
+        <li data-group="group-5"><span class="r-num">22</span><span class="r-group">系统思维</span><a class="r-topic" href="#m22">存量与流量<small>Stocks and flows</small></a><span class="r-desc">你所拥有的任何东西的总量（例如存款），只有当「流入」大于「流出」时才会增长。</span></li>
+        <li data-group="group-5"><span class="r-num">23</span><span class="r-group">系统思维</span><a class="r-topic" href="#m23">瓶颈效应<small>Bottlenecks</small></a><span class="r-desc">最慢的那个环节决定了整个流程的速度，因此在任何其他环节提速都不会提高最终产出。</span></li>
+        <li data-group="group-5"><span class="r-num">24</span><span class="r-group">系统思维</span><a class="r-topic" href="#m24">涌现现象<small>Emergence</small></a><span class="r-desc">许多简单个体相互作用，会产生任何一个个体单独都不具备的整体行为，就像蚁群一样。</span></li>
+        <li data-group="group-5"><span class="r-num">25</span><span class="r-group">系统思维</span><a class="r-topic" href="#m25">临界质量<small>Critical mass</small></a><span class="r-desc">有些变化必须先积累到一定规模，跨过那个临界点之后，它就会靠自身力量持续运转下去。</span></li>
+        <li data-group="group-6"><span class="r-num">26</span><span class="r-group">增长规律</span><a class="r-topic" href="#m26">复利效应<small>Compounding</small></a><span class="r-desc">每一期的收益都会并入总基数，于是下一期的收益是在更大的体量上产生的。</span></li>
+        <li data-group="group-6"><span class="r-num">27</span><span class="r-group">增长规律</span><a class="r-topic" href="#m27">边际收益递减<small>Diminishing returns</small></a><span class="r-desc">在其他条件不变的情况下，你额外投入的每一小时或每一块钱，最终带来的增量都会少于前一次。</span></li>
+        <li data-group="group-6"><span class="r-num">28</span><span class="r-group">增长规律</span><a class="r-topic" href="#m28">帕累托法则<small>The Pareto principle</small></a><span class="r-desc">在许多领域里，大约 80% 的结果是由大约 20% 的关键原因带来的。</span></li>
+        <li data-group="group-6"><span class="r-num">29</span><span class="r-group">增长规律</span><a class="r-topic" href="#m29">规模经济<small>Economies of scale</small></a><span class="r-desc">扩大一种产品的产量往往会降低单件成本，因为固定成本被分摊到了更多单位上。</span></li>
+        <li data-group="group-6"><span class="r-num">30</span><span class="r-group">增长规律</span><a class="r-topic" href="#m30">网络效应<small>Network effects</small></a><span class="r-desc">像电话这样的产品，随着使用它的人越来越多，对每一位现有用户而言都会变得更有价值。</span></li>
+        <li data-group="group-7"><span class="r-num">31</span><span class="r-group">群体与市场</span><a class="r-topic" href="#m31">激励机制<small>Incentives</small></a><span class="r-desc">人们倾向于多做能获得回报的事，因此在预测别人会怎么做之前，先看清楚什么行为会被奖励。</span></li>
+        <li data-group="group-7"><span class="r-num">32</span><span class="r-group">群体与市场</span><a class="r-topic" href="#m32">供给与需求<small>Supply and demand</small></a><span class="r-desc">当买家想买的数量超过卖家提供的数量时，价格趋于上涨；反之，当供给大于需求时，价格趋于下跌。</span></li>
+        <li data-group="group-7"><span class="r-num">33</span><span class="r-group">群体与市场</span><a class="r-topic" href="#m33">比较优势<small>Comparative advantage</small></a><span class="r-desc">当两个人或两个国家各自专攻自己放弃机会成本最小的工作，再彼此交换其余所需时，双方都会变得更富裕。</span></li>
+        <li data-group="group-7"><span class="r-num">34</span><span class="r-group">群体与市场</span><a class="r-topic" href="#m34">囚徒困境<small>The prisoner&#x27;s dilemma</small></a><span class="r-desc">对博弈中的每一方而言，背叛对方都能让自己占便宜；但如果双方都选择背叛，两人的下场反而都比合作更糟。</span></li>
+        <li data-group="group-7"><span class="r-num">35</span><span class="r-group">群体与市场</span><a class="r-topic" href="#m35">社会认同<small>Social proof</small></a><span class="r-desc">当人们拿不准该怎么做时，往往会模仿周围大多数人正在做的事。</span></li>
+        <li data-group="group-8"><span class="r-num">36</span><span class="r-group">自然法则</span><a class="r-topic" href="#m36">自然选择<small>Natural selection</small></a><span class="r-desc">有助于生物生存和繁衍的可遗传特征，会在一代又一代的演替中变得越来越普遍。</span></li>
+        <li data-group="group-8"><span class="r-num">37</span><span class="r-group">自然法则</span><a class="r-topic" href="#m37">红皇后效应<small>The Red Queen effect</small></a><span class="r-desc">一个物种必须不断进化，才能仅仅保住原地的位置，因为它的竞争对手和天敌同样在不断进化。</span></li>
+        <li data-group="group-8"><span class="r-num">38</span><span class="r-group">自然法则</span><a class="r-topic" href="#m38">熵增定律<small>Entropy</small></a><span class="r-desc">如果没有来自外部的能量输入，万物都会自发从有序滑向无序，因此维持任何事物的井然有序都需要持续付出努力。</span></li>
+        <li data-group="group-8"><span class="r-num">39</span><span class="r-group">自然法则</span><a class="r-topic" href="#m39">惯性定律<small>Inertia</small></a><span class="r-desc">静止的物体会保持静止，运动的物体会保持原有的速度和方向，直到有外力作用于它。</span></li>
+        <li data-group="group-8"><span class="r-num">40</span><span class="r-group">自然法则</span><a class="r-topic" href="#m40">活化能<small>Activation energy</small></a><span class="r-desc">化学反应需要最初的一股启动能量才能开始，哪怕它一旦运转起来就会持续释放能量。</span></li>
+      </ol>
+    </section>
+
+    <!-- Original Image Collapsible -->
+    <details class="originals" id="originals">
+      <summary>原帖超高清英文全景海报（1 张 · 3072×4096，已本地保存）</summary>
+      <p class="originals-note">本页全部 40 个模型名称、定义与轮盘协同连线均忠实精译自下方原图。点击图片可在新标签页中 100% 原始分辨率放大查验细节。</p>
+      <div class="originals-single">
+        <figure>
+          <a href="./images/01_Ha4uAqYWMAAcZXK.jpg" target="_blank" rel="noopener">
+            <img src="./images/01_Ha4uAqYWMAAcZXK.jpg" alt="40 Mental Models on One Page 原图全景" loading="lazy">
+          </a>
+          <figcaption>
+            <span>原图：40 Mental Models on One Page（3072 × 4096 JPG）</span>
+            <a href="./images/01_Ha4uAqYWMAAcZXK.jpg" target="_blank" rel="noopener">在新标签页查看高清原图 ↗</a>
+          </figcaption>
+        </figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）《40 Mental Models on One Page》全景图文 · 本地离线可阅
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const DATA = {"nodes": [{"id": "m21", "num": "21", "zh": "反馈回路", "en": "Feedback loops", "group": "系统思维", "groupId": "group-5", "orig": "一个过程的输出结果会反过来影响过程本身，要么让变化越来越快（正反馈），要么把它拉回稳态（负反馈）。", "index": 0}, {"id": "m22", "num": "22", "zh": "存量与流量", "en": "Stocks and flows", "group": "系统思维", "groupId": "group-5", "orig": "你所拥有的任何东西的总量（例如存款），只有当「流入」大于「流出」时才会增长。", "index": 1}, {"id": "m23", "num": "23", "zh": "瓶颈效应", "en": "Bottlenecks", "group": "系统思维", "groupId": "group-5", "orig": "最慢的那个环节决定了整个流程的速度，因此在任何其他环节提速都不会提高最终产出。", "index": 2}, {"id": "m24", "num": "24", "zh": "涌现现象", "en": "Emergence", "group": "系统思维", "groupId": "group-5", "orig": "许多简单个体相互作用，会产生任何一个个体单独都不具备的整体行为，就像蚁群一样。", "index": 3}, {"id": "m25", "num": "25", "zh": "临界质量", "en": "Critical mass", "group": "系统思维", "groupId": "group-5", "orig": "有些变化必须先积累到一定规模，跨过那个临界点之后，它就会靠自身力量持续运转下去。", "index": 4}, {"id": "m26", "num": "26", "zh": "复利效应", "en": "Compounding", "group": "增长规律", "groupId": "group-6", "orig": "每一期的收益都会并入总基数，于是下一期的收益是在更大的体量上产生的。", "index": 5}, {"id": "m27", "num": "27", "zh": "边际收益递减", "en": "Diminishing returns", "group": "增长规律", "groupId": "group-6", "orig": "在其他条件不变的情况下，你额外投入的每一小时或每一块钱，最终带来的增量都会少于前一次。", "index": 6}, {"id": "m28", "num": "28", "zh": "帕累托法则", "en": "The Pareto principle", "group": "增长规律", "groupId": "group-6", "orig": "在许多领域里，大约 80% 的结果是由大约 20% 的关键原因带来的。", "index": 7}, {"id": "m29", "num": "29", "zh": "规模经济", "en": "Economies of scale", "group": "增长规律", "groupId": "group-6", "orig": "扩大一种产品的产量往往会降低单件成本，因为固定成本被分摊到了更多单位上。", "index": 8}, {"id": "m30", "num": "30", "zh": "网络效应", "en": "Network effects", "group": "增长规律", "groupId": "group-6", "orig": "像电话这样的产品，随着使用它的人越来越多，对每一位现有用户而言都会变得更有价值。", "index": 9}, {"id": "m31", "num": "31", "zh": "激励机制", "en": "Incentives", "group": "群体与市场", "groupId": "group-7", "orig": "人们倾向于多做能获得回报的事，因此在预测别人会怎么做之前，先看清楚什么行为会被奖励。", "index": 10}, {"id": "m32", "num": "32", "zh": "供给与需求", "en": "Supply and demand", "group": "群体与市场", "groupId": "group-7", "orig": "当买家想买的数量超过卖家提供的数量时，价格趋于上涨；反之，当供给大于需求时，价格趋于下跌。", "index": 11}, {"id": "m33", "num": "33", "zh": "比较优势", "en": "Comparative advantage", "group": "群体与市场", "groupId": "group-7", "orig": "当两个人或两个国家各自专攻自己放弃机会成本最小的工作，再彼此交换其余所需时，双方都会变得更富裕。", "index": 12}, {"id": "m34", "num": "34", "zh": "囚徒困境", "en": "The prisoner's dilemma", "group": "群体与市场", "groupId": "group-7", "orig": "对博弈中的每一方而言，背叛对方都能让自己占便宜；但如果双方都选择背叛，两人的下场反而都比合作更糟。", "index": 13}, {"id": "m35", "num": "35", "zh": "社会认同", "en": "Social proof", "group": "群体与市场", "groupId": "group-7", "orig": "当人们拿不准该怎么做时，往往会模仿周围大多数人正在做的事。", "index": 14}, {"id": "m36", "num": "36", "zh": "自然选择", "en": "Natural selection", "group": "自然法则", "groupId": "group-8", "orig": "有助于生物生存和繁衍的可遗传特征，会在一代又一代的演替中变得越来越普遍。", "index": 15}, {"id": "m37", "num": "37", "zh": "红皇后效应", "en": "The Red Queen effect", "group": "自然法则", "groupId": "group-8", "orig": "一个物种必须不断进化，才能仅仅保住原地的位置，因为它的竞争对手和天敌同样在不断进化。", "index": 16}, {"id": "m38", "num": "38", "zh": "熵增定律", "en": "Entropy", "group": "自然法则", "groupId": "group-8", "orig": "如果没有来自外部的能量输入，万物都会自发从有序滑向无序，因此维持任何事物的井然有序都需要持续付出努力。", "index": 17}, {"id": "m39", "num": "39", "zh": "惯性定律", "en": "Inertia", "group": "自然法则", "groupId": "group-8", "orig": "静止的物体会保持静止，运动的物体会保持原有的速度和方向，直到有外力作用于它。", "index": 18}, {"id": "m40", "num": "40", "zh": "活化能", "en": "Activation energy", "group": "自然法则", "groupId": "group-8", "orig": "化学反应需要最初的一股启动能量才能开始，哪怕它一旦运转起来就会持续释放能量。", "index": 19}, {"id": "m20", "num": "20", "zh": "幸存者偏差", "en": "Survivorship bias", "group": "判断误区", "groupId": "group-4", "orig": "只研究那些成功的人或公司会误导你，因为所有失败的案例都从视野里消失了。", "index": 20}, {"id": "m19", "num": "19", "zh": "损失厌恶", "en": "Loss aversion", "group": "判断误区", "groupId": "group-4", "orig": "亏掉一笔钱带来的痛苦，远大于赚到同样一笔钱带来的快乐，因此人们避免损失的动力强于获取同等收益。", "index": 21}, {"id": "m18", "num": "18", "zh": "锚定效应", "en": "Anchoring", "group": "判断误区", "groupId": "group-4", "orig": "你最先听到的那个数字会把你随后的估算拉向它，哪怕这个数字和问题本身毫无关系。", "index": 22}, {"id": "m17", "num": "17", "zh": "可得性偏差", "en": "Availability bias", "group": "判断误区", "groupId": "group-4", "orig": "容易浮现在脑海里的事件，会显得比实际更常见，因此鲜活耸动的新闻会扭曲你的风险感。", "index": 23}, {"id": "m16", "num": "16", "zh": "确认偏误", "en": "Confirmation bias", "group": "判断误区", "groupId": "group-4", "orig": "人们倾向于搜寻支持自己原有信念的证据，同时忽略或贬低反对它的证据。", "index": 24}, {"id": "m15", "num": "15", "zh": "安全边际", "en": "Margin of safety", "group": "决策制定", "groupId": "group-3", "orig": "在时间、资金或承重能力上预留超出预期所需的余量，以免一次误算就把你彻底击垮。", "index": 25}, {"id": "m14", "num": "14", "zh": "能力圈", "en": "Circle of competence", "group": "决策制定", "groupId": "group-3", "orig": "清楚自己真正精通哪些领域；当决策落在这个圈子之外时，要么寻求专家帮助，要么干脆不碰。", "index": 26}, {"id": "m13", "num": "13", "zh": "可逆决策", "en": "Reversible decisions", "group": "决策制定", "groupId": "group-3", "orig": "如果一个选择事后可以撤回，就快速做决定；如果一旦做出就无法挽回，就要放慢脚步仔细权衡。", "index": 27}, {"id": "m12", "num": "12", "zh": "沉没成本", "en": "Sunk costs", "group": "决策制定", "groupId": "group-3", "orig": "已经花出去的钱和时间无法追回，因此它们不应该决定你下一步该怎么做。", "index": 28}, {"id": "m11", "num": "11", "zh": "机会成本", "en": "Opportunity cost", "group": "决策制定", "groupId": "group-3", "orig": "任何选择的真实成本，都包含你为了做这件事而放弃的「次优替代方案」的价值。", "index": 29}, {"id": "m10", "num": "10", "zh": "相关与因果", "en": "Correlation and causation", "group": "证据与概率", "groupId": "group-2", "orig": "两件事可以同涨同跌而互不为因果，因为背后可能存在第三个因素同时在驱动它们。", "index": 30}, {"id": "m09", "num": "09", "zh": "均值回归", "en": "Regression to the mean", "group": "证据与概率", "groupId": "group-2", "orig": "只要运气参与其中，一次异常出色或异常糟糕的结果之后，往往会跟着一个更接近平均水平的表现。", "index": 31}, {"id": "m08", "num": "08", "zh": "期望值", "en": "Expected value", "group": "证据与概率", "groupId": "group-2", "orig": "把每种可能结果乘以它发生的概率，再全部相加，算出一个选择在平均意义上究竟值多少。", "index": 32}, {"id": "m07", "num": "07", "zh": "贝叶斯更新", "en": "Bayesian updating", "group": "证据与概率", "groupId": "group-2", "orig": "从你目前最好的估计出发，每当新证据出现就随之调整；证据越强，调整幅度越大。", "index": 33}, {"id": "m06", "num": "06", "zh": "基础比率", "en": "Base rates", "group": "证据与概率", "groupId": "group-2", "orig": "在评判单个案例之前，先查清楚同类情况在过去一般多久发生一次。", "index": 34}, {"id": "m05", "num": "05", "zh": "地图不是疆域", "en": "The map is not the territory", "group": "推理与思维", "groupId": "group-1", "orig": "每一份计划、模型或描述都会省略某些细节，因此必须不断拿它去和真实情况核对。", "index": 35}, {"id": "m04", "num": "04", "zh": "奥卡姆剃刀", "en": "Occam's razor", "group": "推理与思维", "groupId": "group-1", "orig": "当多种解释同样贴合现有事实时，优先从需要假设最少的那一个开始。", "index": 36}, {"id": "m03", "num": "03", "zh": "二阶思维", "en": "Second-order thinking", "group": "推理与思维", "groupId": "group-1", "orig": "不要只盯着决策带来的第一个直接结果，还要继续追问：这个结果接下来又会引发什么？", "index": 37}, {"id": "m02", "num": "02", "zh": "逆向思维", "en": "Inversion", "group": "推理与思维", "groupId": "group-1", "orig": "先问什么会导致你在这个目标上彻底失败，然后再制定计划去避开那些事。", "index": 38}, {"id": "m01", "num": "01", "zh": "第一性原理", "en": "First principles", "group": "推理与思维", "groupId": "group-1", "orig": "把一个问题拆解到你确信为真的最基本事实，再仅仅从这些事实出发重新构建你的答案。", "index": 39}], "pairs": [["m01", "m04"], ["m01", "m05"], ["m02", "m15"], ["m02", "m20"], ["m03", "m21"], ["m03", "m31"], ["m03", "m13"], ["m04", "m10"], ["m04", "m16"], ["m05", "m07"], ["m05", "m14"], ["m06", "m07"], ["m06", "m17"], ["m06", "m18"], ["m06", "m20"], ["m07", "m16"], ["m08", "m15"], ["m08", "m19"], ["m09", "m10"], ["m09", "m20"], ["m10", "m16"], ["m11", "m12"], ["m11", "m27"], ["m11", "m33"], ["m12", "m19"], ["m13", "m15"], ["m14", "m15"], ["m16", "m17"], ["m17", "m35"], ["m18", "m19"], ["m21", "m25"], ["m21", "m26"], ["m21", "m30"], ["m21", "m38"], ["m22", "m23"], ["m22", "m26"], ["m22", "m38"], ["m23", "m28"], ["m24", "m30"], ["m24", "m35"], ["m24", "m36"], ["m25", "m30"], ["m25", "m35"], ["m25", "m40"], ["m26", "m29"], ["m27", "m28"], ["m27", "m29"], ["m29", "m30"], ["m29", "m32"], ["m30", "m35"], ["m31", "m32"], ["m31", "m34"], ["m31", "m35"], ["m32", "m33"], ["m34", "m37"], ["m36", "m37"], ["m38", "m39"], ["m39", "m40"]]};
+      const svg = document.getElementById('models-wheel');
+      if (!svg) return;
+      const NS = 'http://www.w3.org/2000/svg';
+
+      const R = 164;
+      const LABEL_R = 176;
+      const GROUPS = 8;
+      const PER_GROUP = 5;
+      const GAP_DEG = 5.4;
+      const GROUP_ARC = (360 - GROUPS * GAP_DEG) / GROUPS;
+      const STEP_DEG = GROUP_ARC / (PER_GROUP - 1);
+
+      function degToRad(deg) {
+        return (deg - 90) * Math.PI / 180;
+      }
+
+      function polar(r, deg) {
+        const a = degToRad(deg);
+        return [r * Math.cos(a), r * Math.sin(a)];
+      }
+
+      const posMap = {};
+      const nodeMap = {};
+      const adj = {};
+      DATA.nodes.forEach((n) => {
+        nodeMap[n.id] = n;
+        adj[n.id] = [];
+      });
+      DATA.pairs.forEach(([a, b]) => {
+        if (!adj[a].includes(b)) adj[a].push(b);
+        if (!adj[b].includes(a)) adj[b].push(a);
+      });
+
+      const arcsG = document.createElementNS(NS, 'g');
+      const chordsG = document.createElementNS(NS, 'g');
+      const nodesG = document.createElementNS(NS, 'g');
+      svg.appendChild(arcsG);
+      svg.appendChild(chordsG);
+      svg.appendChild(nodesG);
+
+      // Draw 8 group ring segments
+      for (let g = 0; g < GROUPS; g++) {
+        const startDeg = g * (GROUP_ARC + GAP_DEG) + GAP_DEG / 2;
+        const endDeg = startDeg + GROUP_ARC;
+        const [x1, y1] = polar(R, startDeg - 1.2);
+        const [x2, y2] = polar(R, endDeg + 1.2);
+        const path = document.createElementNS(NS, 'path');
+        path.setAttribute('d', `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${R} ${R} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', 'var(--ink)');
+        path.setAttribute('stroke-width', '3.2');
+        path.setAttribute('stroke-linecap', 'round');
+        arcsG.appendChild(path);
+
+        for (let i = 0; i < PER_GROUP; i++) {
+          const idx = g * PER_GROUP + i;
+          const node = DATA.nodes[idx];
+          const deg = startDeg + i * STEP_DEG;
+          const [x, y] = polar(R, deg);
+          posMap[node.id] = { x, y, deg };
+        }
+      }
+
+      // Draw chords
+      const chordEls = [];
+      DATA.pairs.forEach(([a, b]) => {
+        const p1 = posMap[a];
+        const p2 = posMap[b];
+        if (!p1 || !p2) return;
+        const path = document.createElementNS(NS, 'path');
+        path.setAttribute('d', `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} Q 0 0 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`);
+        path.setAttribute('class', 'wheel-chord');
+        path.dataset.a = a;
+        path.dataset.b = b;
+        chordsG.appendChild(path);
+        chordEls.push(path);
+      });
+
+      // Draw nodes and radial labels
+      const nodeEls = {};
+      const wiTitle = document.getElementById('wi-title');
+      const wiDesc = document.getElementById('wi-desc');
+      const wiLinks = document.getElementById('wi-links');
+
+      function highlight(activeId) {
+        if (!activeId) {
+          chordEls.forEach((c) => c.classList.remove('active', 'dim'));
+          Object.values(nodeEls).forEach((el) => el.classList.remove('active', 'peer', 'dim'));
+          return;
+        }
+        const peers = new Set(adj[activeId] || []);
+        chordEls.forEach((c) => {
+          const match = c.dataset.a === activeId || c.dataset.b === activeId;
+          c.classList.toggle('active', match);
+          c.classList.toggle('dim', !match);
+        });
+        Object.entries(nodeEls).forEach(([id, el]) => {
+          el.classList.toggle('active', id === activeId);
+          el.classList.toggle('peer', peers.has(id));
+          el.classList.toggle('dim', id !== activeId && !peers.has(id));
+        });
+        const m = nodeMap[activeId];
+        if (m && wiTitle && wiDesc && wiLinks) {
+          wiTitle.textContent = `${m.num} ${m.zh} · ${m.en}`;
+          wiDesc.textContent = `【${m.group}】${m.orig}`;
+          wiLinks.innerHTML = '';
+          const selfA = document.createElement('a');
+          selfA.className = 'partner-pill';
+          selfA.href = `#${m.id}`;
+          selfA.style.borderColor = 'var(--accent-red)';
+          selfA.style.color = 'var(--accent-red)';
+          selfA.textContent = `直达卡片 →`;
+          wiLinks.appendChild(selfA);
+          (adj[activeId] || []).forEach((pid) => {
+            const pm = nodeMap[pid];
+            const a = document.createElement('a');
+            a.className = 'partner-pill';
+            a.href = `#${pid}`;
+            a.textContent = `协同：${pm.num} ${pm.zh}`;
+            wiLinks.appendChild(a);
+          });
+        }
+      }
+
+      DATA.nodes.forEach((node) => {
+        const p = posMap[node.id];
+        const gEl = document.createElementNS(NS, 'g');
+        gEl.setAttribute('class', 'wheel-node');
+
+        const dot = document.createElementNS(NS, 'circle');
+        dot.setAttribute('cx', p.x.toFixed(2));
+        dot.setAttribute('cy', p.y.toFixed(2));
+        dot.setAttribute('r', '3.3');
+        gEl.appendChild(dot);
+
+        const [lx, ly] = polar(LABEL_R, p.deg);
+        const text = document.createElementNS(NS, 'text');
+        const isLeft = p.deg > 180;
+        const rot = isLeft ? p.deg + 90 : p.deg - 90;
+        text.setAttribute('x', lx.toFixed(2));
+        text.setAttribute('y', ly.toFixed(2));
+        text.setAttribute('dy', '0.32em');
+        text.setAttribute('text-anchor', isLeft ? 'end' : 'start');
+        text.setAttribute('transform', `rotate(${rot.toFixed(2)} ${lx.toFixed(2)} ${ly.toFixed(2)})`);
+        text.textContent = `${node.num} ${node.zh}`;
+        gEl.appendChild(text);
+
+        gEl.addEventListener('mouseenter', () => highlight(node.id));
+        gEl.addEventListener('click', () => {
+          highlight(node.id);
+          const target = document.getElementById(node.id);
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+        nodesG.appendChild(gEl);
+        nodeEls[node.id] = gEl;
+      });
+
+      svg.addEventListener('mouseleave', () => highlight(null));
+
+      // Summary table group filter
+      const btns = document.querySelectorAll('.filter-btn');
+      const rows = document.querySelectorAll('.summary-40 li');
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const grp = btn.dataset.group;
+          rows.forEach((row) => {
+            row.classList.toggle('hidden', grp !== 'all' && row.dataset.group !== grp);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
