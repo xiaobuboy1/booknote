@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>大脑如何运作：《How The Brain Works》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --accent-blue-light: #1d4ed8;
+      --accent-blue-dark: #60a5fa;
+      --accent-blue-soft-light: rgba(29, 78, 216, 0.08);
+      --accent-blue-soft-dark: rgba(96, 165, 250, 0.14);
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --highlight-fill-light: rgba(29, 78, 216, 0.09);
+      --highlight-fill-dark: rgba(96, 165, 250, 0.15);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --accent-blue: var(--accent-blue-light);
+      --accent-blue-soft: var(--accent-blue-soft-light);
+      --accent-red: var(--accent-red-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --accent-blue: var(--accent-blue-dark);
+        --accent-blue-soft: var(--accent-blue-soft-dark);
+        --accent-red: var(--accent-red-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --accent-blue: light-dark(var(--accent-blue-light), var(--accent-blue-dark));
+        --accent-blue-soft: light-dark(var(--accent-blue-soft-light), var(--accent-blue-soft-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; accent-color: var(--accent-blue); }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 84px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    .breadcrumb:hover { color: var(--accent-red); text-decoration: underline; }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 26px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 5px 22px rgba(0, 0, 0, 0.04);
+    }
+    .hero-cover {
+      width: 160px;
+      height: 215px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 32px;
+      line-height: 1.28;
+    }
+    .hero h1 em {
+      color: var(--accent-blue);
+      font-style: italic;
+    }
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .hero-meta a { color: var(--accent-blue); text-decoration: none; }
+    .hero-meta a:hover { text-decoration: underline; }
+
+    /* Intro card */
+    .intro-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-blue);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      font-size: 15.2px;
+    }
+    .intro-card p { margin: 0 0 10px; }
+    .intro-card p:last-child { margin-bottom: 0; }
+
+    /* TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 28px;
+    }
+    .toc-title {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 12px;
+    }
+    .toc-groups {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px 18px;
+    }
+    .toc-group-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+    .toc-group ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 13px;
+    }
+    .toc-group li { margin-bottom: 4px; }
+    .toc-group a {
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      gap: 6px;
+      align-items: baseline;
+    }
+    .toc-group a:hover { color: var(--accent-blue); }
+    .toc-group .n {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      flex-shrink: 0;
+    }
+
+    /* Part heading */
+    .part-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 34px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--ink);
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      scroll-margin-top: 20px;
+    }
+    .part-head span.p-badge {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      background: var(--accent-blue);
+      color: #fff;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    /* Section card */
+    article.sec {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 26px;
+      margin-bottom: 16px;
+      scroll-margin-top: 20px;
+    }
+    article.sec h3 {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: 21px;
+      line-height: 1.35;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+    }
+    article.sec h3 .sec-num {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent-blue);
+    }
+    article.sec h3 .sec-en {
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+    article.sec p {
+      margin: 0 0 11px;
+      font-size: 15px;
+      line-height: 1.78;
+    }
+    article.sec p:last-child { margin-bottom: 0; }
+
+    /* Figure box */
+    .fig {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+    .fig-cap {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .fig svg { display: block; width: 100%; height: auto; }
+
+    /* Rule box */
+    .rule {
+      margin-top: 14px;
+      padding: 11px 15px;
+      background: var(--highlight-fill);
+      border-left: 3.5px solid var(--accent-blue);
+      border-radius: 0 9px 9px 0;
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+    .rule strong.tag {
+      color: var(--accent-blue);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      letter-spacing: 0.04em;
+      margin-right: 6px;
+    }
+
+    /* Rules summary */
+    section.summary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin: 32px 0 24px;
+    }
+    section.summary h2 {
+      margin: 0 0 14px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      border-left: 4px solid var(--accent-blue);
+      padding-left: 12px;
+    }
+    ol.rules-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+    ol.rules-list li {
+      display: grid;
+      grid-template-columns: 34px 145px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 9px 12px;
+      background: var(--surface-muted);
+      border-radius: 9px;
+      font-size: 13.8px;
+    }
+    .r-num { font-family: var(--font-mono); font-weight: 700; color: var(--accent-blue); }
+    .r-topic { font-weight: 700; color: var(--text); }
+    .r-desc { color: var(--text-muted); }
+
+    /* Originals */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+    details.originals summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.originals summary::-webkit-details-marker { display: none; }
+    details.originals summary::after {
+      content: "点击展开 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-blue);
+    }
+    details.originals[open] summary::after { content: "点击收起 ▴"; }
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .originals-grid img { width: 100%; display: block; height: auto; }
+    .originals-grid figcaption {
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-cover { width: 140px; height: 188px; }
+      article.sec { padding: 18px 16px; }
+      ol.rules-list li { grid-template-columns: 30px 1fr; }
+      ol.rules-list li .r-desc { grid-column: 1 / -1; padding-left: 40px; }
+    }
+
+    @media print {
+      .toc, details.originals { display: none; }
+      article.sec { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回精选图文读书笔记书架</a>
+
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_Ha9bJVSXgAABlob.jpg" alt="How The Brain Works 封面">
+      <div>
+        <div class="hero-kicker">BookNote 精选图文 · #60</div>
+        <h1>大脑如何运作：<em>How The Brain Works</em></h1>
+        <p class="hero-subtitle">用 6 页图解、27 个核心神经科学原理与 23 条可执行法则，彻底看清大脑在幕后如何感知、注意、记忆、决策、产生欲望并在睡眠中自我重塑。</p>
+        <div class="hero-meta">
+          <span>作者：<strong>BookNote (@BookNoteApp)</strong></span>
+          <span>规模：<strong>27 节 · 23 条法则 · 6 张原图</strong></span>
+          <span>发布：2027-01-01</span>
+          <span><a href="https://x.com/BookNoteApp/status/2139059077640839215" target="_blank" rel="noopener">查看 X 原帖 ↗</a></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="intro-card">
+      <p>大多数人只在意大脑交出来的<strong>结果</strong>：一个念头冒出来、情绪突然变了、一个名字死活想不起来，却很难说清为什么。真正制造这些结果的工作，全都发生在你看不见的后台，而且大脑从来不主动汇报。</p>
+      <p>正因为如此，人们对自家心智的许多信念其实是错的——我们信任已经悄悄篡改过的记忆，把缺觉导致的状态怪罪于性格，以为自己看到了眼前的一切，其实只瞥见了一小块。这 6 页图文会一步步拆解幕后到底发生了什么，以及你能为此做些什么。</p>
+    </div>
+
+    <nav class="toc" aria-label="目录导航">
+      <div class="toc-title">快速目录（6 页 · 27 节 · 核心法则 · 原图对照）</div>
+      <div class="toc-groups">
+        <div class="toc-group">
+          <div class="toc-group-label">P1 · 基础硬件（01–04）</div>
+          <ul>
+            <li><a href="#s1"><span class="n">01</span>思想由连接构成</a></li>
+            <li><a href="#s2"><span class="n">02</span>每条信号一样大</a></li>
+            <li><a href="#s3"><span class="n">03</span>没有脑区独自工作</a></li>
+            <li><a href="#s4"><span class="n">04</span>大脑在拼命省电</a></li>
+          </ul>
+        </div>
+        <div class="toc-group">
+          <div class="toc-group-label">P2 · 感知与注意（05–09）</div>
+          <ul>
+            <li><a href="#s5"><span class="n">05</span>你看到的是预期</a></li>
+            <li><a href="#s6"><span class="n">06</span>感官协同混合</a></li>
+            <li><a href="#s7"><span class="n">07</span>你漏看的多得多</a></li>
+            <li><a href="#s8"><span class="n">08</span>注意会被强行夺走</a></li>
+            <li><a href="#s9"><span class="n">09</span>一次只能装四样</a></li>
+          </ul>
+        </div>
+        <div class="toc-group">
+          <div class="toc-group-label">P3 · 多任务与记忆（10–14）</div>
+          <ul>
+            <li><a href="#s10"><span class="n">10</span>没人真能多任务</a></li>
+            <li><a href="#s11"><span class="n">11</span>记忆不止有一种</a></li>
+            <li><a href="#s12"><span class="n">12</span>每次回忆都是重建</a></li>
+            <li><a href="#s13"><span class="n">13</span>重读只是像学会</a></li>
+            <li><a href="#s14"><span class="n">14</span>遗忘先快后慢</a></li>
+          </ul>
+        </div>
+        <div class="toc-group">
+          <div class="toc-group-label">P4 · 情绪与压力（15–18）</div>
+          <ul>
+            <li><a href="#s15"><span class="n">15</span>没感受就难决策</a></li>
+            <li><a href="#s16"><span class="n">16</span>身体比意识先反应</a></li>
+            <li><a href="#s17"><span class="n">17</span>心跳是恐惧还是兴奋</a></li>
+            <li><a href="#s18"><span class="n">18</span>压力有用，但有边界</a></li>
+          </ul>
+        </div>
+        <div class="toc-group">
+          <div class="toc-group-label">P5 · 欲望与习惯（19–22）</div>
+          <ul>
+            <li><a href="#s19"><span class="n">19</span>多巴胺关乎意外</a></li>
+            <li><a href="#s20"><span class="n">20</span>想要不等于喜欢</a></li>
+            <li><a href="#s21"><span class="n">21</span>习惯从不先问你</a></li>
+            <li><a href="#s22"><span class="n">22</span>未来常输给眼前</a></li>
+          </ul>
+        </div>
+        <div class="toc-group">
+          <div class="toc-group-label">P6 · 睡眠与可塑性（23–27）</div>
+          <ul>
+            <li><a href="#s23"><span class="n">23</span>睡眠负责保存学习</a></li>
+            <li><a href="#s24"><span class="n">24</span>你感受不到有多累</a></li>
+            <li><a href="#s25"><span class="n">25</span>少年脑靠修剪建造</a></li>
+            <li><a href="#s26"><span class="n">26</span>成年脑仍在改变</a></li>
+            <li><a href="#s27"><span class="n">27</span>每日所为决定其余</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- PAGE 1 -->
+    <h2 class="part-head" id="p1"><span class="p-badge">PAGE 1</span>基础硬件：神经元、信号与能耗</h2>
+
+    <article class="sec" id="s1">
+      <h3><span class="sec-num">01</span>思想由连接构成 <span class="sec-en">Thoughts Are Made of Connections</span></h3>
+      <p>人们很自然地把大脑想象成一座储藏室：某个角落放记忆，另一个角落存技能。但如果你真能往里看一眼，会发现里面既没有现成的记忆也没有现成的技能，只有约 <strong>860 亿个神经细胞（神经元，neurons）</strong>在彼此收发信号。</p>
+      <p>单个神经元自己什么也不知道。它接收来自其他神经元的信号，当同时抵达的信号够多时，它就发出一记自己的信号。真正构成“你是谁”的，是细胞之间的<strong>连接模式</strong>。当两个神经元经常一起活跃，它们之间的连接就会变强；若不再共同激活，连接就会变弱。这就是大脑学习最核心的方式——而且无论你是否打算学习，这件事都在时时刻刻发生。</p>
+      <div class="rule"><strong class="tag">RULE</strong>你重复什么，大脑就会越来越擅长什么——包括焦虑和拖延。谨慎选择你要重复的事情。</div>
+    </article>
+
+    <article class="sec" id="s2">
+      <h3><span class="sec-num">02</span>每条信号都一样大 <span class="sec-en">Every Signal Is the Same Size</span></h3>
+      <p>你可能会以为：用力碰一下会发出“强信号”，轻轻碰一下会发出“弱信号”。但神经元不是这样工作的。一个神经元要么放电，要么不放电，且<strong>每次放电的信号幅度几乎完全相同</strong>。想表达某件事更重要，它的做法是<strong>提高放电频率</strong>。</p>
+      <div class="fig">
+        <div class="fig-cap">图解 · 轻触 vs. 重触：信号大小不变，靠频率编码强度</div>
+        <svg viewBox="0 0 680 100" role="img" aria-label="轻触与重触神经放电频率对比">
+          <text x="10" y="18" font-size="11.5" font-weight="700" fill="var(--text)">轻触（a light touch）— 低频脉冲</text>
+          <line x1="10" y1="42" x2="660" y2="42" stroke="var(--border)" stroke-dasharray="3 3"/>
+          <g stroke="var(--ink)" stroke-width="3">
+            <line x1="40" y1="26" x2="40" y2="42"/><line x1="145" y1="26" x2="145" y2="42"/>
+            <line x1="250" y1="26" x2="250" y2="42"/><line x1="355" y1="26" x2="355" y2="42"/>
+            <line x1="460" y1="26" x2="460" y2="42"/><line x1="565" y1="26" x2="565" y2="42"/>
+          </g>
+          <text x="10" y="66" font-size="11.5" font-weight="700" fill="var(--accent-blue)">重触（a firm touch）— 高频脉冲</text>
+          <line x1="10" y1="90" x2="660" y2="90" stroke="var(--border)" stroke-dasharray="3 3"/>
+          <g stroke="var(--accent-blue)" stroke-width="3">
+            <line x1="24" y1="74" x2="24" y2="90"/><line x1="46" y1="74" x2="46" y2="90"/><line x1="68" y1="74" x2="68" y2="90"/><line x1="90" y1="74" x2="90" y2="90"/>
+            <line x1="112" y1="74" x2="112" y2="90"/><line x1="134" y1="74" x2="134" y2="90"/><line x1="156" y1="74" x2="156" y2="90"/><line x1="178" y1="74" x2="178" y2="90"/>
+            <line x1="200" y1="74" x2="200" y2="90"/><line x1="222" y1="74" x2="222" y2="90"/><line x1="244" y1="74" x2="244" y2="90"/><line x1="266" y1="74" x2="266" y2="90"/>
+            <line x1="288" y1="74" x2="288" y2="90"/><line x1="310" y1="74" x2="310" y2="90"/><line x1="332" y1="74" x2="332" y2="90"/><line x1="354" y1="74" x2="354" y2="90"/>
+            <line x1="376" y1="74" x2="376" y2="90"/><line x1="398" y1="74" x2="398" y2="90"/><line x1="420" y1="74" x2="420" y2="90"/><line x1="442" y1="74" x2="442" y2="90"/>
+            <line x1="464" y1="74" x2="464" y2="90"/><line x1="486" y1="74" x2="486" y2="90"/><line x1="508" y1="74" x2="508" y2="90"/><line x1="530" y1="74" x2="530" y2="90"/>
+            <line x1="552" y1="74" x2="552" y2="90"/><line x1="574" y1="74" x2="574" y2="90"/><line x1="596" y1="74" x2="596" y2="90"/><line x1="618" y1="74" x2="618" y2="90"/>
+            <line x1="640" y1="74" x2="640" y2="90"/>
+          </g>
+        </svg>
+      </div>
+      <p>在细胞末端，电信号转化为化学信号，释放出微量的<strong>神经递质（neurotransmitter）</strong>——如多巴胺或血清素——从而让下一个细胞更容易或更难放电。咖啡、酒精以及绝大多数精神类药物都作用在这个节点：它们并不会往大脑里塞进新想法，只是改变了大脑自身信号有多容易通过。</p>
+    </article>
+
+    <article class="sec" id="s3">
+      <h3><span class="sec-num">03</span>没有哪个脑区独自工作 <span class="sec-en">No Part Works Alone</span></h3>
+      <p>人们喜欢给大脑的每个区域分配单一职位：这块管语言，那块管恐惧。这有一定道理——脑后部主要处理视觉，头顶一条带状区控制运动，损伤特定区域确实会导致特定障碍。</p>
+      <p>但没有任何区域能独自完成一整项任务。光是读懂眼下这句话，一部分脑区处理字母形状，另一些把它们拼成词语，还有一些把词语与你既有的知识相连。这也是为什么“左脑人 / 右脑人”的说法站不住脚：研究者扫描了超过 <strong>1,000 人</strong>的大脑，没有发现任何人整体上更偏用其中一侧。</p>
+      <div class="rule"><strong class="tag">RULE</strong>如果有人用单一脑区或单一化学物质来解释你的性格，把它当作猜测就行。你做的几乎每件事都在同时调用多个脑区。</div>
+    </article>
+
+    <article class="sec" id="s4">
+      <h3><span class="sec-num">04</span>你的大脑在拼命省电 <span class="sec-en">Your Brain Is Saving Energy</span></h3>
+      <p>大脑只占你体重的约 <strong>2%</strong>，却消耗了你全身能量的约 <strong>20%</strong>。而且无论你是躺在沙发上发呆，还是在解一道难题，它的耗能几乎一样多——因为大部分能量都花在让神经细胞随时处于“待命放电”状态。</p>
+      <div class="fig">
+        <div class="fig-cap">图解 · 极高能耗比例：2% 体重消耗 20% 全身能量</div>
+        <svg viewBox="0 0 600 130" role="img" aria-label="2%体重与20%能量占比">
+          <g transform="translate(175,62)">
+            <circle r="44" fill="none" stroke="var(--border)" stroke-width="10" stroke-dasharray="3 4"/>
+            <circle r="44" fill="none" stroke="var(--accent-blue)" stroke-width="10" stroke-dasharray="6 271" transform="rotate(-90)"/>
+            <text y="6" text-anchor="middle" font-size="22" font-weight="800" fill="var(--accent-blue)" font-family="var(--font-mono)">2%</text>
+            <text y="62" text-anchor="middle" font-size="12" fill="var(--text-muted)">占体重比例</text>
+          </g>
+          <g transform="translate(425,62)">
+            <circle r="44" fill="none" stroke="var(--border)" stroke-width="10" stroke-dasharray="3 4"/>
+            <circle r="44" fill="none" stroke="var(--accent-blue)" stroke-width="10" stroke-dasharray="55 222" transform="rotate(-90)"/>
+            <text y="6" text-anchor="middle" font-size="22" font-weight="800" fill="var(--accent-blue)" font-family="var(--font-mono)">20%</text>
+            <text y="62" text-anchor="middle" font-size="12" fill="var(--text-muted)">占全身能量消耗</text>
+          </g>
+        </svg>
+      </div>
+      <p>如此昂贵的器官必须精打细算。于是大脑处处抄近道：它靠<strong>猜测</strong>眼前是什么，而不是逐项核查细节；它忽略周围绝大多数发生的事；它把一切常做的事情变成无需你参与的自动例程。</p>
+      <p>这些捷径让你能边走路、边聊天、边看交通，但也正是后面所有怪现象的幕后推手：猜测会出错，重要信息会被忽略，而一条例程在失去价值后仍可能惯性运转很久。</p>
+    </article>
+
+    <!-- PAGE 2 -->
+    <h2 class="part-head" id="p2"><span class="p-badge">PAGE 2</span>感知与注意：预测、盲点与四槽内存</h2>
+
+    <article class="sec" id="s5">
+      <h3><span class="sec-num">05</span>你看到的，是你预期看到的 <span class="sec-en">You See What You Expect to See</span></h3>
+      <p>看世界感觉像是透过一扇窗户往外望，但眼睛实际传给大脑的信号粗糙得惊人：视野中只有正中央极小一块区域是清晰的，每只眼睛还各有一个完全看不见的盲点，而你几乎从未察觉。</p>
+      <p>你察觉不到，是因为大脑把其余部分全部“脑补”了。按照当前主流理论，大脑始终在做出<strong>预测（prediction）</strong>，眼睛主要只用来校验预测是否吻合。看下面这幅图：大多数人会看到一个边缘清晰的白色三角形，尽管其实根本没人画过它。</p>
+      <div class="fig">
+        <div class="fig-cap">图解 · 卡尼萨错觉三角（Kanizsa Triangle）：大脑主动补全并不存在的白色边界</div>
+        <svg viewBox="0 0 360 156" role="img" aria-label="卡尼萨错觉三角">
+          <!-- Three black pac-men circles -->
+          <circle cx="180" cy="36" r="24" fill="var(--ink)"/>
+          <circle cx="122" cy="126" r="24" fill="var(--ink)"/>
+          <circle cx="238" cy="126" r="24" fill="var(--ink)"/>
+          <!-- Three open chevrons -->
+          <path d="M 134 62 L 154 74 L 138 92" fill="none" stroke="var(--ink)" stroke-width="3.2"/>
+          <path d="M 226 62 L 206 74 L 222 92" fill="none" stroke="var(--ink)" stroke-width="3.2"/>
+          <path d="M 164 126 L 180 144 L 196 126" fill="none" stroke="var(--ink)" stroke-width="3.2"/>
+          <!-- White illusory triangle cutting notches into the pac-men -->
+          <polygon points="180,36 122,126 238,126" fill="var(--surface-muted)"/>
+        </svg>
+      </div>
+      <p>这套机制运转得太丝滑，你根本不会意识到它正在发生。当信息匮乏时（比如光线昏暗或环境嘈杂），大脑只能靠更多猜测填空。这也是为什么两个诚实的人看完同一场争执，会描述出截然不同的版本——两人都透过各自对当事人的既有预期看了这一幕。</p>
+      <div class="rule"><strong class="tag">RULE</strong>当你无比确信自己看到了什么时，先反问一句：我原本预期看到什么？两者越吻合，越值得再看第二眼。</div>
+    </article>
+
+    <article class="sec" id="s6">
+      <h3><span class="sec-num">06</span>你的感官是混在一起工作的 <span class="sec-en">Your Senses Work Together</span></h3>
+      <p>视觉、听觉、味觉与触觉感觉像是彼此独立的通道。但等到你“意识到”任何东西之前，大脑早已把它们混合完毕——它把同时抵达的全部信号凑到一起，推断出最可能的原因，然后给你呈现一个统一的结果。</p>
+      <p>正因如此，你在吵闹房间里能看着对方的嘴唇听清对方的话（哪怕你从未学过读唇）；电影院里声音明明来自音箱，却感觉是从演员嘴里发出来的；感冒时食物变得索然无味——所谓“味道”，绝大部分其实是嗅觉，大脑把两者无缝拼在一起，让你永远猜不到。</p>
+      <div class="rule"><strong class="tag">RULE</strong>当你听不清某人说话时，在请对方大点声之前，先转过身看清他的脸。</div>
+    </article>
+
+    <article class="sec" id="s7">
+      <h3><span class="sec-num">07</span>你漏看的远比你以为的多 <span class="sec-en">You Miss More Than You Think</span></h3>
+      <p>感官涌入的信息量远远超过你意识所能处理的总量。于是大脑挑出一小块精加工，把其余绝大部分直接丢掉——这个筛选过程叫<strong>注意（attention）</strong>。奇怪的是，没人会提醒你其余部分被丢掉了，你依然感觉自己看全了。</p>
+      <p>就算眼睛直勾勾盯着某个东西，只要注意力在别处，也无济于事。研究者曾让 <strong>24 位放射科医生</strong>在日常肺部扫描中寻找小结节，并在最后一张扫描图里贴了一只<strong>比平均结节大 48 倍的大猩猩</strong>。结果 <strong>24 人中有 20 人没看见它</strong>，而且他们中的大多数其实直接盯过它。</p>
+      <div class="fig">
+        <div class="fig-cap">图解 · 24 位放射科医生“肺片大猩猩”实验</div>
+        <svg viewBox="0 0 600 76" role="img" aria-label="24位医生中4人看见20人漏看">
+          <g transform="translate(36, 20)">
+            <!-- Row 1: 12 circles (first 4 blue) -->
+            <circle cx="0" cy="0" r="11" fill="var(--accent-blue)"/><circle cx="44" cy="0" r="11" fill="var(--accent-blue)"/>
+            <circle cx="88" cy="0" r="11" fill="var(--accent-blue)"/><circle cx="132" cy="0" r="11" fill="var(--accent-blue)"/>
+            <circle cx="176" cy="0" r="11" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="2 2"/>
+            <circle cx="220" cy="0" r="11" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="2 2"/>
+            <circle cx="264" cy="0" r="11" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="2 2"/>
+            <circle cx="308" cy="0" r="11" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="2 2"/>
+            <circle cx="352" cy="0" r="11" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="2 2"/>
+            <circle cx="396" cy="0" r="11" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="2 2"/>
+            <circle cx="440" cy="0" r="11" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="2 2"/>
+            <circle cx="484" cy="0" r="11" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="2 2"/>
+            <!-- Row 2: 12 empty -->
+            <circle cx="0" cy="30" r="11" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="2 2"/>
+            <circle cx="44" cy="30" r="11" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="2 2"/>
+            <circle cx="88" cy="30" r="11" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="2 2"/>
+            <circle cx="132" cy="30" r="11" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="2 2"/>
+            <circle cx="176" cy="30" r="11" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="2 2"/>
+            <circle cx="220" cy="30" r="11" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="2 2"/>
+            <circle cx="264" cy="30" r="11" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="2 2"/>
+            <circle cx="308" cy="30" r="11" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="2 2"/>
+            <circle cx="352" cy="30" r="11" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="2 2"/>
+            <circle cx="396" cy="30" r="11" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="2 2"/>
+            <circle cx="440" cy="30" r="11" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="2 2"/>
+            <circle cx="484" cy="30" r="11" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="2 2"/>
+            <text x="66" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-blue)">4 人看见</text>
+            <text x="418" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="var(--text-muted)">20 人漏看（83%）</text>
+          </g>
+        </svg>
+      </div>
+      <p>他们并非粗心大意，而是忠实执行了优质注意力应有的职责：锁定受命寻找的目标。代价就是其他一切都可能从眼皮底下走过。下次再听人说“那种情况我肯定能注意到”，记住这件事——他们漏看的那天也会这么说。</p>
+      <div class="rule"><strong class="tag">RULE</strong>遇到真正重要的事，务必看两遍——而且第二遍专门换一个不同的目标去查。</div>
+    </article>
+
+    <article class="sec" id="s8">
+      <h3><span class="sec-num">08</span>有些东西会强行夺走你的注意 <span class="sec-en">Some Things Take Your Attention by Force</span></h3>
+      <p>你可以像现在这样主动指引注意力，但它也会被强行劫走：一声巨响、突然的晃动、或是有人喊出你的名字，都会在你同意之前就把注意拽走。这套系统比你自主控制的那套更古老、也更快，因为突发变化往往意味着危险。</p>
+      <p>智能手机利用的正是这套系统：亮屏、震动、红色数字角标，恰恰是大脑生来就被设定去捕捉的突发变化。硬憋着不看是可能的，但<strong>绝不是免费的</strong>——你的一部分注意力正被占用在“忍住不看”这件事上，也就从手头任务中被抽走了。</p>
+      <p>正因如此，意志力是对付分心最糟糕的答案：每一次打断都得从头抵挡一遍，而打断的数量没有上限。</p>
+      <div class="rule"><strong class="tag">RULE</strong>在开始之前就移除会打断你的东西，这比硬忍一个小时容易得多。</div>
+    </article>
+
+    <article class="sec" id="s9">
+      <h3><span class="sec-num">09</span>你一次大概只能装下四样东西 <span class="sec-en">You Can Hold About Four Things</span></h3>
+      <p>你心智中有一小块“思考发生的工位”，此刻你正在使用它——它叫<strong>工作记忆（working memory）</strong>，装着你当下思考的一切（比如读到句尾时还记着句首）。这块空间比你感觉的要小得多：大多数人同时只能保留<strong>约四个独立项目</strong>，且几秒内就会消退。</p>
+      <div class="fig">
+        <div class="fig-cap">图解 · 组块化（Chunking）：6 个孤立字母压缩成 2 个熟悉单位</div>
+        <svg viewBox="0 0 600 116" role="img" aria-label="组块化BBC与FBI对比">
+          <!-- 6 separate -->
+          <g transform="translate(80, 30)" font-family="var(--font-mono)" font-size="16" font-weight="700" text-anchor="middle">
+            <circle cx="0" cy="0" r="20" fill="var(--surface)" stroke="var(--text-muted)" stroke-dasharray="3 2"/><text x="0" y="6" fill="var(--text)">B</text>
+            <circle cx="88" cy="0" r="20" fill="var(--surface)" stroke="var(--text-muted)" stroke-dasharray="3 2"/><text x="88" y="6" fill="var(--text)">B</text>
+            <circle cx="176" cy="0" r="20" fill="var(--surface)" stroke="var(--text-muted)" stroke-dasharray="3 2"/><text x="176" y="6" fill="var(--text)">C</text>
+            <circle cx="264" cy="0" r="20" fill="var(--surface)" stroke="var(--text-muted)" stroke-dasharray="3 2"/><text x="264" y="6" fill="var(--text)">F</text>
+            <circle cx="352" cy="0" r="20" fill="var(--surface)" stroke="var(--text-muted)" stroke-dasharray="3 2"/><text x="352" y="6" fill="var(--text)">B</text>
+            <circle cx="440" cy="0" r="20" fill="var(--surface)" stroke="var(--text-muted)" stroke-dasharray="3 2"/><text x="440" y="6" fill="var(--text)">I</text>
+            <text x="220" y="34" font-size="11.5" font-weight="500" fill="var(--text-muted)" font-family="var(--font-sans)">6 个独立项目</text>
+          </g>
+          <!-- 2 chunks -->
+          <g transform="translate(80, 86)" font-family="var(--font-mono)" font-size="17" font-weight="800" text-anchor="middle">
+            <rect x="-24" y="-18" width="224" height="34" rx="17" fill="var(--accent-blue-soft)" stroke="var(--accent-blue)" stroke-width="1.8" stroke-dasharray="3 2"/>
+            <text x="88" y="5" fill="var(--accent-blue)">BBC</text>
+            <rect x="240" y="-18" width="224" height="34" rx="17" fill="var(--accent-blue-soft)" stroke="var(--accent-blue)" stroke-width="1.8" stroke-dasharray="3 2"/>
+            <text x="352" y="5" fill="var(--accent-blue)">FBI</text>
+            <text x="220" y="28" font-size="11.5" font-weight="600" fill="var(--accent-blue)" font-family="var(--font-sans)">2 个熟悉组块</text>
+          </g>
+        </svg>
+      </div>
+      <p>什么算“一样东西”，取决于你既有的知识。<code>B, B, C, F, B, I</code> 对陌生人是 6 样东西，对认识 BBC 与 FBI 的人只是 2 样——这叫<strong>组块化（chunking）</strong>，也解释了专家的秘密：顶尖棋手的工作记忆并不比你大，只是他把整盘棋看作几个熟悉的阵型，而你看到的是三十二枚散子。</p>
+      <p>当问题零件多到装不下时，有些零件会悄无声息地掉出去，你只感觉到一阵“脑子发懵”。这种困惑跟智商毫无关系，纯粹是小房间塞进了太多东西。</p>
+      <div class="rule"><strong class="tag">RULE</strong>一旦某个问题让你转晕了头，立刻把它的组成部分写下来。纸张负责替你保存它们，大脑就腾出来专心思考它们怎么拼接。</div>
+    </article>
+
+    <!-- PAGE 3 -->
+    <h2 class="part-head" id="p3"><span class="p-badge">PAGE 3</span>多任务与记忆：切换损耗、重建与遗忘曲线</h2>
+
+    <article class="sec" id="s10">
+      <h3><span class="sec-num">10</span>没有人真的能多任务 <span class="sec-en">Nobody Really Multitasks</span></h3>
+      <p>只有当其中一件事能自动驾驶（例如边走边聊）时，你才能同时做两件事。如果两件事都需要动用注意力，你其实并不是并行在做，而是在快速<strong>来回切换</strong>，快到让你错以为自己很丝滑。</p>
+      <div class="fig">
+        <div class="fig-cap">图解 · 顺序专注 vs. 频繁切换的隐性耗时</div>
+        <svg viewBox="0 0 640 82" role="img" aria-label="单任务专注与频繁切换对比">
+          <text x="8" y="16" font-size="11.5" font-weight="700" fill="var(--text)">一次做一件事，再做下一件（one task, then the other）</text>
+          <rect x="8" y="23" width="210" height="14" rx="4" fill="var(--accent-blue)"/>
+          <rect x="224" y="23" width="210" height="14" rx="4" fill="var(--ink)"/>
+          <text x="8" y="54" font-size="11.5" font-weight="700" fill="var(--accent-red)">频繁在两者间切换（switching between them）— 额外拖长且碎片化</text>
+          <g>
+            <rect x="8" y="61" width="44" height="14" rx="3" fill="var(--accent-blue)"/><rect x="64" y="61" width="44" height="14" rx="3" fill="var(--ink)"/>
+            <rect x="120" y="61" width="44" height="14" rx="3" fill="var(--accent-blue)"/><rect x="176" y="61" width="44" height="14" rx="3" fill="var(--ink)"/>
+            <rect x="232" y="61" width="44" height="14" rx="3" fill="var(--accent-blue)"/><rect x="288" y="61" width="44" height="14" rx="3" fill="var(--ink)"/>
+            <rect x="344" y="61" width="44" height="14" rx="3" fill="var(--accent-blue)"/><rect x="400" y="61" width="44" height="14" rx="3" fill="var(--ink)"/>
+            <rect x="456" y="61" width="44" height="14" rx="3" fill="var(--accent-blue)"/><rect x="512" y="61" width="44" height="14" rx="3" fill="var(--ink)"/>
+            <rect x="568" y="61" width="44" height="14" rx="3" fill="var(--accent-blue)"/>
+          </g>
+        </svg>
+      </div>
+      <p>每一次切换都有成本：大脑得放下上一套规则、捡起下一套规则，而且一部分思绪还会残留在上一件事里。单次切换转瞬即逝所以显得无害，但每隔几分钟就看一次消息的人，可能一整个上午都没给过真正重要的工作一次完整的专注——而且还挺觉得自己忙得充实。</p>
+      <div class="rule"><strong class="tag">RULE</strong>给你最难的任务划出一整段完全纯净的时间；零碎小事攒到一起批量处理。</div>
+    </article>
+
+    <article class="sec" id="s11">
+      <h3><span class="sec-num">11</span>你拥有好几种记忆，而不是一种 <span class="sec-en">You Have Several Memories, Not One</span></h3>
+      <p>人们常说自己“记性好”或“记性差”，仿佛记忆是一块铁板。其实大脑在不同位置存放着好几种记忆，其中一种坏掉了，另一种仍能完美运转：有关于<strong>亲历事件</strong>的记忆、关于<strong>事实知识</strong>的记忆，还有关于<strong>操作技能</strong>（比如骑自行车）的记忆。</p>
+      <div class="fig">
+        <div class="fig-cap">图解 · 三类记忆系统的神经依赖（海马体 vs. 非海马体）</div>
+        <svg viewBox="0 0 600 112" role="img" aria-label="事件记忆、事实记忆与技能记忆的脑区依赖">
+          <g transform="translate(120,44)">
+            <circle r="32" fill="var(--accent-blue-soft)" stroke="var(--accent-blue)" stroke-width="2" stroke-dasharray="3 3"/>
+            <text y="5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-blue)">事件</text>
+          </g>
+          <g transform="translate(260,44)">
+            <circle r="32" fill="var(--accent-blue-soft)" stroke="var(--accent-blue)" stroke-width="2" stroke-dasharray="3 3"/>
+            <text y="5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-blue)">事实</text>
+          </g>
+          <line x1="88" y1="86" x2="292" y2="86" stroke="var(--accent-blue)" stroke-width="2" stroke-dasharray="3 3"/>
+          <text x="190" y="104" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--accent-blue)">需要海马体（hippocampus）</text>
+          <g transform="translate(460,44)">
+            <circle r="32" fill="var(--surface)" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 3"/>
+            <text y="5" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">技能</text>
+          </g>
+          <line x1="416" y1="86" x2="504" y2="86" stroke="var(--ink)" stroke-width="2" stroke-dasharray="3 3"/>
+          <text x="460" y="104" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--text-muted)">多不依赖海马体</text>
+        </svg>
+      </div>
+      <p>我们对此的大部分认识来自著名的患者 <strong>Henry Molaison（H.M.）</strong>：1953 年外科医生为治疗严重癫痫切除了他包括大部分<strong>海马体</strong>在内的脑组织，此后他再也无法形成任何新的长期记忆。但研究者让他对着镜子练习描摹图形——他每天都坚称自己从没做过，却一天比一天画得更好。</p>
+      <p>他的双手学会了一件他自己都不知道自己会的事。这就是为什么“读过一项技能”和“拥有这项技能”天差地别：你可以把写作规则倒背如流却依然写得很差，因为规则进了一种记忆，能力进了另一种。</p>
+      <div class="rule"><strong class="tag">RULE</strong>想懂一件事，就去研究它；想做到一件事，就去练习它。两者无法相互替代。</div>
+    </article>
+
+    <article class="sec" id="s12">
+      <h3><span class="sec-num">12</span>每次回忆，你都在重新拼接 <span class="sec-en">Every Time You Remember, You Rebuild</span></h3>
+      <p>记忆感觉像是回放一卷录像带，其实更像是在重讲一个故事。大脑并不储存完整场景，只保存若干零件；回忆时它把零件重新拼起来，再用“听起来最合理”的内容填补空缺。最终结果感觉严丝合缝，且没有任何标记告诉你哪些是新填的。</p>
+      <p>这意味着人甚至可能“记起”从未发生过的事。研究者曾告诉一批成年人，他们小时候在商场走丢过（其实是假的），结果约<strong>四分之一到三分之一</strong>的人真的回忆起了至少一部分细节。他们没说谎——只是大脑收到一个空白，就替它填上了。</p>
+      <p>因此，你对某段记忆有多笃定，与它是否准确几乎无关。被你复述次数最多的记忆感觉最牢固，同时也恰恰是<strong>被重构修改次数最多</strong>的记忆。</p>
+      <div class="rule"><strong class="tag">RULE</strong>如果有件事你将来需要准确记得，就在当天写下来。事后信笔记，别信记忆。</div>
+    </article>
+
+    <article class="sec" id="s13">
+      <h3><span class="sec-num">13</span>重读只是感觉像在学习 <span class="sec-en">Rereading Feels Like Learning</span></h3>
+      <p>第三遍读同一段文字时感觉轻松顺畅，很容易让人以为自己掌握了。其实它只证明一件事：你<strong>认得它</strong>。眼前摊着书时认得出，和合上书后自己想得出，是两码事，而现实生活考的大多是后者。</p>
+      <div class="fig">
+        <div class="fig-cap">图解 · 一周后保留率：自测提取 61% vs. 反复重读 40%</div>
+        <svg viewBox="0 0 600 76" role="img" aria-label="自测61%与重读40%对比">
+          <text x="10" y="18" font-size="11.5" font-weight="700" fill="var(--accent-blue)">自测提取组（tested themselves）</text>
+          <rect x="10" y="25" width="335" height="16" rx="4" fill="var(--accent-blue)"/>
+          <text x="355" y="38" font-size="14" font-weight="800" fill="var(--accent-blue)" font-family="var(--font-mono)">61%</text>
+          <text x="10" y="57" font-size="11.5" font-weight="700" fill="var(--text-muted)">反复重读组（read it again）</text>
+          <rect x="10" y="62" width="220" height="14" rx="4" fill="var(--ink)"/>
+          <text x="240" y="74" font-size="14" font-weight="800" fill="var(--text)" font-family="var(--font-mono)">40%</text>
+        </svg>
+      </div>
+      <p>真正让记忆变牢固的，是<strong>不偷看、硬把它拽出来</strong>。在上方实验中，一组学生反复重读文章，另一组只读一遍后反复默写回忆。一周后差距悬殊（61% vs. 40%）。大多数人逃避自测，因为过程令人不舒服——你会当场发现自己留下了多么少。但正是那份吃力让记忆持久，并精准暴露出还需补漏的地方。</p>
+      <div class="rule"><strong class="tag">RULE</strong>每读完一段值得留存的内容，先合上书用自己的话复述，再翻开看看自己漏掉了什么。</div>
+    </article>
+
+    <article class="sec" id="s14">
+      <h3><span class="sec-num">14</span>遗忘先急剧发生，再慢慢趋平 <span class="sec-en">Forgetting Is Fast, Then Slow</span></h3>
+      <p>你忘掉的大部分内容，几乎是立刻就忘掉的。1880 年代，赫尔曼·艾宾浩斯背诵长串无意义音节，再测量重学时还“省下”了多少功夫：<strong>一小时后就丢掉了一半以上</strong>，一个月后大约只剩五分之一。陡峭坠落发生在最前面，之后曲线几乎变平。</p>
+      <div class="fig">
+        <div class="fig-cap">图解 · 艾宾浩斯节省率曲线（how much was still saved）</div>
+        <svg viewBox="0 0 640 132" role="img" aria-label="艾宾浩斯遗忘曲线各时间节点">
+          <g transform="translate(46,16)" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5">
+            <rect x="0" y="18" width="22" height="72" rx="4" fill="var(--ink)"/><text x="11" y="108" fill="var(--text-muted)">20m</text>
+            <rect x="86" y="38" width="22" height="52" rx="4" fill="var(--accent-blue)"/><text x="97" y="108" fill="var(--text-muted)">1h</text>
+            <rect x="172" y="50" width="22" height="40" rx="4" fill="var(--ink)"/><text x="183" y="108" fill="var(--text-muted)">9h</text>
+            <rect x="258" y="56" width="22" height="34" rx="4" fill="var(--ink)"/><text x="269" y="108" fill="var(--text-muted)">1天</text>
+            <rect x="344" y="61" width="22" height="29" rx="4" fill="var(--ink)"/><text x="355" y="108" fill="var(--text-muted)">2天</text>
+            <rect x="430" y="64" width="22" height="26" rx="4" fill="var(--accent-blue)"/><text x="441" y="108" fill="var(--text-muted)">6天</text>
+            <rect x="516" y="68" width="22" height="22" rx="4" fill="var(--accent-blue)"/><text x="527" y="108" fill="var(--text-muted)">31天</text>
+            <line x1="-18" y1="90" x2="560" y2="90" stroke="var(--border)" stroke-width="1.2"/>
+          </g>
+        </svg>
+      </div>
+      <p>这恰恰指明了最佳复习时机：赶在记忆刚开始褪色时回头看一眼，效果远胜过同一天晚上硬刷五遍。这就是<strong>间隔效应（spacing effect）</strong>，已在数百项实验中得到验证。同时遗忘本身也有用——一天里发生的大多数事以后都无关紧要，如果大脑全都留着，找需要的信息反而麻烦。</p>
+      <div class="rule"><strong class="tag">RULE</strong>在第二天、一周后、一个月后各复习一次——这比同一个晚上花掉同等总时间有效得多。</div>
+    </article>
+
+    <!-- PAGE 4 -->
+    <h2 class="part-head" id="p4"><span class="p-badge">PAGE 4</span>情绪与压力：直觉、杏仁核与前额叶</h2>
+
+    <article class="sec" id="s15">
+      <h3><span class="sec-num">15</span>没有感受，你根本做不了决策 <span class="sec-en">You Cannot Decide Without Feeling</span></h3>
+      <p>人们常把“情绪化”当成“理性”的反面，于是总想在做重大决定时把感受剔除干净。听起来很聪明，但真正失去情绪与选择连接的人，并没有变得睿智——他们反而彻底丧失了打理自己人生的能力。</p>
+      <p>当额头后方连接“感受”与“选择”的脑区受损时，患者的智力测验依然正常甚至很高，却在金钱、工作与人际关系上接连做出糟糕决定。在著名的纸牌博弈实验（爱荷华博弈任务）中：坏牌堆单次给得多但长期赔钱，好牌堆单次给得少但长期赚钱。大多数健康玩家慢慢学会躲开坏牌堆，而这些患者却反复抓坏牌。</p>
+      <div class="fig">
+        <div class="fig-cap">图解 · 长期收益分化（各抽 50 张牌）：稳健好牌堆 vs. 高诱惑坏牌堆</div>
+        <svg viewBox="0 0 600 112" role="img" aria-label="好牌堆与坏牌堆累计收益对比">
+          <line x1="20" y1="56" x2="430" y2="56" stroke="var(--border)" stroke-dasharray="3 3"/>
+          <polygon points="20,56 420,16 420,56" fill="var(--accent-blue-soft)"/>
+          <line x1="20" y1="56" x2="420" y2="16" stroke="var(--accent-blue)" stroke-width="2.6"/>
+          <polygon points="20,56 420,96 420,56" fill="rgba(30,28,26,0.08)"/>
+          <line x1="20" y1="56" x2="420" y2="96" stroke="var(--ink)" stroke-width="2.6"/>
+          <text x="434" y="20" font-size="11.5" font-weight="700" fill="var(--accent-blue)">单次少赔多赢 · 最终领先</text>
+          <text x="434" y="99" font-size="11.5" font-weight="700" fill="var(--text)">单次诱人 · 最终亏损</text>
+          <text x="20" y="108" font-size="10.5" fill="var(--text-muted)" font-family="var(--font-mono)">50 cards from each kind of deck →</text>
+        </svg>
+      </div>
+      <p><strong>感受是经验的缩写形式</strong>：在你讲出理由之前，它就先给某个选项标上“有戏”，给另一个标上“有险”；没有它，所有选项看起来都一样好。但它靠谱的程度，取决于背后有多少真实经验：在你深耕多年的领域，一阵不安可能是上百次过往案例的总和；而在全新领域，它可能只是你今天出门时带的情绪。</p>
+      <div class="rule"><strong class="tag">RULE</strong>在熟悉的领域，信任不安的感觉并找出背后原因；在全新的领域，先要事实。</div>
+    </article>
+
+    <article class="sec" id="s16">
+      <h3><span class="sec-num">16</span>你的身体比你更早做出反应 <span class="sec-en">Your Body Reacts Before You Do</span></h3>
+      <p>你先吓一跳，然后才看清那不过是根树枝。面对看似危险的东西，大脑绝不会等彻底看清再行动——它立刻启动身体反应，等到你“知道”眼前是什么时，心跳早就飙起来了。</p>
+      <p>触发这一幕的是一小团叫<strong>杏仁核（amygdala）</strong>的细胞。它常被称为“恐惧中枢”，但令它成名的科学家之一 Joseph LeDoux 认为这种叫法容易误导：杏仁核负责驱动身体应激反应，而真正的“恐惧感”是其他脑区试图理解现状时拼装出来的。</p>
+      <p>这套系统专为<strong>速度</strong>设计，快就会误报：把树枝当蛇跳起来零成本，把真蛇当树枝会丢命。所以大脑宁可容忍大量虚惊。现代生活里绝大多数警报都是假警报——老板发来的意外消息能激起跟黑暗里异响一样的生理反应，尽管它根本伤不到你。</p>
+      <div class="rule"><strong class="tag">RULE</strong>感到害怕时，先停下来看清。单凭恐惧本身，不足以证明存在危险。</div>
+    </article>
+
+    <article class="sec" id="s17">
+      <h3><span class="sec-num">17</span>同一阵心跳，可以是恐惧也可以是兴奋 <span class="sec-en">The Same Heartbeat Can Be Fear or Excitement</span></h3>
+      <p>大脑时刻都在监听身体：心跳多快、呼吸多深、胃什么感觉。但这些信号本身很含糊——心跳加速可能是恐惧、喜悦、三杯咖啡，或者爬了一段楼梯。大脑必须结合处境来解读它，而你的真实感受部分取决于它的判断。</p>
+      <p>这给了你比想象中更大的掌控力。演讲或考试前，几乎所有人都会拼命“让自己冷静”，但这往往失败，因为狂奔的身体不会听一句指令就安静。系列实验证明：<strong>告诉自己“我很兴奋”的人，表现优于试图“让自己冷静”的人</strong>。因为恐惧和兴奋在生理唤醒上彼此相邻，从恐惧滑向兴奋，远比直接踩刹车进冷静容易。</p>
+      <p>同样地，引导人们换个角度看待令人不安的画面时，他们报告的情绪更弱，杏仁核活跃度也随之下降。光告诉自己“别想了 / 别难受”没给大脑任何抓手；给它一个你信得过的新解释才管用。</p>
+      <div class="rule"><strong class="tag">RULE</strong>重要场合前紧张时，告诉自己“我很兴奋”，并去想可能顺利发生的好事。</div>
+    </article>
+
+    <article class="sec" id="s18">
+      <h3><span class="sec-num">18</span>压力曾帮你一把，直到它停不下来 <span class="sec-en">Stress Helps, Until It Does Not Stop</span></h3>
+      <p>压力名声很差，但少量压力其实站在你这边：需求出现时心跳加快、血糖释放、注意力收窄聚焦到眼前那件事上；事情过去，一切恢复如初。少量压力甚至有助于强化记忆——这就是为什么你能清晰记起几年前某个惊险的下午，却忘了上周某个平淡无奇的一天。</p>
+      <div class="fig">
+        <div class="fig-cap">图解 · 急性压力（stress that ends）vs. 慢性无休止压力（stress that never stops）</div>
+        <svg viewBox="0 0 600 100" role="img" aria-label="急性压力与慢性压力曲线对比">
+          <line x1="20" y1="80" x2="580" y2="80" stroke="var(--border)" stroke-width="1.2"/>
+          <path d="M 20 80 Q 65 18 115 72 T 580 78" fill="none" stroke="var(--accent-blue)" stroke-width="2.6"/>
+          <path d="M 20 80 Q 65 18 130 34 Q 240 42 580 34" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-dasharray="5 3"/>
+          <text x="165" y="70" font-size="11.5" font-weight="700" fill="var(--accent-blue)">会结束的压力（恢复基线）</text>
+          <text x="415" y="25" font-size="11.5" font-weight="700" fill="var(--text)">停不下来的压力（持续高企）</text>
+          <text x="20" y="96" font-size="10" fill="var(--text-muted)" font-family="var(--font-mono)">time →</text>
+        </svg>
+      </div>
+      <p>真正的麻烦始于你感到失控或压力永无止境。最先受伤的是额头后方的<strong>前额叶皮层</strong>——它负责规划、权衡并拦住自己干蠢事。一旦它被削弱，旧习惯就会接管一切；同时长期压力打乱睡眠，缺觉又让次日压力加倍，形成恶性循环。</p>
+      <p>好消息是这种损伤可逆：在一项研究中，经历一个月高压的人在脑扫描上可见注意力切换困难；而在一个月压力缓解后，这些变化消失了。</p>
+      <div class="rule"><strong class="tag">RULE</strong>如果能等，别在高压一周的末尾做重大决定。你最需要用来做决定的那块脑区，此刻正最疲惫。</div>
+    </article>
+
+    <!-- PAGE 5 -->
+    <h2 class="part-head" id="p5"><span class="p-badge">PAGE 5</span>欲望与习惯：多巴胺、基底神经节与贴现</h2>
+
+    <article class="sec" id="s19">
+      <h3><span class="sec-num">19</span>多巴胺关乎的是“意外” <span class="sec-en">Dopamine Is About Surprise</span></h3>
+      <p>多巴胺常被称为“快乐分子”，但大多数多巴胺细胞真正汇报的并不是快感本身，而是<strong>预期与实际所得之间的差值</strong>：超出预期就猛烈放电；完全符合预期则无动于衷（不管奖励多好）；期待了却落空就彻底沉默。</p>
+      <div class="fig">
+        <div class="fig-cap">图解 · 奖励预测误差（Reward Prediction Error）三种放电模式</div>
+        <svg viewBox="0 0 640 120" role="img" aria-label="多巴胺预测误差脉冲">
+          <line x1="360" y1="12" x2="360" y2="108" stroke="var(--text-muted)" stroke-dasharray="3 3"/>
+          <text x="10" y="26" font-size="11.5" font-weight="700" fill="var(--accent-blue)">好于预期（better than expected）</text>
+          <g fill="var(--text-muted)"><circle cx="240" cy="22" r="2.2"/><circle cx="280" cy="22" r="2.2"/><circle cx="320" cy="22" r="2.2"/></g>
+          <rect x="364" y="13" width="66" height="17" rx="3" fill="var(--accent-blue)"/>
+          <g fill="var(--text-muted)"><circle cx="460" cy="22" r="2.2"/><circle cx="510" cy="22" r="2.2"/></g>
+
+          <text x="10" y="60" font-size="11.5" font-weight="700" fill="var(--text)">如期而至（as expected）— 平静无波</text>
+          <g fill="var(--text-muted)"><circle cx="240" cy="56" r="2.2"/><circle cx="300" cy="56" r="2.2"/><circle cx="350" cy="56" r="2.2"/><circle cx="400" cy="56" r="2.2"/><circle cx="460" cy="56" r="2.2"/><circle cx="520" cy="56" r="2.2"/></g>
+
+          <text x="10" y="94" font-size="11.5" font-weight="700" fill="var(--text-muted)">期待落空（expected, but missing）— 骤停</text>
+          <g fill="var(--text-muted)"><circle cx="240" cy="90" r="2.2"/><circle cx="300" cy="90" r="2.2"/></g>
+          <line x1="364" y1="90" x2="430" y2="90" stroke="var(--accent-red)" stroke-width="2" stroke-dasharray="3 3"/>
+          <text x="360" y="116" text-anchor="middle" font-size="10" fill="var(--text-muted)" font-family="var(--font-mono)">↑ 奖励应到时刻</text>
+        </svg>
+      </div>
+      <p>大脑靠这个信号学习“什么值得再做一次”，一旦学成，细胞就会在<strong>预示好事即将来临的第一个线索</strong>处放电，而不再等奖励本身。这解释了为什么苦等数月的东西到手几周后就习以为常——它已经变成预期之内，不算“新闻”了。也解释了为什么不确定的奖励（刷手机）最难戒掉：偶尔有惊喜，通常没有，大脑就一直学着“再查一次值得”。</p>
+      <div class="rule"><strong class="tag">RULE</strong>别用你对“已经拥有之物”还有多兴奋来评判生活。大脑生来就会停止注意它，你必须有意识地去察觉它。</div>
+    </article>
+
+    <article class="sec" id="s20">
+      <h3><span class="sec-num">20</span>“想要”不等于“喜欢” <span class="sec-en">Wanting Is Not Liking</span></h3>
+      <p>我们直觉上以为自己想要某样东西是因为喜欢它，但大脑里这是两套截然分开的系统。<strong>Kent Berridge</strong> 的研究显示：“<strong>想要（wanting）</strong>”运行在依赖多巴胺的庞大强势系统上；而“<strong>喜欢（liking）</strong>”即愉悦本身，则运行在规模小得多、弱得多的另一套系统上。</p>
+      <div class="fig">
+        <div class="fig-cap">图解 · 重复刺激下“想要”膨胀，而“喜欢”几乎不变</div>
+        <svg viewBox="0 0 600 100" role="img" aria-label="想要与喜欢分离演进">
+          <text x="12" y="28" font-size="11.5" font-weight="700" fill="var(--accent-blue)">想要（wanting）</text>
+          <g fill="var(--accent-blue)">
+            <circle cx="150" cy="24" r="5"/><circle cx="205" cy="24" r="8"/><circle cx="268" cy="24" r="11"/>
+            <circle cx="340" cy="24" r="14"/><circle cx="422" cy="24" r="17"/><circle cx="515" cy="24" r="21"/>
+          </g>
+          <text x="12" y="72" font-size="11.5" font-weight="700" fill="var(--text)">喜欢（liking）</text>
+          <g fill="var(--ink)">
+            <circle cx="150" cy="68" r="8"/><circle cx="205" cy="68" r="8"/><circle cx="268" cy="68" r="8"/>
+            <circle cx="340" cy="68" r="7.5"/><circle cx="422" cy="68" r="7.5"/><circle cx="515" cy="68" r="7"/>
+          </g>
+          <text x="330" y="96" text-anchor="middle" font-size="10.5" fill="var(--text-muted)" font-family="var(--font-mono)">the same thing, again and again →</text>
+        </svg>
+      </div>
+      <p>因为彼此分离，它们会分道扬镳：成瘾是最极端的例子——越来越想要，快感却毫不增长。普通人每天都在经历轻度版：拿起手机漫无目的滑了半小时，没有一秒钟真正觉得享受。反向同样成立：很多你开始后非常喜欢的事（散步、见老友），事前却几乎不产生“想要”的冲动——若总等“有心情”才动，你可能永远不会开始。</p>
+      <div class="rule"><strong class="tag">RULE</strong>屈服于强烈冲动之前，先回想你过去三次做完它之后的感受。那比冲动本身更是证据。</div>
+    </article>
+
+    <article class="sec" id="s21">
+      <h3><span class="sec-num">21</span>习惯不会先征求你的同意 <span class="sec-en">Habits Do Not Ask You</span></h3>
+      <p>第一次开车你得盯着每个细节；一年后你开到家却几乎记不住刚才的路。因为任务已经搬进了大脑深处的<strong>基底神经节（basal ganglia）</strong>——它把“情境”直接连到“动作”，此后只要情境出现，动作自动点火，省心又省力。</p>
+      <div class="fig">
+        <div class="fig-cap">图解 · 习惯自动化真实曲线（并非 21 天，平均需 66 天）</div>
+        <svg viewBox="0 0 600 96" role="img" aria-label="习惯养成66天平均曲线">
+          <line x1="28" y1="68" x2="572" y2="68" stroke="var(--border)"/>
+          <path d="M 28 68 Q 52 24 148 22 L 572 20" fill="none" stroke="var(--ink)" stroke-width="2.6"/>
+          <circle cx="52" cy="40" r="4" fill="var(--accent-blue)"/><text x="52" y="84" text-anchor="middle" font-size="10.5" fill="var(--text-muted)" font-family="var(--font-mono)">18 天</text>
+          <circle cx="152" cy="22" r="5" fill="var(--accent-blue)"/><text x="152" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-blue)" font-family="var(--font-mono)">平均 66 天</text>
+          <circle cx="566" cy="20" r="4" fill="var(--ink)"/><text x="560" y="84" text-anchor="middle" font-size="10.5" fill="var(--text-muted)" font-family="var(--font-mono)">254 天</text>
+          <text x="28" y="14" font-size="10.5" fill="var(--text-muted)">自动化程度（how automatic it feels）</text>
+        </svg>
+      </div>
+      <p>你可能听说过“21 天养成习惯”，但研究者实测发现：<strong>平均需要 66 天</strong>，最快 18 天，最慢超过 200 天，而中间偶尔漏掉一天几乎没有影响。且习惯一旦扎根，就不再在乎这件事对你还有没有好处——即便奖励消失它也照跑不误。这就是为什么光靠“下决心戒掉”总是失败：做决定的是一个脑区，跑习惯的是另一个。</p>
+      <div class="rule"><strong class="tag">RULE</strong>要改掉坏习惯，就改变触发它的情境；要建立新习惯，就把它挂接在每天已在做的旧行为上，并给足两个月再做评价。</div>
+    </article>
+
+    <article class="sec" id="s22">
+      <h3><span class="sec-num">22</span>未来常常输给眼前 <span class="sec-en">Later Often Loses to Now</span></h3>
+      <p>很多人宁可今天拿 50 美元，也不愿等一个月拿 60 美元；但如果换成“一年后拿 50，还是一年零一个月拿 60”，他们又会欣然多等一个月。等待时长一模一样，唯一改变的是：<strong>其中一个奖励是否就摆在眼前</strong>。</p>
+      <p>这就是大脑对待未来的一般方式：眼前的东西是被“感受到”的，远方的东西只是被“知道”的。前额叶可以护着远大目标获胜，但一旦疲惫或有压力就会掉链子——所以早晨版本的你定下计划，晚上版本的你把它打破。</p>
+      <p>研究显示，自律强的人并不是抵抗诱惑的本事更大，而是他们<strong>把自己摆在了更少诱惑面前</strong>，更多依靠环境与习惯。外人看着像强大自律，其实大量工作早在决定“什么能进门”时就做完了。</p>
+      <div class="rule"><strong class="tag">RULE</strong>趁诱惑还在远处时就先做决定，并在它通往你的路上设道障碍。不在家里的东西，晚上十点就用不着去忍。</div>
+    </article>
+
+    <!-- PAGE 6 -->
+    <h2 class="part-head" id="p6"><span class="p-badge">PAGE 6</span>睡眠与可塑性：重放、债台与终身改造</h2>
+
+    <article class="sec" id="s23">
+      <h3><span class="sec-num">23</span>睡眠，才是学习真正被保存的时刻 <span class="sec-en">Sleep Is When Learning Is Saved</span></h3>
+      <p>睡觉看着像是大脑关机，其实夜里忙得很。白天海马体飞速收录新经历，但大多数记忆并不会永远住在那里。深度睡眠时，白天曾一同放电的细胞群会再次集体激活——这场<strong>回放（replay）</strong>负责把记忆搬运进更永久的存储区。</p>
+      <div class="fig">
+        <div class="fig-cap">图解 · 整夜睡眠结构顺序：前半夜深睡为主，后半夜 REM 为主</div>
+        <svg viewBox="0 0 600 106" role="img" aria-label="睡眠结构图">
+          <g font-size="11" font-family="var(--font-mono)" fill="var(--text-muted)">
+            <text x="6" y="20">清醒</text><text x="6" y="42" fill="var(--accent-blue)" font-weight="700">REM</text>
+            <text x="6" y="64">浅睡</text><text x="6" y="86">深睡</text>
+          </g>
+          <!-- Cycles -->
+          <rect x="64" y="54" width="38" height="12" rx="2" fill="var(--ink)"/>
+          <rect x="102" y="76" width="54" height="12" rx="2" fill="var(--ink)"/>
+          <rect x="156" y="54" width="34" height="12" rx="2" fill="var(--ink)"/>
+          <rect x="190" y="32" width="16" height="12" rx="2" fill="var(--accent-blue)"/>
+          <rect x="206" y="54" width="36" height="12" rx="2" fill="var(--ink)"/>
+          <rect x="242" y="76" width="40" height="12" rx="2" fill="var(--ink)"/>
+          <rect x="282" y="54" width="32" height="12" rx="2" fill="var(--ink)"/>
+          <rect x="314" y="32" width="28" height="12" rx="2" fill="var(--accent-blue)"/>
+          <rect x="342" y="54" width="44" height="12" rx="2" fill="var(--ink)"/>
+          <rect x="386" y="76" width="22" height="12" rx="2" fill="var(--ink)"/>
+          <rect x="408" y="32" width="42" height="12" rx="2" fill="var(--accent-blue)"/>
+          <rect x="450" y="54" width="44" height="12" rx="2" fill="var(--ink)"/>
+          <rect x="494" y="32" width="60" height="12" rx="2" fill="var(--accent-blue)"/>
+          <rect x="554" y="10" width="16" height="12" rx="2" fill="var(--ink)"/>
+          <text x="64" y="102" font-size="10" fill="var(--text-muted)">入睡（bedtime）</text>
+          <text x="566" y="102" text-anchor="end" font-size="10" fill="var(--text-muted)">晨起（morning）</text>
+        </svg>
+      </div>
+      <p>整晚睡眠有严格顺序：前半夜以<strong>深睡</strong>为主，后半夜才涌现大量产生生动梦境的 <strong>REM 睡眠</strong>。因此少睡两小时绝不是“每样各少一点”——你砍掉的大多是宝贵的 REM。至于熬夜学习，你付的是<strong>双倍账单</strong>：疲惫大脑本就装得更少，还顺手删掉了负责保存白天成果的那几个小时。</p>
+      <div class="rule"><strong class="tag">RULE</strong>学完东西后的那一夜，本身就是学习的一部分。像保护学习时间一样保护睡眠。</div>
+    </article>
+
+    <article class="sec" id="s24">
+      <h3><span class="sec-num">24</span>你根本感受不到自己有多累 <span class="sec-en">You Cannot Feel How Tired You Are</span></h3>
+      <p>谁都知道熬一宿第二天难受，但很少有人知道<strong>睡眠债会持续累积，而且你会逐渐麻木到毫无察觉</strong>。在一项两周实验里，受试者每晚分别睡 4、6 或 8 小时。每晚睡 6 小时的人在简单测试上的失误每天都在加重，两周后错误率已等同于<strong>连续通宵 1–2 晚没睡</strong>——但当问他们“有多困”时，他们却只说“稍微有点”，以为自己已经习惯了。</p>
+      <div class="fig">
+        <div class="fig-cap">图解 · 14 天测试失误累积曲线（4h vs. 6h vs. 8h 睡眠）</div>
+        <svg viewBox="0 0 600 100" role="img" aria-label="14天睡眠不足失误累积">
+          <line x1="40" y1="80" x2="500" y2="80" stroke="var(--border)"/>
+          <line x1="40" y1="16" x2="40" y2="80" stroke="var(--border)"/>
+          <line x1="40" y1="74" x2="500" y2="18" stroke="var(--ink)" stroke-width="2.4" stroke-dasharray="3 3"/>
+          <line x1="40" y1="74" x2="500" y2="42" stroke="var(--accent-blue)" stroke-width="2.4" stroke-dasharray="3 3"/>
+          <line x1="40" y1="74" x2="500" y2="70" stroke="var(--text-muted)" stroke-width="2.2" stroke-dasharray="3 3"/>
+          <text x="510" y="22" font-size="11.5" font-weight="700" fill="var(--text)">4 小时（飙升）</text>
+          <text x="510" y="46" font-size="11.5" font-weight="700" fill="var(--accent-blue)">6 小时（持续恶化）</text>
+          <text x="510" y="74" font-size="11.5" font-weight="600" fill="var(--text-muted)">8 小时（平稳）</text>
+          <text x="40" y="96" font-size="10" fill="var(--text-muted)" font-family="var(--font-mono)">Day 1</text>
+          <text x="490" y="96" text-anchor="end" font-size="10" fill="var(--text-muted)" font-family="var(--font-mono)">Day 14</text>
+        </svg>
+      </div>
+      <p>他们习惯的是“那种感觉”，不是“那种损害”。这也是为什么那么多声称“我睡 6 小时就够了”的人，其实正在用一颗疲惫的大脑评判自己到底累不累。</p>
+      <div class="rule"><strong class="tag">RULE</strong>别凭感觉决定你需要睡多久。试着关掉闹钟放开睡一周，看看周末几天你自然睡多少小时。</div>
+    </article>
+
+    <article class="sec" id="s25">
+      <h3><span class="sec-num">25</span>年轻的大脑是靠“修剪”建成的 <span class="sec-en">A Young Brain Is Built by Cutting</span></h3>
+      <p>人们以为成长中的大脑只会不停增加连接，其实只说对了一半：幼童前额叶里的连接数量是成人的 <strong>2 至 3 倍</strong>；长大过程中，大脑反而会删掉很大一部分——常用的变强，不用的被清除，这叫<strong>修剪（pruning）</strong>。</p>
+      <div class="fig">
+        <div class="fig-cap">图解 · 从高密度通用网（儿童）修剪为精炼专用网（成人）</div>
+        <svg viewBox="0 0 600 100" role="img" aria-label="儿童与成人神经连接修剪对比">
+          <g transform="translate(180,50)" stroke="var(--text-muted)" stroke-width="1">
+            <line x1="-40" y1="-20" x2="0" y2="-32"/><line x1="0" y1="-32" x2="40" y2="-20"/><line x1="-40" y1="-20" x2="40" y2="-20"/>
+            <line x1="-40" y1="-20" x2="-22" y2="26"/><line x1="0" y1="-32" x2="-22" y2="26"/><line x1="0" y1="-32" x2="26" y2="24"/>
+            <line x1="40" y1="-20" x2="26" y2="24"/><line x1="-22" y1="26" x2="26" y2="24"/><line x1="-40" y1="-20" x2="26" y2="24"/><line x1="40" y1="-20" x2="-22" y2="26"/>
+            <circle cx="-40" cy="-20" r="5" fill="var(--ink)"/><circle cx="0" cy="-32" r="5" fill="var(--ink)"/><circle cx="40" cy="-20" r="5" fill="var(--ink)"/>
+            <circle cx="-22" cy="26" r="5" fill="var(--ink)"/><circle cx="26" cy="24" r="5" fill="var(--ink)"/>
+            <text y="46" text-anchor="middle" font-size="11.5" fill="var(--text-muted)" stroke="none">儿童（密集通用）</text>
+          </g>
+          <text x="300" y="54" text-anchor="middle" font-size="20" fill="var(--accent-blue)">→</text>
+          <g transform="translate(420,50)" stroke="var(--accent-blue)" stroke-width="2.4">
+            <line x1="-40" y1="-20" x2="0" y2="-32"/><line x1="0" y1="-32" x2="26" y2="24"/><line x1="26" y1="24" x2="-22" y2="26"/>
+            <circle cx="-40" cy="-20" r="5.5" fill="var(--accent-blue)"/><circle cx="0" cy="-32" r="5.5" fill="var(--accent-blue)"/>
+            <circle cx="-22" cy="26" r="5.5" fill="var(--accent-blue)"/><circle cx="26" cy="24" r="5.5" fill="var(--accent-blue)"/>
+            <text y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-blue)" stroke="none">成人（精炼高效）</text>
+          </g>
+        </svg>
+      </div>
+      <p>听起来像是损失，实则是通用大脑适配特定生活的方式：婴儿能学会任何语言，最终只精通他听到的那些。而且各脑区并不是同时完工的——视觉和运动区最先成熟，负责长远规划与克制冲动的前额叶皮层最晚，<strong>直到二十多岁仍在发育改变</strong>。这就是为什么一个青少年在安静房间里可以和成年人一样理性思考，却在周五晚上做出鲁莽举动。</p>
+    </article>
+
+    <article class="sec" id="s26">
+      <h3><span class="sec-num">26</span>成年人的大脑依然在改变 <span class="sec-en">An Adult Brain Still Changes</span></h3>
+      <p>科学家曾长期认为成年大脑一旦定型就只会走下坡路。我们现在知道它<strong>终身都在重塑</strong>，这叫<strong>神经可塑性（plasticity）</strong>。最经典的例子来自伦敦出租车司机：学员们花 3–4 年背熟全城街道，扫描显示<strong>通过考试的人海马体后部（空间导航区）真的变大了</strong>，未通过者则没有变化。</p>
+      <div class="fig">
+        <div class="fig-cap">图解 · 伦敦出租车司机追踪研究（海马体后部变化）</div>
+        <svg viewBox="0 0 600 94" role="img" aria-label="伦敦出租车司机海马体增长对比">
+          <g transform="translate(115,38)">
+            <circle r="28" fill="var(--accent-blue-soft)" stroke="var(--accent-blue)" stroke-width="2.2"/>
+            <text y="5" text-anchor="middle" font-size="16" font-weight="800" fill="var(--accent-blue)" font-family="var(--font-mono)">39</text>
+            <text y="46" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-blue)">通过考核 · 明显变大</text>
+          </g>
+          <g transform="translate(300,38)">
+            <circle r="22" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.6"/>
+            <text y="5" text-anchor="middle" font-size="15" font-weight="700" fill="var(--text)" font-family="var(--font-mono)">20</text>
+            <text y="46" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">未通过 · 无变化</text>
+          </g>
+          <g transform="translate(485,38)">
+            <circle r="22" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.6"/>
+            <text y="5" text-anchor="middle" font-size="15" font-weight="700" fill="var(--text)" font-family="var(--font-mono)">31</text>
+            <text y="46" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">未受训 · 无变化</text>
+          </g>
+        </svg>
+      </div>
+      <p>不过有一个极易被忽略的边界：这些司机变得非常擅长认路，并没有全面变聪明（在另一项图形记忆测试里甚至略差了一点）。大脑不会“笼统地变强”，它只强化你<strong>明确要求它做的那件事</strong>——这也是为什么各类“健脑小游戏”大多只让你更擅长玩健脑小游戏本身。</p>
+      <div class="rule"><strong class="tag">RULE</strong>想在某件事上变强，就直接练习那件事本身。别指望练别的东西能顺带迁移过来。</div>
+    </article>
+
+    <article class="sec" id="s27">
+      <h3><span class="sec-num">27</span>每天的日常决定其余一切 <span class="sec-en">What You Do Every Day Decides the Rest</span></h3>
+      <p>没有任何一种食物、药丸或窍门能直接换来一颗更好的大脑。真正有效的东西人尽皆知，甚至有点乏味：<strong>睡眠、运动、与人交往，以及学习有点难的东西</strong>。</p>
+      <p>其中最被低估的是<strong>运动</strong>。大脑极度依赖稳定供血，活动身体能直接改善它；在老年人中，规律散步似乎能减缓随年龄出现的海马体萎缩。它不是万能药，但几乎没有哪件事的科学证据比它更扎实。</p>
+      <p>难点在于这一切在一天甚至一周内都看不出变化——大脑以极微小的步幅重塑，你很少当场感受到正在发生。因此，<strong>选择你真正喜欢的运动与学习方式</strong>，因为那样你一年后大概率还在坚持。</p>
+    </article>
+
+    <!-- Core Rules Summary -->
+    <section class="summary" id="rules">
+      <h2>核心行动法则速览（原文 23 条 RULE 完整汇编）</h2>
+      <ol class="rules-list">
+        <li><span class="r-num">01</span><span class="r-topic">谨慎选择重复</span><span class="r-desc">你重复什么，大脑就擅长什么（包括焦虑和拖延）。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">警惕单一归因</span><span class="r-desc">用单一脑区或单一化学物质解释性格的，一律当成猜测。</span></li>
+        <li><span class="r-num">05</span><span class="r-topic">校验个人预期</span><span class="r-desc">无比确信时反问“我原本预期看到什么”，越吻合越要看第二眼。</span></li>
+        <li><span class="r-num">06</span><span class="r-topic">听不清先看脸</span><span class="r-desc">在请对方提高音量前，先转身看清嘴唇与面部表情。</span></li>
+        <li><span class="r-num">07</span><span class="r-topic">换目标看两遍</span><span class="r-desc">重要事物看两遍，第二遍专门找跟第一遍不同的东西。</span></li>
+        <li><span class="r-num">08</span><span class="r-topic">事前移除干扰</span><span class="r-desc">开始前就把打断源挪走，比硬忍一小时轻松得多。</span></li>
+        <li><span class="r-num">09</span><span class="r-topic">把零件写下来</span><span class="r-desc">转晕了头就落笔拆开，让纸保管零件，让脑专心组合。</span></li>
+        <li><span class="r-num">10</span><span class="r-topic">整块时间攻难</span><span class="r-desc">最难任务独享纯净整块时间，零碎小事攒一起做。</span></li>
+        <li><span class="r-num">11</span><span class="r-topic">懂与会分开练</span><span class="r-desc">想懂去研究，想做到去练习，二者无法相互替代。</span></li>
+        <li><span class="r-num">12</span><span class="r-topic">当天记录事实</span><span class="r-desc">需要准确记住的事当天写下，事后信笔记别信记忆。</span></li>
+        <li><span class="r-num">13</span><span class="r-topic">合上书再复述</span><span class="r-desc">读完值得留的内容先合书用自己的话说，再核对遗漏。</span></li>
+        <li><span class="r-num">14</span><span class="r-topic">间隔三次复习</span><span class="r-desc">第二天、一周后、一个月后各复习一次，胜过当晚硬熬。</span></li>
+        <li><span class="r-num">15</span><span class="r-topic">区分熟域与新域</span><span class="r-desc">熟悉领域信任直觉找原因，全新领域先要事实。</span></li>
+        <li><span class="r-num">16</span><span class="r-topic">恐惧≠真危险</span><span class="r-desc">害怕时先停下来观察，单凭恐惧感不足以证明有危险。</span></li>
+        <li><span class="r-num">17</span><span class="r-topic">紧张转成兴奋</span><span class="r-desc">重大场合前别硬逼冷静，告诉自己兴奋并想象好结果。</span></li>
+        <li><span class="r-num">18</span><span class="r-topic">缓做高压决定</span><span class="r-desc">能等就别在高压周末做大事，前额叶此刻正最疲惫。</span></li>
+        <li><span class="r-num">19</span><span class="r-topic">主动察觉拥有</span><span class="r-desc">别用对已有之物的兴奋度评判生活，必须有意识地看见它。</span></li>
+        <li><span class="r-num">20</span><span class="r-topic">核对事后感受</span><span class="r-desc">顺从冲动前，先回忆过去三次做完它之后的真实感受。</span></li>
+        <li><span class="r-num">21</span><span class="r-topic">改情境建挂钩</span><span class="r-desc">戒旧习惯改触发环境，建新习惯挂接旧日常并给足两个月。</span></li>
+        <li><span class="r-num">22</span><span class="r-topic">远离诱惑前置</span><span class="r-desc">趁诱惑尚远先定规则设障碍，不在家就无需十点硬忍。</span></li>
+        <li><span class="r-num">23</span><span class="r-topic">保护学后睡眠</span><span class="r-desc">学完当晚也是学习的一部分，像守学习时间一样守睡眠。</span></li>
+        <li><span class="r-num">24</span><span class="r-topic">测出真实需睡</span><span class="r-desc">别凭感觉算睡眠时长，关闹钟自然睡一周找真实基线。</span></li>
+        <li><span class="r-num">26</span><span class="r-topic">直练目标本身</span><span class="r-desc">想强什么就直接练什么，别指望通用健脑游戏自动迁移。</span></li>
+      </ol>
+    </section>
+
+    <!-- Originals -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（6 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure><img src="./images/01_Ha9bJVSXgAABlob.jpg" alt="How The Brain Works Page 1" loading="lazy"><figcaption>第 1 页：01 思想由连接构成 / 02 信号等大 / 03 协同工作 / 04 省电</figcaption></figure>
+        <figure><img src="./images/02_Ha9bJ-uW8AAZw-J.jpg" alt="How The Brain Works Page 2" loading="lazy"><figcaption>第 2 页：05 预期视觉 / 06 感官混合 / 07 注意漏看 / 08 被劫注意 / 09 四槽内存</figcaption></figure>
+        <figure><img src="./images/03_Ha9bKlSW0AA8hij.jpg" alt="How The Brain Works Page 3" loading="lazy"><figcaption>第 3 页：10 多任务 / 11 三类记忆 / 12 记忆重建 / 13 重读错觉 / 14 遗忘曲线</figcaption></figure>
+        <figure><img src="./images/04_Ha9bLViXkAAdaa4.jpg" alt="How The Brain Works Page 4" loading="lazy"><figcaption>第 4 页：15 情绪决策 / 16 身体先反应 / 17 恐惧与兴奋 / 18 压力边界</figcaption></figure>
+        <figure><img src="./images/05_Ha9bL3HXEAAp2YC.jpg" alt="How The Brain Works Page 5" loading="lazy"><figcaption>第 5 页：19 多巴胺预测误差 / 20 想要与喜欢 / 21 习惯与 66 天 / 22 远近贴现</figcaption></figure>
+        <figure><img src="./images/06_Ha9bMbmXAAAQPgD.jpg" alt="How The Brain Works Page 6" loading="lazy"><figcaption>第 6 页：23 睡眠保存 / 24 睡眠债 / 25 修剪 / 26 成年可塑性 / 27 日常所为</figcaption></figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 BookNote（@BookNoteApp）《How The Brain Works》6 页图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>
