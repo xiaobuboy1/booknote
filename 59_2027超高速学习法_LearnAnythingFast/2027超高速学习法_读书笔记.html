@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>2027 超高速学习法：《Learn Anything F*cking Fast》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --rule-line-light: #2b2723;
+      --rule-line-dark: #8c8376;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --accent-red-soft-light: rgba(185, 43, 39, 0.08);
+      --accent-red-soft-dark: rgba(232, 98, 88, 0.14);
+      --highlight-yellow-light: #f9ea72;
+      --highlight-yellow-dark: #6b5e18;
+      --highlight-fill-light: rgba(249, 234, 114, 0.55);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.24);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+      --code-bg-light: #1d1b18;
+      --code-bg-dark: #12110f;
+      --code-text: #f3efe9;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --rule-line: var(--rule-line-light);
+      --accent-red: var(--accent-red-light);
+      --accent-red-soft: var(--accent-red-soft-light);
+      --highlight-yellow: var(--highlight-yellow-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+      --code-bg: var(--code-bg-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --rule-line: var(--rule-line-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-red-soft: var(--accent-red-soft-dark);
+        --highlight-yellow: var(--highlight-yellow-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+        --code-bg: var(--code-bg-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --rule-line: light-dark(var(--rule-line-light), var(--rule-line-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-red-soft: light-dark(var(--accent-red-soft-light), var(--accent-red-soft-dark));
+        --highlight-yellow: light-dark(var(--highlight-yellow-light), var(--highlight-yellow-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+        --code-bg: light-dark(var(--code-bg-light), var(--code-bg-dark));
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; accent-color: var(--accent-red); }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.78;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 36px 24px 84px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    .breadcrumb:hover { color: var(--accent-red); text-decoration: underline; }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 28px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04);
+    }
+    .hero-cover {
+      width: 190px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: 31px;
+      line-height: 1.28;
+      font-weight: 700;
+    }
+    .hero h1 .red { color: var(--accent-red); }
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .hero-tags span {
+      font-size: 12px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .hero-meta a { color: var(--accent-red); text-decoration: none; }
+    .hero-meta a:hover { text-decoration: underline; }
+
+    /* TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 28px;
+    }
+    .toc-title {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 6px 14px;
+      font-size: 13.5px;
+    }
+    .toc-list a {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      color: var(--text);
+      text-decoration: none;
+      padding: 4px 6px;
+      border-radius: 6px;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .toc-list a:hover { background: var(--surface-muted); color: var(--accent-red); }
+    .toc-list .num {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-red);
+      flex-shrink: 0;
+    }
+
+    /* Chapter cards */
+    section.chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 30px;
+      margin-bottom: 24px;
+      box-shadow: 0 3px 16px rgba(0, 0, 0, 0.03);
+      scroll-margin-top: 20px;
+    }
+    .ch-kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+    .ch-kicker::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: var(--accent-red);
+      display: inline-block;
+    }
+    .ch-kicker .page-pill {
+      margin-left: auto;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+    section.chapter h2 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 26px;
+      line-height: 1.3;
+    }
+    section.chapter h2 .red { color: var(--accent-red); }
+    .ch-tagline {
+      margin: 0 0 14px;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .ch-lead {
+      border-left: 3.5px solid var(--accent-red);
+      padding: 2px 0 2px 14px;
+      margin: 0 0 20px;
+      color: var(--text-muted);
+      font-size: 14.8px;
+    }
+
+    /* Figure box */
+    .fig {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 18px 0 22px;
+    }
+    .fig-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .fig svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Two-column editorial body */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 18px;
+    }
+    .col-block h3 {
+      margin: 0 0 10px;
+      padding-top: 10px;
+      font-size: 16.5px;
+      font-family: var(--font-serif);
+      border-top: 2px solid var(--accent-red);
+    }
+    .col-block.ink-top h3 { border-top-color: var(--ink); }
+    .col-block p {
+      margin: 0 0 10px;
+      font-size: 14.8px;
+      line-height: 1.75;
+    }
+    .col-block p:last-child { margin-bottom: 0; }
+
+    /* Pull quote */
+    blockquote.pull {
+      margin: 20px 0 14px;
+      padding: 14px 18px;
+      background: var(--accent-red-soft);
+      border-left: 3.5px solid var(--accent-red);
+      border-radius: 0 10px 10px 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15.5px;
+      color: var(--text);
+    }
+    blockquote.pull .cite {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-style: normal;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--accent-red);
+    }
+    .quote-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: -8px 0 14px;
+    }
+
+    /* References box */
+    .refs {
+      background: var(--surface-muted);
+      border-left: 3.5px solid var(--ink);
+      border-radius: 0 10px 10px 0;
+      padding: 12px 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .refs-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .refs ul { margin: 0; padding-left: 18px; }
+    .refs li { margin-bottom: 3px; }
+
+    /* Rule box */
+    .rule-box {
+      margin-top: 16px;
+      padding: 12px 16px;
+      background: var(--highlight-fill);
+      border-left: 3.5px solid var(--accent-red);
+      border-radius: 0 10px 10px 0;
+      font-size: 14.2px;
+    }
+    .rule-box strong { color: var(--accent-red); }
+
+    /* Heatmap table */
+    .table-wrap { overflow-x: auto; }
+    table.heatmap {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 5px;
+      font-size: 13px;
+      min-width: 560px;
+    }
+    table.heatmap th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 700;
+      padding: 4px 6px;
+      text-align: center;
+    }
+    table.heatmap th.row-label { text-align: left; }
+    table.heatmap td.label {
+      font-weight: 600;
+      padding: 6px 8px;
+      white-space: nowrap;
+      color: var(--text);
+    }
+    table.heatmap td.cell {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      padding: 7px 6px;
+      border-radius: 6px;
+      font-size: 12.5px;
+    }
+    .hm-hi { background: #b92b27; color: #ffffff; }
+    .hm-mid-hi { background: #cf4e4a; color: #ffffff; }
+    .hm-mid { background: #e17b77; color: #1e1c1a; }
+    .hm-mid-lo { background: #efb4b1; color: #1e1c1a; }
+    .hm-lo { background: #f5d8d6; color: #3a2322; }
+    .hm-min { background: #f9ebe9; color: #543736; }
+
+    /* Prompt block */
+    .prompt-card {
+      background: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-top: 14px;
+      border: 1px solid #35302a;
+    }
+    .prompt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #f08a84;
+    }
+    .prompt-dots { display: inline-flex; gap: 6px; align-items: center; margin-right: 8px; }
+    .prompt-dots i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .copy-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f3efe9;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-family: var(--font-sans);
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--accent-red-light); border-color: var(--accent-red-light); }
+    .prompt-card pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+    }
+
+    /* 12-Book Grid */
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .book-card {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .book-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .book-card-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--accent-red);
+    }
+    .book-card-author {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: right;
+    }
+    .book-card p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    /* Rules summary */
+    section.summary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 24px;
+    }
+    section.summary h2 {
+      margin: 0 0 14px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      border-left: 4px solid var(--accent-red);
+      padding-left: 12px;
+    }
+    ol.rules-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    ol.rules-list li {
+      display: grid;
+      grid-template-columns: 36px 150px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 10px 12px;
+      background: var(--surface-muted);
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .r-num { font-family: var(--font-mono); font-weight: 700; color: var(--accent-red); }
+    .r-topic { font-weight: 700; color: var(--text); }
+    .r-desc { color: var(--text-muted); }
+
+    /* Originals gallery */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+    details.originals summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.originals summary::-webkit-details-marker { display: none; }
+    details.originals summary::after {
+      content: "点击展开 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+    details.originals[open] summary::after { content: "点击收起 ▴"; }
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .originals-grid img { width: 100%; display: block; height: auto; }
+    .originals-grid figcaption {
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Responsive */
+    @media (max-width: 740px) {
+      .hero { grid-template-columns: 1fr; text-align: left; }
+      .hero-cover { width: 140px; }
+      .two-col, .book-grid { grid-template-columns: 1fr; }
+      section.chapter { padding: 20px 18px; }
+      ol.rules-list li { grid-template-columns: 32px 1fr; }
+      ol.rules-list li .r-desc { grid-column: 1 / -1; padding-left: 42px; }
+    }
+
+    @media print {
+      .toc, details.originals, .copy-btn { display: none; }
+      section.chapter { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回精选图文读书笔记书架</a>
+
+    <!-- Hero -->
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_Ha7bIUMaAAACYpZ.jpg" alt="Learn Anything F*cking Fast 封面">
+      <div>
+        <div class="hero-kicker">图文实践手册 · 2027 典藏版 · #59</div>
+        <h1>2027 <span class="red">超高速学习法</span></h1>
+        <p class="hero-subtitle">《How to Learn Anything So Fast It Feels F*cking Illegal in 2027》——用认知科学、14 幅定制机制图、同行评议神经科学与 AI 原生红队训练，打造四支柱学习操作系统。</p>
+        <div class="hero-tags">
+          <span>保留率热力图</span>
+          <span>80/20 帕累托树图</span>
+          <span>4 槽工作记忆</span>
+          <span>髓鞘回路</span>
+          <span>FSRS-5 锯齿曲线</span>
+          <span>费曼同心圆</span>
+          <span>交错碰撞场</span>
+          <span>双重编码</span>
+          <span>AI 苏格拉底红队</span>
+          <span>85% 黄金曲线</span>
+          <span>超昼夜节律</span>
+          <span>24 小时极坐标</span>
+        </div>
+        <div class="hero-meta">
+          <span>作者：<strong>Abhishek (@Avishekk_)</strong></span>
+          <span>规模：<strong>14 节 · 15 张原图 · 12 本经典书单</strong></span>
+          <span>发布：2027-01-01</span>
+          <span><a href="https://x.com/Avishekk_/status/2138888646325572013" target="_blank" rel="noopener">查看 X 原帖 ↗</a></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- TOC -->
+    <nav class="toc" aria-label="目录导航">
+      <div class="toc-title">快速目录（14 章 + 核心法则 + 原图对照）</div>
+      <ul class="toc-list">
+        <li><a href="#ch00"><span class="num">00</span>四支柱学习操作系统</a></li>
+        <li><a href="#ch01"><span class="num">01</span>重读为何是认知表演</a></li>
+        <li><a href="#ch02"><span class="num">02</span>80/20 拆解与 DiSSS</a></li>
+        <li><a href="#ch03"><span class="num">03</span>工作记忆与注意碰撞</a></li>
+        <li><a href="#ch04"><span class="num">04</span>主动回忆与白纸协议</a></li>
+        <li><a href="#ch05"><span class="num">05</span>间隔重复与 FSRS-5</a></li>
+        <li><a href="#ch06"><span class="num">06</span>费曼压缩与画更小的圆</a></li>
+        <li><a href="#ch07"><span class="num">07</span>交错练习与跨界碰撞</a></li>
+        <li><a href="#ch08"><span class="num">08</span>双重编码与空间图式</a></li>
+        <li><a href="#ch09"><span class="num">09</span>AI 苏格拉底红队循环</a></li>
+        <li><a href="#ch10"><span class="num">10</span>刻意练习与 85% 法则</a></li>
+        <li><a href="#ch11"><span class="num">11</span>超昼夜节律与多巴胺</a></li>
+        <li><a href="#ch12"><span class="num">12</span>睡眠与微休息突触巩固</a></li>
+        <li><a href="#ch13"><span class="num">13</span>30 天冲刺与 12 本书单</a></li>
+        <li><a href="#rules"><span class="num">★</span>核心法则速览</a></li>
+        <li><a href="#originals"><span class="num">🖼</span>15 张英文原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- CH 00 -->
+    <section class="chapter" id="ch00">
+      <div class="ch-kicker">Chapter 00 · Architecture · How This Book Works <span class="page-pill">P02 / 15</span></div>
+      <h2>四支柱学习<span class="red">操作系统</span></h2>
+      <p class="ch-tagline">学习速度并非高智商的天赋，而是四个咬合的神经生物学闭环产生的复利。</p>
+      <p class="ch-lead">回想你上一次想学的新技能：大概看了好几个小时教程、划了几十页重点、觉得收获满满——直到一周后面对空白屏幕大脑一片空白。这本手册用顶尖学习者将“数年精通”压缩为“数周”的四阶段神经生物学引擎，替代被动式学校教育。</p>
+
+      <div class="fig">
+        <div class="fig-label">Fig 01 · 四支柱认知架构与章节索引（Interlocking 4-Pillar Cognitive Architecture）</div>
+        <svg viewBox="0 0 820 340" role="img" aria-label="四支柱学习操作系统架构图">
+          <!-- Four overlapping circles -->
+          <circle cx="170" cy="128" r="88" fill="none" stroke="var(--accent-red)" stroke-width="2.2"/>
+          <circle cx="250" cy="128" r="88" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+          <circle cx="170" cy="208" r="88" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+          <circle cx="250" cy="208" r="88" fill="none" stroke="var(--accent-red)" stroke-width="2.2"/>
+          <!-- Center pill -->
+          <circle cx="210" cy="168" r="40" fill="var(--ink)" stroke="var(--accent-red)" stroke-width="3"/>
+          <text x="210" y="164" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff" font-family="var(--font-mono)">10X</text>
+          <text x="210" y="180" text-anchor="middle" font-size="9.5" font-weight="600" fill="#f29b98" font-family="var(--font-mono)">学习速度</text>
+          <!-- Pillar labels -->
+          <text x="122" y="106" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">01 · 拆解</text>
+          <text x="122" y="122" text-anchor="middle" font-size="10" fill="var(--text-muted)">Ch 01–03</text>
+          <text x="298" y="106" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">02 · 编码</text>
+          <text x="298" y="122" text-anchor="middle" font-size="10" fill="var(--text-muted)">Ch 04–08</text>
+          <text x="122" y="232" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">03 · 校准</text>
+          <text x="122" y="248" text-anchor="middle" font-size="10" fill="var(--text-muted)">Ch 09–11</text>
+          <text x="298" y="232" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">04 · 巩固</text>
+          <text x="298" y="248" text-anchor="middle" font-size="10" fill="var(--text-muted)">Ch 12–13</text>
+          <!-- Right Index -->
+          <g font-size="11.5" font-family="var(--font-sans)">
+            <rect x="420" y="18" width="38" height="19" rx="3" fill="var(--accent-red)"/><text x="439" y="31" text-anchor="middle" font-size="10" fill="#fff" font-family="var(--font-mono)">P03</text><text x="468" y="31" fill="var(--text)"><tspan font-weight="700">01 · 能力错觉</tspan>（保留率热力图）</text>
+            <rect x="420" y="42" width="38" height="19" rx="3" fill="var(--ink)"/><text x="439" y="55" text-anchor="middle" font-size="10" fill="#fff" font-family="var(--font-mono)">P04</text><text x="468" y="55" fill="var(--text)"><tspan font-weight="700">02 · 80/20 帕累托拆解</tspan>（面积树图）</text>
+            <rect x="420" y="66" width="38" height="19" rx="3" fill="var(--accent-red)"/><text x="439" y="79" text-anchor="middle" font-size="10" fill="#fff" font-family="var(--font-mono)">P05</text><text x="468" y="79" fill="var(--text)"><tspan font-weight="700">03 · 工作记忆 RAM</tspan>（碰撞物理）</text>
+            <rect x="420" y="90" width="38" height="19" rx="3" fill="var(--ink)"/><text x="439" y="103" text-anchor="middle" font-size="10" fill="#fff" font-family="var(--font-mono)">P06</text><text x="468" y="103" fill="var(--text)"><tspan font-weight="700">04 · 主动回忆与髓鞘</tspan>（神经回路）</text>
+            <rect x="420" y="114" width="38" height="19" rx="3" fill="var(--ink)"/><text x="439" y="127" text-anchor="middle" font-size="10" fill="#fff" font-family="var(--font-mono)">P07</text><text x="468" y="127" fill="var(--text)"><tspan font-weight="700">05 · FSRS-5 算法记忆</tspan>（锯齿曲线）</text>
+            <rect x="420" y="138" width="38" height="19" rx="3" fill="var(--accent-red)"/><text x="439" y="151" text-anchor="middle" font-size="10" fill="#fff" font-family="var(--font-mono)">P08</text><text x="468" y="151" fill="var(--text)"><tspan font-weight="700">06 · 费曼压缩</tspan>（四层同心圆）</text>
+            <rect x="420" y="162" width="38" height="19" rx="3" fill="var(--ink)"/><text x="439" y="175" text-anchor="middle" font-size="10" fill="#fff" font-family="var(--font-mono)">P09</text><text x="468" y="175" fill="var(--text)"><tspan font-weight="700">07 · 交错迁移</tspan>（粒子碰撞场）</text>
+            <rect x="420" y="186" width="38" height="19" rx="3" fill="var(--ink)"/><text x="439" y="199" text-anchor="middle" font-size="10" fill="#fff" font-family="var(--font-mono)">P10</text><text x="468" y="199" fill="var(--text)"><tspan font-weight="700">08 · 双重编码与图式</tspan>（桥接晶格）</text>
+            <rect x="420" y="210" width="38" height="19" rx="3" fill="var(--ink)"/><text x="439" y="223" text-anchor="middle" font-size="10" fill="#fff" font-family="var(--font-mono)">P11</text><text x="468" y="223" fill="var(--text)"><tspan font-weight="700">09 · AI 苏格拉底红队</tspan>（对抗擂台）</text>
+            <rect x="420" y="234" width="38" height="19" rx="3" fill="var(--accent-red)"/><text x="439" y="247" text-anchor="middle" font-size="10" fill="#fff" font-family="var(--font-mono)">P12</text><text x="468" y="247" fill="var(--text)"><tspan font-weight="700">10 · 刻意练习 85% 曲线</tspan>（倒 U 峰值）</text>
+            <rect x="420" y="258" width="38" height="19" rx="3" fill="var(--accent-red)"/><text x="439" y="271" text-anchor="middle" font-size="10" fill="#fff" font-family="var(--font-mono)">P13</text><text x="468" y="271" fill="var(--text)"><tspan font-weight="700">11 · 超昼夜节律与多巴胺</tspan>（波浪仪）</text>
+            <rect x="420" y="282" width="38" height="19" rx="3" fill="var(--accent-red)"/><text x="439" y="295" text-anchor="middle" font-size="10" fill="#fff" font-family="var(--font-mono)">P14</text><text x="468" y="295" fill="var(--text)"><tspan font-weight="700">12 · 睡眠巩固</tspan>（24 小时极坐标表盘）</text>
+            <rect x="420" y="306" width="38" height="19" rx="3" fill="var(--ink)"/><text x="439" y="319" text-anchor="middle" font-size="10" fill="#fff" font-family="var(--font-mono)">P15</text><text x="468" y="319" fill="var(--text)"><tspan font-weight="700">13 · 30 天冲刺 + 12 本权威书单</tspan></text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="two-col">
+        <div class="col-block">
+          <h3>为什么传统学校教法对成年人失效</h3>
+          <p>大多数人仍沿用 19 世纪教室训练工厂文员的那套办法：被动划线、线性重读、考前马拉松突击。认知心理学称之为<strong>流畅度错觉（fluency illusion）</strong>——对文字产生熟悉感，看起来像是学会了，可一旦面对空白屏幕就会瞬间崩塌。</p>
+          <p>真正的技能习得是一场物理重塑：每一项经得起考验的技能，都要求剪除无关输入、强迫大脑从长时记忆中费力提取，并在睡眠期间触发<strong>髓鞘（myelin）</strong>包裹活跃的神经回路。</p>
+        </div>
+        <div class="col-block ink-top">
+          <h3>如何阅读并实战部署这本手册</h3>
+          <p>每一章都将一个高密度视觉模型、其背后的神经科学机制与奠基原著配对呈现。不要像小说一样从头到尾被动浏览——请立刻选定<strong>一项你希望在未来 30 天拿下的真实技能</strong>，把每条协议直接跑起来。</p>
+          <p>注意四大支柱如何严丝合缝地咬合：<strong>拆解</strong>压缩你要学的内容量，<strong>编码</strong>把知识钉进突触，<strong>校准</strong>将错误率精确控制在 15%，<strong>巩固</strong>则在夜间把白天的进步物理写入大脑。</p>
+        </div>
+      </div>
+
+      <blockquote class="pull">
+        “越费力的学习，扎得越深、留得越久。来得轻松的学习就像写在沙滩上的字，今天还在，明天就散了。”
+        <span class="cite">— Peter C. Brown, Henry L. Roediger III &amp; Mark A. McDaniel · 《Make It Stick》（2014）</span>
+      </blockquote>
+
+      <div class="refs">
+        <div class="refs-title">核心研究与奠基书目</div>
+        <ul>
+          <li><em>Make It Stick: The Science of Successful Learning</em> — Brown, Roediger &amp; McDaniel (Harvard Univ. Press, 2014)</li>
+          <li><em>Ultralearning: Master Hard Skills, Outsmart the Competition</em> — Scott H. Young (Harper Business, 2019)</li>
+          <li><em>How We Learn: Why Brains Learn Better Than Any Machine</em> — Stanislas Dehaene (Viking, 2020)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CH 01 -->
+    <section class="chapter" id="ch01">
+      <div class="ch-kicker">Chapter 01 · The Illusion of Competence · Memory Decay <span class="page-pill">P03 / 15</span></div>
+      <h2>为什么重读只是<span class="red">认知表演</span></h2>
+      <p class="ch-tagline">被动复习会在 30 天内丢掉约 80% 的回忆量；费力提取才能在物理层面改写突触的存活率。</p>
+      <p class="ch-lead">此时此刻，仍有数十亿人依赖认知科学中效用最低的两种学习习惯：划荧光笔和反复重读。正因为熟悉的文字读起来无比顺滑，大脑便把“认得出来”误判为“真正掌握”，同时在月底前默默擦除了 80% 的内容。</p>
+
+      <div class="fig">
+        <div class="fig-label">Fig 02 · 30 天突触保留率热力图：被动复习 vs. 主动协议（+76% 差距）</div>
+        <div class="table-wrap">
+          <table class="heatmap" aria-label="30天突触保留率热力图">
+            <thead>
+              <tr>
+                <th class="row-label">学习方法</th>
+                <th>第 1 天</th>
+                <th>第 3 天</th>
+                <th>第 7 天</th>
+                <th>第 14 天</th>
+                <th>第 30 天</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="label">被动划荧光笔（Passive Highlighting）</td>
+                <td class="cell hm-mid">64%</td><td class="cell hm-mid-lo">38%</td><td class="cell hm-lo">22%</td><td class="cell hm-min">14%</td><td class="cell hm-min">9%</td>
+              </tr>
+              <tr>
+                <td class="label">重读笔记 3 遍（Re-Reading 3×）</td>
+                <td class="cell hm-mid-hi">72%</td><td class="cell hm-mid-lo">46%</td><td class="cell hm-lo">28%</td><td class="cell hm-min">18%</td><td class="cell hm-min">13%</td>
+              </tr>
+              <tr>
+                <td class="label">看视频课 2 遍（Video Lectures 2×）</td>
+                <td class="cell hm-mid">68%</td><td class="cell hm-mid-lo">41%</td><td class="cell hm-lo">24%</td><td class="cell hm-min">15%</td><td class="cell hm-min">10%</td>
+              </tr>
+              <tr>
+                <td class="label">单次主动回忆（Single Active Recall）</td>
+                <td class="cell hm-mid-hi">84%</td><td class="cell hm-mid">69%</td><td class="cell hm-mid">56%</td><td class="cell hm-mid-lo">44%</td><td class="cell hm-mid-lo">36%</td>
+              </tr>
+              <tr>
+                <td class="label">费曼复述教学（Feynman Teach-Back）</td>
+                <td class="cell hm-hi">88%</td><td class="cell hm-mid-hi">78%</td><td class="cell hm-mid">68%</td><td class="cell hm-mid">59%</td><td class="cell hm-mid">52%</td>
+              </tr>
+              <tr>
+                <td class="label">交错练习（Interleaved Drills）</td>
+                <td class="cell hm-hi">86%</td><td class="cell hm-mid-hi">79%</td><td class="cell hm-mid-hi">73%</td><td class="cell hm-mid">68%</td><td class="cell hm-mid">64%</td>
+              </tr>
+              <tr>
+                <td class="label"><strong>FSRS + 主动回忆（最佳组合）</strong></td>
+                <td class="cell hm-hi">95%</td><td class="cell hm-hi">93%</td><td class="cell hm-hi">91%</td><td class="cell hm-hi">90%</td><td class="cell hm-hi">89%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <svg viewBox="0 0 760 110" style="margin-top:12px;" role="img" aria-label="第30天保留率差值+76%与衰减曲线对比">
+          <rect x="0" y="6" width="320" height="96" rx="10" fill="var(--ink)"/>
+          <text x="20" y="28" font-size="10" fill="#d3ccc3" font-family="var(--font-mono)">DAY-30 RETENTION DELTA · 30 天保留率差值</text>
+          <text x="20" y="64" font-size="34" font-weight="800" fill="#ffffff" font-family="var(--font-mono)">+76%</text>
+          <text x="20" y="84" font-size="11.5" fill="#e8e3db">间隔主动回忆 30 天保留 89%，对比重读 3 遍仅 13%。</text>
+
+          <rect x="344" y="6" width="416" height="96" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="362" y="25" font-size="10" fill="var(--text-muted)" font-family="var(--font-mono)">DECAY CURVE OVERLAY · 衰减曲线叠加</text>
+          <line x1="364" y1="88" x2="740" y2="88" stroke="var(--border)" stroke-width="1"/>
+          <path d="M 364 38 Q 520 39 738 42" fill="none" stroke="var(--accent-red)" stroke-width="2.6"/>
+          <text x="738" y="56" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--accent-red)" font-family="var(--font-mono)">主动 89%</text>
+          <path d="M 364 38 Q 455 76 738 85" fill="none" stroke="var(--text-muted)" stroke-width="2.2"/>
+          <text x="738" y="81" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--text-muted)" font-family="var(--font-mono)">被动 13%</text>
+        </svg>
+      </div>
+
+      <div class="two-col">
+        <div class="col-block">
+          <h3>突触修剪如何抹除被动学习</h3>
+          <p>大脑是一台极其激进的节能器官。除非某条神经痕迹在提取需求下被迫放电，否则小胶质细胞（microglia）就会将微弱的海马体连接标记为夜间<strong>突触修剪（synaptic pruning）</strong>的对象——这就是赫尔曼·艾宾浩斯早在 1885 年量化的遗忘曲线。</p>
+          <p>在 <strong>Dunlosky 等人 2013 年</strong>对 10 种流行学习技巧的里程碑式荟萃分析中，划线、摘要与重读全部被评为<strong>低效用（LOW）</strong>；唯有<strong>练习测试（Practice Testing）</strong>与<strong>分散练习（Distributed Practice）</strong>在所有年龄段与学科中斩获<strong>高效用（HIGH）</strong>。</p>
+        </div>
+        <div class="col-block ink-top">
+          <h3>测试效应：为什么提取会改变记忆本身</h3>
+          <p><strong>Roediger 与 Karpicke（2006）</strong>证实：仅一次 5 分钟的提取测验，其长期保留率就远高于花同样时间重读材料——即便学习者在测验当下自我感觉信心更低。</p>
+          <p>请把看书和刷视频课当成<strong>零学分热身准备</strong>。真正的学习，只在你合上资料、面对一张白纸、迫使大脑皮层从零重构底层机制的那一秒才开始。</p>
+        </div>
+      </div>
+
+      <blockquote class="pull">
+        “我们非常不擅长判断自己什么时候学得好、什么时候学得不好。”
+        <span class="cite">— Brown, Roediger &amp; McDaniel · 《Make It Stick》（Ch. 1, p. 3）</span>
+      </blockquote>
+
+      <div class="refs">
+        <div class="refs-title">核心研究与文献</div>
+        <ul>
+          <li><em>Improving Students' Learning With Effective Learning Techniques</em> — Dunlosky et al. (Psychological Science, 2013)</li>
+          <li><em>Test-Enhanced Learning</em> — Henry L. Roediger III &amp; Jeffrey D. Karpicke (Psychological Science, 2006)</li>
+          <li><em>Memory: A Contribution to Experimental Psychology</em> — Hermann Ebbinghaus (1885)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CH 02 -->
+    <section class="chapter" id="ch02">
+      <div class="ch-kicker">Chapter 02 · Metalearning · Proportional Leverage <span class="page-pill">P04 / 15</span></div>
+      <h2>80/20 技能拆解与 <span class="red">DiSSS 地图</span></h2>
+      <p class="ch-tagline">翻开教材之前，先分离出能够撬动 80% 实战表现的那 20% 核心子技能。</p>
+      <p class="ch-lead">大多数人一头扎进第一章，还没建立起正反馈就淹没在低价值琐碎细节里。世界级快速学习者会先拆解课程大纲：画清领域地图、丢掉 80% 噪音，直击解锁真实产出的关键核心。</p>
+
+      <div class="fig">
+        <div class="fig-label">Fig 03 · 帕累托面积树图与 Tim Ferriss DiSSS 流水线</div>
+        <svg viewBox="0 0 820 278" role="img" aria-label="80/20帕累托面积树图与DiSSS流水线">
+          <!-- Left big 20% core -->
+          <rect x="6" y="8" width="490" height="114" rx="10" fill="var(--accent-red)"/>
+          <text x="24" y="32" font-size="10.5" fill="#fbd7d5" font-family="var(--font-mono)">VITAL 20% CORE · 最小有效剂量（Minimum Effective Dose）</text>
+          <text x="24" y="64" font-size="25" font-weight="800" fill="#ffffff">撬动 80% 的实战产出</text>
+          <text x="24" y="88" font-size="12.5" fill="#ffe9e8">先吃透 3–5 个最高频原语：语言高频 1,000 词、SQL/Python 核心 12 模式、吉他 6 个基础和弦。</text>
+
+          <!-- Bottom left priorities -->
+          <rect x="6" y="130" width="240" height="62" rx="9" fill="#d9534f"/>
+          <text x="20" y="152" font-size="11.5" font-weight="700" fill="#fff">高频核心原语</text>
+          <text x="20" y="169" font-size="10.5" fill="#ffebe9">即时迁移 · 每日高频使用 · 优先级 #1</text>
+
+          <rect x="256" y="130" width="240" height="62" rx="9" fill="var(--ink)"/>
+          <text x="270" y="152" font-size="11.5" font-weight="700" fill="#fff">直接实战项目（Directness）</text>
+          <text x="270" y="169" font-size="10.5" fill="#d8d1c7">第 1 天就开始造真实作品 · 优先级 #2</text>
+
+          <!-- Right pruned zones -->
+          <rect x="506" y="8" width="308" height="58" rx="9" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="520" y="30" font-size="10.5" font-weight="700" fill="var(--text-muted)" font-family="var(--font-mono)">冷门边角与琐碎知识</text>
+          <text x="520" y="49" font-size="11.5" fill="var(--text-muted)">占大纲 40% · 实际效用 &lt;5%</text>
+
+          <rect x="506" y="74" width="149" height="48" rx="9" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="520" y="94" font-size="10" fill="var(--text-muted)" font-family="var(--font-mono)">被动陷阱</text>
+          <text x="520" y="111" font-size="11.5" font-weight="600" fill="var(--text)">理论兔子洞</text>
+
+          <rect x="665" y="74" width="149" height="48" rx="9" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="679" y="94" font-size="10" fill="var(--text-muted)" font-family="var(--font-mono)">过早优化</text>
+          <text x="679" y="111" font-size="11.5" font-weight="600" fill="var(--text)">挑工具耗时间</text>
+
+          <rect x="506" y="130" width="308" height="62" rx="9" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="520" y="153" font-size="10.5" font-weight="700" fill="var(--accent-red)" font-family="var(--font-mono)">教程地狱（第 0 天直接剪除）</text>
+          <text x="520" y="173" font-size="11.5" fill="var(--text-muted)">连看 40 小时课程却没有任何交付产出</text>
+
+          <!-- DiSSS Pipeline -->
+          <g transform="translate(0, 210)">
+            <rect x="6" y="0" width="190" height="58" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+            <rect x="16" y="12" width="24" height="24" rx="5" fill="var(--accent-red)"/><text x="28" y="29" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">D</text>
+            <text x="48" y="24" font-size="11.5" font-weight="700" fill="var(--text)">Deconstruct 拆解</text>
+            <text x="48" y="42" font-size="10.5" fill="var(--text-muted)">拆成原子级乐高模块</text>
+
+            <text x="206" y="33" text-anchor="middle" font-size="14" fill="var(--accent-red)">→</text>
+
+            <rect x="216" y="0" width="190" height="58" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+            <rect x="226" y="12" width="24" height="24" rx="5" fill="var(--accent-red)"/><text x="238" y="29" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">S</text>
+            <text x="258" y="24" font-size="11.5" font-weight="700" fill="var(--text)">Select 筛选</text>
+            <text x="258" y="42" font-size="10.5" fill="var(--text-muted)">只留前 20% 核心要点</text>
+
+            <text x="416" y="33" text-anchor="middle" font-size="14" fill="var(--accent-red)">→</text>
+
+            <rect x="426" y="0" width="190" height="58" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+            <rect x="436" y="12" width="24" height="24" rx="5" fill="var(--ink)"/><text x="448" y="29" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">S</text>
+            <text x="468" y="24" font-size="11.5" font-weight="700" fill="var(--text)">Sequence 排序</text>
+            <text x="468" y="42" font-size="10.5" fill="var(--text-muted)">绕开早期劝退障碍点</text>
+
+            <text x="626" y="33" text-anchor="middle" font-size="14" fill="var(--accent-red)">→</text>
+
+            <rect x="636" y="0" width="178" height="58" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+            <rect x="646" y="12" width="24" height="24" rx="5" fill="var(--ink)"/><text x="658" y="29" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">S</text>
+            <text x="678" y="24" font-size="11.5" font-weight="700" fill="var(--text)">Stakes 赌注</text>
+            <text x="678" y="42" font-size="10.5" fill="var(--text-muted)">公开截止期与损失厌恶</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="two-col">
+        <div class="col-block">
+          <h3>元学习为何吊打蛮力苦学</h3>
+          <p>Scott Young 在《超速学习》中建议：<strong>投入总预算的 10% 做元学习</strong>——在动手练习前先摸清技能如何运作。问清三个问题：有哪些核心<strong>概念（concepts）</strong>？有哪些反复出现的<strong>事实（facts）</strong>？有哪些关键身体或心智<strong>程序（procedures）</strong>？</p>
+          <p>新手之所以失败，是因为他们把每一章都当成同等重要。现实中技能服从幂律分布（帕累托 80/20 法则）：一小簇高频子技能就足以解锁可用流畅度，其余 80% 只是低回报的细枝末节。</p>
+        </div>
+        <div class="col-block ink-top">
+          <h3>直接性原则：在目标竞技场里学</h3>
+          <p>认知迁移研究显示，技能会顽固地粘附在练习它时的具体情境上。光读西班牙语语法书练不出对话反应；光看代码文档也练不出定位 Bug 的速度。</p>
+          <p>把 Tim Ferriss 的 <strong>DiSSS 框架</strong>与<strong>直接性（Directness）</strong>结合起来：剪掉 20% 核心之外的一切噪音，调整学习顺序消除早期摩擦，从第 1 天起就动手构建真正的目标产出。</p>
+        </div>
+      </div>
+
+      <blockquote class="pull">
+        “最直接的学习方式，就是直接去做你想变强的那件事。”
+        <span class="cite">— Scott H. Young · 《Ultralearning》（Ch. 6, Directness）</span>
+      </blockquote>
+
+      <div class="refs">
+        <div class="refs-title">核心研究与书目</div>
+        <ul>
+          <li><em>Ultralearning</em> — Scott H. Young (Harper Business, 2019)：元学习地图与直接性原则</li>
+          <li><em>The 4-Hour Chef</em> — Tim Ferriss (Houghton Mifflin, 2012)：DiSSS 拆解与最小有效剂量</li>
+          <li><em>The 80/20 Principle</em> — Richard Koch (Currency, 1998)：复杂技能域的幂律杠杆</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CH 03 -->
+    <section class="chapter" id="ch03">
+      <div class="ch-kicker">Chapter 03 · Cognitive Load · Collision Physics <span class="page-pill">P05 / 15</span></div>
+      <h2>工作记忆与<span class="red">注意力碰撞</span></h2>
+      <p class="ch-tagline">前额叶皮层一次只能装下 4 个活跃组块；每一次消息弹窗都会在物理层面撞飞刚接入的新概念。</p>
+      <p class="ch-lead">你并不是记性不好，而是遭遇了<strong>带宽碰撞</strong>。有意识的大脑运行在一块极小的 4 槽内存（RAM）缓冲区上，哪怕只是扫一眼通知栏 5 秒钟，也会把尚未写入长期存储的脆弱新想法硬生生挤出内存。</p>
+
+      <div class="fig">
+        <div class="fig-label">Fig 04 · 前额叶 4 槽 RAM 缓冲区：干扰驱逐 vs. 组块压缩</div>
+        <svg viewBox="0 0 820 260" role="img" aria-label="4槽工作记忆缓冲碰撞与组块压缩对比">
+          <!-- Top: Overloaded Buffer -->
+          <rect x="6" y="8" width="808" height="112" rx="12" fill="var(--accent-red-soft)" stroke="var(--accent-red)" stroke-width="1.5"/>
+          <text x="22" y="28" font-size="10.5" font-weight="700" fill="var(--accent-red)" font-family="var(--font-mono)">OVERLOADED BUFFER · 槽位碰撞与驱逐</text>
+          <circle cx="96" cy="70" r="34" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+          <text x="96" y="74" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">概念 A</text>
+          <circle cx="212" cy="70" r="34" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+          <text x="212" y="74" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">概念 B</text>
+          <circle cx="328" cy="70" r="34" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.8" stroke-dasharray="4 4"/>
+          <text x="328" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-red)">手机弹窗</text>
+          <circle cx="468" cy="70" r="34" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.8" stroke-dasharray="4 4"/>
+          <text x="468" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-red)">被驱逐!</text>
+          <circle cx="635" cy="48" r="24" fill="var(--accent-red)"/>
+          <text x="635" y="52" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">SLACK</text>
+          <path d="M 610 53 L 504 68" stroke="var(--accent-red)" stroke-width="1.8" marker-end="url(#arrR)"/>
+          <path d="M 502 74 L 688 94" stroke="var(--text-muted)" stroke-width="1.6" stroke-dasharray="4 4"/>
+          <text x="700" y="98" font-size="10.5" fill="var(--text-muted)" font-family="var(--font-mono)">记忆中断（-23m）</text>
+
+          <!-- Bottom: Protected Buffer -->
+          <rect x="6" y="138" width="808" height="114" rx="12" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="22" y="158" font-size="10.5" font-weight="700" fill="var(--text)" font-family="var(--font-mono)">PROTECTED BUFFER · 3→1 组块层流压缩</text>
+          <circle cx="72" cy="176" r="14" fill="var(--surface-muted)" stroke="var(--ink)"/>
+          <text x="72" y="180" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">f1</text>
+          <circle cx="72" cy="208" r="14" fill="var(--surface-muted)" stroke="var(--ink)"/>
+          <text x="72" y="212" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">f2</text>
+          <circle cx="72" cy="238" r="14" fill="var(--surface-muted)" stroke="var(--ink)"/>
+          <text x="72" y="242" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text)">f3</text>
+          <path d="M 88 176 L 196 206 M 88 208 L 196 208 M 88 238 L 196 210" stroke="var(--ink)" stroke-width="1.6"/>
+          <circle cx="242" cy="208" r="40" fill="var(--ink)" stroke="var(--accent-red)" stroke-width="2.5"/>
+          <text x="242" y="204" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">1 个组块</text>
+          <text x="242" y="220" text-anchor="middle" font-size="9.5" fill="#d3ccc3" font-family="var(--font-mono)">3 → 1 槽</text>
+          <path d="M 284 208 L 352 208" stroke="var(--accent-red)" stroke-width="2"/>
+          <rect x="356" y="182" width="160" height="52" rx="8" fill="var(--accent-red)"/>
+          <text x="436" y="205" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">LTM 长时记忆 SSD</text>
+          <text x="436" y="222" text-anchor="middle" font-size="9.5" fill="#ffdfdd">绑定为持久痕迹</text>
+          <path d="M 518 208 L 560 208" stroke="var(--ink)" stroke-width="1.8"/>
+          <rect x="564" y="182" width="224" height="52" rx="26" fill="var(--ink)"/>
+          <text x="676" y="205" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">释放 3 个空闲槽位</text>
+          <text x="676" y="222" text-anchor="middle" font-size="9.5" fill="#d3ccc3">专供高阶推理与创新综合</text>
+          <defs>
+            <marker id="arrR" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="var(--accent-red)"/></marker>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="two-col">
+        <div class="col-block">
+          <h3>工作记忆碰撞如何毁掉学习</h3>
+          <p>John Sweller 的<strong>认知负荷理论</strong>与 Nelson Cowan 的容量研究证明了一个残酷的生理瓶颈：人类工作记忆同时只能承载<strong>约 4 个陌生项目</strong>。每一次通知响起或切换标签页，都会直接撞进当前缓冲区，在概念绑定前把它驱逐出去。</p>
+          <p>Cal Newport 推广了 Sophie Leroy 发现的<strong>注意力残留（attention residue）</strong>：哪怕只是瞥一眼 Slack 或手机通知 5 秒钟，也会留下认知拖尾，让深度分析推理能力下降长达 <strong>15 至 23 分钟</strong>。</p>
+        </div>
+        <div class="col-block ink-top">
+          <h3>组块化如何把 4 个槽位变成超能力</h3>
+          <p>世界级学习者并没有更大的内存，他们只是练出了更高密度的压缩算法。把三条关联事实打包进一个<strong>命名的心智模型</strong>——Barbara Oakley 称之为<strong>组块化（chunking）</strong>——它只占用 1 个工作记忆槽位，腾出 3 个槽位供高阶综合使用。</p>
+          <p>冷酷地保护缓冲区：<strong>只开一个浏览器标签页，手机放去另一个房间</strong>；独立解题前先拆解两个带步骤的范例；为每个反复出现的模式起名字，好让大脑把它压成一个抓手。</p>
+        </div>
+      </div>
+
+      <blockquote class="pull">
+        “看清什么才真正重要，自然就看清什么无关紧要。”
+        <span class="cite">— Cal Newport · 《Deep Work》&amp;《Digital Minimalism》</span>
+      </blockquote>
+
+      <div class="refs">
+        <div class="refs-title">核心研究与书目</div>
+        <ul>
+          <li><em>A Mind for Numbers</em> — Barbara Oakley (TarcherPerigee, 2014)：组块机制与专注/发散双模式</li>
+          <li><em>Deep Work</em> — Cal Newport (Grand Central, 2016)：注意力残留与无干扰认知深度</li>
+          <li><em>The Magical Number 4 in Short-Term Memory</em> — Nelson Cowan (Behavioral &amp; Brain Sciences, 2001)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CH 04 -->
+    <section class="chapter" id="ch04">
+      <div class="ch-kicker">Chapter 04 · Retrieval Mechanics · Neural Myelination <span class="page-pill">P06 / 15</span></div>
+      <h2>主动回忆与<span class="red">白纸协议</span></h2>
+      <p class="ch-tagline">每次你不偷看、硬把答案从记忆里拽出来时，少突胶质细胞都会替你的轴突多裹一层更快的髓鞘。</p>
+      <p class="ch-lead">如果一次学习感觉顺滑又轻松，几乎没有任何物理层面的学习正在发生。只有当你强迫大脑挣扎——不看笔记从零拉出答案——才会发出生物信号，给神经通路包裹上高速绝缘的髓鞘。</p>
+
+      <div class="fig">
+        <div class="fig-label">Fig 05 · 被动输入 vs. 髓鞘化主动回忆神经回路</div>
+        <svg viewBox="0 0 820 230" role="img" aria-label="被动重读与髓鞘化主动回忆神经回路对比">
+          <!-- Top passive -->
+          <rect x="6" y="8" width="808" height="86" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="22" y="28" font-size="10.5" font-weight="700" fill="var(--text-muted)" font-family="var(--font-mono)">PASSIVE RE-READING · 单向弱信号（无髓鞘轴突）</text>
+          <circle cx="80" cy="58" r="21" fill="var(--surface-muted)" stroke="var(--ink)"/>
+          <text x="80" y="62" text-anchor="middle" font-size="10.5" fill="var(--text)">文本</text>
+          <line x1="103" y1="58" x2="590" y2="58" stroke="var(--text-muted)" stroke-width="1.8" stroke-dasharray="6 5"/>
+          <circle cx="614" cy="58" r="20" fill="var(--text-muted)"/>
+          <circle cx="732" cy="52" r="20" fill="none" stroke="var(--border)" stroke-width="2"/>
+          <circle cx="732" cy="52" r="9" fill="var(--text-muted)"/>
+          <text x="732" y="84" text-anchor="middle" font-size="9.5" fill="var(--text-muted)" font-family="var(--font-mono)">1 层 · ~2 m/s</text>
+
+          <!-- Bottom active -->
+          <rect x="6" y="108" width="808" height="114" rx="10" fill="var(--accent-red-soft)" stroke="var(--accent-red)" stroke-width="1.5"/>
+          <text x="22" y="128" font-size="10.5" font-weight="700" fill="var(--accent-red)" font-family="var(--font-mono)">ACTIVE RECALL · 双向提取与跳跃式髓鞘绝缘</text>
+          <circle cx="74" cy="166" r="24" fill="var(--ink)"/>
+          <text x="74" y="170" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">线索</text>
+          <line x1="98" y1="166" x2="612" y2="166" stroke="var(--ink)" stroke-width="2.5"/>
+          <rect x="116" y="150" width="90" height="32" rx="16" fill="var(--accent-red)"/><text x="161" y="170" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">髓鞘 1</text>
+          <rect x="222" y="150" width="90" height="32" rx="16" fill="var(--accent-red)"/><text x="267" y="170" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">髓鞘 2</text>
+          <rect x="328" y="150" width="90" height="32" rx="16" fill="var(--accent-red)"/><text x="373" y="170" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">髓鞘 3</text>
+          <rect x="434" y="150" width="90" height="32" rx="16" fill="var(--accent-red)"/><text x="479" y="170" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">髓鞘 4</text>
+          <!-- Saltatory hops -->
+          <path d="M 206 146 Q 214 132 222 146 M 312 146 Q 320 132 328 146 M 418 146 Q 426 132 434 146" fill="none" stroke="var(--ink)" stroke-width="1.6"/>
+          <circle cx="578" cy="166" r="24" fill="var(--accent-red)"/>
+          <text x="578" y="170" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">提取</text>
+          <path d="M 556 202 L 96 202" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#arrI)"/>
+          <text x="326" y="216" text-anchor="middle" font-size="9.5" fill="var(--text)" font-family="var(--font-mono)">纠错反馈闭环（突触长时程增强 LTP）</text>
+          <!-- Thick rings -->
+          <circle cx="732" cy="162" r="30" fill="none" stroke="var(--accent-red)" stroke-width="4.5"/>
+          <circle cx="732" cy="162" r="20" fill="none" stroke="var(--accent-red)" stroke-width="3.5"/>
+          <circle cx="732" cy="162" r="10" fill="var(--ink)"/>
+          <text x="732" y="208" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent-red)" font-family="var(--font-mono)">5+ 层 · ~100 m/s</text>
+          <defs>
+            <marker id="arrI" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="var(--ink)"/></marker>
+          </defs>
+        </svg>
+      </div>
+
+      <div class="two-col">
+        <div class="col-block">
+          <h3>为什么“挣扎”才是成长的真正扳机</h3>
+          <p>心理学家 Robert Bjork 提出了<strong>合意困难（Desirable Difficulty）</strong>：在不彻底失败的前提下，大脑越费力重构一段记忆，最终建立的提取通路就越牢不可破。毫无阻力的重读之所以舒服，恰恰是因为<strong>零重构</strong>。</p>
+          <p>在生物学层面，特定回路上反复出现的动作电位会触发少突胶质细胞在轴突外多缠绕几层<strong>髓鞘</strong>。更厚的髓鞘能把信号传导速度提升高达 <strong>50 倍</strong>，同时大幅降低概念联动时的抖动与误差。</p>
+        </div>
+        <div class="col-block ink-top">
+          <h3>5 分钟白纸协议（Blank-Sheet Protocol）</h3>
+          <p>读完一章或听完一场技术分享后，立刻关掉所有标签页，拿出一张白纸。完全凭记忆写下核心架构、公式或步骤——<strong>严禁偷看</strong>。</p>
+          <p>直到你撞墙卡壳，才允许重新打开原资料，<strong>用红笔标出每一处缺口</strong>，随后立即重测这些缺失环节。这一轮红笔审计带来的神经重塑，抵得上连续划三小时荧光笔。</p>
+        </div>
+      </div>
+
+      <blockquote class="pull">
+        “费力地提取信息，会让大脑为接下来的学习做好最佳准备。”
+        <span class="cite">— David Epstein · 《Range》（2019）</span>
+      </blockquote>
+
+      <div class="refs">
+        <div class="refs-title">核心研究与书目</div>
+        <ul>
+          <li><em>Make It Stick</em> — Brown, Roediger &amp; McDaniel (2014)：提取练习与合意困难</li>
+          <li><em>The Talent Code</em> — Daniel Coyle (Bantam, 2009)：髓鞘绝缘与精深练习神经回路</li>
+          <li><em>Creating Desirable Difficulties to Enhance Learning</em> — Elizabeth &amp; Robert Bjork (2011)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CH 05 -->
+    <section class="chapter" id="ch05">
+      <div class="ch-kicker">Chapter 05 · Algorithmic Memory · FSRS-5 Mathematics <span class="page-pill">P07 / 15</span></div>
+      <h2>间隔重复与<span class="red">锯齿曲线</span></h2>
+      <p class="ch-tagline">现代 FSRS-5 调度算法能精准预测你回忆率跌到 90% 的那一天，把人类记忆变成确定性系统。</p>
+      <p class="ch-lead">遗忘不是性格缺陷，而是一条可预测的衰减方程。与其苦熬突击并在一个月后忘光，不如让现代 FSRS-5 算法在记忆刚跌到 90% 的那一天精准触发复习——用最小代价把知识锁进长时记忆。</p>
+
+      <div class="fig">
+        <div class="fig-label">Fig 06 · FSRS-5 记忆稳定性（S）与 90% 可提取率底线多曲线</div>
+        <svg viewBox="0 0 820 262" role="img" aria-label="FSRS-5 锯齿曲线与D/S/R变量">
+          <!-- Axes -->
+          <line x1="56" y1="30" x2="56" y2="218" stroke="var(--ink)" stroke-width="1.5"/>
+          <line x1="56" y1="218" x2="560" y2="218" stroke="var(--ink)" stroke-width="1.5"/>
+          <!-- Y labels -->
+          <g font-size="10" fill="var(--text-muted)" font-family="var(--font-mono)" text-anchor="end">
+            <text x="48" y="34">100%</text>
+            <text x="48" y="54">90%</text>
+            <text x="48" y="82">75%</text>
+            <text x="48" y="128">50%</text>
+            <text x="48" y="174">25%</text>
+            <text x="48" y="220">0%</text>
+          </g>
+          <!-- X labels -->
+          <g font-size="10" fill="var(--text-muted)" font-family="var(--font-mono)" text-anchor="middle">
+            <text x="56" y="236">D0</text>
+            <text x="98" y="236">D5</text>
+            <text x="140" y="236">D10</text>
+            <text x="224" y="236">D20</text>
+            <text x="308" y="236">D30</text>
+            <text x="434" y="236">D45</text>
+            <text x="560" y="236">D60</text>
+          </g>
+          <!-- 90% floor -->
+          <line x1="56" y1="50" x2="560" y2="50" stroke="var(--accent-red)" stroke-width="1.3" stroke-dasharray="5 4"/>
+          <text x="556" y="67" text-anchor="end" font-size="9.5" font-weight="700" fill="var(--accent-red)" font-family="var(--font-mono)">90% 目标可提取率底线</text>
+          <!-- No review decay -->
+          <path d="M 56 30 Q 110 130 220 156 T 560 182" fill="none" stroke="var(--text-muted)" stroke-width="1.8" stroke-dasharray="4 4"/>
+          <text x="556" y="206" text-anchor="end" font-size="9.5" fill="var(--text-muted)" font-family="var(--font-mono)">不复习（逐渐遗忘）</text>
+          <!-- Sawtooth -->
+          <path d="M 56 30 L 73 50 L 73 30 L 123 50 L 123 30 L 258 50 L 258 30 L 560 50" fill="none" stroke="var(--accent-red)" stroke-width="2.6" stroke-linejoin="round"/>
+          <circle cx="73" cy="30" r="4.5" fill="var(--accent-red)"/>
+          <circle cx="123" cy="30" r="4.5" fill="var(--accent-red)"/>
+          <circle cx="258" cy="30" r="4.5" fill="var(--accent-red)"/>
+          <g font-size="9.5" font-weight="700" fill="var(--text)" font-family="var(--font-mono)" text-anchor="middle">
+            <text x="73" y="18">R1 (D2)</text>
+            <text x="123" y="18">R2 (D8)</text>
+            <text x="258" y="18">R3 (D24)</text>
+          </g>
+          <!-- Right D / S / R Cards -->
+          <rect x="582" y="28" width="232" height="58" rx="9" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="598" y="47" font-size="10.5" font-weight="700" fill="var(--accent-red)" font-family="var(--font-mono)">D · DIFFICULTY 难度</text>
+          <text x="598" y="64" font-size="12" font-weight="700" fill="var(--text)">内在复杂度（1–10）</text>
+          <text x="598" y="79" font-size="10.5" fill="var(--text-muted)">每次评分后自动校准每张卡片</text>
+
+          <rect x="582" y="96" width="232" height="66" rx="9" fill="var(--ink)"/>
+          <text x="598" y="116" font-size="10.5" font-weight="700" fill="#f09a96" font-family="var(--font-mono)">S · STABILITY 稳定性</text>
+          <text x="598" y="134" font-size="12" font-weight="700" fill="#fff">R 跌到 90% 所需的天数</text>
+          <text x="598" y="150" font-size="10.5" fill="#d3ccc3">每次成功提取后倍增 2.5×–4×</text>
+
+          <rect x="582" y="172" width="232" height="58" rx="9" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="598" y="191" font-size="10.5" font-weight="700" fill="var(--accent-red)" font-family="var(--font-mono)">R · RETRIEVABILITY 可提取率</text>
+          <text x="598" y="208" font-size="12" font-weight="700" fill="var(--text)">实时回忆成功概率</text>
+          <text x="598" y="223" font-size="10.5" fill="var(--text-muted)">就在遗忘前一刻触发复习</text>
+        </svg>
+      </div>
+
+      <div class="two-col">
+        <div class="col-block">
+          <h3>FSRS-5 如何把记忆变成数学方程</h3>
+          <p>过去 30 年，闪卡软件一直跑在僵硬的 1987 年启发式算法 SM-2 上。2024–2027 年，叶峻峣（Jarrett Ye）开源的 <strong>FSRS-5（Free Spaced Repetition Scheduler）</strong>在 Anki 中取代了它，通过 <strong>D（难度）</strong>、<strong>S（稳定性）</strong>、<strong>R（可提取率）</strong>三个变量为记忆建模。</p>
+          <p>每当你赶在快忘掉前（约 90% 可提取率）成功提取一次概念，它的稳定性间隔就会指数级拉长（第 2 天 → 第 8 天 → 第 24 天 → 第 60 天 → 6 个月），在相同保留率下把终身复习工作量砍掉 <strong>20%–30%</strong>。</p>
+        </div>
+        <div class="col-block ink-top">
+          <h3>最小信息原则（Minimum Information）</h3>
+          <p>大多数人放弃间隔重复，是因为他们把卡片做得又长又臃肿，复习起来痛苦不堪。请遵循 Piotr Wozniak 的<strong>最小信息原则</strong>：<strong>一张卡片只放一个原子概念</strong>，绝不塞进五点清单。</p>
+          <p>物理学家 Michael Nielsen 建议：<strong>在真正理解前绝不要制卡</strong>。只用卡片保存来之不易的洞察——核心方程、失效模式、心智模型，而非生冷琐碎的冷知识。</p>
+        </div>
+      </div>
+
+      <blockquote class="pull">
+        “最重要的是，让记忆成为一项主动的选择，而不是听天由命的偶然。”
+        <span class="cite">— Michael Nielsen · 《Augmenting Long-Term Memory》（2018）</span>
+      </blockquote>
+
+      <div class="refs">
+        <div class="refs-title">核心研究与文献</div>
+        <ul>
+          <li><em>Augmenting Long-Term Memory</em> — Michael Nielsen (2018)：科学家如何用 SRS 打造研究流畅度</li>
+          <li><em>Effective Learning: Twenty Rules of Formulating Knowledge</em> — Piotr Wozniak (SuperMemo, 1999)</li>
+          <li><strong>FSRS-5 Open-Source Benchmark</strong> — Jarrett Ye (Anki / Open Spaced Repetition, 2024–2026)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CH 06 -->
+    <section class="chapter" id="ch06">
+      <div class="ch-kicker">Chapter 06 · Deep Compression · First Principles <span class="page-pill">P08 / 15</span></div>
+      <h2>费曼压缩与<span class="red">画更小的圆</span></h2>
+      <p class="ch-tagline">真正的精通不是背下更多黑话，而是把 5,000 字的噪音压缩成一条坚不可摧的第一性原理。</p>
+      <p class="ch-lead">不躲在流行术语后面，你真的能把昨天学的东西讲明白吗？术语是欺骗自己“我已经懂了”的最省力方式；把混乱的 5,000 字章节压成一条干净的第一性原理，所有盲区都会当场暴露。</p>
+
+      <div class="fig">
+        <div class="fig-label">Fig 07 · 四层同心压缩环（费曼与 Waitzkin 提纯法）</div>
+        <svg viewBox="0 0 820 264" role="img" aria-label="四层同心压缩环与四步提纯流程">
+          <!-- Concentric circles -->
+          <g transform="translate(172,132)">
+            <circle r="118" fill="var(--surface)" stroke="var(--text-muted)" stroke-width="1.6"/>
+            <text y="-98" text-anchor="middle" font-size="9.5" fill="var(--text-muted)" font-family="var(--font-mono)">第 1 环 · 原始术语（5,000 字）</text>
+            <circle r="86" fill="var(--surface-muted)" stroke="var(--ink)" stroke-width="1.6"/>
+            <text y="-67" text-anchor="middle" font-size="9.5" fill="var(--text)" font-family="var(--font-mono)">第 2 环 · 1 页机制</text>
+            <circle r="58" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="2"/>
+            <text y="-40" text-anchor="middle" font-size="9" font-weight="700" fill="var(--accent-red)" font-family="var(--font-mono)">第 3 环 · 3 句话内核</text>
+            <circle r="33" fill="var(--accent-red)"/>
+            <text y="-2" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">第一性</text>
+            <text y="12" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff">原理</text>
+            <line x1="-108" y1="30" x2="-40" y2="10" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrI2)"/>
+            <line x1="108" y1="30" x2="40" y2="10" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrI2)"/>
+          </g>
+          <defs>
+            <marker id="arrI2" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="var(--ink)"/></marker>
+          </defs>
+          <!-- 4 Right Steps -->
+          <g transform="translate(360, 14)">
+            <rect width="450" height="52" rx="9" fill="var(--surface)" stroke="var(--border)"/>
+            <text x="16" y="21" font-size="10.5" font-weight="700" fill="var(--accent-red)" font-family="var(--font-mono)">01 · 剥离黑话</text>
+            <text x="434" y="21" text-anchor="end" font-size="10" fill="var(--text-muted)" font-family="var(--font-mono)">5,000 字 → 1 页</text>
+            <text x="16" y="40" font-size="12.5" fill="var(--text)">把每个技术流行词替换成朴素的因果动词。</text>
+
+            <rect y="62" width="450" height="52" rx="9" fill="var(--surface)" stroke="var(--border)"/>
+            <text x="16" y="83" font-size="10.5" font-weight="700" fill="var(--accent-red)" font-family="var(--font-mono)">02 · 暴露缺口</text>
+            <text x="434" y="83" text-anchor="end" font-size="10" fill="var(--text-muted)" font-family="var(--font-mono)">1 页 → 1 张图</text>
+            <text x="16" y="102" font-size="12.5" fill="var(--text)">画出输入到输出的完整机制；每条留白箭头都是盲区。</text>
+
+            <rect y="124" width="450" height="52" rx="9" fill="var(--surface)" stroke="var(--border)"/>
+            <text x="16" y="145" font-size="10.5" font-weight="700" fill="var(--accent-red)" font-family="var(--font-mono)">03 · 压力测试</text>
+            <text x="434" y="145" text-anchor="end" font-size="10" fill="var(--text-muted)" font-family="var(--font-mono)">1 张图 → 3 句话</text>
+            <text x="16" y="164" font-size="12.5" fill="var(--text)">不靠比划含糊，向一个聪明的 12 岁孩子讲清。</text>
+
+            <rect y="186" width="450" height="54" rx="9" fill="var(--ink)" stroke="var(--accent-red)" stroke-width="1.6"/>
+            <text x="16" y="207" font-size="10.5" font-weight="700" fill="#f09a96" font-family="var(--font-mono)">04 · 画更小的圆</text>
+            <text x="434" y="207" text-anchor="end" font-size="10" fill="#d3ccc3" font-family="var(--font-mono)">3 句话 → 1 个本能</text>
+            <text x="16" y="227" font-size="12.5" fill="#ffffff">反复打磨核心微模式，直到执行变成自动化本能。</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="two-col">
+        <div class="col-block">
+          <h3>“知道名字”与“懂得事物”</h3>
+          <p>诺贝尔物理学奖得主<strong>理查德·费曼</strong>划下了一道致命分界线：知道某件事的<strong>名字</strong>，和真正懂得它<strong>如何运作</strong>完全不同。黑话就像认知迷彩，让你把模糊思考藏在华丽词汇后面，直到现实把你的模型击穿。</p>
+          <p>一旦强迫自己用大白话重写复杂系统，每个隐藏假设都会立刻浮出水面。在解释步骤 B 时只要脱口而出“它自然就会这样”，你就精确找到了需要回炉重学的接缝。</p>
+        </div>
+        <div class="col-block ink-top">
+          <h3>Josh Waitzkin 的“画更小的圆”</h3>
+          <p>国际象棋神童兼太极推手世界冠军 Josh Waitzkin 把精通形容为<strong>画更小的圆（Making Smaller Circles）</strong>：先学会大而笨拙的宏观动作，再不断压缩冗余动作，直到浪费的能量归零、威力达到巅峰。</p>
+          <p>这与丹尼尔·卡尼曼在《思考，快与慢》中的 <strong>系统 2 → 系统 1 编译</strong>完全同构：刻意分析最终被压缩成快速而坚如磐石的直觉，在高压下彻底释放你的工作记忆。</p>
+        </div>
+      </div>
+
+      <blockquote class="pull">
+        “第一条原则是，你绝不能欺骗自己——而你偏偏是最容易被自己欺骗的人。”
+        <span class="cite">— Richard P. Feynman · 加州理工学院毕业演讲（1974）</span>
+      </blockquote>
+
+      <div class="refs">
+        <div class="refs-title">核心研究与书目</div>
+        <ul>
+          <li><em>The Art of Learning</em> — Josh Waitzkin (Free Press, 2007)：Ch. 11 “Making Smaller Circles” 与微观精通</li>
+          <li><em>Surely You're Joking, Mr. Feynman!</em> — Richard P. Feynman (W. W. Norton, 1985)</li>
+          <li><em>Thinking, Fast and Slow</em> — Daniel Kahneman (FSG, 2011)：系统 2 规则如何编译为系统 1 直觉</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CH 07 -->
+    <section class="chapter" id="ch07">
+      <div class="ch-kicker">Chapter 07 · Discriminative Transfer · Particle Field <span class="page-pill">P09 / 15</span></div>
+      <h2>交错练习与<span class="red">跨界碰撞</span></h2>
+      <p class="ch-tagline">分块刷题今天感觉很快，明天就垮；混合不同题型才迫使大脑学会挑对工具。</p>
+      <p class="ch-lead">连续做二十道同类型练习感觉棒极了，因为从第二题起大脑就切进了自动驾驶。可现实世界从不贴标签告诉你该用哪个公式——在同一次练习中混排相关题型，当下感觉更难，却能让下周解决新问题的能力翻三倍。</p>
+
+      <div class="fig">
+        <div class="fig-label">Fig 08 · 分块孤岛（左）vs. 交错粒子碰撞场（右）</div>
+        <svg viewBox="0 0 820 232" role="img" aria-label="分块练习孤岛与交错碰撞迁移对比">
+          <!-- Blocked silos -->
+          <rect x="6" y="8" width="388" height="118" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="20" y="27" font-size="10" font-weight="700" fill="var(--text-muted)" font-family="var(--font-mono)">BLOCKED SILOS · 分块孤岛（无辨别训练）</text>
+          <g font-size="10.5" font-weight="700" text-anchor="middle" font-family="var(--font-mono)">
+            <line x1="48" y1="52" x2="352" y2="52" stroke="var(--border)" stroke-width="1.4"/>
+            <circle cx="48" cy="52" r="12" fill="var(--surface-muted)" stroke="var(--ink)"/><text x="48" y="56" fill="var(--text)">A</text>
+            <circle cx="124" cy="52" r="12" fill="var(--surface-muted)" stroke="var(--ink)"/><text x="124" y="56" fill="var(--text)">A</text>
+            <circle cx="200" cy="52" r="12" fill="var(--surface-muted)" stroke="var(--ink)"/><text x="200" y="56" fill="var(--text)">A</text>
+            <circle cx="276" cy="52" r="12" fill="var(--surface-muted)" stroke="var(--ink)"/><text x="276" y="56" fill="var(--text)">A</text>
+            <circle cx="352" cy="52" r="12" fill="var(--surface-muted)" stroke="var(--ink)"/><text x="352" y="56" fill="var(--text)">A</text>
+
+            <line x1="48" y1="80" x2="352" y2="80" stroke="var(--border)" stroke-width="1.4"/>
+            <circle cx="48" cy="80" r="12" fill="var(--surface-muted)" stroke="var(--ink)"/><text x="48" y="84" fill="var(--text)">B</text>
+            <circle cx="124" cy="80" r="12" fill="var(--surface-muted)" stroke="var(--ink)"/><text x="124" y="84" fill="var(--text)">B</text>
+            <circle cx="200" cy="80" r="12" fill="var(--surface-muted)" stroke="var(--ink)"/><text x="200" y="84" fill="var(--text)">B</text>
+            <circle cx="276" cy="80" r="12" fill="var(--surface-muted)" stroke="var(--ink)"/><text x="276" y="84" fill="var(--text)">B</text>
+            <circle cx="352" cy="80" r="12" fill="var(--surface-muted)" stroke="var(--ink)"/><text x="352" y="84" fill="var(--text)">B</text>
+
+            <line x1="48" y1="108" x2="352" y2="108" stroke="var(--border)" stroke-width="1.4"/>
+            <circle cx="48" cy="108" r="12" fill="var(--surface-muted)" stroke="var(--ink)"/><text x="48" y="112" fill="var(--text)">C</text>
+            <circle cx="124" cy="108" r="12" fill="var(--surface-muted)" stroke="var(--ink)"/><text x="124" y="112" fill="var(--text)">C</text>
+            <circle cx="200" cy="108" r="12" fill="var(--surface-muted)" stroke="var(--ink)"/><text x="200" y="112" fill="var(--text)">C</text>
+            <circle cx="276" cy="108" r="12" fill="var(--surface-muted)" stroke="var(--ink)"/><text x="276" y="112" fill="var(--text)">C</text>
+            <circle cx="352" cy="108" r="12" fill="var(--surface-muted)" stroke="var(--ink)"/><text x="352" y="112" fill="var(--text)">C</text>
+          </g>
+
+          <!-- Diagonal shift note -->
+          <rect x="6" y="138" width="388" height="84" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="20" y="160" font-size="10.5" font-weight="700" fill="var(--accent-red)" font-family="var(--font-mono)">为什么分块孤岛会失效</text>
+          <text x="20" y="182" font-size="12.5" fill="var(--text)">分块重复隐藏了现实中最难的一步：诊断眼下</text>
+          <text x="20" y="202" font-size="12.5" fill="var(--text)">该用哪件工具。斜向混排强迫大脑不断做模式辨别。</text>
+
+          <!-- Rohrer & Taylor gain -->
+          <rect x="416" y="8" width="398" height="72" rx="10" fill="var(--ink)"/>
+          <text x="434" y="28" font-size="10" fill="#d3ccc3" font-family="var(--font-mono)">ROHRER &amp; TAYLOR (2007) 迁移增益</text>
+          <text x="434" y="60" font-size="29" font-weight="800" fill="#ffffff" font-family="var(--font-mono)">20% → 63%</text>
+          <text x="646" y="57" font-size="11" fill="#f09a96">突击测验 +43%</text>
+
+          <!-- Interleaved Chamber -->
+          <rect x="416" y="92" width="398" height="130" rx="10" fill="var(--accent-red-soft)" stroke="var(--accent-red)" stroke-width="1.5"/>
+          <text x="432" y="112" font-size="10" font-weight="700" fill="var(--accent-red)" font-family="var(--font-mono)">INTERLEAVED CHAMBER · 交错粒子碰撞场</text>
+          <polyline points="462,150 518,194 568,136 626,184 684,142 742,196 778,150" fill="none" stroke="var(--accent-red)" stroke-width="1.8"/>
+          <line x1="462" y1="150" x2="568" y2="136" stroke="var(--accent-red)" stroke-width="1.2" opacity="0.6"/>
+          <line x1="568" y1="136" x2="684" y2="142" stroke="var(--accent-red)" stroke-width="1.2" opacity="0.6"/>
+          <g font-size="11" font-weight="700" text-anchor="middle" fill="#fff">
+            <circle cx="462" cy="150" r="15" fill="var(--accent-red)"/><text x="462" y="154">A</text>
+            <circle cx="518" cy="194" r="15" fill="var(--accent-red)"/><text x="518" y="198">B</text>
+            <circle cx="568" cy="136" r="15" fill="var(--ink)"/><text x="568" y="140">C</text>
+            <circle cx="626" cy="184" r="15" fill="var(--accent-red)"/><text x="626" y="188">A</text>
+            <circle cx="684" cy="142" r="15" fill="var(--accent-red)"/><text x="684" y="146">B</text>
+            <circle cx="742" cy="196" r="15" fill="var(--ink)"/><text x="742" y="200">C</text>
+            <circle cx="778" cy="150" r="15" fill="var(--accent-red)"/><text x="778" y="154">A</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="two-col">
+        <div class="col-block">
+          <h3>分块练习为何只造出脆弱掌控</h3>
+          <p>在分块练习（<code>AAABBBCCC</code>）中，你连续解二十道同款题。过了第二题你就知道该套哪个公式，大脑直接跳过了现实世界里最难的核心能力：<strong>判断眼前这到底属于哪一类问题</strong>。</p>
+          <p>在 <strong>Rohrer 与 Taylor（2007）</strong>著名的数学实验中，分块练习组在练习期得分更高（89% vs. 60%），但一周后的突击测试中却暴跌至 <strong>20%</strong>——而交错练习组稳稳拿下 <strong>63%</strong>。</p>
+        </div>
+        <div class="col-block ink-top">
+          <h3>边界碰撞如何练出辨别力</h3>
+          <p><strong>交错练习（<code>ABCBCACBA</code>）</strong>迫使你在相近技能之间不断切换语境。每一次边界碰撞都会逼问前额叶皮层：“问题 B 在结构上到底和问题 A 有什么不同？”</p>
+          <p>David Epstein 在《通才》中记录了外科手术、棒球、音乐与软件工程领域的同一规律：混排相近题族在训练期感觉更慢，却能铸就驾驭陌生、混乱真实挑战的<strong>适应性直觉</strong>。</p>
+        </div>
+      </div>
+
+      <blockquote class="pull">
+        “随着时间推移，动作的幅度会越来越小，而威力会越来越大。我把这种方法称为‘画更小的圆’。”
+        <span class="cite">— Josh Waitzkin · 《The Art of Learning》（Ch. 11）</span>
+      </blockquote>
+      <p class="quote-note">注：原图第 9 页底部引用了与第 8 页同源的 Waitzkin 语录，这里按原帖忠实收录。</p>
+
+      <div class="refs">
+        <div class="refs-title">核心研究与书目</div>
+        <ul>
+          <li><em>The Shuffling of Mathematics Problems Improves Learning</em> — Rohrer &amp; Taylor (Instructional Science, 2007)</li>
+          <li><em>Range: Why Generalists Triumph in a Specialized World</em> — David Epstein (Riverhead, 2019)</li>
+          <li><em>Make It Stick</em> — Brown, Roediger &amp; McDaniel (2014)：Ch. 3 “Mix Up Your Practice”</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CH 08 -->
+    <section class="chapter" id="ch08">
+      <div class="ch-kicker">Chapter 08 · Multimodal Encoding · Dual Coding <span class="page-pill">P10 / 15</span></div>
+      <h2>双重编码与<span class="red">视觉图式晶格</span></h2>
+      <p class="ch-tagline">纯文字只建立一条脆弱的记忆痕迹；把语言逻辑和空间图式配对，提取通道直接翻倍。</p>
+      <p class="ch-lead">只读密密麻麻的段落，相当于逼着语言系统独自扛下 100% 负荷，却把庞大的视觉皮层晾在一边闲置。在精炼文字法则旁随手画一张空间关系图，就能在脑中钉下两个独立的提取挂钩。</p>
+
+      <div class="fig">
+        <div class="fig-label">Fig 09 · Paivio 双重编码桥接：语言序列流 + 视觉空间图式</div>
+        <svg viewBox="0 0 820 246" role="img" aria-label="Paivio 双重编码双通道桥接图">
+          <!-- Top channel -->
+          <rect x="6" y="8" width="808" height="72" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+          <text x="22" y="26" font-size="10" font-weight="700" fill="var(--text-muted)" font-family="var(--font-mono)">TOP CHANNEL · 语言序列流（文字、规则与逻辑）</text>
+          <g font-size="12" font-weight="600">
+            <rect x="22" y="36" width="166" height="32" rx="6" fill="var(--surface-muted)" stroke="var(--border)"/><text x="105" y="57" text-anchor="middle" fill="var(--text)">01 定义</text>
+            <text x="200" y="57" text-anchor="middle" fill="var(--accent-red)">→</text>
+            <rect x="214" y="36" width="166" height="32" rx="6" fill="var(--surface-muted)" stroke="var(--border)"/><text x="297" y="57" text-anchor="middle" fill="var(--text)">02 因果规则</text>
+            <text x="392" y="57" text-anchor="middle" fill="var(--accent-red)">→</text>
+            <rect x="406" y="36" width="166" height="32" rx="6" fill="var(--surface-muted)" stroke="var(--border)"/><text x="489" y="57" text-anchor="middle" fill="var(--text)">03 步骤句法</text>
+            <text x="584" y="57" text-anchor="middle" fill="var(--accent-red)">→</text>
+            <rect x="598" y="36" width="194" height="32" rx="6" fill="var(--surface-muted)" stroke="var(--border)"/><text x="695" y="57" text-anchor="middle" fill="var(--text)">04 费曼复述</text>
+          </g>
+          <!-- Down arrows -->
+          <path d="M 190 80 L 190 98 M 410 80 L 410 98 M 630 80 L 630 98" stroke="var(--ink)" stroke-width="1.8"/>
+          <!-- Middle bridge -->
+          <rect x="34" y="99" width="752" height="46" rx="10" fill="var(--ink)" stroke="var(--accent-red)" stroke-width="2"/>
+          <text x="58" y="128" font-size="18" font-weight="800" fill="#ffffff" font-family="var(--font-mono)">2× 提取通道</text>
+          <text x="762" y="119" text-anchor="end" font-size="10" font-weight="700" fill="#f09a96" font-family="var(--font-mono)">PAIVIO 联想参照桥</text>
+          <text x="762" y="135" text-anchor="end" font-size="11" fill="#e8e3db">即便高压下语言线索失效，空间图式依然能触发回忆</text>
+          <!-- Up arrows -->
+          <path d="M 190 165 L 190 147 M 410 165 L 410 147 M 630 165 L 630 147" stroke="var(--accent-red)" stroke-width="1.8"/>
+          <!-- Bottom channel -->
+          <rect x="6" y="166" width="808" height="72" rx="10" fill="var(--accent-red-soft)" stroke="var(--accent-red)" stroke-width="1.5"/>
+          <text x="22" y="184" font-size="10" font-weight="700" fill="var(--accent-red)" font-family="var(--font-mono)">BOTTOM CHANNEL · 视觉空间图式晶格（并行拓扑）</text>
+          <g stroke="var(--accent-red)" stroke-width="1.6">
+            <line x1="90" y1="210" x2="235" y2="196"/><line x1="90" y1="210" x2="235" y2="224"/>
+            <line x1="235" y1="196" x2="410" y2="210"/><line x1="235" y1="224" x2="410" y2="210"/>
+            <line x1="410" y1="210" x2="585" y2="196"/><line x1="410" y1="210" x2="585" y2="224"/>
+            <line x1="585" y1="196" x2="730" y2="210"/><line x1="585" y1="224" x2="730" y2="210"/>
+          </g>
+          <g font-size="10" font-weight="700" fill="#fff" text-anchor="middle">
+            <circle cx="90" cy="210" r="14" fill="var(--ink)"/><text x="90" y="214">A</text>
+            <circle cx="235" cy="196" r="13" fill="var(--accent-red)"/><text x="235" y="200">B</text>
+            <circle cx="235" cy="224" r="13" fill="var(--ink)"/><text x="235" y="228">C</text>
+            <circle cx="410" cy="210" r="18" fill="var(--accent-red)"/><text x="410" y="214" font-size="9.5">核心</text>
+            <circle cx="585" cy="196" r="13" fill="var(--accent-red)"/><text x="585" y="200">D</text>
+            <circle cx="585" cy="224" r="13" fill="var(--ink)"/><text x="585" y="228">E</text>
+            <circle cx="730" cy="210" r="14" fill="var(--ink)"/><text x="730" y="214">F</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="two-col">
+        <div class="col-block">
+          <h3>Paivio 的双重编码为何让记忆翻倍</h3>
+          <p>1971 年，认知心理学家 <strong>Allan Paivio</strong> 证明：人脑通过两个相互独立、并行运行的子系统处理<strong>口头/文字语言</strong>与<strong>视觉空间意象</strong>。光啃大段纯文本，只给语言通道施压，白白闲置了视觉皮层。</p>
+          <p>当你同时用语言（精炼规则）和空间（节点图、时间轴或物理隐喻）编码同一个概念时，海马体会在两座仓库之间修筑<strong>参照链接（referential links）</strong>，让你在需要时拥有两把独立钥匙。</p>
+        </div>
+        <div class="col-block ink-top">
+          <h3>为什么画丑草图也赢过工整笔记</h3>
+          <p><strong>Richard Mayer 的多媒体学习实验</strong>确认：将精炼文字与结构示意图结合的学习者，在创造性迁移测试上比纯文字读者高出 <strong>40%–89%</strong>——哪怕他们手绘的图画丑得惨不忍睹。</p>
+          <p>养成一条不可妥协的习惯：<strong>没花 60 秒画出各部分互动关系的空间草图，绝不合上这一章。</strong>决定“每个框该画在纸上哪个位置”的动作本身，就在逼你完成深层结构理解。</p>
+        </div>
+      </div>
+
+      <blockquote class="pull">
+        “精细加工（Elaboration）就是用自己的话表达新材料，并把它和已知内容连接起来赋予意义的过程。”
+        <span class="cite">— Brown, Roediger &amp; McDaniel · 《Make It Stick》（Ch. 1, p. 5）</span>
+      </blockquote>
+
+      <div class="refs">
+        <div class="refs-title">核心研究与书目</div>
+        <ul>
+          <li><em>Imagery and Verbal Processes</em> — Allan Paivio (Holt, Rinehart &amp; Winston, 1971)：双重编码理论</li>
+          <li><em>Multimedia Learning</em> (3rd Ed.) — Richard E. Mayer (Cambridge Univ. Press, 2020)：图文迁移</li>
+          <li><em>The Drawing Effect</em> — Wammes, Meade &amp; Fernandes (Quarterly Journal of Experimental Psychology, 2016)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CH 09 -->
+    <section class="chapter" id="ch09">
+      <div class="ch-kicker">Chapter 09 · 2027 AI Leverage · Adversarial Tutoring <span class="page-pill">P11 / 15</span></div>
+      <h2>AI 苏格拉底<span class="red">红队循环</span></h2>
+      <p class="ch-tagline">绝不向 AI 伸手要答案——强迫它用边界案例疯狂攻击你的心智模型，直到你的逻辑滴水不漏。</p>
+      <p class="ch-lead">在 2027 年，前沿 AI 要么是史上最强的认知放大器，要么是掏空你思考能力的最快通道。差别全在一条铁律：停止让 AI 替你生成答案，强迫它冷酷无情地给你的推理做红队压力测试。</p>
+
+      <div class="fig">
+        <div class="fig-label">Fig 10 · 布鲁姆 2-Sigma 对抗擂台与 2027 苏格拉底系统提示词</div>
+        <svg viewBox="0 0 820 124" role="img" aria-label="AI 苏格拉底红队对抗擂台">
+          <rect x="6" y="10" width="268" height="104" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="22" y="34" font-size="10.5" font-weight="700" fill="var(--text-muted)" font-family="var(--font-mono)">01 · 你的假设</text>
+          <text x="22" y="58" font-size="13" font-weight="600" fill="var(--text)">在发 Prompt 之前，先离线写出</text>
+          <text x="22" y="78" font-size="13" font-weight="600" fill="var(--text)">自己的模型、原始代码或推导过程。</text>
+
+          <line x1="274" y1="62" x2="352" y2="62" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrI3)"/>
+
+          <circle cx="410" cy="62" r="49" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/>
+          <circle cx="410" cy="62" r="38" fill="var(--accent-red)"/>
+          <text x="410" y="58" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">压力</text>
+          <text x="410" y="75" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">测试</text>
+
+          <line x1="546" y1="62" x2="468" y2="62" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arrR3)"/>
+
+          <rect x="546" y="10" width="268" height="104" rx="10" fill="var(--accent-red-soft)" stroke="var(--accent-red)" stroke-width="1.5"/>
+          <text x="562" y="34" font-size="10.5" font-weight="700" fill="var(--accent-red)" font-family="var(--font-mono)">02 · AI 红队陪练</text>
+          <text x="562" y="58" font-size="13" font-weight="600" fill="var(--text)">拒绝直接给出答案。持续发射</text>
+          <text x="562" y="78" font-size="13" font-weight="600" fill="var(--text)">边界案例、反例与苏格拉底追问。</text>
+
+          <defs>
+            <marker id="arrI3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="var(--ink)"/></marker>
+            <marker id="arrR3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="var(--accent-red)"/></marker>
+          </defs>
+        </svg>
+
+        <div class="prompt-card">
+          <div class="prompt-head">
+            <span><span class="prompt-dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#22c55e"></i></span>2027 苏格拉底系统提示词（英文原版 · 可直接复制）</span>
+            <button type="button" class="copy-btn" onclick="copyPrompt('prompt-en', this)">复制英文版</button>
+          </div>
+          <pre><code id="prompt-en">&gt; ROLE: You are a ruthless, world-class Socratic tutor for [TOPIC].
+&gt; RULE 1: NEVER give me the final answer, full code, or summary upfront.
+&gt; RULE 2: Ask me ONE targeted diagnostic question or edge-case scenario at a time.
+&gt; RULE 3: When I answer, grade my reasoning (0-10), pinpoint the exact hidden flaw,
+          and force me to repair my mental model until I hit 9/10 independently.
+&gt; RULE 4: After 3 correct rounds, escalate difficulty by +15% to hold the 85% sweet spot.</code></pre>
+        </div>
+
+        <div class="prompt-card">
+          <div class="prompt-head">
+            <span><span class="prompt-dots"><i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#22c55e"></i></span>中文参考版</span>
+            <button type="button" class="copy-btn" onclick="copyPrompt('prompt-zh', this)">复制中文版</button>
+          </div>
+          <pre><code id="prompt-zh">&gt; 角色：你是 [主题] 领域极其严厉的世界级苏格拉底导师。
+&gt; 规则 1：绝不要提前给我最终答案、完整代码或现成总结。
+&gt; 规则 2：每次只向我提出一个精准的诊断问题或边界案例。
+&gt; 规则 3：当我回答后，给我的推理打分（0–10），精确指出隐藏缺陷，
+          逼我自己修复心智模型，直到独立达到 9/10 分。
+&gt; 规则 4：连续答对 3 轮后，将难度上调 +15%，保持 85% 黄金区。</code></pre>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="col-block">
+          <h3>避开 2027 年的“AI 退化陷阱”</h3>
+          <p>1984 年，<strong>Benjamin Bloom</strong> 证明一对一掌握式辅导能让普通学生提升整整<strong>两个标准差（+2 Sigma，达到第 98 百分位）</strong>。四十年来私人导师贵到难以普及，但在 2027 年，前沿 AI 让它几乎免费。</p>
+          <p>然而 90% 的人用 AI 反而越来越慢，因为他们<strong>外包了挣扎</strong>。让大模型总结书本或代写代码完全绕过了突触编码——制造出“效率飞起”的幻觉，真实能力却在悄然萎缩。</p>
+        </div>
+        <div class="col-block ink-top">
+          <h3>反转剧本：把 AI 当对抗性陪练</h3>
+          <p>前 1% 的学习者彻底反转工作流：先<strong>完全离线</strong>写出初稿、架构或证明，再把它喂进专门用来暴露盲区与边界案例的苏格拉底红队提示词。</p>
+          <p>把 AI 当成 7×24 小时的红队陪练而非枪手，能把反馈延迟从“几天”压缩到“3 秒”——等于每位独行学习者都随身带着诺奖级陪练。</p>
+        </div>
+      </div>
+
+      <blockquote class="pull">
+        “想要在巅峰状态产出，你必须在完全没有干扰的情况下，长时间全神贯注于单一任务。”
+        <span class="cite">— Cal Newport · 《Deep Work》（2016）</span>
+      </blockquote>
+
+      <div class="refs">
+        <div class="refs-title">核心研究与书目</div>
+        <ul>
+          <li><em>The 2 Sigma Problem</em> — Benjamin S. Bloom (Educational Researcher, 1984)：一对一掌握式辅导威力</li>
+          <li><em>Co-Intelligence: Living and Working with AI</em> — Ethan Mollick (Portfolio, 2024)：AI 作为苏格拉底导师</li>
+          <li><em>How We Learn</em> — Stanislas Dehaene (Viking, 2020)：错误反馈是皮层更新的核心引擎</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CH 10 -->
+    <section class="chapter" id="ch10">
+      <div class="ch-kicker">Chapter 10 · Deliberate Practice · Mathematical Peak <span class="page-pill">P12 / 15</span></div>
+      <h2>刻意练习与 <span class="red">85% 学习法则</span></h2>
+      <p class="ch-tagline">数学建模证明：学习速度在约 15.87% 的错误率处达到峰值——既不在舒适区，也不在崩溃区。</p>
+      <p class="ch-lead">如果练习时从不犯错，大脑根本没有理由改写自己；如果一半时间都在失败，工作记忆就会崩溃放弃。数学神经科学精准锚定了神经可塑性的黄金甜点：<strong>成功 85%，失败约 15%</strong>。</p>
+
+      <div class="fig">
+        <div class="fig-label">Fig 11 · Wilson 等人（Nature Comm. 2019）倒 U 型学习速度曲线</div>
+        <svg viewBox="0 0 820 250" role="img" aria-label="85% 学习法则倒U型曲线">
+          <!-- Shaded zones -->
+          <rect x="58" y="20" width="90" height="190" fill="var(--surface-muted)"/>
+          <rect x="148" y="20" width="96" height="190" fill="var(--accent-red-soft)"/>
+          <rect x="330" y="20" width="210" height="190" fill="var(--surface-muted)"/>
+          <!-- Axes -->
+          <line x1="58" y1="20" x2="58" y2="210" stroke="var(--ink)" stroke-width="1.6"/>
+          <line x1="58" y1="210" x2="540" y2="210" stroke="var(--ink)" stroke-width="1.6"/>
+          <!-- Zone captions -->
+          <text x="103" y="36" text-anchor="middle" font-size="9.5" fill="var(--text-muted)" font-family="var(--font-mono)">舒适区</text>
+          <text x="196" y="36" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent-red)" font-family="var(--font-mono)">甜点区</text>
+          <text x="435" y="36" text-anchor="middle" font-size="9.5" fill="var(--text-muted)" font-family="var(--font-mono)">崩溃区</text>
+          <!-- Curve -->
+          <path d="M 58 208 C 96 140, 140 50, 210 50 C 290 50, 390 154, 540 184" fill="none" stroke="var(--accent-red)" stroke-width="3.2"/>
+          <!-- Peak -->
+          <line x1="210" y1="50" x2="210" y2="210" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <circle cx="210" cy="50" r="6" fill="var(--accent-red)"/>
+          <!-- Callout -->
+          <rect x="278" y="42" width="212" height="46" rx="8" fill="var(--ink)"/>
+          <text x="292" y="61" font-size="10" font-weight="700" fill="#f09a96" font-family="var(--font-mono)">最佳峰值：15.87% 错误率</text>
+          <text x="292" y="78" font-size="10.5" fill="#fff">84.13% 准确率（≈ 85% 法则）</text>
+          <!-- X ticks -->
+          <g font-size="10" fill="var(--text-muted)" font-family="var(--font-mono)" text-anchor="middle">
+            <text x="58" y="228">0%</text>
+            <text x="154" y="228">10%</text>
+            <text x="202" y="228">15%</text>
+            <text x="298" y="228">25%</text>
+            <text x="394" y="228">35%</text>
+            <text x="540" y="228">50%</text>
+            <text x="299" y="244">训练错误率（%）</text>
+          </g>
+          <!-- Right zone cards -->
+          <rect x="566" y="20" width="248" height="58" rx="9" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="582" y="39" font-size="10" font-weight="700" fill="var(--text-muted)" font-family="var(--font-mono)">舒适区（&lt;5% 错误）</text>
+          <text x="582" y="55" font-size="12" font-weight="700" fill="var(--text)">自动驾驶平台期</text>
+          <text x="582" y="71" font-size="10.5" fill="var(--text-muted)">把限时砍半或合上文档，直到阻力升至 ~15%</text>
+
+          <rect x="566" y="88" width="248" height="62" rx="9" fill="var(--accent-red-soft)" stroke="var(--accent-red)" stroke-width="1.6"/>
+          <text x="582" y="107" font-size="10" font-weight="700" fill="var(--accent-red)" font-family="var(--font-mono)">85% 甜点区</text>
+          <text x="582" y="124" font-size="12" font-weight="700" fill="var(--text)">神经可塑性最大化</text>
+          <text x="582" y="140" font-size="10.5" fill="var(--text)">85% 成功保多巴胺 + 15% 失败供纠错信号</text>
+
+          <rect x="566" y="160" width="248" height="58" rx="9" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="582" y="179" font-size="10" font-weight="700" fill="var(--text-muted)" font-family="var(--font-mono)">崩溃区（&gt;35% 错误）</text>
+          <text x="582" y="195" font-size="12" font-weight="700" fill="var(--text)">工作记忆崩盘</text>
+          <text x="582" y="211" font-size="10.5" fill="var(--text-muted)">将任务范围砍半，先看 2 个范例再重试</text>
+        </svg>
+      </div>
+
+      <div class="two-col">
+        <div class="col-block">
+          <h3>为什么 Anders Ericsson 戳穿了“一万小时定律”</h3>
+          <p>在《刻意练习》中，心理学家 <strong>Anders Ericsson</strong> 证明单靠机械重复熬小时绝不会造就专家——大多数人开了 30 年车也没变成赛车手。精通需要<strong>刻意练习</strong>：精准瞄准当前能力边缘的专项训练，并配以即时反馈。</p>
+          <p>2019 年，Wilson 等人在 <strong>《Nature Communications》</strong>发表数学证明：无论是生物大脑还是人工神经网络，当训练难度带来 <strong>84.13% 准确率（15.87% 错误率）</strong>时，学习速率达到全局最大。</p>
+        </div>
+        <div class="col-block ink-top">
+          <h3>工程化打造“60 秒反馈速度”</h3>
+          <p>在任何练习时段里，你唯一的工作就是把错误率稳稳掌舵进那条赤红色 15% 频带——并在<strong>60 秒内</strong>（而不是下周）发现每一次错误。</p>
+          <p>为你学的每样技能挂上客观验证器：写代码配自动单元测试、学语言配母语者回放比对、练设计配秒表限速演练、练写作配严格评分量表。</p>
+        </div>
+      </div>
+
+      <blockquote class="pull">
+        “唯有在足够长的时间里坚持正确方式的练习，才能带来进步。别无他法。”
+        <span class="cite">— Anders Ericsson &amp; Robert Pool · 《Peak》（2016）</span>
+      </blockquote>
+
+      <div class="refs">
+        <div class="refs-title">核心研究与书目</div>
+        <ul>
+          <li><em>Peak: Secrets from the New Science of Expertise</em> — Anders Ericsson &amp; Robert Pool (2016)</li>
+          <li><em>The Eighty Five Percent Rule for Optimal Learning</em> — Wilson, Shenhav, Straccia &amp; Cohen (Nature Comm., 2019)</li>
+          <li><em>Mind in Society</em> — Lev Vygotsky (Harvard Univ. Press, 1978)：最近发展区（ZPD）</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CH 11 -->
+    <section class="chapter" id="ch11">
+      <div class="ch-kicker">Chapter 11 · Neurochemistry · Focus Architecture <span class="page-pill">P13 / 15</span></div>
+      <h2>超昼夜节律与<span class="red">多巴胺基线控制</span></h2>
+      <p class="ch-tagline">大脑按 90 分钟的生物专注波浪运转——而廉价多巴胺刺激会静默摧毁你的学习动力。</p>
+      <p class="ch-lead">连续硬熬 5 个小时、任务间隙还要刷几条短视频，是在与自己的神经化学正面对抗。你的警觉度严格以 90 分钟超昼夜波浪起伏，而每一次唾手可得的手机刺激都会抽干支撑深度硬核学习的张力多巴胺。</p>
+
+      <div class="fig">
+        <div class="fig-label">Fig 12 · 90 分钟超昼夜专注周期（BRAC）与多巴胺张力/相位仪</div>
+        <svg viewBox="0 0 820 242" role="img" aria-label="90分钟超昼夜节律与多巴胺基线对比">
+          <!-- Top wave box -->
+          <rect x="6" y="8" width="808" height="126" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="22" y="27" font-size="10" font-weight="700" fill="var(--text-muted)" font-family="var(--font-mono)">基础休息-活动周期（BRAC）· 90 分钟深度专注波峰 + 20 分钟失焦波谷</text>
+          <rect x="26" y="38" width="290" height="82" fill="var(--accent-red-soft)"/>
+          <rect x="316" y="38" width="90" height="82" fill="var(--surface-muted)"/>
+          <rect x="406" y="38" width="290" height="82" fill="var(--accent-red-soft)"/>
+          <rect x="696" y="38" width="98" height="82" fill="var(--surface-muted)"/>
+          <line x1="26" y1="88" x2="794" y2="88" stroke="var(--text-muted)" stroke-width="1" stroke-dasharray="4 4"/>
+          <path d="M 26 88 Q 171 14 316 88 Q 361 128 406 88 Q 551 14 696 88 Q 745 128 794 88" fill="none" stroke="var(--accent-red)" stroke-width="3"/>
+          <text x="171" y="76" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent-red)" font-family="var(--font-mono)">区块 1 · 90m 深度编码</text>
+          <text x="361" y="57" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-muted)" font-family="var(--font-mono)">20m NSDR</text>
+          <text x="551" y="76" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--accent-red)" font-family="var(--font-mono)">区块 2 · 90m 主动练习</text>
+          <text x="745" y="57" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-muted)" font-family="var(--font-mono)">20m 散步/休</text>
+
+          <!-- Bottom Left: Crash -->
+          <rect x="6" y="146" width="394" height="88" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+          <text x="22" y="166" font-size="10" font-weight="700" fill="var(--text-muted)" font-family="var(--font-mono)">多巴胺崩盘 · 学习前先刷手机</text>
+          <line x1="22" y1="196" x2="384" y2="196" stroke="var(--border)" stroke-dasharray="3 3"/>
+          <polyline points="22,196 66,196 92,168 122,220 384,214" fill="none" stroke="var(--text-muted)" stroke-width="2.4"/>
+          <text x="200" y="229" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent-red)" font-family="var(--font-mono)">基线跌穿 → 开始学习变得无比痛苦</text>
+
+          <!-- Bottom Right: Protected -->
+          <rect x="420" y="146" width="394" height="88" rx="10" fill="var(--ink)" stroke="var(--accent-red)" stroke-width="1.6"/>
+          <text x="436" y="166" font-size="10" font-weight="700" fill="#f09a96" font-family="var(--font-mono)">受保护基线 · 先迎难而上（Friction First）</text>
+          <line x1="436" y1="196" x2="798" y2="196" stroke="rgba(255,255,255,0.22)" stroke-dasharray="3 3"/>
+          <line x1="436" y1="202" x2="798" y2="178" stroke="var(--accent-red)" stroke-width="2.8"/>
+          <text x="617" y="226" text-anchor="middle" font-size="9.5" font-weight="700" fill="#d3ccc3" font-family="var(--font-mono)">稳态驱动 → 努力本身变成奖励</text>
+        </svg>
+      </div>
+
+      <div class="two-col">
+        <div class="col-block">
+          <h3>为什么 90 分钟是你的生物天花板</h3>
+          <p>睡眠研究者 Nathaniel Kleitman 发现：控制快速眼动睡眠（REM）的那条 <strong>90 分钟基础休息-活动周期（BRAC）</strong>，同样主宰着白天的警觉度。硬撑超过 90 分钟的高强度编码，会导致乙酰胆碱急剧耗竭、错误率飙升。</p>
+          <p>Anders Ericsson 研究的顶尖小提琴家，每天极少超过<strong>两个 90 分钟刻意练习块</strong>——中间必穿插 20 分钟<strong>非睡眠深度休息（NSDR）</strong>或无屏幕散步，让默认模式网络整合新模式。</p>
+        </div>
+        <div class="col-block ink-top">
+          <h3>守住多巴胺的苦乐天平</h3>
+          <p>斯坦福精神科医生 Anna Lembke 在《多巴胺国度》中解释：多巴胺就像跷跷板，每一次毫不费力的相位飙升（短视频、弹窗通知），都会把天平压向基线之下的<strong>代偿性低谷</strong>。</p>
+          <p>学习前先刷 20 分钟手机，等于一开局就跌进神经化学赤字——让专注阅读在生理层面变得痛苦难耐。<strong>守住清晨头 90 分钟彻底远离手机</strong>，努力本身就会变成奖赏。</p>
+        </div>
+      </div>
+
+      <blockquote class="pull">
+        “唾手可得的快感，是让有意义的努力变得难以忍受的最快方式。”
+        <span class="cite">— Anna Lembke, MD · 《Dopamine Nation》（2021）核心原则</span>
+      </blockquote>
+
+      <div class="refs">
+        <div class="refs-title">核心研究与书目</div>
+        <ul>
+          <li><em>Dopamine Nation: Finding Balance in the Age of Indulgence</em> — Anna Lembke, MD (Dutton, 2021)</li>
+          <li><em>Basic Rest-Activity Cycle (BRAC)</em> — Nathaniel Kleitman (<em>Sleep &amp; Wakefulness</em>, 1963)</li>
+          <li><em>The Role of Deliberate Practice</em> — Ericsson, Krampe &amp; Tesch-Römer (Psychological Review, 1993)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CH 12 -->
+    <section class="chapter" id="ch12">
+      <div class="ch-kicker">Chapter 12 · Neurobiology of Consolidation · 24-Hour Clock <span class="page-pill">P14 / 15</span></div>
+      <h2>睡眠与微休息：<span class="red">突触巩固</span></h2>
+      <p class="ch-tagline">练习只是给突触“贴标签”——大脑真正的物理写入与强化，发生在微休息与睡眠之中。</p>
+      <p class="ch-lead">你其实并不是在练习的那一刻把技能“连”进大脑的；练习只是标记了哪些突触需要升级。真正的物理安装发生在两扇隐形窗口：练习间隙 <strong>10 秒的闭眼停顿</strong>，以及当晚的<strong>深睡（SWS）与 REM 睡眠</strong>。</p>
+
+      <div class="fig">
+        <div class="fig-label">Fig 13 · 24 小时昼夜可塑性与巩固极坐标表盘</div>
+        <svg viewBox="0 0 820 264" role="img" aria-label="24小时昼夜可塑性极坐标表盘">
+          <!-- Polar Dial -->
+          <g transform="translate(185,134)">
+            <circle r="102" fill="none" stroke="var(--border)" stroke-width="1"/>
+            <!-- 24h colored ring using stroke-dasharray segments -->
+            <circle r="80" fill="none" stroke="var(--surface-muted)" stroke-width="34"/>
+            <!-- 23h-03h SWS Deep sleep (ink) -->
+            <circle r="80" fill="none" stroke="var(--ink)" stroke-width="34" stroke-dasharray="84 419" transform="rotate(-105)"/>
+            <!-- 03h-07h REM (dark red) -->
+            <circle r="80" fill="none" stroke="#8f1e1b" stroke-width="34" stroke-dasharray="84 419" transform="rotate(-45)"/>
+            <!-- 08h-12h Peak acquisition (crimson) -->
+            <circle r="80" fill="none" stroke="var(--accent-red)" stroke-width="34" stroke-dasharray="84 419" transform="rotate(30)"/>
+            <!-- 12h-18h Active / consolidation afternoon (soft red) -->
+            <circle r="80" fill="none" stroke="#e47b78" stroke-width="34" stroke-dasharray="126 377" transform="rotate(90)"/>
+            <!-- Center -->
+            <circle r="56" fill="var(--surface)" stroke="var(--border)"/>
+            <text y="-4" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--text)" font-family="var(--font-mono)">24 小时</text>
+            <text y="13" text-anchor="middle" font-size="10" font-weight="700" fill="var(--accent-red)" font-family="var(--font-mono)">巩固周期</text>
+            <!-- Clock labels -->
+            <g font-size="10.5" fill="var(--text-muted)" font-family="var(--font-mono)" text-anchor="middle">
+              <text x="0" y="-110">00h</text>
+              <text x="86" y="-82">03h</text>
+              <text x="116" y="4">06h</text>
+              <text x="86" y="90">09h</text>
+              <text x="0" y="118">12h</text>
+              <text x="-86" y="90">15h</text>
+              <text x="-116" y="4">18h</text>
+              <text x="-86" y="-82">21h</text>
+            </g>
+          </g>
+          <!-- Right 4 Window Cards -->
+          <g transform="translate(362, 18)">
+            <rect width="450" height="50" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+            <rect width="6" height="50" rx="3" fill="var(--accent-red)"/>
+            <text x="18" y="20" font-size="10.5" font-weight="700" fill="var(--accent-red)" font-family="var(--font-mono)">08h–12h · 黄金获取窗口</text>
+            <text x="18" y="38" font-size="12.5" fill="var(--text)">专注度与工作记忆巅峰；安排最硬核的编码与 FSRS 训练。</text>
+
+            <rect y="60" width="450" height="50" rx="8" fill="var(--accent-red-soft)" stroke="var(--accent-red)"/>
+            <rect width="6" y="60" height="50" rx="3" fill="var(--accent-red)"/>
+            <text x="18" y="80" font-size="10.5" font-weight="700" fill="var(--accent-red)" font-family="var(--font-mono)">10 秒微休息（NIH 2021）</text>
+            <text x="18" y="98" font-size="12.5" fill="var(--text)">每练 2 分钟静坐停顿 10 秒——海马体以 20 倍速回放技能。</text>
+
+            <rect y="120" width="450" height="50" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+            <rect width="6" y="120" height="50" rx="3" fill="var(--ink)"/>
+            <text x="18" y="140" font-size="10.5" font-weight="700" fill="var(--text)" font-family="var(--font-mono)">23h–03h · 深睡 SWS 传输</text>
+            <text x="18" y="158" font-size="12.5" fill="var(--text)">海马体把脆弱的日间记忆转存进永久新皮层。</text>
+
+            <rect y="180" width="450" height="50" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+            <rect width="6" y="180" height="50" rx="3" fill="#8f1e1b"/>
+            <text x="18" y="200" font-size="10.5" font-weight="700" fill="#8f1e1b" font-family="var(--font-mono)">03h–07h · REM 跨界重组</text>
+            <text x="18" y="218" font-size="12.5" fill="var(--text)">大脑将新技能与旧图式交叉连接；砍掉最后 2 小时直损洞察力。</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="two-col">
+        <div class="col-block">
+          <h3>睡眠如何在物理层面保存白天成果</h3>
+          <p>熬夜通宵学习，就像敲完一万字书稿后不按保存键直接拔掉电源。神经科学家 <strong>Matthew Walker</strong> 在《为什么要睡觉》中指出：睡眠不足的学习者，次日海马体编码能力骤降 <strong>40%</strong>。</p>
+          <p>在<strong>慢波深睡（SWS）</strong>期间，睡眠纺锤波将脆弱的短期痕迹转移进永久新皮层存储；而在醒来前最后两小时的 <strong>REM 睡眠</strong>中，大脑把新鲜记忆与过往旧知识交叉连线，点燃创造性突破。</p>
+        </div>
+        <div class="col-block ink-top">
+          <h3>NIH 的 20 倍速清醒回放外挂</h3>
+          <p>2021 年，美国国立卫生研究院（NIH）研究者（Buch 等，《Cell Reports》）发现了一个惊人现象：在练习新技能后的<strong>10 秒闭眼短暂休息</strong>里，清醒大脑会自发地以<strong>真实速度 20 倍</strong>回放刚才的神经放电序列。</p>
+          <p>学习块之间绝不要看手机。每高强度练习 2–3 分钟就静坐闭眼 10 秒——这些安静的微休息，才是白天最快的巩固发生处。</p>
+        </div>
+      </div>
+
+      <blockquote class="pull">
+        “睡眠不是可有可无的生活方式奢侈品，而是不可协商的生物学刚需。”
+        <span class="cite">— Matthew Walker, PhD · 《Why We Sleep》（2017）</span>
+      </blockquote>
+
+      <div class="refs">
+        <div class="refs-title">核心研究与文献</div>
+        <ul>
+          <li><em>Why We Sleep</em> — Matthew Walker (Scribner, 2017)</li>
+          <li><em>Consolidation of Human Skill Linked to Waking Hippocampo-Neocortical Replay</em> — Buch et al. (Cell Reports, 2021)</li>
+          <li><em>Sleep-Dependent Memory Consolidation</em> — Stickgold &amp; Walker (Nature Neuroscience, 2013)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CH 13 -->
+    <section class="chapter" id="ch13">
+      <div class="ch-kicker">Chapter 13 · Execution Protocol · Master Bibliography <span class="page-pill">P15 / 15</span></div>
+      <h2>30 天冲刺计划与 <span class="red">12 本权威母库</span></h2>
+      <p class="ch-tagline">把本书中的每一条神经科学原理，落地成一套可每天重复的 90 分钟操作系统。</p>
+      <p class="ch-lead">没有执行日程的知识，一周内就会退化成冷知识。锁定一项核心目标技能，连续 30 天每天早晨守住一段无手机的 90 分钟，按下方四周甘特协议全速推进。</p>
+
+      <div class="fig">
+        <div class="fig-label">Fig 14 · 30 天技能习得甘特主轴与每日 90 分钟堆栈</div>
+        <svg viewBox="0 0 820 226" role="img" aria-label="30天冲刺甘特图与每日90分钟协议">
+          <!-- Week headers -->
+          <g font-size="10" font-weight="700" fill="var(--text-muted)" font-family="var(--font-mono)" text-anchor="middle">
+            <text x="242" y="18">第 1 周 (D1–7)</text>
+            <text x="392" y="18">第 2 周 (D8–14)</text>
+            <text x="542" y="18">第 3 周 (D15–21)</text>
+            <text x="692" y="18">第 4 周 (D22–30)</text>
+          </g>
+          <g stroke="var(--border)" stroke-width="1">
+            <line x1="168" y1="24" x2="168" y2="152"/>
+            <line x1="316" y1="24" x2="316" y2="152"/>
+            <line x1="466" y1="24" x2="466" y2="152"/>
+            <line x1="616" y1="24" x2="616" y2="152"/>
+          </g>
+          <!-- Row labels -->
+          <g font-size="11.5" font-weight="700" fill="var(--text)" text-anchor="end">
+            <text x="156" y="47">01 · 80/20 与 DiSSS</text>
+            <text x="156" y="79">02 · 核心提取 + FSRS</text>
+            <text x="156" y="111">03 · 交错练习</text>
+            <text x="156" y="143">04 · AI 红队与交付</text>
+          </g>
+          <!-- Bars -->
+          <rect x="168" y="30" width="174" height="24" rx="5" fill="var(--ink)"/>
+          <text x="180" y="46" font-size="10.5" fill="#fff" font-family="var(--font-mono)">拆解 + 剪除 80% 噪音</text>
+
+          <rect x="266" y="62" width="538" height="24" rx="5" fill="var(--accent-red)"/>
+          <text x="278" y="78" font-size="10.5" fill="#fff" font-family="var(--font-mono)">每日白纸默写 + Anki FSRS-5 复习</text>
+
+          <rect x="404" y="94" width="400" height="24" rx="5" fill="#e0534f"/>
+          <text x="416" y="110" font-size="10.5" fill="#fff" font-family="var(--font-mono)">在 85% 甜点区混排 A / B / C 题型</text>
+
+          <rect x="562" y="126" width="242" height="24" rx="5" fill="var(--ink)"/>
+          <text x="574" y="142" font-size="10.5" fill="#fff" font-family="var(--font-mono)">苏格拉底压测 + 公开交付作品</text>
+
+          <!-- Daily 90-min stack -->
+          <text x="16" y="176" font-size="10" font-weight="700" fill="var(--accent-red)" font-family="var(--font-mono)">每日 90 分钟协议 · 零手机 · 单标签页</text>
+          <rect x="16" y="186" width="128" height="36" rx="6" fill="var(--ink)"/>
+          <text x="28" y="201" font-size="10.5" font-weight="700" fill="#fff">15m</text>
+          <text x="28" y="215" font-size="9.5" fill="#d3ccc3">FSRS-5 复习</text>
+
+          <rect x="150" y="186" width="388" height="36" rx="6" fill="var(--accent-red)"/>
+          <text x="162" y="201" font-size="10.5" font-weight="700" fill="#fff">45m</text>
+          <text x="162" y="215" font-size="9.5" fill="#ffdfdd">85% 刻意练习 + 每 2 分钟 10 秒闭眼微休息</text>
+
+          <rect x="544" y="186" width="168" height="36" rx="6" fill="var(--ink)"/>
+          <text x="556" y="201" font-size="10.5" font-weight="700" fill="#fff">20m</text>
+          <text x="556" y="215" font-size="9.5" fill="#d3ccc3">AI 苏格拉底红队</text>
+
+          <rect x="718" y="186" width="86" height="36" rx="6" fill="#8f1e1b"/>
+          <text x="730" y="201" font-size="10.5" font-weight="700" fill="#fff">10m</text>
+          <text x="730" y="215" font-size="9.5" fill="#ffdfdd">费曼压缩</text>
+        </svg>
+      </div>
+
+      <h3 style="font-family:var(--font-serif); margin:18px 0 4px;">12 本权威奠基书单（零废话、同行评议经典）</h3>
+      <div class="book-grid">
+        <div class="book-card">
+          <div class="book-card-top"><span class="book-card-title">01 · 《Make It Stick》认知天性</span><span class="book-card-author">Brown 等 (2014)</span></div>
+          <p>测试效应、交错练习与合意困难的实证总纲。</p>
+        </div>
+        <div class="book-card">
+          <div class="book-card-top"><span class="book-card-title">07 · 《Why We Sleep》为什么要睡觉</span><span class="book-card-author">Matthew Walker (2017)</span></div>
+          <p>慢波深睡巩固、REM 跨界洞察与海马体容量保护。</p>
+        </div>
+        <div class="book-card">
+          <div class="book-card-top"><span class="book-card-title">02 · 《Peak》刻意练习</span><span class="book-card-author">Ericsson &amp; Pool (2016)</span></div>
+          <p>刻意练习、心理表征以及破除“一万小时”迷思。</p>
+        </div>
+        <div class="book-card">
+          <div class="book-card-top"><span class="book-card-title">08 · 《Range》通才</span><span class="book-card-author">David Epstein (2019)</span></div>
+          <p>交错训练、广度采样与跨领域迁移优势。</p>
+        </div>
+        <div class="book-card">
+          <div class="book-card-top"><span class="book-card-title">03 · 《A Mind for Numbers》学习之道</span><span class="book-card-author">Barbara Oakley (2014)</span></div>
+          <p>工作记忆、组块化以及专注模式与发散模式切换。</p>
+        </div>
+        <div class="book-card">
+          <div class="book-card-top"><span class="book-card-title">09 · 《How We Learn》精准学习</span><span class="book-card-author">Stanislas Dehaene (2020)</span></div>
+          <p>神经可塑性四大支柱：注意、主动参与、错误反馈、睡眠。</p>
+        </div>
+        <div class="book-card">
+          <div class="book-card-top"><span class="book-card-title">04 · 《Ultralearning》超速学习</span><span class="book-card-author">Scott H. Young (2019)</span></div>
+          <p>元学习地图、直接性原则与高强度自学冲刺。</p>
+        </div>
+        <div class="book-card">
+          <div class="book-card-top"><span class="book-card-title">10 · 《Dopamine Nation》多巴胺国度</span><span class="book-card-author">Anna Lembke (2021)</span></div>
+          <p>张力/相位多巴胺平衡，戒除廉价即时刺激。</p>
+        </div>
+        <div class="book-card">
+          <div class="book-card-top"><span class="book-card-title">05 · 《The Art of Learning》学习的艺术</span><span class="book-card-author">Josh Waitzkin (2007)</span></div>
+          <p>画更小的圆、微观精通与巅峰表现心流。</p>
+        </div>
+        <div class="book-card">
+          <div class="book-card-top"><span class="book-card-title">11 · 《Thinking, Fast and Slow》思考，快与慢</span><span class="book-card-author">Daniel Kahneman (2011)</span></div>
+          <p>系统 2 刻意规则如何编译成系统 1 快速直觉。</p>
+        </div>
+        <div class="book-card">
+          <div class="book-card-top"><span class="book-card-title">06 · 《Deep Work》深度工作</span><span class="book-card-author">Cal Newport (2016)</span></div>
+          <p>注意力残留、认知深度与无干扰专注系统。</p>
+        </div>
+        <div class="book-card">
+          <div class="book-card-top"><span class="book-card-title">12 · 《Multimedia Learning》多媒体学习</span><span class="book-card-author">Richard E. Mayer (2020)</span></div>
+          <p>双重编码与图文视觉-语言图式构建。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Rules Summary -->
+    <section class="summary" id="rules">
+      <h2>核心行动法则速览（12 条即刻执行）</h2>
+      <ol class="rules-list">
+        <li><span class="r-num">01</span><span class="r-topic">停止认知表演</span><span class="r-desc">划荧光笔与重读 3 遍在 30 天内只留 9%–13%；把看书看课当零学分准备。</span></li>
+        <li><span class="r-num">02</span><span class="r-topic">先拆 20% 核心</span><span class="r-desc">用 10% 预算画清 DiSSS 地图，第 0 天砍掉教程地狱，从第 1 天直接造真实作品。</span></li>
+        <li><span class="r-num">03</span><span class="r-topic">守住 4 槽内存</span><span class="r-desc">单标签页 + 手机放去另一间房；给反复出现的模式起名字，做 3→1 组块压缩。</span></li>
+        <li><span class="r-num">04</span><span class="r-topic">5 分钟白纸协议</span><span class="r-desc">学完即合上资料默写架构与公式，卡壳后再用红笔标缺口并当场重测。</span></li>
+        <li><span class="r-num">05</span><span class="r-topic">接入 FSRS-5</span><span class="r-desc">一卡一原子概念，只在真正理解后制卡；让算法在 90% 临界点触发复习。</span></li>
+        <li><span class="r-num">06</span><span class="r-topic">费曼同心压缩</span><span class="r-desc">剥离黑话 → 画图暴露空白箭头 → 3 句话讲给 12 岁孩子 → 压缩成自动本能。</span></li>
+        <li><span class="r-num">07</span><span class="r-topic">打乱顺序交错练</span><span class="r-desc">放弃 AAABBB 孤岛刷题，用 ABCBCACBA 混排逼大脑学会“识别题型选工具”。</span></li>
+        <li><span class="r-num">08</span><span class="r-topic">60 秒双编码草图</span><span class="r-desc">每读完一章必画一张丑但有结构关系的空间图，激活语言 + 视觉双提取通道。</span></li>
+        <li><span class="r-num">09</span><span class="r-topic">AI 当红队不当枪手</span><span class="r-desc">先离线产出初稿，再用苏格拉底提示词让 AI 不断抛反例、打分、追问至 9/10。</span></li>
+        <li><span class="r-num">10</span><span class="r-topic">瞄准 85% 甜点区</span><span class="r-desc">把训练错误率稳定控制在约 15.87%，并挂上 60 秒内可见结果的客观验证器。</span></li>
+        <li><span class="r-num">11</span><span class="r-topic">90 分钟波浪推进</span><span class="r-desc">遵循 BRAC 周期，每 90 分钟专注配 20 分钟 NSDR 或散步；晨间头 90 分钟不碰手机。</span></li>
+        <li><span class="r-num">12</span><span class="r-topic">微休息 + 深睡保存</span><span class="r-desc">练习中每 2 分钟闭眼静坐 10 秒触发 20 倍速回放，晚上睡足让 SWS 与 REM 写入新皮层。</span></li>
+      </ol>
+    </section>
+
+    <!-- Originals -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（15 张，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure><img src="./images/01_Ha7bIUMaAAACYpZ.jpg" alt="Page 1 Cover" loading="lazy"><figcaption>第 1 页：封面《Learn Anything F*cking Fast》</figcaption></figure>
+        <figure><img src="./images/02_Ha7bJgUakAAx-q8.jpg" alt="Page 2 Ch 00" loading="lazy"><figcaption>第 2 页：Ch 00 四支柱学习操作系统（Fig 01）</figcaption></figure>
+        <figure><img src="./images/03_Ha7bKjyawAADx6k.jpg" alt="Page 3 Ch 01" loading="lazy"><figcaption>第 3 页：Ch 01 保留率热力图与测试效应（Fig 02）</figcaption></figure>
+        <figure><img src="./images/04_Ha7bLrUbYAAyzOu.jpg" alt="Page 4 Ch 02" loading="lazy"><figcaption>第 4 页：Ch 02 80/20 帕累托树图与 DiSSS（Fig 03）</figcaption></figure>
+        <figure><img src="./images/05_Ha7bMz2bgAAeJ0d.jpg" alt="Page 5 Ch 03" loading="lazy"><figcaption>第 5 页：Ch 03 工作记忆 4 槽碰撞与组块（Fig 04）</figcaption></figure>
+        <figure><img src="./images/06_Ha7bN2obMAADuPX.jpg" alt="Page 6 Ch 04" loading="lazy"><figcaption>第 6 页：Ch 04 主动回忆与髓鞘回路（Fig 05）</figcaption></figure>
+        <figure><img src="./images/07_Ha7bO3raUAAeXAV.jpg" alt="Page 7 Ch 05" loading="lazy"><figcaption>第 7 页：Ch 05 FSRS-5 锯齿曲线（Fig 06）</figcaption></figure>
+        <figure><img src="./images/08_Ha7bQAdb0AATGBt.jpg" alt="Page 8 Ch 06" loading="lazy"><figcaption>第 8 页：Ch 06 费曼压缩四层同心圆（Fig 07）</figcaption></figure>
+        <figure><img src="./images/09_Ha7bRDwa8AA4njD.jpg" alt="Page 9 Ch 07" loading="lazy"><figcaption>第 9 页：Ch 07 交错粒子碰撞场（Fig 08）</figcaption></figure>
+        <figure><img src="./images/10_Ha7bSQIasAIlF2C.jpg" alt="Page 10 Ch 08" loading="lazy"><figcaption>第 10 页：Ch 08 双重编码桥接晶格（Fig 09）</figcaption></figure>
+        <figure><img src="./images/11_Ha7bTVTbwAAzsxT.jpg" alt="Page 11 Ch 09" loading="lazy"><figcaption>第 11 页：Ch 09 AI 苏格拉底红队擂台（Fig 10）</figcaption></figure>
+        <figure><img src="./images/12_Ha7bUh6bsAA0HnF.jpg" alt="Page 12 Ch 10" loading="lazy"><figcaption>第 12 页：Ch 10 刻意练习 85% 倒 U 曲线（Fig 11）</figcaption></figure>
+        <figure><img src="./images/13_Ha7bVp1aMAA5vPn.jpg" alt="Page 13 Ch 11" loading="lazy"><figcaption>第 13 页：Ch 11 超昼夜节律与多巴胺（Fig 12）</figcaption></figure>
+        <figure><img src="./images/14_Ha7bXDTaAAAs1LP.jpg" alt="Page 14 Ch 12" loading="lazy"><figcaption>第 14 页：Ch 12 24 小时极坐标睡眠巩固（Fig 13）</figcaption></figure>
+        <figure><img src="./images/15_Ha7bYVoaEAAPV4z.jpg" alt="Page 15 Ch 13" loading="lazy"><figcaption>第 15 页：Ch 13 30 天冲刺甘特图与 12 本书单（Fig 14）</figcaption></figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 Abhishek（@Avishekk_）《Learn Anything F*cking Fast》（2027 Edition）15 页图文手册 · 本地离线可阅
+    </footer>
+  </main>
+
+  <script>
+    function copyPrompt(id, btn) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      navigator.clipboard.writeText(el.innerText).then(function () {
+        var old = btn.textContent;
+        btn.textContent = "已复制 ✓";
+        setTimeout(function () { btn.textContent = old; }, 1600);
+      });
+    }
+  </script>
+</body>
+</html>
