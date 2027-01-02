@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>后端工程十大原则：《Better Designs in Backend Engineering》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --accent-red-light: #9e2a25;
+      --accent-red-dark: #e86a60;
+      --accent-red-soft-light: rgba(158, 42, 37, 0.08);
+      --accent-red-soft-dark: rgba(232, 106, 96, 0.14);
+      --ok-light: #1f6f4a;
+      --ok-dark: #5dc493;
+      --ok-soft-light: rgba(31, 111, 74, 0.08);
+      --ok-soft-dark: rgba(93, 196, 147, 0.14);
+      --ink-light: #1e1c1a;
+      --ink-dark: #ece8e1;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --accent-red: var(--accent-red-light);
+      --accent-red-soft: var(--accent-red-soft-light);
+      --ok: var(--ok-light);
+      --ok-soft: var(--ok-soft-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-red-soft: var(--accent-red-soft-dark);
+        --ok: var(--ok-dark);
+        --ok-soft: var(--ok-soft-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-red-soft: light-dark(var(--accent-red-soft-light), var(--accent-red-soft-dark));
+        --ok: light-dark(var(--ok-light), var(--ok-dark));
+        --ok-soft: light-dark(var(--ok-soft-light), var(--ok-soft-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; accent-color: var(--accent-red); }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.76;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 84px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    .breadcrumb:hover { color: var(--accent-red); text-decoration: underline; }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 26px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 5px 22px rgba(0, 0, 0, 0.04);
+    }
+    .hero-cover {
+      width: 170px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.28;
+    }
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .hero-meta a { color: var(--accent-red); text-decoration: none; }
+    .hero-meta a:hover { text-decoration: underline; }
+
+    /* Intro */
+    .intro-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-red);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      font-size: 15.2px;
+    }
+    .intro-card p { margin: 0 0 8px; }
+    .intro-card p:last-child { margin-bottom: 0; }
+
+    /* TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 26px;
+    }
+    .toc-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc-grid a {
+      display: flex;
+      gap: 10px;
+      padding: 5px 0;
+      font-size: 14px;
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--border);
+    }
+    .toc-grid a:hover { color: var(--accent-red); }
+    .toc-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent-red);
+      min-width: 24px;
+    }
+
+    /* Section Card */
+    .sec-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 3px 16px rgba(0, 0, 0, 0.03);
+      scroll-margin-top: 20px;
+    }
+    .sec-header {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 10px;
+    }
+    .sec-num {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--accent-red);
+      line-height: 1;
+    }
+    .sec-heading { flex: 1; }
+    .sec-heading h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 23px;
+      line-height: 1.28;
+    }
+    .sec-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .page-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 9px;
+      white-space: nowrap;
+    }
+    .sec-lead {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin: 0 0 16px;
+    }
+
+    /* Diagram Panel */
+    .diagram-panel {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px 12px;
+      margin-bottom: 14px;
+    }
+    .diagram-panel.bad {
+      border-left: 3.5px solid var(--accent-red);
+    }
+    .diagram-panel.good {
+      border-left: 3.5px solid var(--ok);
+    }
+    .diagram-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      color: var(--text);
+    }
+    .diagram-panel.bad .diagram-title { color: var(--accent-red); }
+    .diagram-panel.good .diagram-title { color: var(--ok); }
+    .diagram-panel svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Two-column How It Works / Key Rules */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .col-block h3 {
+      margin: 0 0 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+    }
+    .col-block p {
+      margin: 0;
+      font-size: 14.4px;
+      line-height: 1.72;
+      color: var(--text);
+    }
+    .col-block ol {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 14.4px;
+      line-height: 1.68;
+    }
+    .col-block li + li { margin-top: 6px; }
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+    }
+
+    /* Cheat Sheet Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table.cheat {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.2px;
+    }
+    table.cheat th {
+      text-align: left;
+      padding: 10px 14px;
+      background: var(--surface-muted);
+      border-bottom: 2px solid var(--ink);
+      font-weight: 700;
+      font-size: 13.2px;
+    }
+    table.cheat td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    table.cheat tr:last-child td { border-bottom: none; }
+    table.cheat td.win { color: var(--ok); font-weight: 600; }
+
+    /* Golden Rule */
+    .golden-rule {
+      background: var(--accent-red-soft);
+      border: 1.5px solid var(--accent-red);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-top: 20px;
+    }
+    .golden-rule .gr-label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 6px;
+    }
+    .golden-rule p {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--text);
+    }
+
+    /* Cross-links */
+    .related-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .related-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .related-links a:hover { border-color: var(--accent-red); color: var(--accent-red); }
+
+    /* Originals */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-top: 24px;
+    }
+    details.originals summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.originals summary::-webkit-details-marker { display: none; }
+    details.originals summary::after {
+      content: "展开查看 ▾";
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--accent-red);
+    }
+    details.originals[open] summary::after { content: "收起 ▴"; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .gallery-grid figure {
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-muted);
+    }
+    .gallery-grid img { width: 100%; display: block; }
+    .gallery-grid figcaption {
+      padding: 6px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-cover { width: 140px; }
+      .toc-grid, .two-col { grid-template-columns: 1fr; }
+      .sec-card { padding: 20px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="breadcrumb" href="../index.html">← 返回精选图文读书笔记书架</a>
+
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_Ha9jVJSbIAA8dmk.jpg" alt="Better Designs in Backend Engineering 封面">
+      <div>
+        <div class="hero-kicker">系统设计与后端架构 · 图解手册</div>
+        <h1>后端工程十大原则</h1>
+        <p class="hero-subtitle">Better Designs in Backend Engineering —— 构建有弹性、可扩展、易维护后端系统的视觉化实战指南。</p>
+        <div class="hero-meta">
+          <span>作者：<strong>Waleed</strong>（@waleed_ahmed_15）</span>
+          <span>日期：2027-01-02</span>
+          <span>篇幅：10 大原则 · 16 幅 SVG · 10 张原图</span>
+          <span><a href="https://x.com/waleed_ahmed_15/status/2139037580410986767" target="_blank" rel="noopener">查看 X 原帖 ↗</a></span>
+        </div>
+      </div>
+    </header>
+
+    <section class="intro-card">
+      <p><strong>为什么重要（Why It Matters）：</strong>优秀的后端系统从第一天起就默认<strong>网络会丢包、流量会突刺、依赖会变慢</strong>。干净的架构设计用来隔离故障、杜绝数据损坏，并在规模膨胀后依然保持可预测的延迟。</p>
+      <p><strong>五层全景：</strong>边缘与 API 契约 → 无状态计算与扩缩容 → 数据与存储建模 → 异步消息与队列 → 韧性与可观测性。</p>
+    </section>
+
+    <!-- Overview 5-Layer SVG -->
+    <div class="diagram-panel" style="margin-bottom:24px;">
+      <div class="diagram-title">后端工程五层架构分层图（封面全景）</div>
+      <svg viewBox="0 0 760 326" role="img" aria-label="后端工程五层架构">
+        <defs>
+          <marker id="arrDown" viewBox="0 0 10 10" refX="5" refY="8" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M1 1 L5 9 L9 1 Z" fill="var(--text-muted)"/>
+          </marker>
+        </defs>
+        <rect x="130" y="6" width="500" height="48" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+        <text x="380" y="27" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--text)">1. 边缘网关与 API 契约（Edge &amp; API Contracts）</text>
+        <text x="380" y="45" text-anchor="middle" font-size="12" fill="var(--text-muted)">幂等性 · 限流 · 版本控制</text>
+        <line x1="380" y1="54" x2="380" y2="70" stroke="var(--text-muted)" stroke-width="1.8" marker-end="url(#arrDown)"/>
+
+        <rect x="130" y="72" width="500" height="48" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+        <text x="380" y="93" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--text)">2. 无状态计算与扩缩容（Stateless Compute &amp; Scaling）</text>
+        <text x="380" y="111" text-anchor="middle" font-size="12" fill="var(--text-muted)">水平副本 · 有界并发</text>
+        <line x1="380" y1="120" x2="380" y2="136" stroke="var(--text-muted)" stroke-width="1.8" marker-end="url(#arrDown)"/>
+
+        <rect x="130" y="138" width="500" height="48" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+        <text x="380" y="159" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--text)">3. 数据与存储建模（Data &amp; Storage Modeling）</text>
+        <text x="380" y="177" text-anchor="middle" font-size="12" fill="var(--text-muted)">联合索引 · 游标分页 · 缓存</text>
+        <line x1="380" y1="186" x2="380" y2="202" stroke="var(--text-muted)" stroke-width="1.8" marker-end="url(#arrDown)"/>
+
+        <rect x="130" y="204" width="500" height="48" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+        <text x="380" y="225" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--text)">4. 异步消息与队列（Async Messaging &amp; Queues）</text>
+        <text x="380" y="243" text-anchor="middle" font-size="12" fill="var(--text-muted)">事务性发件箱 · 背压 · 死信队列（DLQ）</text>
+        <line x1="380" y1="252" x2="380" y2="268" stroke="var(--text-muted)" stroke-width="1.8" marker-end="url(#arrDown)"/>
+
+        <rect x="130" y="270" width="500" height="48" rx="10" fill="var(--accent-red-soft)" stroke="var(--accent-red)" stroke-width="1.8"/>
+        <text x="380" y="291" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--accent-red)">5. 韧性与可观测性（Resilience &amp; Observability）</text>
+        <text x="380" y="309" text-anchor="middle" font-size="12" fill="var(--text-muted)">超时控制 · 熔断器 · 分布式链路追踪</text>
+      </svg>
+    </div>
+
+    <nav class="toc" aria-label="目录导航">
+      <div class="toc-title">十大原则速览导航</div>
+      <ul class="toc-grid">
+        <li><a href="#p1"><span class="toc-num">01</span>幂等性与安全重试</a></li>
+        <li><a href="#p6"><span class="toc-num">06</span>联合索引与游标分页</a></li>
+        <li><a href="#p2"><span class="toc-num">02</span>事务性发件箱（Outbox）</a></li>
+        <li><a href="#p7"><span class="toc-num">07</span>异步队列与死信队列（DLQ）</a></li>
+        <li><a href="#p3"><span class="toc-num">03</span>缓存与击穿雪崩控制</a></li>
+        <li><a href="#p8"><span class="toc-num">08</span>无状态架构与优雅停机</a></li>
+        <li><a href="#p4"><span class="toc-num">04</span>限流与过载降级</a></li>
+        <li><a href="#p9"><span class="toc-num">09</span>可观测性三支柱（Logs/Metrics/Traces）</a></li>
+        <li><a href="#p5"><span class="toc-num">05</span>超时与熔断器</a></li>
+        <li><a href="#p10"><span class="toc-num">10</span>后端设计速查表与黄金法则</a></li>
+      </ul>
+    </nav>
+
+    <!-- Principle 1 -->
+    <article class="sec-card" id="p1">
+      <div class="sec-header">
+        <div class="sec-num">01</div>
+        <div class="sec-heading">
+          <h2>幂等性与安全重试</h2>
+          <div class="sec-en">Idempotency &amp; Safe Retries</div>
+        </div>
+        <span class="page-tag">02 / 10</span>
+      </div>
+      <p class="sec-lead">让写请求在网络故障下可以安全地反复重试。</p>
+
+      <div class="diagram-panel bad">
+        <div class="diagram-title">第 1 次尝试：首次写入（事务提交后网络超时丢包）</div>
+        <svg viewBox="0 0 780 124" role="img" aria-label="首次写入超时丢包">
+          <defs>
+            <marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M1 1 L9 5 L1 9 Z" fill="var(--ink)"/>
+            </marker>
+          </defs>
+          <rect x="14" y="16" width="150" height="58" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="89" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">客户端</text>
+          <text x="89" y="60" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">Key: k_9f2a</text>
+
+          <line x1="164" y1="45" x2="196" y2="45" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ar1)"/>
+
+          <rect x="200" y="16" width="128" height="58" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="264" y="50" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">API 服务</text>
+
+          <line x1="328" y1="45" x2="360" y2="45" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ar1)"/>
+
+          <rect x="364" y="16" width="192" height="58" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="460" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">幂等存储表</text>
+          <text x="460" y="60" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">Key 不存在 → 加锁占位</text>
+
+          <line x1="556" y1="45" x2="588" y2="45" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ar1)"/>
+
+          <rect x="592" y="16" width="174" height="58" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="679" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">扣款入库 + 保存结果</text>
+          <text x="679" y="60" text-anchor="middle" font-size="11.5" fill="var(--ok)">DB 已提交 ✓</text>
+
+          <path d="M679 74 L679 102 L89 102 L89 77" fill="none" stroke="var(--accent-red)" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#ar1)"/>
+          <rect x="280" y="90" width="212" height="22" fill="var(--surface-muted)"/>
+          <text x="386" y="106" text-anchor="middle" font-size="12" font-weight="600" fill="var(--accent-red)">响应丢失（网络超时 Timeout）</text>
+        </svg>
+      </div>
+
+      <div class="diagram-panel good">
+        <div class="diagram-title">第 2 次尝试：客户端携带同一 Key（k_9f2a）安全重试</div>
+        <svg viewBox="0 0 780 120" role="img" aria-label="重试命中幂等键直接返回缓存结果">
+          <rect x="74" y="14" width="166" height="56" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="157" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">客户端重试</text>
+          <text x="157" y="57" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">Key: k_9f2a</text>
+
+          <line x1="240" y1="42" x2="294" y2="42" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ar1)"/>
+
+          <rect x="298" y="14" width="144" height="56" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="370" y="47" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">API 服务</text>
+
+          <line x1="442" y1="42" x2="496" y2="42" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ar1)"/>
+
+          <rect x="500" y="14" width="206" height="56" rx="8" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.6"/>
+          <text x="603" y="38" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ok)">幂等存储表</text>
+          <text x="603" y="57" text-anchor="middle" font-size="11.5" fill="var(--text)">命中 Key！跳过 DB 写入</text>
+
+          <path d="M603 70 L603 96 L157 96 L157 73" fill="none" stroke="var(--ok)" stroke-width="2" marker-end="url(#ar1)"/>
+          <rect x="255" y="83" width="252" height="24" fill="var(--surface-muted)"/>
+          <text x="381" y="99" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ok)">返回已缓存的 200 OK（零重复扣款）</text>
+        </svg>
+      </div>
+
+      <div class="two-col">
+        <div class="col-block">
+          <h3>原理解析（How It Works）</h3>
+          <p>网络完全可能在服务端已完成工作后才丢弃响应。没有幂等保护，客户端重试就会制造重复订单或双倍扣款。把客户端生成的幂等键与响应结果一并落库，能让服务端在重试时安全地重放完全一致的结果。</p>
+        </div>
+        <div class="col-block">
+          <h3>核心规则（Key Rules）</h3>
+          <ol>
+            <li>所有支付与核心写接口强制要求 <code>Idempotency-Key</code> 请求头。</li>
+            <li>在同一个原子事务内持久化幂等键、请求体哈希（payload hash）与执行结果。</li>
+            <li>客户端重试必须结合<strong>指数退避 + 随机抖动（exponential backoff + jitter）</strong>。</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <!-- Principle 2 -->
+    <article class="sec-card" id="p2">
+      <div class="sec-header">
+        <div class="sec-num">02</div>
+        <div class="sec-heading">
+          <h2>事务性发件箱（Outbox）</h2>
+          <div class="sec-en">The Transactional Outbox</div>
+        </div>
+        <span class="page-tag">03 / 10</span>
+      </div>
+      <p class="sec-lead">彻底消除数据库与消息队列之间的「双写一致性」Bug。</p>
+
+      <div class="diagram-panel bad">
+        <div class="diagram-title">错误做法：双写（存在部分失败风险）</div>
+        <svg viewBox="0 0 760 128" role="img" aria-label="双写导致消息丢失">
+          <rect x="24" y="34" width="166" height="58" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="107" y="68" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">订单服务</text>
+
+          <line x1="190" y1="50" x2="532" y2="30" stroke="var(--ok)" stroke-width="2" marker-end="url(#ar1)"/>
+          <text x="360" y="29" text-anchor="middle" font-size="12.5" fill="var(--ok)">1. 提交订单 ✓</text>
+
+          <rect x="536" y="8" width="198" height="48" rx="8" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.5"/>
+          <text x="635" y="29" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">PostgreSQL</text>
+          <text x="635" y="47" text-anchor="middle" font-size="11.5" fill="var(--ok)">写入成功</text>
+
+          <line x1="190" y1="78" x2="532" y2="98" stroke="var(--accent-red)" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar1)"/>
+          <text x="360" y="109" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">2. 发布事件 ⚡ [进程崩溃！]</text>
+
+          <rect x="536" y="72" width="198" height="48" rx="8" fill="var(--accent-red-soft)" stroke="var(--accent-red)" stroke-width="1.5"/>
+          <text x="635" y="93" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">Kafka / Broker</text>
+          <text x="635" y="111" text-anchor="middle" font-size="11.5" fill="var(--accent-red)">事件永久丢失</text>
+        </svg>
+      </div>
+
+      <div class="diagram-panel good">
+        <div class="diagram-title">正确做法：事务性发件箱（原子性保证）</div>
+        <svg viewBox="0 0 760 116" role="img" aria-label="事务性发件箱保证原子发布">
+          <rect x="14" y="30" width="106" height="56" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="67" y="63" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">订单服务</text>
+
+          <line x1="120" y1="58" x2="144" y2="58" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ar1)"/>
+
+          <rect x="148" y="10" width="268" height="96" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.8"/>
+          <text x="282" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ok)">同一个数据库 ACID 事务</text>
+          <rect x="160" y="42" width="114" height="50" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+          <text x="217" y="63" text-anchor="middle" font-size="11.5" font-family="var(--font-mono)" fill="var(--text)">INSERT</text>
+          <text x="217" y="80" text-anchor="middle" font-size="11.5" font-family="var(--font-mono)" fill="var(--text)">orders</text>
+
+          <rect x="288" y="42" width="116" height="50" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.3"/>
+          <text x="346" y="63" text-anchor="middle" font-size="11.5" font-family="var(--font-mono)" fill="var(--text)">INSERT</text>
+          <text x="346" y="80" text-anchor="middle" font-size="11.5" font-family="var(--font-mono)" fill="var(--text)">outbox_events</text>
+
+          <line x1="416" y1="58" x2="440" y2="58" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ar1)"/>
+
+          <rect x="444" y="24" width="142" height="68" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="515" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Relay / CDC</text>
+          <text x="515" y="70" text-anchor="middle" font-size="11" fill="var(--text-muted)">轮询或读取 WAL</text>
+
+          <line x1="586" y1="58" x2="610" y2="58" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ar1)"/>
+
+          <rect x="614" y="24" width="134" height="68" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="681" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Kafka / Broker</text>
+          <text x="681" y="70" text-anchor="middle" font-size="11" fill="var(--ok)">至少一次投递</text>
+        </svg>
+      </div>
+
+      <div class="two-col">
+        <div class="col-block">
+          <h3>原理解析（How It Works）</h3>
+          <p>分别向数据库和消息队列写入天生不是原子的——只要进程在两次写入之间崩溃，上下游状态就会分叉漂移。把业务状态变更和待发事件写进<strong>同一条数据库事务</strong>，就能从根上保证事件永不丢失。</p>
+        </div>
+        <div class="col-block">
+          <h3>核心规则（Key Rules）</h3>
+          <ol>
+            <li>在同一个 ACID 事务内同时插入领域数据变更与 <code>outbox_events</code> 行。</li>
+            <li>通过监听数据库 WAL（CDC）或定时轮询 outbox 表来可靠发布消息。</li>
+            <li>把下游消费者做成<strong>幂等</strong>的，以安全处理「至少一次（at-least-once）」投递。</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <!-- Principle 3 -->
+    <article class="sec-card" id="p3">
+      <div class="sec-header">
+        <div class="sec-num">03</div>
+        <div class="sec-heading">
+          <h2>缓存与击穿雪崩控制</h2>
+          <div class="sec-en">Caching &amp; Stampede Control</div>
+        </div>
+        <span class="page-tag">04 / 10</span>
+      </div>
+      <p class="sec-lead">在不触发「惊群击穿」和过期风暴的前提下横向扩展读能力。</p>
+
+      <div class="diagram-panel bad">
+        <div class="diagram-title">错误做法：缓存击穿 / 惊群效应（Thundering Herd）</div>
+        <svg viewBox="0 0 760 120" role="img" aria-label="1000个并发请求同时打爆主数据库">
+          <rect x="30" y="30" width="184" height="58" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="122" y="54" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">1,000 个并发请求</text>
+          <text x="122" y="74" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">同时涌入</text>
+
+          <line x1="214" y1="59" x2="262" y2="59" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ar1)"/>
+
+          <rect x="266" y="30" width="180" height="58" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="356" y="54" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">热点 Key 过期</text>
+          <text x="356" y="74" text-anchor="middle" font-size="11.5" fill="var(--accent-red)">Cache Miss</text>
+
+          <!-- Burst arrows -->
+          <g stroke="var(--accent-red)" stroke-width="1.8" marker-end="url(#ar1)">
+            <line x1="446" y1="44" x2="520" y2="28"/>
+            <line x1="446" y1="50" x2="520" y2="42"/>
+            <line x1="446" y1="56" x2="520" y2="56"/>
+            <line x1="446" y1="62" x2="520" y2="70"/>
+            <line x1="446" y1="68" x2="520" y2="84"/>
+            <line x1="446" y1="74" x2="520" y2="98"/>
+          </g>
+
+          <rect x="526" y="20" width="204" height="82" rx="8" fill="var(--accent-red-soft)" stroke="var(--accent-red)" stroke-width="1.8"/>
+          <text x="628" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-red)">主数据库</text>
+          <text x="628" y="78" text-anchor="middle" font-size="12" fill="var(--text)">CPU 100% → 彻底雪崩</text>
+        </svg>
+      </div>
+
+      <div class="diagram-panel good">
+        <div class="diagram-title">正确做法：Single-Flight 请求合并（Request Coalescing）</div>
+        <svg viewBox="0 0 760 138" role="img" aria-label="Single-Flight 锁只允许1个领头查询">
+          <rect x="16" y="16" width="166" height="56" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="99" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">1,000 个并发请求</text>
+          <text x="99" y="59" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">同时访问热点 Key</text>
+
+          <line x1="182" y1="44" x2="220" y2="44" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ar1)"/>
+
+          <rect x="224" y="16" width="150" height="56" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="299" y="49" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">热点 Key 过期</text>
+
+          <line x1="374" y1="44" x2="412" y2="44" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ar1)"/>
+
+          <rect x="416" y="16" width="218" height="56" rx="8" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.6"/>
+          <text x="525" y="39" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ok)">Single-Flight 锁</text>
+          <text x="525" y="58" text-anchor="middle" font-size="11.5" fill="var(--text)">1 个领头回源，999 个等待复用</text>
+
+          <line x1="634" y1="44" x2="670" y2="44" stroke="var(--ok)" stroke-width="2"/>
+          <line x1="670" y1="44" x2="670" y2="74" stroke="var(--ok)" stroke-width="2" marker-end="url(#ar1)"/>
+          <text x="694" y="64" font-size="11.5" font-weight="700" fill="var(--ok)">仅 1 次查询</text>
+
+          <rect x="520" y="78" width="186" height="48" rx="8" fill="var(--surface)" stroke="var(--ok)" stroke-width="1.6"/>
+          <text x="613" y="99" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">主数据库</text>
+          <text x="613" y="116" text-anchor="middle" font-size="11.5" fill="var(--ok)">健康稳定 ✓</text>
+
+          <path d="M520 102 L99 102 L99 75" fill="none" stroke="var(--ok)" stroke-width="2" marker-end="url(#ar1)"/>
+          <text x="310" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ok)">回填缓存 + TTL 随机抖动 → 服务全部 1,000 请求</text>
+        </svg>
+      </div>
+
+      <div class="two-col">
+        <div class="col-block">
+          <h3>原理解析（How It Works）</h3>
+          <p>当热门缓存 Key 过期瞬间，成千上万个并发请求同时未命中并直击数据库。请求合并（request coalescing）只放行 1 个工作线程去回源计算，其余 999 个共享结果；TTL 随机抖动则打散过期时间，防止缓存集体失效。</p>
+        </div>
+        <div class="col-block">
+          <h3>核心规则（Key Rules）</h3>
+          <ol>
+            <li>用 <strong>single-flight 锁</strong>把同一 Key 的并发未命中合并为单次回源。</li>
+            <li>为所有 TTL 叠加 <strong>±15% 随机抖动（jitter）</strong>，错开过期峰值。</li>
+            <li>对允许轻微延迟的热点读数据启用 <strong>stale-while-revalidate</strong>（先返回旧值再异步刷新）。</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <!-- Principle 4 -->
+    <article class="sec-card" id="p4">
+      <div class="sec-header">
+        <div class="sec-num">04</div>
+        <div class="sec-heading">
+          <h2>限流与过载降级</h2>
+          <div class="sec-en">Rate Limiting &amp; Load Shedding</div>
+        </div>
+        <span class="page-tag">05 / 10</span>
+      </div>
+      <p class="sec-lead">在流量尖峰拖垮全局之前，主动施加背压保护核心链路。</p>
+
+      <div class="diagram-panel">
+        <div class="diagram-title">三层过载保护流水线（3-Layer Overload Protection Pipeline）</div>
+        <svg viewBox="0 0 760 128" role="img" aria-label="令牌桶限流、有界队列、优先级丢弃三层保护">
+          <rect x="10" y="16" width="108" height="54" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="64" y="48" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">流量尖峰</text>
+          <line x1="118" y1="43" x2="140" y2="43" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ar1)"/>
+
+          <rect x="144" y="16" width="144" height="54" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="216" y="39" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">1. 令牌桶限流器</text>
+          <text x="216" y="57" text-anchor="middle" font-size="11" fill="var(--text-muted)">Token Bucket</text>
+          <line x1="216" y1="70" x2="216" y2="94" stroke="var(--accent-red)" stroke-width="1.8" marker-end="url(#ar1)"/>
+          <text x="216" y="112" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">拒绝超额 → 429</text>
+          <line x1="288" y1="43" x2="310" y2="43" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ar1)"/>
+
+          <rect x="314" y="16" width="132" height="54" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="380" y="39" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">2. 有界队列</text>
+          <text x="380" y="57" text-anchor="middle" font-size="11" fill="var(--text-muted)">固定最大深度</text>
+          <line x1="446" y1="43" x2="468" y2="43" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ar1)"/>
+
+          <rect x="472" y="16" width="142" height="54" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="543" y="39" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">3. 优先级降级器</text>
+          <text x="543" y="57" text-anchor="middle" font-size="11" fill="var(--text-muted)">Priority Load Shedder</text>
+          <line x1="543" y1="70" x2="543" y2="94" stroke="var(--accent-red)" stroke-width="1.8" marker-end="url(#ar1)"/>
+          <text x="543" y="112" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">丢弃低优先级 → 503</text>
+          <line x1="614" y1="43" x2="636" y2="43" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ar1)"/>
+
+          <rect x="640" y="16" width="110" height="54" rx="8" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.6"/>
+          <text x="695" y="39" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ok)">工作线程池</text>
+          <text x="695" y="57" text-anchor="middle" font-size="11" fill="var(--text)">延迟稳定</text>
+        </svg>
+      </div>
+
+      <div class="diagram-panel">
+        <div class="diagram-title">3 倍负载下的队列行为对比（Queue Behavior Under 3x Load）</div>
+        <svg viewBox="0 0 760 194" role="img" aria-label="无界队列延迟爆炸与有界队列平稳P99对比">
+          <!-- Grid -->
+          <g stroke="var(--border)" stroke-width="1">
+            <line x1="72" y1="30" x2="720" y2="30"/>
+            <line x1="72" y1="70" x2="720" y2="70"/>
+            <line x1="72" y1="110" x2="720" y2="110"/>
+          </g>
+          <!-- Axes -->
+          <line x1="72" y1="154" x2="724" y2="154" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ar1)"/>
+          <line x1="72" y1="154" x2="72" y2="18" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ar1)"/>
+          <text x="396" y="180" text-anchor="middle" font-size="12.5" fill="var(--text-muted)">输入负载（Incoming Load）</text>
+          <text x="26" y="90" text-anchor="middle" font-size="12.5" fill="var(--text-muted)" transform="rotate(-90 26 90)">P99 延迟</text>
+
+          <!-- Unbounded curve -->
+          <path d="M76 146 Q250 144 295 100 T336 22" fill="none" stroke="var(--accent-red)" stroke-width="3" stroke-dasharray="7 5"/>
+          <text x="352" y="34" font-size="13" font-weight="700" fill="var(--accent-red)">无界队列（Unbounded Queue）</text>
+          <text x="352" y="52" font-size="12" fill="var(--text-muted)">延迟指数爆炸 → 内存耗尽 OOM</text>
+
+          <!-- Bounded curve -->
+          <path d="M76 146 Q220 130 340 128 L712 128" fill="none" stroke="var(--ok)" stroke-width="3"/>
+          <text x="515" y="114" font-size="13" font-weight="700" fill="var(--ok)">有界队列 + 主动降级（Bounded + Shedding）</text>
+          <text x="515" y="144" font-size="12" fill="var(--text-muted)">已接纳请求保持健康 P99</text>
+        </svg>
+      </div>
+
+      <div class="two-col">
+        <div class="col-block">
+          <h3>原理解析（How It Works）</h3>
+          <p>无界队列会把短暂的流量尖峰放大成数分钟的排队超时，最终耗尽内存并杀死所有请求。及早限制并发并丢弃低优先级流量，才能保住核心接口对正常用户的快速响应。</p>
+        </div>
+        <div class="col-block">
+          <h3>核心规则（Key Rules）</h3>
+          <ol>
+            <li>在边缘网关使用<strong>令牌桶（token bucket）</strong>执行按租户维度的限流。</li>
+            <li>为每个内部队列与线程池设置<strong>严格的上限</strong>。</li>
+            <li>优先丢弃非关键流量（如统计埋点、搜索），全力保住下单/结账主链路。</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <!-- Principle 5 -->
+    <article class="sec-card" id="p5">
+      <div class="sec-header">
+        <div class="sec-num">05</div>
+        <div class="sec-heading">
+          <h2>超时与熔断器</h2>
+          <div class="sec-en">Timeouts &amp; Circuit Breakers</div>
+        </div>
+        <span class="page-tag">06 / 10</span>
+      </div>
+      <p class="sec-lead">在慢依赖引发级联雪崩之前将其果断隔离。</p>
+
+      <div class="diagram-panel">
+        <div class="diagram-title">熔断器状态机（Circuit Breaker State Machine）</div>
+        <svg viewBox="0 0 760 198" role="img" aria-label="CLOSED OPEN HALF-OPEN 三态转换">
+          <rect x="34" y="24" width="204" height="58" rx="10" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.8"/>
+          <text x="136" y="49" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ok)">CLOSED（闭合）</text>
+          <text x="136" y="69" text-anchor="middle" font-size="11.5" fill="var(--text)">流量正常通过</text>
+
+          <line x1="238" y1="53" x2="516" y2="53" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#ar1)"/>
+          <text x="377" y="43" text-anchor="middle" font-size="12" font-weight="600" fill="var(--accent-red)">错误率超过阈值</text>
+
+          <rect x="520" y="24" width="204" height="58" rx="10" fill="var(--accent-red-soft)" stroke="var(--accent-red)" stroke-width="1.8"/>
+          <text x="622" y="49" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-red)">OPEN（断开）</text>
+          <text x="622" y="69" text-anchor="middle" font-size="11.5" fill="var(--text)">立即快速失败（Fail Fast）</text>
+
+          <rect x="278" y="122" width="204" height="58" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.8"/>
+          <text x="380" y="147" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)">HALF-OPEN（半开）</text>
+          <text x="380" y="167" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">放行少量探测请求</text>
+
+          <!-- OPEN -> HALF-OPEN -->
+          <path d="M622 82 Q622 151 486 151" fill="none" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ar1)"/>
+          <text x="615" y="138" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">冷却定时器到期</text>
+
+          <!-- HALF-OPEN -> OPEN -->
+          <path d="M460 122 L538 85" fill="none" stroke="var(--accent-red)" stroke-width="1.8" marker-end="url(#ar1)"/>
+          <text x="478" y="99" text-anchor="middle" font-size="11.5" fill="var(--accent-red)">探测失败 → OPEN</text>
+
+          <!-- HALF-OPEN -> CLOSED -->
+          <path d="M278 151 Q136 151 136 86" fill="none" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#ar1)"/>
+          <text x="150" y="138" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ok)">探测成功 → CLOSED</text>
+        </svg>
+      </div>
+
+      <div class="diagram-panel">
+        <div class="diagram-title">跨跳截止时间传递（Deadline Propagation Across Hops）</div>
+        <svg viewBox="0 0 760 88" role="img" aria-label="预算500ms逐跳扣减直至0ms硬取消">
+          <rect x="16" y="16" width="154" height="56" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="93" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">API 网关</text>
+          <text x="93" y="59" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">总预算：500ms</text>
+          <line x1="170" y1="44" x2="202" y2="44" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ar1)"/>
+
+          <rect x="206" y="16" width="154" height="56" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="283" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">服务 A</text>
+          <text x="283" y="59" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">已消耗 120ms</text>
+          <line x1="360" y1="44" x2="392" y2="44" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ar1)"/>
+
+          <rect x="396" y="16" width="154" height="56" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="473" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">服务 B</text>
+          <text x="473" y="59" text-anchor="middle" font-size="11.5" fill="var(--text-muted)">剩余预算：380ms</text>
+          <line x1="550" y1="44" x2="582" y2="44" stroke="var(--accent-red)" stroke-width="1.8" marker-end="url(#ar1)"/>
+
+          <rect x="586" y="16" width="158" height="56" rx="8" fill="var(--accent-red-soft)" stroke="var(--accent-red)" stroke-width="1.6"/>
+          <text x="665" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent-red)">数据库查询</text>
+          <text x="665" y="59" text-anchor="middle" font-size="11.5" fill="var(--text)">0ms 时硬取消</text>
+        </svg>
+      </div>
+
+      <div class="two-col">
+        <div class="col-block">
+          <h3>原理解析（How It Works）</h3>
+          <p>只要有一个下游服务卡死，就可能占满上游全部工作线程，直到整个平台彻底宕机。严格超时用来给等待设上限，熔断器则通过快速失败给故障依赖留出喘息恢复的窗口。</p>
+        </div>
+        <div class="col-block">
+          <h3>核心规则（Key Rules）</h3>
+          <ol>
+            <li>给每个网络客户端都显式设置<strong>连接超时与读取超时</strong>。</li>
+            <li>沿调用链传递端到端请求截止时间（deadline），已过期的下游工作立即取消。</li>
+            <li>为熔断器搭配<strong>优雅降级（fallback）</strong>或缓存默认值。</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <!-- Principle 6 -->
+    <article class="sec-card" id="p6">
+      <div class="sec-header">
+        <div class="sec-num">06</div>
+        <div class="sec-heading">
+          <h2>联合索引与游标分页</h2>
+          <div class="sec-en">Indexing &amp; Keyset Pagination</div>
+        </div>
+        <span class="page-tag">07 / 10</span>
+      </div>
+      <p class="sec-lead">消除全表扫描与深分页查询断崖式变慢。</p>
+
+      <div class="diagram-panel">
+        <div class="diagram-title">联合索引铁律：等值列在前，范围列在后（Equality First, Range Last）</div>
+        <svg viewBox="0 0 760 132" role="img" aria-label="联合索引等值列优先原则">
+          <rect x="190" y="8" width="380" height="36" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+          <text x="380" y="31" text-anchor="middle" font-size="13.5" font-family="var(--font-mono)" font-weight="700" fill="var(--text)">INDEX (tenant_id, created_at)</text>
+
+          <path d="M380 44 L380 56 L195 56 L195 68" fill="none" stroke="var(--ok)" stroke-width="1.8" marker-end="url(#ar1)"/>
+          <path d="M380 44 L380 56 L565 56 L565 68" fill="none" stroke="var(--accent-red)" stroke-width="1.8" marker-end="url(#ar1)"/>
+
+          <rect x="20" y="72" width="350" height="50" rx="8" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.5"/>
+          <text x="195" y="94" text-anchor="middle" font-size="12" font-family="var(--font-mono)" fill="var(--ok)">✓ WHERE tenant_id = 42 AND created_at &gt; t0</text>
+          <text x="195" y="112" text-anchor="middle" font-size="11.5" fill="var(--text)">→ 极速索引定位（Fast Index Seek）</text>
+
+          <rect x="390" y="72" width="350" height="50" rx="8" fill="var(--accent-red-soft)" stroke="var(--accent-red)" stroke-width="1.5"/>
+          <text x="565" y="94" text-anchor="middle" font-size="12" font-family="var(--font-mono)" fill="var(--accent-red)">× WHERE created_at &gt; t0（跳过 tenant_id）</text>
+          <text x="565" y="112" text-anchor="middle" font-size="11.5" fill="var(--text)">→ 慢速全表扫描（Slow Full Scan）</text>
+        </svg>
+      </div>
+
+      <div class="diagram-panel">
+        <div class="diagram-title">OFFSET 分页 vs 游标（Keyset）分页</div>
+        <svg viewBox="0 0 760 128" role="img" aria-label="OFFSET O(N) 对比 Keyset O(log N)">
+          <text x="16" y="34" font-size="12" font-family="var(--font-mono)" font-weight="700" fill="var(--accent-red)">OFFSET 100000</text>
+          <text x="16" y="50" font-size="12" font-family="var(--font-mono)" fill="var(--text-muted)">LIMIT 20:</text>
+          <rect x="148" y="18" width="296" height="36" rx="6" fill="var(--accent-red-soft)" stroke="var(--accent-red)" stroke-width="1.4"/>
+          <text x="296" y="41" text-anchor="middle" font-size="12.5" fill="var(--accent-red)">扫描并丢弃 100,000 行</text>
+          <line x1="444" y1="36" x2="466" y2="36" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ar1)"/>
+          <rect x="470" y="18" width="96" height="36" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+          <text x="518" y="41" text-anchor="middle" font-size="12" fill="var(--text)">返回 20 行</text>
+          <text x="582" y="41" font-size="12" font-weight="700" fill="var(--accent-red)">O(N) 随页码恶化</text>
+
+          <text x="16" y="92" font-size="12" font-family="var(--font-mono)" font-weight="700" fill="var(--ok)">WHERE id &gt; last_id</text>
+          <text x="16" y="108" font-size="12" font-family="var(--font-mono)" fill="var(--text-muted)">LIMIT 20:</text>
+          <path d="M156 96 Q312 52 464 92" fill="none" stroke="var(--ok)" stroke-width="2.2" marker-end="url(#ar1)"/>
+          <line x1="156" y1="96" x2="462" y2="96" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="5 5"/>
+          <text x="308" y="76" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ok)">B-Tree 直跳至 last_id</text>
+          <rect x="470" y="78" width="96" height="36" rx="6" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.5"/>
+          <text x="518" y="101" text-anchor="middle" font-size="12" fill="var(--ok)">返回 20 行</text>
+          <text x="582" y="101" font-size="12" font-weight="700" fill="var(--ok)">O(log N) 恒定高速</text>
+        </svg>
+      </div>
+
+      <div class="two-col">
+        <div class="col-block">
+          <h3>原理解析（How It Works）</h3>
+          <p>B-Tree 索引按从左到右的顺序排列行数据，因此列顺序直接决定了查询是毫秒级定位还是扫描数百万行。同样地，<code>OFFSET</code> 迫使数据库每次翻页都把前面跳过的行逐一数完再丢弃。</p>
+        </div>
+        <div class="col-block">
+          <h3>核心规则（Key Rules）</h3>
+          <ol>
+            <li>联合索引中把<strong>等值筛选列</strong>放在<strong>范围或排序列</strong>之前。</li>
+            <li>用带索引的<strong>游标（keyset）查询</strong>替换深 <code>OFFSET</code> 分页。</li>
+            <li>务必在<strong>接近生产规模的数据集</strong>上检查 <code>EXPLAIN ANALYZE</code>。</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <!-- Principle 7 -->
+    <article class="sec-card" id="p7">
+      <div class="sec-header">
+        <div class="sec-num">07</div>
+        <div class="sec-heading">
+          <h2>异步队列与死信队列（DLQ）</h2>
+          <div class="sec-en">Async Queues &amp; Dead Letters</div>
+        </div>
+        <span class="page-tag">08 / 10</span>
+      </div>
+      <p class="sec-lead">把耗时任务移出 HTTP 请求路径，同时不丢任何一个任务。</p>
+
+      <div class="diagram-panel">
+        <div class="diagram-title">可靠的异步任务流水线（Reliable Asynchronous Job Pipeline）</div>
+        <svg viewBox="0 0 760 250" role="img" aria-label="异步任务、重试队列与死信队列完整流程">
+          <rect x="14" y="20" width="90" height="50" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="59" y="50" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">客户端</text>
+          <line x1="104" y1="45" x2="130" y2="45" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ar1)"/>
+
+          <rect x="134" y="14" width="176" height="62" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="222" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">API 服务</text>
+          <text x="222" y="59" text-anchor="middle" font-size="11" fill="var(--text-muted)">入队并返回 202 Accepted</text>
+          <line x1="310" y1="45" x2="338" y2="45" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ar1)"/>
+
+          <rect x="342" y="14" width="184" height="62" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="434" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">持久化队列</text>
+          <text x="434" y="59" text-anchor="middle" font-size="11" fill="var(--text-muted)">SQS / Kafka / RabbitMQ</text>
+          <line x1="526" y1="45" x2="554" y2="45" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ar1)"/>
+
+          <rect x="558" y="14" width="184" height="62" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+          <text x="650" y="39" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Worker 工作池</text>
+          <text x="650" y="59" text-anchor="middle" font-size="11" fill="var(--text-muted)">异步消费执行</text>
+
+          <!-- Outcomes -->
+          <path d="M580 76 L580 96 L142 96 L142 110" fill="none" stroke="var(--ok)" stroke-width="1.6" marker-end="url(#ar1)"/>
+          <line x1="600" y1="76" x2="380" y2="110" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ar1)"/>
+          <line x1="670" y1="76" x2="670" y2="110" stroke="var(--accent-red)" stroke-width="1.6" marker-end="url(#ar1)"/>
+
+          <rect x="74" y="114" width="136" height="36" rx="7" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.5"/>
+          <text x="142" y="137" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ok)">执行成功</text>
+          <line x1="142" y1="150" x2="142" y2="174" stroke="var(--ok)" stroke-width="1.6" marker-end="url(#ar1)"/>
+          <rect x="64" y="178" width="156" height="44" rx="7" fill="var(--surface)" stroke="var(--ok)" stroke-width="1.4"/>
+          <text x="142" y="205" text-anchor="middle" font-size="12" fill="var(--text)">Ack 并删除消息</text>
+
+          <rect x="304" y="114" width="152" height="36" rx="7" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="380" y="137" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">瞬时错误</text>
+          <line x1="380" y1="150" x2="380" y2="174" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ar1)"/>
+          <rect x="278" y="178" width="204" height="44" rx="7" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+          <text x="380" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">重试队列（Retry）</text>
+          <text x="380" y="214" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">退避：1s → 4s → 16s</text>
+          <path d="M278 200 L248 200 L248 104 L592 104 L592 79" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ar1)"/>
+          <text x="248" y="160" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">重试环</text>
+
+          <rect x="572" y="114" width="174" height="36" rx="7" fill="var(--accent-red-soft)" stroke="var(--accent-red)" stroke-width="1.5"/>
+          <text x="659" y="137" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">达最大重试（毒丸消息）</text>
+          <line x1="659" y1="150" x2="659" y2="174" stroke="var(--accent-red)" stroke-width="1.6" marker-end="url(#ar1)"/>
+          <rect x="572" y="178" width="174" height="34" rx="7" fill="var(--accent-red-soft)" stroke="var(--accent-red)" stroke-width="1.5"/>
+          <text x="659" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">死信队列（DLQ）</text>
+          <line x1="659" y1="212" x2="659" y2="225" stroke="var(--accent-red)" stroke-width="1.6" marker-end="url(#ar1)"/>
+          <text x="659" y="242" text-anchor="middle" font-size="11.5" fill="var(--text)">告警 &amp; 修复后一键安全重放</text>
+        </svg>
+      </div>
+
+      <div class="two-col">
+        <div class="col-block">
+          <h3>原理解析（How It Works）</h3>
+          <p>视频转码、Webhook 回调、群发邮件等重任务绝不该阻塞 HTTP 响应。将它们卸载到持久化队列可平滑吸收流量突发，而死信队列（DLQ）用来隔离「毒丸消息（poison pill）」，防止一条坏消息堵死整条流水线。</p>
+        </div>
+        <div class="col-block">
+          <h3>核心规则（Key Rules）</h3>
+          <ol>
+            <li>任何耗时超过 <strong>500ms</strong> 的操作，立即返回 <code>202 Accepted</code> 和任务 ID。</li>
+            <li>限制最大重试次数，把反复失败的消息路由进 <strong>DLQ</strong>。</li>
+            <li>监控 DLQ 堆积深度并告警，提前备好修复 Bug 后的<strong>一键安全重放工具</strong>。</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <!-- Principle 8 -->
+    <article class="sec-card" id="p8">
+      <div class="sec-header">
+        <div class="sec-num">08</div>
+        <div class="sec-heading">
+          <h2>无状态架构与优雅停机</h2>
+          <div class="sec-en">Statelessness &amp; Clean Shutdown</div>
+        </div>
+        <span class="page-tag">09 / 10</span>
+      </div>
+      <p class="sec-lead">面向水平弹性扩缩与零停机发布设计服务。</p>
+
+      <div class="diagram-panel">
+        <div class="diagram-title">无状态水平扩展架构（Stateless Horizontal Architecture）</div>
+        <svg viewBox="0 0 760 184" role="img" aria-label="负载均衡器分发至无状态Pod共享外部存储">
+          <rect x="290" y="10" width="180" height="36" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+          <text x="380" y="33" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">负载均衡器（LB）</text>
+
+          <line x1="340" y1="46" x2="180" y2="66" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ar1)"/>
+          <line x1="380" y1="46" x2="380" y2="66" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ar1)"/>
+          <line x1="420" y1="46" x2="580" y2="66" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ar1)"/>
+
+          <rect x="104" y="68" width="152" height="46" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="180" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">App Pod 1</text>
+          <text x="180" y="105" text-anchor="middle" font-size="11" fill="var(--text-muted)">无本地状态</text>
+
+          <rect x="304" y="68" width="152" height="46" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="380" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">App Pod 2</text>
+          <text x="380" y="105" text-anchor="middle" font-size="11" fill="var(--text-muted)">无本地状态</text>
+
+          <rect x="504" y="68" width="152" height="46" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="580" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">App Pod 3</text>
+          <text x="580" y="105" text-anchor="middle" font-size="11" fill="var(--text-muted)">无本地状态</text>
+
+          <line x1="180" y1="114" x2="180" y2="132" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ar1)"/>
+          <line x1="380" y1="114" x2="380" y2="132" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ar1)"/>
+          <line x1="580" y1="114" x2="580" y2="132" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ar1)"/>
+
+          <rect x="96" y="134" width="568" height="42" rx="8" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.6"/>
+          <text x="380" y="152" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ok)">共享外部状态（Shared External State）</text>
+          <text x="380" y="168" text-anchor="middle" font-size="11.5" fill="var(--text)">Redis 会话 + PostgreSQL + 对象存储（S3 / OSS）</text>
+        </svg>
+      </div>
+
+      <div class="diagram-panel">
+        <div class="diagram-title">零停机优雅停机时序（Zero-Downtime Graceful Shutdown Sequence）</div>
+        <svg viewBox="0 0 760 78" role="img" aria-label="SIGTERM 优雅停机四步时序">
+          <rect x="8" y="12" width="156" height="54" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="86" y="36" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">1. 收到 SIGTERM</text>
+          <text x="86" y="54" text-anchor="middle" font-size="11" fill="var(--text-muted)">开始停机流程</text>
+          <line x1="164" y1="39" x2="188" y2="39" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ar1)"/>
+
+          <rect x="192" y="12" width="176" height="54" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="280" y="36" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">2. Readiness 置为失败</text>
+          <text x="280" y="54" text-anchor="middle" font-size="11" fill="var(--text-muted)">LB 停止分发新流量</text>
+          <line x1="368" y1="39" x2="392" y2="39" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ar1)"/>
+
+          <rect x="396" y="12" width="176" height="54" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="484" y="36" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">3. 排空在途请求</text>
+          <text x="484" y="54" text-anchor="middle" font-size="11" fill="var(--text-muted)">最多等待 30s</text>
+          <line x1="572" y1="39" x2="596" y2="39" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#ar1)"/>
+
+          <rect x="600" y="12" width="152" height="54" rx="8" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1.6"/>
+          <text x="676" y="36" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ok)">4. 关闭连接池</text>
+          <text x="676" y="54" text-anchor="middle" font-size="11" fill="var(--text)">Exit 0 安全退出</text>
+        </svg>
+      </div>
+
+      <div class="two-col">
+        <div class="col-block">
+          <h3>原理解析（How It Works）</h3>
+          <p>只要服务器把会话或上传文件存在本地磁盘上，扩容就会失效、重启就会丢数据。保持应用节点彻底无状态，才能随时增减或替换实例；优雅停机则保证每次发布都不会掐断正在进行的用户连接。</p>
+        </div>
+        <div class="col-block">
+          <h3>核心规则（Key Rules）</h3>
+          <ol>
+            <li>所有会话、分布式锁与上传文件一律放入外部共享存储。</li>
+            <li>严格区分 <code>/healthz</code>（存活探针 liveness）与 <code>/readyz</code>（就绪探针 readiness）。</li>
+            <li>正确监听 <code>SIGTERM</code>，先排空在途请求再关闭 socket 与数据库连接池。</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <!-- Principles 9 & 10 -->
+    <article class="sec-card" id="p9">
+      <div class="sec-header">
+        <div class="sec-num">09</div>
+        <div class="sec-heading">
+          <h2>可观测性三支柱（Logs · Metrics · Traces）</h2>
+          <div class="sec-en">Correlated Observability (Linked by trace_id)</div>
+        </div>
+        <span class="page-tag">10 / 10</span>
+      </div>
+      <p class="sec-lead">用同一个 <code>trace_id</code> 把告警指标、结构化日志与分布式调用链彻底串起来。</p>
+
+      <div class="diagram-panel">
+        <div class="diagram-title">关联可观测性三层联动（全部通过 trace_id 关联）</div>
+        <svg viewBox="0 0 760 226" role="img" aria-label="RED指标、结构化JSON日志、分布式追踪瀑布图联动">
+          <rect x="64" y="8" width="632" height="44" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="380" y="27" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">1. RED 指标（Rate 速率 · Errors 错误率 · Duration 耗时 —— 触发告警）</text>
+          <line x1="380" y1="52" x2="380" y2="72" stroke="var(--accent-red)" stroke-width="1.8" marker-end="url(#ar1)"/>
+          <rect x="390" y="54" width="68" height="16" rx="4" fill="var(--accent-red-soft)"/>
+          <text x="424" y="66" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--accent-red)">trace_id</text>
+
+          <rect x="64" y="74" width="632" height="44" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="380" y="93" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">2. 结构化 JSON 日志（trace_id · user_id · err）</text>
+          <line x1="380" y1="118" x2="380" y2="138" stroke="var(--accent-red)" stroke-width="1.8" marker-end="url(#ar1)"/>
+          <rect x="390" y="120" width="68" height="16" rx="4" fill="var(--accent-red-soft)"/>
+          <text x="424" y="132" text-anchor="middle" font-size="10.5" font-family="var(--font-mono)" fill="var(--accent-red)">trace_id</text>
+
+          <rect x="64" y="140" width="632" height="78" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+          <text x="380" y="159" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">3. 分布式追踪瀑布图（Distributed Trace Waterfall）</text>
+
+          <text x="150" y="177" text-anchor="end" font-size="11.5" fill="var(--text-muted)">API Gateway</text>
+          <rect x="164" y="167" width="490" height="12" rx="3" fill="var(--accent-red-soft)" stroke="var(--accent-red)" stroke-width="1"/>
+          <text x="409" y="177" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--text)">140ms</text>
+
+          <text x="150" y="193" text-anchor="end" font-size="11.5" fill="var(--text-muted)">Order Svc</text>
+          <rect x="278" y="183" width="160" height="12" rx="3" fill="var(--ok-soft)" stroke="var(--ok)" stroke-width="1"/>
+          <text x="358" y="193" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--text)">40ms</text>
+
+          <text x="150" y="209" text-anchor="end" font-size="11.5" fill="var(--text-muted)">DB Query</text>
+          <rect x="382" y="199" width="268" height="12" rx="3" fill="var(--surface-muted)" stroke="var(--ink)" stroke-width="1"/>
+          <text x="516" y="209" text-anchor="middle" font-size="10" font-family="var(--font-mono)" fill="var(--text)">85ms</text>
+        </svg>
+      </div>
+    </article>
+
+    <article class="sec-card" id="p10">
+      <div class="sec-header">
+        <div class="sec-num">10</div>
+        <div class="sec-heading">
+          <h2>后端设计速查表与黄金法则</h2>
+          <div class="sec-en">Backend Design Cheat Sheet</div>
+        </div>
+        <span class="page-tag">10 / 10</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="cheat">
+          <thead>
+            <tr>
+              <th>故障模式（Failure Mode）</th>
+              <th>更优设计（Better Design）</th>
+              <th>核心收益（Primary Win）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>重复写入（Duplicate writes）</td><td>幂等键（Idempotency keys）</td><td class="win">零双倍扣款</td></tr>
+            <tr><td>消息事件丢失（Lost broker events）</td><td>事务性发件箱（Transactional outbox）</td><td class="win">DB 与事件原子一致</td></tr>
+            <tr><td>流量尖峰（Traffic spikes）</td><td>限流 + 主动降级（Rate limit + load shed）</td><td class="win">P99 延迟平稳</td></tr>
+            <tr><td>下游依赖卡死（Hung dependency）</td><td>超时 + 熔断器（Timeouts + circuit breaker）</td><td class="win">杜绝级联崩溃</td></tr>
+            <tr><td>深分页变慢（Slow deep pages）</td><td>游标查询（Keyset / cursor query）</td><td class="win">恒定 O(log N) 速度</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="golden-rule">
+        <div class="gr-label">后端设计的黄金法则（The Golden Rule of Backend Design）</div>
+        <p>从第一天起就为「故障」而设计：保持服务无状态、让每次写入都幂等、为每个队列与超时设上边界，并输出带关联 <code>trace_id</code> 的追踪信息，让你在几分钟内就能定位任何生产问题。</p>
+      </div>
+
+      <div class="related-links">
+        <a href="../63_用AIAgent构建软件工厂_AISoftwareFactory/用AIAgent构建软件工厂_读书笔记.html">延伸阅读 #63 · 用 AI Agent 构建软件工厂 →</a>
+        <a href="../16_算法之美_AlgorithmsToLiveBy/算法之美_读书笔记.html">延伸阅读 #16 · 算法之美 →</a>
+        <a href="../05_系统思维_SystemsThinking/系统思维_读书笔记.html">延伸阅读 #05 · 系统思维 →</a>
+      </div>
+    </article>
+
+    <!-- Originals -->
+    <details class="originals">
+      <summary>原始英文图解卡片画廊（10 张 · 1728×2304 原图）</summary>
+      <div class="gallery-grid">
+        <figure><img src="./images/01_Ha9jVJSbIAA8dmk.jpg" alt="01/10 封面" loading="lazy"><figcaption>01 / 10 · 封面与五层架构</figcaption></figure>
+        <figure><img src="./images/02_Ha9jVJ5aAAAbzJQ.jpg" alt="02/10 幂等性" loading="lazy"><figcaption>02 / 10 · 幂等性与安全重试</figcaption></figure>
+        <figure><img src="./images/03_Ha9jVJ8bwAAGsby.jpg" alt="03/10 事务性发件箱" loading="lazy"><figcaption>03 / 10 · 事务性发件箱</figcaption></figure>
+        <figure><img src="./images/04_Ha9jVJQa8AAZLPM.jpg" alt="04/10 缓存击穿控制" loading="lazy"><figcaption>04 / 10 · 缓存与击穿雪崩控制</figcaption></figure>
+        <figure><img src="./images/05_Ha9jVJYasAEUYdQ.jpg" alt="05/10 限流与降级" loading="lazy"><figcaption>05 / 10 · 限流与过载降级</figcaption></figure>
+        <figure><img src="./images/06_Ha9jVIfaQAAwop7.jpg" alt="06/10 超时与熔断器" loading="lazy"><figcaption>06 / 10 · 超时与熔断器</figcaption></figure>
+        <figure><img src="./images/07_Ha9jVJDaAAA9dPE.jpg" alt="07/10 联合索引与游标分页" loading="lazy"><figcaption>07 / 10 · 联合索引与游标分页</figcaption></figure>
+        <figure><img src="./images/08_Ha9jVIXaEAAmArW.jpg" alt="08/10 异步队列与死信队列" loading="lazy"><figcaption>08 / 10 · 异步队列与死信队列</figcaption></figure>
+        <figure><img src="./images/09_Ha9jVJ9asAAkSNL.jpg" alt="09/10 无状态与优雅停机" loading="lazy"><figcaption>09 / 10 · 无状态与优雅停机</figcaption></figure>
+        <figure><img src="./images/10_Ha9jVJYbwAEeNp3.jpg" alt="10/10 可观测性与速查表" loading="lazy"><figcaption>10 / 10 · 可观测性与速查表</figcaption></figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 @waleed_ahmed_15（Waleed）· 2027-01-02 · 精选图文读书笔记合集 #66
+    </footer>
+  </div>
+</body>
+</html>
