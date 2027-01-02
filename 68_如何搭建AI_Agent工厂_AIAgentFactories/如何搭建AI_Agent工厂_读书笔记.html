@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>如何搭建 AI Agent 工厂：《How to Set Up an AI Agent Factory》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --accent-light: #c88a00;
+      --accent-dark: #f2c94c;
+      --accent-bg-light: #fff0a8;
+      --accent-bg-dark: rgba(242, 201, 76, 0.2);
+      --accent-red-light: #9e2a25;
+      --accent-red-dark: #e86a60;
+      --ink-light: #1e1c1a;
+      --ink-dark: #ece8e1;
+      --code-bg-light: #1d1b18;
+      --code-bg-dark: #11100e;
+      --code-text: #f3efe9;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --accent: var(--accent-light);
+      --accent-bg: var(--accent-bg-light);
+      --accent-red: var(--accent-red-light);
+      --ink: var(--ink-light);
+      --code-bg: var(--code-bg-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --accent: var(--accent-dark);
+        --accent-bg: var(--accent-bg-dark);
+        --accent-red: var(--accent-red-dark);
+        --ink: var(--ink-dark);
+        --code-bg: var(--code-bg-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-bg: light-dark(var(--accent-bg-light), var(--accent-bg-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+        --code-bg: light-dark(var(--code-bg-light), var(--code-bg-dark));
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.76;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 950px;
+      margin: 0 auto;
+      padding: 36px 24px 84px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    .breadcrumb:hover { color: var(--accent-red); text-decoration: underline; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 26px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 5px 22px rgba(0, 0, 0, 0.04);
+    }
+    .hero-cover {
+      width: 170px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.28;
+    }
+    .hl-y {
+      background: var(--accent-bg);
+      padding: 0 6px;
+      border-radius: 4px;
+    }
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .hero-meta a { color: var(--accent-red); text-decoration: none; }
+    .hero-meta a:hover { text-decoration: underline; }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+    }
+    .toc-title {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc-grid a {
+      display: flex;
+      gap: 8px;
+      padding: 4px 0;
+      font-size: 14px;
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--border);
+    }
+    .toc-grid a:hover { color: var(--accent); }
+    .toc-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 48px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 3px 16px rgba(0, 0, 0, 0.03);
+      scroll-margin-top: 20px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .badges { display: flex; gap: 8px; align-items: center; }
+    .badge-loop {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--accent-bg);
+      color: var(--text);
+      border: 1px solid var(--accent);
+    }
+    .badge-step {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .card h2 {
+      margin: 4px 0 8px;
+      font-family: var(--font-serif);
+      font-size: 23px;
+      line-height: 1.3;
+    }
+    .card p { margin: 0 0 12px; font-size: 15px; }
+    .card p.note { color: var(--text-muted); font-size: 14.3px; margin-top: 12px; margin-bottom: 0; }
+
+    .diagram-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 14px 0;
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    /* Code / File Card */
+    .file-box {
+      border: 1.5px solid var(--ink);
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 14px 0;
+    }
+    .file-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 7px 14px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .copy-btn {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 5px;
+      border: 1px solid rgba(255,255,255,0.35);
+      background: transparent;
+      color: var(--bg);
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: rgba(255,255,255,0.16); }
+    .file-zh {
+      background: var(--surface-muted);
+      padding: 10px 14px;
+      font-size: 14px;
+      border-bottom: 1px dashed var(--border);
+      line-height: 1.65;
+    }
+    .file-box pre {
+      margin: 0;
+      padding: 12px 14px;
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+    }
+
+    /* Factory 3-grid */
+    .factory-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .factory-col {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .factory-col h3 {
+      margin: 0 0 4px;
+      font-family: var(--font-serif);
+      font-size: 18px;
+    }
+    .factory-col .f-sub {
+      font-size: 12.8px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .factory-col ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    .factory-col li {
+      padding: 4px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .factory-col li:last-child { border-bottom: none; }
+    .factory-col code {
+      font-family: var(--font-mono);
+      font-size: 12.2px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .factory-col .f-note {
+      font-size: 12.8px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      line-height: 1.55;
+    }
+
+    .related-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .related-links a {
+      font-size: 13.5px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .related-links a:hover { border-color: var(--accent); color: var(--accent); }
+
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-top: 24px;
+    }
+    details.originals summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 15px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+    }
+    details.originals summary::-webkit-details-marker { display: none; }
+    details.originals summary::after {
+      content: "展开查看 ▾";
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--accent-red);
+    }
+    details.originals[open] summary::after { content: "收起 ▴"; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .gallery-grid figure {
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-muted);
+    }
+    .gallery-grid img { width: 100%; display: block; }
+    .gallery-grid figcaption {
+      padding: 6px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-cover { width: 140px; }
+      .toc-grid, .factory-grid { grid-template-columns: 1fr; }
+      .card { padding: 20px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="breadcrumb" href="../index.html">← 返回精选图文读书笔记书架</a>
+
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_Ha9YTsCW8AAtdGB.jpg" alt="how to set up an ai agent factory 封面">
+      <div>
+        <div class="hero-kicker">AI 工作流与组织自动化 · 实战蓝图</div>
+        <h1>如何搭建 <span class="hl-y">AI Agent 工厂</span></h1>
+        <p class="hero-subtitle">只需要一个文件夹、几个 Markdown 文件和 3 条反馈闭环——同一套骨架通用于内容、软件、广告、销售与客服。</p>
+        <div class="hero-meta">
+          <span>作者：<strong>Greg Isenberg</strong>（@gregisenberg）</span>
+          <span>日期：2027-01-01</span>
+          <span>篇幅：6 步 · 3 条闭环 · 3 大实例 · 10 张原图</span>
+          <span><a href="https://x.com/gregisenberg/status/2139025558944231577" target="_blank" rel="noopener">查看 X 原帖 ↗</a></span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="目录导航">
+      <div class="toc-title">目录导航</div>
+      <ul class="toc-grid">
+        <li><a href="#overview"><span class="toc-tag">总览</span>factory/ 目录结构与 3 条反馈闭环</a></li>
+        <li><a href="#step5"><span class="toc-tag">Step 5</span>Loop 3：每周五把真实结果喂回 brief.md</a></li>
+        <li><a href="#step1"><span class="toc-tag">Step 1</span>给每个 Agent 一个文件、一件事</a></li>
+        <li><a href="#examples"><span class="toc-tag">实例</span>内容 / 软件 / 销售三大工厂目录对照</a></li>
+        <li><a href="#step2"><span class="toc-tag">Step 2</span>Loop 1：第一次运行前先写好 judge.md</a></li>
+        <li><a href="#step6"><span class="toc-tag">Step 6</span>四厂串联：outbox → inbox 业务飞轮</a></li>
+        <li><a href="#step3"><span class="toc-tag">Step 3</span>把流水线排进定时日程（run.md）</a></li>
+        <li><a href="#step4"><span class="toc-tag">Step 4</span>Loop 2：每次人工修改沉淀为 rules.md</a></li>
+      </ul>
+    </nav>
+
+    <!-- Overview -->
+    <article class="card" id="overview">
+      <div class="card-head"><span class="badge-step">OVERVIEW · 01 / 10</span></div>
+      <h2>一个文件夹 + 几个文件 + 3 条反馈闭环</h2>
+      <div class="diagram-box">
+        <svg viewBox="0 0 760 326" role="img" aria-label="factory 目录结构与 3 条闭环">
+          <defs>
+            <marker id="arrF" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M1 1 L9 5 L1 9 Z" fill="var(--ink)"/>
+            </marker>
+          </defs>
+          <!-- Tree trunk -->
+          <rect x="28" y="10" width="120" height="30" rx="6" fill="var(--accent-bg)" stroke="var(--ink)" stroke-width="1.6"/>
+          <text x="88" y="30" text-anchor="middle" font-size="14" font-family="var(--font-mono)" font-weight="700" fill="var(--text)">factory/</text>
+          <line x1="48" y1="40" x2="48" y2="300" stroke="var(--border)" stroke-width="2"/>
+
+          <!-- Items -->
+          <g font-family="var(--font-mono)" font-size="13.5" fill="var(--text)">
+            <line x1="48" y1="62" x2="72" y2="62" stroke="var(--border)" stroke-width="2"/>
+            <text x="80" y="67">📄 brief.md</text>
+
+            <line x1="48" y1="96" x2="72" y2="96" stroke="var(--border)" stroke-width="2"/>
+            <text x="80" y="101">📁 inbox/</text>
+
+            <line x1="48" y1="130" x2="72" y2="130" stroke="var(--border)" stroke-width="2"/>
+            <text x="80" y="135">📁 agents/</text>
+
+            <line x1="48" y1="164" x2="72" y2="164" stroke="var(--border)" stroke-width="2"/>
+            <text x="80" y="169">📄 judge.md</text>
+
+            <line x1="48" y1="198" x2="72" y2="198" stroke="var(--border)" stroke-width="2"/>
+            <text x="80" y="203">📄 rules.md</text>
+
+            <line x1="48" y1="232" x2="72" y2="232" stroke="var(--border)" stroke-width="2"/>
+            <text x="80" y="237">📁 outbox/</text>
+
+            <line x1="48" y1="266" x2="72" y2="266" stroke="var(--border)" stroke-width="2"/>
+            <text x="80" y="271">📁 shipped/</text>
+
+            <line x1="48" y1="300" x2="72" y2="300" stroke="var(--border)" stroke-width="2"/>
+            <text x="80" y="305">📊 results.csv</text>
+          </g>
+
+          <!-- Loop 1 -->
+          <path d="M196 164 L236 164 L236 130 L196 130" fill="none" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrF)"/>
+          <circle cx="236" cy="147" r="12" fill="var(--accent-bg)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="236" y="152" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">1</text>
+
+          <!-- Loop 2 -->
+          <path d="M196 266 L310 266 L310 198 L196 198" fill="none" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrF)"/>
+          <circle cx="310" cy="232" r="12" fill="var(--accent-bg)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="310" y="237" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">2</text>
+
+          <!-- Loop 3 -->
+          <path d="M214 300 L386 300 L386 62 L196 62" fill="none" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#arrF)"/>
+          <circle cx="386" cy="181" r="12" fill="var(--accent-bg)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="386" y="186" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">3</text>
+
+          <!-- Legend -->
+          <g font-size="13.5" fill="var(--text)">
+            <circle cx="446" cy="96" r="12" fill="var(--accent-bg)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="446" y="101" text-anchor="middle" font-size="12" font-weight="700">3</text>
+            <text x="468" y="101">真实结果（results.csv）反向改写 brief.md</text>
+
+            <circle cx="446" cy="148" r="12" fill="var(--accent-bg)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="446" y="153" text-anchor="middle" font-size="12" font-weight="700">1</text>
+            <text x="468" y="153">裁判（judge.md）把低分作品打回对应 Agent</text>
+
+            <circle cx="446" cy="200" r="12" fill="var(--accent-bg)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="446" y="205" text-anchor="middle" font-size="12" font-weight="700">2</text>
+            <text x="468" y="205">你做的每次人工修改都写入 rules.md</text>
+
+            <text x="434" y="264" font-family="var(--font-mono)" font-size="12.5" fill="var(--text-muted)">另有 run.md 负责把整条产线按日程自动跑起来</text>
+          </g>
+        </svg>
+      </div>
+    </article>
+
+    <!-- Step 1 -->
+    <article class="card" id="step1">
+      <div class="card-head"><span class="badge-step">STEP 1 · 02 / 10</span></div>
+      <h2>给每个 Agent 一个文件、一件事</h2>
+      <div class="file-box">
+        <div class="file-head"><span>agents/2-write.md</span><button class="copy-btn" data-copy="f1">复制英文</button></div>
+        <div class="file-zh"><strong>中文释义：</strong>你唯一的工作：把一段素材变成一条帖子。输入：来自 Agent 1 的转写稿。交付：一篇不超过 200 词的帖子，存入 <code>outbox/</code>。开工前先读 <code>brief.md</code> 和 <code>rules.md</code>。绝对禁止：自行发布任何内容。</div>
+        <pre id="f1">your one job: turn one clip into one post.
+you get: the transcript from agent 1.
+you hand back: one post under 200 words, saved in outbox/.
+before you start: read brief.md and rules.md.
+you never: publish anything.</pre>
+      </div>
+      <p class="note">作者观点：我会严格让每个 Agent 只干一件事。如果一个 Agent 同时背两项任务，一旦结果变差，你根本不知道是哪一步做砸了。</p>
+    </article>
+
+    <!-- Step 2 -->
+    <article class="card" id="step2">
+      <div class="card-head"><div class="badges"><span class="badge-loop">Loop 1</span><span class="badge-step">STEP 2 · 03 / 10</span></div></div>
+      <h2>第一次运行前，先写好裁判</h2>
+      <div class="file-box">
+        <div class="file-head"><span>judge.md</span><button class="copy-btn" data-copy="f2">复制英文</button></div>
+        <div class="file-zh"><strong>中文释义：</strong>按 1–5 分打分（5 = 原样可发；3 = 想法对但执行弱；1 = 重写）。与 <code>examples/</code> 样本对照，并点出违反了 <code>rules.md</code> 的哪一条。<strong>≤3 分打回原 Agent 并附修改意见；连续 3 次仍不通过，立即停下问我。</strong></div>
+        <pre id="f2">score this from 1 to 5.
+5 means i'd ship it as it is.
+3 means right idea, weak work.
+1 means start over.
+compare it to the files in examples/ and name the rule in rules.md that it broke.
+3 or less goes back to the agent that made it, with your note.
+after 3 tries, stop and ask me.</pre>
+      </div>
+      <p class="note">作者观点：我会让裁判跑在<strong>与执行 Agent 不同的模型</strong>上，避免它「自己批改自己的作业」。最后一行尤其关键——没有止损条件的循环只会无限烧钱。</p>
+    </article>
+
+    <!-- Step 3 -->
+    <article class="card" id="step3">
+      <div class="card-head"><span class="badge-step">STEP 3 · 04 / 10</span></div>
+      <h2>把流水线排进定时日程</h2>
+      <div class="file-box">
+        <div class="file-head"><span>run.md</span><button class="copy-btn" data-copy="f3">复制英文</button></div>
+        <div class="file-zh"><strong>中文释义：</strong>每个工作日早上 7 点：1) 取 <code>inbox/</code> 里最旧的一个文件；2) 依次运行 Agent 1、2、3；3) 结果送给裁判打分；4) 把所有 4–5 分产物存入 <code>outbox/</code>；5) 只给我发一条消息汇报有哪些等待确认。若 <code>inbox/</code> 为空则什么都不做。</div>
+        <pre id="f3">every weekday at 7am:
+1. take the oldest file in inbox/.
+2. run agents 1, 2 and 3 in order.
+3. send the result to the judge.
+4. save every 4 and 5 in outbox/.
+5. send me one message that says what is waiting for my yes.
+if inbox/ is empty, do nothing.</pre>
+      </div>
+      <p class="note">作者建议：在 Claude Code、Codex 或 Antigravity 中编写这套文件，再把 <code>run.md</code> 交给支持定时调度的 Agent 运行（如 Grok Bot、ChatGPT Dots、Claude Duet 或 Meta Muse）。</p>
+    </article>
+
+    <!-- Step 4 -->
+    <article class="card" id="step4">
+      <div class="card-head"><div class="badges"><span class="badge-loop">Loop 2</span><span class="badge-step">STEP 4 · 05 / 10</span></div></div>
+      <h2>把你的每次修改都变成一条规则</h2>
+      <div class="file-box">
+        <div class="file-head"><span>rules.md</span><button class="copy-btn" data-copy="f4">复制英文</button></div>
+        <div class="file-zh"><strong>中文释义（示例条目）：</strong>关键数字放第一行（1/4）；帖子绝不用提问开头（1/6）；视频切片从答案切入而非铺垫（1/9）；绝不承诺收益（1/12）；除非我要求否则控制在 200 词以内（1/15）。</div>
+        <pre id="f4">- the number goes in the first line. (jan 4)
+- no post opens with a question. (jan 6)
+- a clip starts on the answer, not on the setup. (jan 9)
+- never promise income. (jan 12)
+- stay under 200 words unless i ask for more. (jan 15)</pre>
+      </div>
+      <p class="note">作者观点：每次我在发布前手动改了什么，Agent 就对比我的版本和它的版本，并往这里追加一行。<strong>一个月后，这是整个工厂里我最不想丢掉的文件。</strong></p>
+    </article>
+
+    <!-- Step 5 -->
+    <article class="card" id="step5">
+      <div class="card-head"><div class="badges"><span class="badge-loop">Loop 3</span><span class="badge-step">STEP 5 · 06 / 10</span></div></div>
+      <h2>每周五把真实结果喂回简报</h2>
+      <div class="file-box">
+        <div class="file-head"><span>friday.md</span><button class="copy-btn" data-copy="f5">复制英文</button></div>
+        <div class="file-zh"><strong>中文释义：</strong>读取 <code>results.csv</code>。告诉我表现最好的 5 条有什么共同点、最差的 5 条有什么共同点。然后对 <code>brief.md</code> 提出<strong>一条、且仅一条</strong>修改建议。在我同意之前绝不要改动它。</div>
+        <pre id="f5">read results.csv.
+tell me what the 5 best had in common, and what the 5 worst had in common.
+then suggest one change to brief.md, and only one.
+do not change it until i say yes.</pre>
+      </div>
+      <p class="note">作者观点：前两条闭环让产出符合「我喜欢什么」；第三条闭环拿「真实受众做了什么」来校准「我的喜好」——那正是我最容易判断错的地方。</p>
+    </article>
+
+    <!-- 3 Examples -->
+    <article class="card" id="examples">
+      <div class="card-head"><span class="badge-step">EXAMPLES · 07–09 / 10</span></div>
+      <h2>三大行业工厂实例对照</h2>
+      <div class="factory-grid">
+        <div class="factory-col">
+          <h3>内容工厂</h3>
+          <div class="f-sub"><code>content-factory/</code> · 一段录音进，一周帖子出</div>
+          <ul>
+            <li><code>inbox/</code> 一段录音</li>
+            <li><code>1-cut.md</code> 找出 5 个最佳片段</li>
+            <li><code>2-write.md</code> 为每个片段写帖子</li>
+            <li><code>3-design.md</code> 制作配图</li>
+            <li><code>judge.md</code>「我会发这条吗？」</li>
+            <li><code>results.csv</code> 每帖收藏与回复</li>
+          </ul>
+          <div class="f-note">录音可以是播客、销售电话或散步语音备忘录。</div>
+        </div>
+        <div class="factory-col">
+          <h3>软件工厂</h3>
+          <div class="f-sub"><code>software-factory/</code> · 一条需求进，已测代码出</div>
+          <ul>
+            <li><code>inbox/</code> 一个 Bug 或需求</li>
+            <li><code>1-spec.md</code> 写清完成标准</li>
+            <li><code>2-build.md</code> 编写实现代码</li>
+            <li><code>3-test.md</code> 写测试并跑通</li>
+            <li><code>judge.md</code>「测试过了吗？符合 spec 吗？」</li>
+            <li><code>results.csv</code> 7 天内复发的 Bug</li>
+          </ul>
+          <div class="f-note">让 Agent 3 与 Agent 2 用<strong>不同模型</strong>，防止写代码的人自己写水测试。</div>
+        </div>
+        <div class="factory-col">
+          <h3>销售工厂</h3>
+          <div class="f-sub"><code>sales-factory/</code> · 一份公司名单进，邮件草稿出</div>
+          <ul>
+            <li><code>inbox/</code> 目标公司清单</li>
+            <li><code>1-research.md</code> 查出每家一个真实事实</li>
+            <li><code>2-write.md</code> 写 3 行冷启动邮件</li>
+            <li><code>3-check.md</code> 逐条核对事实来源</li>
+            <li><code>judge.md</code>「我会回复这封吗？」</li>
+            <li><code>results.csv</code> 每发 100 封的回复数</li>
+          </ul>
+          <div class="f-note">outbox 只存草稿，未获批准绝不发送——即使工厂已经跑得很准。</div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Step 6 -->
+    <article class="card" id="step6">
+      <div class="card-head"><span class="badge-step">STEP 6 · 10 / 10</span></div>
+      <h2>把每个工厂的 outbox 指向下一个的 inbox</h2>
+      <div class="diagram-box">
+        <svg viewBox="0 0 760 228" role="img" aria-label="四大 AI 工厂串联飞轮">
+          <defs>
+            <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M1 1 L9 5 L1 9 Z" fill="var(--ink)"/>
+            </marker>
+          </defs>
+          <!-- Support -->
+          <rect x="34" y="16" width="218" height="58" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+          <text x="143" y="51" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">📁 客服工厂（support）</text>
+          <!-- Software -->
+          <rect x="508" y="16" width="218" height="58" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+          <text x="617" y="51" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">📁 软件工厂（software）</text>
+          <!-- Content -->
+          <rect x="508" y="152" width="218" height="58" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+          <text x="617" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">📁 内容工厂（content）</text>
+          <!-- Sales -->
+          <rect x="34" y="152" width="218" height="58" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="2"/>
+          <text x="143" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="var(--text)">📁 销售工厂（sales）</text>
+
+          <!-- Arrows -->
+          <line x1="252" y1="45" x2="504" y2="45" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrG)"/>
+          <text x="378" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">本周 Top 10 用户投诉</text>
+
+          <line x1="617" y1="74" x2="617" y2="148" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrG)"/>
+          <text x="530" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">本周上线的新功能</text>
+
+          <line x1="508" y1="181" x2="256" y2="181" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrG)"/>
+          <text x="382" y="204" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">谁回复或注册了</text>
+
+          <line x1="143" y1="152" x2="143" y2="78" stroke="var(--ink)" stroke-width="2" marker-end="url(#arrG)"/>
+          <text x="242" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">新客户及其被承诺的内容</text>
+        </svg>
+      </div>
+      <p class="note">每一条箭头都是一个真实文件——上一家工厂写入，下一家工厂读取。作者建议：<strong>先让一家工厂稳定运行满一个月，再接通第二家。</strong></p>
+
+      <div class="related-links">
+        <a href="../63_用AIAgent构建软件工厂_AISoftwareFactory/用AIAgent构建软件工厂_读书笔记.html">延伸阅读 #63 · 用 AI Agent 构建软件工厂 →</a>
+        <a href="../62_用AI赢下决策_AIDecisionMaking/用AI赢下决策_读书笔记.html">延伸阅读 #62 · 用 AI 赢下决策 →</a>
+        <a href="../66_后端工程十大原则_BackendEngineeringPrinciples/后端工程十大原则_读书笔记.html">延伸阅读 #66 · 后端工程十大原则 →</a>
+      </div>
+    </article>
+
+    <details class="originals">
+      <summary>原始英文图文卡片画廊（10 张 · 1440×1800 原图）</summary>
+      <div class="gallery-grid">
+        <figure><img src="./images/01_Ha9YTsCW8AAtdGB.jpg" alt="1/10 封面" loading="lazy"><figcaption>1 / 10 · 目录与 3 条反馈闭环</figcaption></figure>
+        <figure><img src="./images/02_Ha9YT48XQAAiSwp.jpg" alt="2/10 Step 1" loading="lazy"><figcaption>2 / 10 · Step 1：agents/2-write.md</figcaption></figure>
+        <figure><img src="./images/03_Ha9YUEGWQAAZ59A.jpg" alt="3/10 Step 2" loading="lazy"><figcaption>3 / 10 · Step 2：judge.md (Loop 1)</figcaption></figure>
+        <figure><img src="./images/04_Ha9YUPQWUAAGdKk.jpg" alt="4/10 Step 3" loading="lazy"><figcaption>4 / 10 · Step 3：run.md</figcaption></figure>
+        <figure><img src="./images/05_Ha9YUanXcAAjyfT.jpg" alt="5/10 Step 4" loading="lazy"><figcaption>5 / 10 · Step 4：rules.md (Loop 2)</figcaption></figure>
+        <figure><img src="./images/06_Ha9YUmTXYAAbtba.jpg" alt="6/10 Step 5" loading="lazy"><figcaption>6 / 10 · Step 5：friday.md (Loop 3)</figcaption></figure>
+        <figure><img src="./images/07_Ha9YUzwXgAAkyhC.jpg" alt="7/10 内容工厂" loading="lazy"><figcaption>7 / 10 · 内容工厂</figcaption></figure>
+        <figure><img src="./images/08_Ha9YU_dWQAEQPGQ.jpg" alt="8/10 软件工厂" loading="lazy"><figcaption>8 / 10 · 软件工厂</figcaption></figure>
+        <figure><img src="./images/09_Ha9YVK7WMAAcsXV.jpg" alt="9/10 销售工厂" loading="lazy"><figcaption>9 / 10 · 销售工厂</figcaption></figure>
+        <figure><img src="./images/10_Ha9YVV3XsAAQnFz.jpg" alt="10/10 Step 6" loading="lazy"><figcaption>10 / 10 · Step 6：四厂串联飞轮</figcaption></figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 @gregisenberg（Greg Isenberg）· 2027-01-01 · 精选图文读书笔记合集 #68
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const el = document.getElementById(btn.getAttribute('data-copy'));
+        if (!el) return;
+        const text = el.innerText.trim();
+        try { await navigator.clipboard.writeText(text); }
+        catch (e) {
+          const ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          document.execCommand('copy'); document.body.removeChild(ta);
+        }
+        const orig = btn.textContent;
+        btn.textContent = '已复制 ✓';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>微服务架构端到端全景：《Microservices Architecture Field Guide》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --accent-red-light: #d62828;
+      --accent-red-dark: #f06560;
+      --accent-soft-light: rgba(214, 40, 40, 0.08);
+      --accent-soft-dark: rgba(240, 101, 96, 0.14);
+      --ok-light: #1f6f4a;
+      --ok-dark: #5dc493;
+      --ink-light: #1e1c1a;
+      --ink-dark: #ece8e1;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --accent-red: var(--accent-red-light);
+      --accent-soft: var(--accent-soft-light);
+      --ok: var(--ok-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-soft: var(--accent-soft-dark);
+        --ok: var(--ok-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+        --ok: light-dark(var(--ok-light), var(--ok-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.76;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 84px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    .breadcrumb:hover { color: var(--accent-red); text-decoration: underline; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 26px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent-red);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 5px 22px rgba(0, 0, 0, 0.04);
+    }
+    .hero-cover {
+      width: 170px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.28;
+    }
+    .hero h1 em { color: var(--accent-red); font-style: italic; }
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .hero-meta a { color: var(--accent-red); text-decoration: none; }
+    .hero-meta a:hover { text-decoration: underline; }
+
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 24px;
+    }
+    .toc-title {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc-grid a {
+      display: flex;
+      gap: 10px;
+      padding: 4px 0;
+      font-size: 14px;
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--border);
+    }
+    .toc-grid a:hover { color: var(--accent-red); }
+    .toc-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 700;
+      color: var(--accent-red);
+      min-width: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 3px 16px rgba(0, 0, 0, 0.03);
+      scroll-margin-top: 20px;
+    }
+    .card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .card-head h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      line-height: 1.28;
+    }
+    .card-head h2 em { color: var(--accent-red); font-style: italic; }
+    .page-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 9px;
+      white-space: nowrap;
+    }
+
+    .diagram-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .diagram-box svg { width: 100%; height: auto; display: block; }
+
+    /* Pill bar */
+    .strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: stretch;
+      margin: 12px 0 18px;
+    }
+    .strip-label {
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--accent-red);
+      display: flex;
+      align-items: center;
+      padding: 8px 12px;
+      background: var(--accent-soft);
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+    .strip-item {
+      flex: 1 1 110px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      text-align: center;
+      font-size: 12.6px;
+      line-height: 1.45;
+    }
+    .strip-item strong { display: block; color: var(--text); font-size: 13px; }
+    .strip-item span { color: var(--text-muted); font-size: 11.8px; }
+
+    /* Two-column editorial */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .drop-cap p {
+      margin: 0 0 10px;
+      font-size: 14.8px;
+      line-height: 1.72;
+    }
+    .drop-cap p:last-child { margin-bottom: 0; font-weight: 600; }
+    .inside-list h3 {
+      margin: 0 0 8px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--accent-red);
+    }
+    .inside-list ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .inside-list li {
+      display: flex;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14.2px;
+      line-height: 1.5;
+    }
+    .inside-list li:last-child { border-bottom: none; }
+    .inside-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 700;
+      color: var(--accent-red);
+      min-width: 16px;
+    }
+
+    .cmp-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .cmp-pill {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .cmp-pill strong { color: var(--ok); }
+    .cmp-pill span.bad { color: var(--accent-red); font-weight: 600; }
+
+    .related-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .related-links a {
+      font-size: 13.5px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .related-links a:hover { border-color: var(--accent-red); color: var(--accent-red); }
+
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-top: 24px;
+    }
+    details.originals summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 15px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+    }
+    details.originals summary::-webkit-details-marker { display: none; }
+    details.originals summary::after {
+      content: "展开查看 ▾";
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--accent-red);
+    }
+    details.originals[open] summary::after { content: "收起 ▴"; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .gallery-grid figure {
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-muted);
+    }
+    .gallery-grid img { width: 100%; display: block; }
+    .gallery-grid figcaption {
+      padding: 6px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-cover { width: 140px; }
+      .toc-grid, .two-col, .cmp-row { grid-template-columns: 1fr; }
+      .card { padding: 20px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="breadcrumb" href="../index.html">← 返回精选图文读书笔记书架</a>
+
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_Ha78KYnbIAA8Phx.jpg" alt="Microservices Architecture: The Big Picture 封面">
+      <div>
+        <div class="hero-kicker">BACKEND ENGINEERING · FIELD GUIDE 2027</div>
+        <h1>微服务架构：<em>端到端全景指南</em></h1>
+        <p class="hero-subtitle">Microservices Architecture: End To End —— 系统设计面试前必存的 6 页全链路架构速查手册。</p>
+        <div class="hero-meta">
+          <span>原作：<strong>@_sgarbini</strong> · 分享：<strong>@SCR01111</strong></span>
+          <span>日期：2027-01-01</span>
+          <span>篇幅：6 大模块 · 6 幅 SVG · 6 张原图</span>
+          <span><a href="https://x.com/SCR01111/status/2138991133636083994" target="_blank" rel="noopener">查看 X 原帖 ↗</a></span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="目录导航">
+      <div class="toc-title">6 大核心模块</div>
+      <ul class="toc-grid">
+        <li><a href="#m1"><span class="toc-num">1</span>全景概览（The Big Picture）</a></li>
+        <li><a href="#m4"><span class="toc-num">4</span>数据管理与一致性（Data Management）</a></li>
+        <li><a href="#m2"><span class="toc-num">2</span>服务设计与边界（Design &amp; Boundaries）</a></li>
+        <li><a href="#m5"><span class="toc-num">5</span>韧性与扩缩容（Resilience &amp; Scaling）</a></li>
+        <li><a href="#m3"><span class="toc-num">3</span>通信模式（Communication Patterns）</a></li>
+        <li><a href="#m6"><span class="toc-num">6</span>部署、可观测性与运维（Ops Stack）</a></li>
+      </ul>
+    </nav>
+
+    <!-- Module 1 -->
+    <article class="card" id="m1">
+      <div class="card-head"><h2>1. <em>全景概览</em>（The Big Picture）</h2><span class="page-tag">1 / 6</span></div>
+      <div class="diagram-box">
+        <svg viewBox="0 0 760 222" role="img" aria-label="微服务架构全景图">
+          <defs>
+            <marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M1 1 L9 5 L1 9 Z" fill="var(--ink)"/>
+            </marker>
+          </defs>
+          <rect x="14" y="34" width="96" height="62" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+          <text x="62" y="61" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">客户端</text>
+          <text x="62" y="80" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Web·App·API</text>
+          <line x1="110" y1="65" x2="132" y2="65" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#am)"/>
+
+          <rect x="136" y="28" width="120" height="74" rx="10" fill="var(--accent-soft)" stroke="var(--accent-red)" stroke-width="1.6"/>
+          <text x="196" y="55" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent-red)">API 网关</text>
+          <text x="196" y="74" text-anchor="middle" font-size="10" fill="var(--text-muted)">路由 · 鉴权</text>
+          <text x="196" y="89" text-anchor="middle" font-size="10" fill="var(--text-muted)">限流 · HTTPS</text>
+          <line x1="256" y1="65" x2="278" y2="65" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#am)"/>
+
+          <rect x="282" y="12" width="320" height="106" rx="12" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <text x="442" y="30" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">独立微服务（Microservices）</text>
+          <rect x="296" y="40" width="88" height="64" rx="8" fill="var(--surface-muted)" stroke="var(--ink)" stroke-width="1.4"/>
+          <text x="340" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">用户服务</text>
+          <text x="340" y="88" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">User</text>
+
+          <rect x="398" y="40" width="88" height="64" rx="8" fill="var(--surface-muted)" stroke="var(--ink)" stroke-width="1.4"/>
+          <text x="442" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">订单服务</text>
+          <text x="442" y="88" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Order</text>
+
+          <rect x="500" y="40" width="88" height="64" rx="8" fill="var(--surface-muted)" stroke="var(--ink)" stroke-width="1.4"/>
+          <text x="544" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">支付服务</text>
+          <text x="544" y="88" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Payment</text>
+
+          <line x1="602" y1="65" x2="626" y2="65" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#am)"/>
+          <rect x="630" y="28" width="116" height="74" rx="10" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.6"/>
+          <text x="688" y="57" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">独立数据库</text>
+          <text x="688" y="76" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">每服务独占数据</text>
+
+          <!-- Shared Infra -->
+          <line x1="442" y1="118" x2="442" y2="142" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#am)"/>
+          <line x1="110" y1="142" x2="650" y2="142" stroke="var(--border)" stroke-width="1.5"/>
+          <rect x="28" y="152" width="160" height="54" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+          <text x="108" y="175" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">缓存（Redis）</text>
+          <text x="108" y="193" text-anchor="middle" font-size="11" fill="var(--text-muted)">Cache</text>
+
+          <rect x="208" y="152" width="164" height="54" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+          <text x="290" y="175" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">消息队列</text>
+          <text x="290" y="193" text-anchor="middle" font-size="11" fill="var(--text-muted)">Kafka / RabbitMQ</text>
+
+          <rect x="392" y="152" width="164" height="54" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+          <text x="474" y="175" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">服务发现</text>
+          <text x="474" y="193" text-anchor="middle" font-size="11" fill="var(--text-muted)">Eureka / Consul</text>
+
+          <rect x="576" y="152" width="160" height="54" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+          <text x="656" y="175" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">可观测性</text>
+          <text x="656" y="193" text-anchor="middle" font-size="11" fill="var(--text-muted)">Logs · Metrics · Traces</text>
+        </svg>
+      </div>
+      <div class="two-col">
+        <div class="drop-cap">
+          <p>微服务是一种把应用拆分成一组<strong>小型、独立、协同工作</strong>服务的架构风格。每个服务只聚焦一个特定业务能力，拥有自己的数据，并可独立开发、部署与扩缩容。</p>
+          <p>核心目标：为真实世界的大规模场景构建可扩展、高可靠且灵活的系统。</p>
+        </div>
+        <div class="inside-list">
+          <h3>本页要点（INSIDE）</h3>
+          <ol>
+            <li><span class="inside-num">1</span>什么是微服务？</li>
+            <li><span class="inside-num">2</span>关键特征</li>
+            <li><span class="inside-num">3</span>收益与权衡（trade-offs）</li>
+            <li><span class="inside-num">4</span>高层架构全景</li>
+            <li><span class="inside-num">5</span>何时该用（以及何时不该用）</li>
+            <li><span class="inside-num">6</span>真实案例（Netflix、Amazon、Uber）</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 2 -->
+    <article class="card" id="m2">
+      <div class="card-head"><h2>2. <em>服务设计与边界</em>（Service Design &amp; Boundaries）</h2><span class="page-tag">2 / 6</span></div>
+      <div class="diagram-box">
+        <svg viewBox="0 0 760 156" role="img" aria-label="单体拆分为按业务能力划界且各自独占数据库的微服务">
+          <rect x="18" y="14" width="160" height="128" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/>
+          <text x="98" y="34" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">单体架构（Monolith）</text>
+          <rect x="34" y="42" width="128" height="18" rx="4" fill="var(--surface-muted)" stroke="var(--border)"/>
+          <text x="98" y="55" text-anchor="middle" font-size="11" fill="var(--text)">用户 / 订单 / 支付 / 库存</text>
+          <rect x="34" y="66" width="128" height="18" rx="4" fill="var(--surface-muted)" stroke="var(--border)"/>
+          <text x="98" y="79" text-anchor="middle" font-size="11" fill="var(--text)">单一代码库与进程</text>
+          <ellipse cx="98" cy="112" rx="34" ry="12" fill="var(--accent-soft)" stroke="var(--accent-red)" stroke-width="1.5"/>
+          <text x="98" y="116" text-anchor="middle" font-size="10.5" fill="var(--accent-red)">共享 DB</text>
+
+          <line x1="186" y1="78" x2="226" y2="78" stroke="var(--accent-red)" stroke-width="2.4" marker-end="url(#am)"/>
+
+          <rect x="234" y="14" width="510" height="128" rx="12" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <text x="489" y="33" text-anchor="middle" font-size="12" font-weight="700" fill="var(--text)">按业务能力划界的微服务（Bounded by Business Capability）</text>
+          <g font-size="12" font-weight="700" fill="var(--text)" text-anchor="middle">
+            <rect x="250" y="44" width="108" height="44" rx="8" fill="var(--surface-muted)" stroke="var(--ink)" stroke-width="1.4"/><text x="304" y="71">用户服务</text>
+            <ellipse cx="304" cy="114" rx="26" ry="10" fill="var(--accent-soft)" stroke="var(--accent-red)" stroke-width="1.4"/>
+            <line x1="304" y1="88" x2="304" y2="104" stroke="var(--ink)" stroke-width="1.4"/>
+
+            <rect x="374" y="44" width="108" height="44" rx="8" fill="var(--surface-muted)" stroke="var(--ink)" stroke-width="1.4"/><text x="428" y="71">订单服务</text>
+            <ellipse cx="428" cy="114" rx="26" ry="10" fill="var(--accent-soft)" stroke="var(--accent-red)" stroke-width="1.4"/>
+            <line x1="428" y1="88" x2="428" y2="104" stroke="var(--ink)" stroke-width="1.4"/>
+
+            <rect x="498" y="44" width="108" height="44" rx="8" fill="var(--surface-muted)" stroke="var(--ink)" stroke-width="1.4"/><text x="552" y="71">支付服务</text>
+            <ellipse cx="552" cy="114" rx="26" ry="10" fill="var(--accent-soft)" stroke="var(--accent-red)" stroke-width="1.4"/>
+            <line x1="552" y1="88" x2="552" y2="104" stroke="var(--ink)" stroke-width="1.4"/>
+
+            <rect x="622" y="44" width="108" height="44" rx="8" fill="var(--surface-muted)" stroke="var(--ink)" stroke-width="1.4"/><text x="676" y="71">库存服务</text>
+            <ellipse cx="676" cy="114" rx="26" ry="10" fill="var(--accent-soft)" stroke="var(--accent-red)" stroke-width="1.4"/>
+            <line x1="676" y1="88" x2="676" y2="104" stroke="var(--ink)" stroke-width="1.4"/>
+          </g>
+        </svg>
+      </div>
+      <div class="strip">
+        <div class="strip-label">五大设计原则</div>
+        <div class="strip-item"><strong>单一职责</strong><span>Single Responsibility</span></div>
+        <div class="strip-item"><strong>高内聚</strong><span>High Cohesion</span></div>
+        <div class="strip-item"><strong>低耦合</strong><span>Low Coupling</span></div>
+        <div class="strip-item"><strong>数据自治</strong><span>Own Your Data</span></div>
+        <div class="strip-item"><strong>独立部署扩缩</strong><span>Independent Deploy</span></div>
+      </div>
+      <div class="two-col">
+        <div class="drop-cap">
+          <p>微服务成败的关键在于如何划定清晰的服务边界。每个服务应代表一项独立业务能力，拥有自己的数据、逻辑和 API。</p>
+          <p>良好的边界降低耦合、明确团队归属，并让系统更易扩展与维护。</p>
+        </div>
+        <div class="inside-list">
+          <h3>本页要点（INSIDE）</h3>
+          <ol>
+            <li><span class="inside-num">1</span>识别业务能力</li>
+            <li><span class="inside-num">2</span>定义限界上下文（Bounded Context）</li>
+            <li><span class="inside-num">3</span>控制服务粒度（不大不小）</li>
+            <li><span class="inside-num">4</span>每服务独占数据所有权</li>
+            <li><span class="inside-num">5</span>API 设计与契约（REST / gRPC / Events）</li>
+            <li><span class="inside-num">6</span>服务设计最佳实践</li>
+          </ol>
+        </div>
+      </div>
+    </article>
+
+    <!-- Module 3 -->
+    <article class="card" id="m3">
+      <div class="card-head"><h2>3. <em>通信模式</em>（Communication Patterns）</h2><span class="page-tag">3 / 6</span></div>
+      <div class="diagram-box">
+        <svg viewBox="0 0 760 112" role="img" aria-label="同步请求响应对比异步事件驱动">
+          <text x="180" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">同步通信（Synchronous · 请求-响应）</text>
+          <rect x="26" y="34" width="104" height="58" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="78" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">服务 A</text>
+          <line x1="130" y1="52" x2="226" y2="52" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#am)"/>
+          <text x="178" y="45" text-anchor="middle" font-size="11" fill="var(--text-muted)">HTTP / gRPC</text>
+          <line x1="228" y1="74" x2="132" y2="74" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#am)"/>
+          <text x="178" y="90" text-anchor="middle" font-size="11" fill="var(--text-muted)">Response</text>
+          <rect x="230" y="34" width="104" height="58" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="282" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">服务 B</text>
+
+          <line x1="366" y1="12" x2="366" y2="100" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="5 4"/>
+
+          <text x="564" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">异步通信（Asynchronous · 事件驱动）</text>
+          <rect x="394" y="34" width="96" height="58" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="442" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">服务 A</text>
+          <line x1="490" y1="63" x2="514" y2="63" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#am)"/>
+          <rect x="518" y="30" width="112" height="66" rx="8" fill="var(--accent-soft)" stroke="var(--accent-red)" stroke-width="1.5"/>
+          <text x="574" y="59" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">消息代理</text>
+          <text x="574" y="77" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Kafka/RabbitMQ</text>
+          <line x1="630" y1="63" x2="652" y2="63" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#am)"/>
+          <rect x="656" y="34" width="90" height="58" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="701" y="68" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">服务 B</text>
+        </svg>
+      </div>
+      <div class="cmp-row">
+        <div class="cmp-pill"><strong>✓</strong> 简单、实时、强一致<br><span class="bad">×</span> 紧耦合、链路延迟叠加</div>
+        <div class="cmp-pill"><strong>✓</strong> 解耦、高韧性、易扩展<br><span class="bad">×</span> 最终一致性、复杂度更高</div>
+      </div>
+      <div class="strip">
+        <div class="strip-label">常见模式</div>
+        <div class="strip-item"><strong>REST</strong><span>HTTP</span></div>
+        <div class="strip-item"><strong>gRPC</strong><span>高性能 RPC</span></div>
+        <div class="strip-item"><strong>Messaging</strong><span>Pub / Sub</span></div>
+        <div class="strip-item"><strong>Event-Driven</strong><span>领域事件</span></div>
+        <div class="strip-item"><strong>Webhooks</strong><span>外部系统集成</span></div>
+      </div>
+    </article>
+
+    <!-- Module 4 -->
+    <article class="card" id="m4">
+      <div class="card-head"><h2>4. <em>数据管理与一致性</em>（Data Management）</h2><span class="page-tag">4 / 6</span></div>
+      <div class="diagram-box">
+        <svg viewBox="0 0 760 112" role="img" aria-label="每个微服务拥有独立数据库与跨服务一致性">
+          <g text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">
+            <rect x="20" y="14" width="142" height="84" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="5 3"/>
+            <text x="91" y="38">商品目录服务</text>
+            <ellipse cx="91" cy="70" rx="30" ry="12" fill="var(--accent-soft)" stroke="var(--accent-red)" stroke-width="1.5"/>
+            <text x="91" y="74" font-size="10.5" fill="var(--accent-red)">SQL/Search</text>
+
+            <rect x="180" y="14" width="142" height="84" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="5 3"/>
+            <text x="251" y="38">订单服务</text>
+            <ellipse cx="251" cy="70" rx="30" ry="12" fill="var(--accent-soft)" stroke="var(--accent-red)" stroke-width="1.5"/>
+            <text x="251" y="74" font-size="10.5" fill="var(--accent-red)">PostgreSQL</text>
+
+            <rect x="340" y="14" width="142" height="84" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="5 3"/>
+            <text x="411" y="38">支付服务</text>
+            <ellipse cx="411" cy="70" rx="30" ry="12" fill="var(--accent-soft)" stroke="var(--accent-red)" stroke-width="1.5"/>
+            <text x="411" y="74" font-size="10.5" fill="var(--accent-red)">ACID DB</text>
+          </g>
+          <rect x="510" y="14" width="232" height="84" rx="10" fill="var(--accent-soft)" stroke="var(--accent-red)" stroke-width="1.4"/>
+          <text x="626" y="34" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">核心原则（Key Principle）</text>
+          <text x="530" y="56" font-size="12.5" fill="var(--text)">✓ 每个服务独占自己的数据</text>
+          <text x="530" y="74" font-size="12.5" fill="var(--text)">✓ 严禁多服务共享同一个数据库</text>
+          <text x="530" y="91" font-size="12.5" fill="var(--text)">✓ 显式管理跨服务一致性</text>
+        </svg>
+      </div>
+      <div class="strip">
+        <div class="strip-label">四大一致性模式</div>
+        <div class="strip-item"><strong>Saga 模式</strong><span>分布式事务补偿</span></div>
+        <div class="strip-item"><strong>Outbox 模式</strong><span>事件 + DB 原子写</span></div>
+        <div class="strip-item"><strong>Inbox 模式</strong><span>幂等消费防重</span></div>
+        <div class="strip-item"><strong>CQRS 模式</strong><span>读写分离建模</span></div>
+      </div>
+    </article>
+
+    <!-- Module 5 -->
+    <article class="card" id="m5">
+      <div class="card-head"><h2>5. <em>韧性与扩缩容</em>（Resilience &amp; Scaling）</h2><span class="page-tag">5 / 6</span></div>
+      <div class="diagram-box">
+        <svg viewBox="0 0 760 116" role="img" aria-label="负载均衡与无状态水平扩容加副本数据库">
+          <rect x="16" y="32" width="84" height="52" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="58" y="63" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">用户</text>
+          <line x1="100" y1="58" x2="124" y2="58" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#am)"/>
+
+          <rect x="128" y="28" width="114" height="60" rx="8" fill="var(--accent-soft)" stroke="var(--accent-red)" stroke-width="1.5"/>
+          <text x="185" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--accent-red)">负载均衡器</text>
+          <text x="185" y="72" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Load Balancer</text>
+          <line x1="242" y1="58" x2="266" y2="58" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#am)"/>
+
+          <rect x="270" y="10" width="328" height="96" rx="10" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="5 3"/>
+          <text x="434" y="27" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">水平可扩展实例（Horizontally Scalable）</text>
+          <rect x="284" y="36" width="88" height="36" rx="6" fill="var(--surface-muted)" stroke="var(--ink)"/><text x="328" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">用户 ×N</text>
+          <rect x="284" y="78" width="88" height="16" rx="3" fill="var(--accent-soft)" stroke="var(--accent-red)"/>
+
+          <rect x="390" y="36" width="88" height="36" rx="6" fill="var(--surface-muted)" stroke="var(--ink)"/><text x="434" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">订单 ×N</text>
+          <rect x="390" y="78" width="88" height="16" rx="3" fill="var(--accent-soft)" stroke="var(--accent-red)"/>
+
+          <rect x="496" y="36" width="88" height="36" rx="6" fill="var(--surface-muted)" stroke="var(--ink)"/><text x="540" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">支付 ×N</text>
+          <rect x="496" y="78" width="88" height="16" rx="3" fill="var(--accent-soft)" stroke="var(--accent-red)"/>
+
+          <line x1="598" y1="58" x2="622" y2="58" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#am)"/>
+          <rect x="626" y="26" width="120" height="64" rx="8" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.6"/>
+          <text x="686" y="54" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">主从副本库</text>
+          <text x="686" y="72" text-anchor="middle" font-size="10.5" fill="var(--text-muted)">Replicated DB</text>
+        </svg>
+      </div>
+      <div class="strip">
+        <div class="strip-label">六大韧性模式</div>
+        <div class="strip-item"><strong>熔断器</strong><span>Circuit Breaker</span></div>
+        <div class="strip-item"><strong>退避重试</strong><span>Retries + Backoff</span></div>
+        <div class="strip-item"><strong>超时控制</strong><span>Timeouts</span></div>
+        <div class="strip-item"><strong>舱壁隔离</strong><span>Bulkhead</span></div>
+        <div class="strip-item"><strong>限流</strong><span>Rate Limiting</span></div>
+        <div class="strip-item"><strong>自动扩缩</strong><span>Auto Scaling</span></div>
+      </div>
+    </article>
+
+    <!-- Module 6 -->
+    <article class="card" id="m6">
+      <div class="card-head"><h2>6. <em>部署、可观测性与运维</em>（Deployment &amp; Ops）</h2><span class="page-tag">6 / 6</span></div>
+      <div class="diagram-box">
+        <svg viewBox="0 0 760 88" role="img" aria-label="从代码到 Git、CI/CD、Kubernetes、微服务、可观测性交付流水线">
+          <g font-size="12.5" font-weight="700" text-anchor="middle">
+            <rect x="10" y="18" width="90" height="52" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="55" y="49" fill="var(--text)">Code</text>
+            <line x1="100" y1="44" x2="118" y2="44" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#am)"/>
+
+            <rect x="122" y="18" width="92" height="52" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="168" y="42" fill="var(--text)">Git</text>
+            <text x="168" y="59" font-size="10.5" font-weight="400" fill="var(--text-muted)">Repo</text>
+            <line x1="214" y1="44" x2="232" y2="44" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#am)"/>
+
+            <rect x="236" y="18" width="112" height="52" rx="8" fill="var(--accent-soft)" stroke="var(--accent-red)" stroke-width="1.5"/>
+            <text x="292" y="42" fill="var(--accent-red)">CI / CD</text>
+            <text x="292" y="59" font-size="10" font-weight="400" fill="var(--text-muted)">Build·Test·Deploy</text>
+            <line x1="348" y1="44" x2="366" y2="44" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#am)"/>
+
+            <rect x="370" y="18" width="114" height="52" rx="8" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="1.5"/>
+            <text x="427" y="42" fill="var(--accent-red)">Kubernetes</text>
+            <text x="427" y="59" font-size="10.5" font-weight="400" fill="var(--text-muted)">容器编排</text>
+            <line x1="484" y1="44" x2="502" y2="44" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#am)"/>
+
+            <rect x="506" y="18" width="108" height="52" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="560" y="42" fill="var(--text)">微服务集群</text>
+            <text x="560" y="59" font-size="10.5" font-weight="400" fill="var(--text-muted)">Containers</text>
+            <line x1="614" y1="44" x2="632" y2="44" stroke="var(--ink)" stroke-width="1.8" marker-end="url(#am)"/>
+
+            <rect x="636" y="18" width="114" height="52" rx="8" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+            <text x="693" y="42" fill="var(--text)">可观测性</text>
+            <text x="693" y="59" font-size="9.8" font-weight="400" fill="var(--text-muted)">Metrics·Logs·Traces</text>
+          </g>
+        </svg>
+      </div>
+      <div class="strip">
+        <div class="strip-label">运维技术栈</div>
+        <div class="strip-item"><strong>容器化</strong><span>Docker</span></div>
+        <div class="strip-item"><strong>编排</strong><span>Kubernetes</span></div>
+        <div class="strip-item"><strong>监控指标</strong><span>Prometheus</span></div>
+        <div class="strip-item"><strong>可视化</strong><span>Grafana</span></div>
+        <div class="strip-item"><strong>日志</strong><span>ELK / Loki</span></div>
+        <div class="strip-item"><strong>链路追踪</strong><span>Jaeger</span></div>
+      </div>
+
+      <div class="related-links">
+        <a href="../66_后端工程十大原则_BackendEngineeringPrinciples/后端工程十大原则_读书笔记.html">延伸阅读 #66 · 后端工程十大原则 →</a>
+        <a href="../63_用AIAgent构建软件工厂_AISoftwareFactory/用AIAgent构建软件工厂_读书笔记.html">延伸阅读 #63 · 用 AI Agent 构建软件工厂 →</a>
+        <a href="../05_系统思维_SystemsThinking/系统思维_读书笔记.html">延伸阅读 #05 · 系统思维 →</a>
+      </div>
+    </article>
+
+    <details class="originals">
+      <summary>原始英文图解卡片画廊（6 张 · 1122×1402 原图）</summary>
+      <div class="gallery-grid">
+        <figure><img src="./images/01_Ha78KYnbIAA8Phx.jpg" alt="1/6 The Big Picture" loading="lazy"><figcaption>1 / 6 · 全景概览</figcaption></figure>
+        <figure><img src="./images/02_Ha78hf1agAAN6jH.jpg" alt="2/6 Service Design" loading="lazy"><figcaption>2 / 6 · 服务设计与边界</figcaption></figure>
+        <figure><img src="./images/03_Ha79Bu8bsAAMhNR.jpg" alt="3/6 Communication" loading="lazy"><figcaption>3 / 6 · 通信模式</figcaption></figure>
+        <figure><img src="./images/04_Ha79R9caEAAW4cE.jpg" alt="4/6 Data Management" loading="lazy"><figcaption>4 / 6 · 数据管理与一致性</figcaption></figure>
+        <figure><img src="./images/05_Ha7-viTa0AA7-MP.jpg" alt="5/6 Resilience" loading="lazy"><figcaption>5 / 6 · 韧性与扩缩容</figcaption></figure>
+        <figure><img src="./images/06_Ha7_OlTaMAAJdr2.jpg" alt="6/6 Deployment & Ops" loading="lazy"><figcaption>6 / 6 · 部署、可观测性与运维</figcaption></figure>
+      </div>
+    </details>
+
+    <footer>
+      原作 @_sgarbini · 分享 @SCR01111 · 2027-01-01 · 精选图文读书笔记合集 #69
+    </footer>
+  </div>
+</body>
+</html>
