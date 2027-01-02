@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>用 NotebookLM 把任何书变成一晚课程：《Turn Any Book into a Full Course》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86a60;
+      --accent-red-soft-light: rgba(185, 43, 39, 0.08);
+      --accent-red-soft-dark: rgba(232, 106, 96, 0.14);
+      --highlight-fill-light: rgba(185, 43, 39, 0.11);
+      --highlight-fill-dark: rgba(232, 106, 96, 0.18);
+      --ink-light: #1e1c1a;
+      --ink-dark: #ece8e1;
+      --code-bg-light: #1d1b18;
+      --code-bg-dark: #11100e;
+      --code-text: #f3efe9;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --accent-red: var(--accent-red-light);
+      --accent-red-soft: var(--accent-red-soft-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+      --code-bg: var(--code-bg-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --accent-red: var(--accent-red-dark);
+        --accent-red-soft: var(--accent-red-soft-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+        --code-bg: var(--code-bg-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --accent-red-soft: light-dark(var(--accent-red-soft-light), var(--accent-red-soft-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+        --code-bg: light-dark(var(--code-bg-light), var(--code-bg-dark));
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; accent-color: var(--accent-red); }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.78;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 24px 84px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    .breadcrumb:hover { color: var(--accent-red); text-decoration: underline; }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 26px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 5px 22px rgba(0, 0, 0, 0.04);
+    }
+    .hero-cover {
+      width: 170px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.28;
+    }
+    .hero h1 em { color: var(--accent-red); font-style: italic; }
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .hero-meta a { color: var(--accent-red); text-decoration: none; }
+    .hero-meta a:hover { text-decoration: underline; }
+
+    /* Intro */
+    .intro-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-red);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      font-size: 15.2px;
+    }
+    .intro-card p { margin: 0 0 10px; }
+    .intro-card p:last-child { margin-bottom: 0; }
+
+    /* TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 28px;
+    }
+    .toc-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc-grid a {
+      display: flex;
+      gap: 10px;
+      padding: 5px 0;
+      font-size: 14.2px;
+      color: var(--text);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--border);
+    }
+    .toc-grid a:hover { color: var(--accent-red); }
+    .toc-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 700;
+      color: var(--accent-red);
+      min-width: 22px;
+    }
+
+    /* Section Card */
+    .move-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 30px;
+      margin-bottom: 24px;
+      box-shadow: 0 3px 16px rgba(0, 0, 0, 0.03);
+      scroll-margin-top: 20px;
+    }
+    .move-header {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    .move-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 40px;
+      line-height: 1;
+      color: var(--accent-red);
+      font-weight: 700;
+      min-width: 38px;
+    }
+    .move-heading { flex: 1; }
+    .move-heading h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      line-height: 1.28;
+    }
+    .move-en {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+    .page-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 9px;
+      white-space: nowrap;
+    }
+    .move-lead {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      line-height: 1.65;
+      margin: 0 0 18px;
+      color: var(--text);
+    }
+    .hl {
+      background: var(--highlight-fill);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    /* Two-column layout */
+    .move-body {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+      margin-top: 18px;
+    }
+    .move-context {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin: 0 0 14px;
+      line-height: 1.68;
+    }
+    .step-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .step-list li {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 8px;
+      align-items: baseline;
+      font-size: 14.6px;
+      line-height: 1.62;
+    }
+    .step-idx {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--accent-red);
+      font-size: 15px;
+    }
+    .step-list strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 1px;
+    }
+    .step-list span.desc {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Diagram box */
+    .diagram-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px 14px;
+      margin: 14px 0 4px;
+    }
+    .diagram-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 10px;
+    }
+    .diagram-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .diagram-caption {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* Table */
+    .data-table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 6px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.2px;
+    }
+    table.data-table th {
+      text-align: left;
+      padding: 10px 14px;
+      background: var(--surface-muted);
+      border-bottom: 2px solid var(--ink);
+      font-weight: 700;
+      font-size: 13.2px;
+      white-space: nowrap;
+    }
+    table.data-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    table.data-table tr:last-child td { border-bottom: none; }
+
+    /* Prompt block */
+    .prompt-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent-red);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .prompt-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      gap: 8px;
+    }
+    .prompt-label {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .prompt-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .copy-btn {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .copy-btn:hover { border-color: var(--accent-red); color: var(--accent-red); }
+    .copy-btn.copied {
+      border-color: var(--accent-red);
+      background: var(--accent-red-soft);
+      color: var(--accent-red);
+    }
+    .prompt-zh {
+      padding: 12px 14px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text);
+      border-bottom: 1px dashed var(--border);
+    }
+    .prompt-zh-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent-red);
+      margin-bottom: 4px;
+    }
+    .prompt-box pre {
+      margin: 0;
+      padding: 12px 14px;
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: var(--font-mono);
+      font-size: 12.6px;
+      line-height: 1.62;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Try today box */
+    .try-box {
+      border-top: 2px solid var(--ink);
+      background: var(--surface-muted);
+      border-radius: 0 0 10px 10px;
+      padding: 16px 18px;
+      margin-top: 14px;
+    }
+    .try-box h4 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 17px;
+      color: var(--text);
+    }
+    .try-box p {
+      margin: 0;
+      font-size: 14.2px;
+      line-height: 1.65;
+      color: var(--text);
+    }
+
+    /* Comparison stack */
+    .cmp-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cmp-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: var(--surface);
+    }
+    .cmp-card.bad {
+      color: var(--text-muted);
+    }
+    .cmp-card.good {
+      background: var(--accent-red-soft);
+      border-color: var(--accent-red);
+    }
+    .cmp-card h4 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 17px;
+    }
+    .cmp-card.good h4 { color: var(--accent-red); }
+    .cmp-card ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 14px;
+      line-height: 1.68;
+    }
+    .cmp-card li + li { margin-top: 3px; }
+
+    /* Chat example */
+    .chat-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .chat-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 0 0 2px;
+    }
+    .bubble {
+      max-width: 88%;
+      padding: 9px 13px;
+      border-radius: 12px;
+      font-size: 13.8px;
+      line-height: 1.55;
+    }
+    .bubble .speaker {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.82;
+      margin-bottom: 2px;
+    }
+    .bubble.user {
+      align-self: flex-end;
+      background: var(--accent-red);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .bubble.bot {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-bottom-left-radius: 4px;
+    }
+
+    /* Source footer inside card */
+    .move-source {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12.2px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Summary card */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-top: 28px;
+      margin-bottom: 24px;
+    }
+    .summary-card h2 {
+      margin: 0 0 14px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px solid var(--border);
+    }
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .rules-grid li {
+      font-size: 14px;
+      line-height: 1.6;
+      padding: 8px 12px;
+      background: var(--surface-muted);
+      border-left: 3px solid var(--accent-red);
+      border-radius: 6px;
+    }
+    .rules-grid strong { color: var(--accent-red); margin-right: 4px; }
+
+    /* Audio formats strip */
+    .formats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .format-pill {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .format-pill h4 {
+      margin: 0 0 4px;
+      font-size: 14.5px;
+      color: var(--accent-red);
+    }
+    .format-pill p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.52;
+    }
+
+    /* Cross-links */
+    .related-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .related-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .related-links a:hover { border-color: var(--accent-red); color: var(--accent-red); }
+
+    /* Originals gallery */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-top: 24px;
+    }
+    details.originals summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    details.originals summary::-webkit-details-marker { display: none; }
+    details.originals summary::after {
+      content: "展开查看 ▾";
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--accent-red);
+    }
+    details.originals[open] summary::after { content: "收起 ▴"; }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .gallery-grid figure {
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-muted);
+    }
+    .gallery-grid img {
+      width: 100%;
+      display: block;
+    }
+    .gallery-grid figcaption {
+      padding: 6px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; text-align: left; }
+      .hero-cover { width: 140px; }
+      .toc-grid, .move-body, .rules-grid { grid-template-columns: 1fr; }
+      .formats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .move-card { padding: 22px 18px; }
+      .move-header { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="breadcrumb" href="../index.html">← 返回精选图文读书笔记书架</a>
+
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_HbBTkIwbkAAfSTI.jpg" alt="How to use NotebookLM to turn any book into a full course in one evening 封面">
+      <div>
+        <div class="hero-kicker">AI 辅助深度学习 · 实操手册</div>
+        <h1>用 NotebookLM 把任何书变成<em>一晚课程</em></h1>
+        <p class="hero-subtitle">How to use NotebookLM to turn any book into a full course in one evening —— 10 个核心动作：大纲、私教、播客、视频、抽认卡与期末考试，全部源于一本书。</p>
+        <div class="hero-meta">
+          <span>作者：<strong>Ihtesham Ali</strong>（@ihteshamali）</span>
+          <span>日期：2027-01-02</span>
+          <span>篇幅：10 步 · 6 条 Prompt · 11 张原图</span>
+          <span><a href="https://x.com/ihteshamali/status/2139301749337055334" target="_blank" rel="noopener">查看 X 原帖 ↗</a></span>
+        </div>
+      </div>
+    </header>
+
+    <section class="intro-card">
+      <p><strong>核心定位：</strong>这套方法不把 AI 当「摘要机」，而是把 Google 的 <strong>NotebookLM（2026 年 7 月 16 日已更名为 Gemini Notebook）</strong>当成一所只围绕你手中那本书运转的微型大学：同一个应用程序、原有链接与笔记本均保留，且<strong>只基于你提供的来源作答</strong>。</p>
+      <p><strong>一晚节奏：</strong>先用 <strong>Mind Map</strong> 生成全书地图并拆成 <strong>5 节短课</strong>；接着切换到 <strong>Learning Guide</strong> 私教模式并逐条点击<strong>引用溯源</strong>；然后配合 <strong>Deep Dive</strong> 双人播客与 <strong>Video Overview</strong> 视频学透单课；最后用 <strong>The Brief</strong> 次日速听、<strong>Flashcards</strong> 主动回忆、<strong>Quiz</strong> 难题期末考与 <strong>The Debate</strong> 双人正反辩论完成闭环。</p>
+    </section>
+
+    <nav class="toc" aria-label="目录导航">
+      <div class="toc-title">10 步完整路线图</div>
+      <ul class="toc-grid">
+        <li><a href="#move-1"><span class="toc-num">1</span>一键把任何书变成课程大纲（Mind Map）</a></li>
+        <li><a href="#move-6"><span class="toc-num">6</span>用 The Brief 2 分钟速听复习每节课</a></li>
+        <li><a href="#move-2"><span class="toc-num">2</span>把书拆解成 5 节短课（Lesson Plan）</a></li>
+        <li><a href="#move-7"><span class="toc-num">7</span>把课程看成 Video Overview 讲解视频</a></li>
+        <li><a href="#move-3"><span class="toc-num">3</span>把对话切换为私教模式（Learning Guide）</a></li>
+        <li><a href="#move-8"><span class="toc-num">8</span>用 Flashcards 抽认卡刷熟核心术语</a></li>
+        <li><a href="#move-4"><span class="toc-num">4</span>点击编号引用逐条对照原书页面</a></li>
+        <li><a href="#move-9"><span class="toc-num">9</span>用 Quiz 进行全书期末考试</a></li>
+        <li><a href="#move-5"><span class="toc-num">5</span>把每节课听成 Deep Dive 双人播客</a></li>
+        <li><a href="#move-10"><span class="toc-num">10</span>用 The Debate 让两位主播正反辩论</a></li>
+      </ul>
+    </nav>
+
+    <!-- Overview Flow SVG -->
+    <div class="diagram-box" style="margin-bottom:28px;">
+      <div class="diagram-title">一晚学习闭环全景：从一本 PDF 到完整掌握</div>
+      <svg viewBox="0 0 880 132" role="img" aria-label="10 步一晚课程学习闭环">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M1 1 L9 5 L1 9 Z" fill="var(--accent-red)"/>
+          </marker>
+        </defs>
+        <rect x="8" y="18" width="154" height="92" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="85" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-red)">① 建构骨架</text>
+        <text x="85" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">1. 思维导图大纲</text>
+        <text x="85" y="88" text-anchor="middle" font-size="12.5" fill="var(--text-muted)">2. 拆为 5 节短课</text>
+
+        <line x1="164" y1="64" x2="184" y2="64" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="186" y="18" width="154" height="92" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="263" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-red)">② 深度精学</text>
+        <text x="263" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">3. 私教引导对话</text>
+        <text x="263" y="88" text-anchor="middle" font-size="12.5" fill="var(--text-muted)">4. 引用逐条核验</text>
+
+        <line x1="342" y1="64" x2="362" y2="64" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="364" y="18" width="154" height="92" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="441" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-red)">③ 多模态输入</text>
+        <text x="441" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">5. Deep Dive 播客</text>
+        <text x="441" y="88" text-anchor="middle" font-size="12.5" fill="var(--text-muted)">7. Video Overview</text>
+
+        <line x1="520" y1="64" x2="540" y2="64" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="542" y="18" width="154" height="92" rx="10" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="619" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-red)">④ 检索巩固</text>
+        <text x="619" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">6. The Brief 速听</text>
+        <text x="619" y="88" text-anchor="middle" font-size="12.5" fill="var(--text-muted)">8. 抽认卡主动回忆</text>
+
+        <line x1="698" y1="64" x2="718" y2="64" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#arr)"/>
+
+        <rect x="720" y="18" width="152" height="92" rx="10" fill="var(--accent-red-soft)" stroke="var(--accent-red)" stroke-width="1.6"/>
+        <text x="796" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent-red)">⑤ 终极检验</text>
+        <text x="796" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">9. Hard 期末测验</text>
+        <text x="796" y="88" text-anchor="middle" font-size="12.5" fill="var(--accent-red)">10. Debate 正反辩论</text>
+      </svg>
+    </div>
+
+    <!-- Move 1 -->
+    <article class="move-card" id="move-1">
+      <div class="move-header">
+        <div class="move-num">1</div>
+        <div class="move-heading">
+          <h2>一键把任何书变成课程大纲</h2>
+          <div class="move-en">Turn any book into a syllabus in one click</div>
+        </div>
+        <span class="page-tag">2 / 11</span>
+      </div>
+      <p class="move-lead">上传这本书，然后按下 <strong>Mind Map（思维导图）</strong>。在你真正翻开第一页之前，就先得到<span class="hl">整本书每个核心观点的全局地图</span>。</p>
+
+      <div class="diagram-box">
+        <div class="diagram-title">一本书输入，一份课程大纲输出</div>
+        <svg viewBox="0 0 640 205" role="img" aria-label="上传一本书一键生成思维导图大纲">
+          <defs>
+            <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M1 1 L9 5 L1 9 Z" fill="var(--accent-red)"/>
+            </marker>
+          </defs>
+          <!-- Book -->
+          <rect x="70" y="34" width="122" height="132" rx="6" fill="var(--accent-red-soft)" stroke="var(--ink)" stroke-width="2.4"/>
+          <line x1="92" y1="34" x2="92" y2="166" stroke="var(--ink)" stroke-width="2"/>
+          <line x1="108" y1="68" x2="174" y2="68" stroke="var(--text-muted)" stroke-width="3" stroke-linecap="round"/>
+          <line x1="108" y1="90" x2="168" y2="90" stroke="var(--text-muted)" stroke-width="3" stroke-linecap="round"/>
+          <line x1="108" y1="112" x2="172" y2="112" stroke="var(--text-muted)" stroke-width="3" stroke-linecap="round"/>
+          <line x1="108" y1="134" x2="156" y2="134" stroke="var(--text-muted)" stroke-width="3" stroke-linecap="round"/>
+          <text x="131" y="190" text-anchor="middle" font-size="14" fill="var(--text)" font-family="var(--font-serif)">你的书籍 PDF</text>
+
+          <!-- Arrow -->
+          <text x="248" y="88" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--accent-red)">一键点击</text>
+          <line x1="210" y1="102" x2="286" y2="102" stroke="var(--accent-red)" stroke-width="2.8" marker-end="url(#arr1)"/>
+
+          <!-- Mind Map lines -->
+          <line x1="428" y1="102" x2="352" y2="42" stroke="var(--ink)" stroke-width="2.2"/>
+          <line x1="428" y1="102" x2="504" y2="42" stroke="var(--ink)" stroke-width="2.2"/>
+          <line x1="428" y1="102" x2="352" y2="164" stroke="var(--ink)" stroke-width="2.2"/>
+          <line x1="428" y1="102" x2="504" y2="164" stroke="var(--ink)" stroke-width="2.2"/>
+
+          <!-- Nodes -->
+          <ellipse cx="352" cy="40" rx="44" ry="20" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.2"/>
+          <text x="352" y="45" text-anchor="middle" font-size="13.5" fill="var(--text)">第 1 章</text>
+
+          <ellipse cx="504" cy="40" rx="44" ry="20" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.2"/>
+          <text x="504" y="45" text-anchor="middle" font-size="13.5" fill="var(--text)">第 2 章</text>
+
+          <ellipse cx="352" cy="166" rx="44" ry="20" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.2"/>
+          <text x="352" y="171" text-anchor="middle" font-size="13.5" fill="var(--text)">第 3 章</text>
+
+          <ellipse cx="504" cy="166" rx="44" ry="20" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.2"/>
+          <text x="504" y="171" text-anchor="middle" font-size="13.5" fill="var(--text)">第 4 章</text>
+
+          <ellipse cx="428" cy="102" rx="64" ry="26" fill="var(--accent-red)" stroke="var(--ink)" stroke-width="2.4"/>
+          <text x="428" y="108" text-anchor="middle" font-size="15.5" font-weight="700" fill="#fff">课程大纲</text>
+        </svg>
+      </div>
+
+      <div class="move-body">
+        <div>
+          <p class="move-context">NotebookLM 现已更名为 <strong>Gemini Notebook</strong>，是同一款应用，旧链接仍然有效。它严格只基于你上传的来源文件进行回答。</p>
+          <ol class="step-list">
+            <li><span class="step-idx">1</span><div><strong>上传干净的文件（Upload a clean file）</strong><span class="desc">使用你拥有权限的 PDF，带 DRM 复制保护的 PDF 可能会导入失败。</span></div></li>
+            <li><span class="step-idx">2</span><div><strong>一个来源就够了（One source is enough）</strong><span class="desc">单个来源最多支持 <strong>500,000 词</strong>，免费版笔记本可容纳 <strong>50 个来源</strong>。</span></div></li>
+            <li><span class="step-idx">3</span><div><strong>点击思维导图（Press Mind Map）</strong><span class="desc">在对话区点击 <code>Mind Map</code> 快捷按钮，导图会自动保存为 Studio 面板中的一条笔记。</span></div></li>
+            <li><span class="step-idx">4</span><div><strong>点击任意分支（Click any branch）</strong><span class="desc">点击每个节点都会在对话中展开该主题的讲解，并附上原文引用标注。</span></div></li>
+          </ol>
+        </div>
+        <div>
+          <div class="try-box" style="margin-top:0;">
+            <h4>今天就可以试（Try this today）</h4>
+            <p>挑一本你买来一直没读完的书，今晚就把它上传，先生成它的 Mind Map（思维导图）看看全书骨架。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="move-source">来源：Google 官方博客《NotebookLM is now Gemini Notebook》（2026 年 7 月）；Gemini Notebook 帮助文档（对话、Mind Maps 与来源字数上限）。</div>
+    </article>
+
+    <!-- Move 2 -->
+    <article class="move-card" id="move-2">
+      <div class="move-header">
+        <div class="move-num">2</div>
+        <div class="move-heading">
+          <h2>把书拆成 5 节短课</h2>
+          <div class="move-en">Cut the book into 5 short lessons</div>
+        </div>
+        <span class="page-tag">3 / 11</span>
+      </div>
+      <p class="move-lead">课程不是摘要。它是<span class="hl">按固定顺序排列的短小课程单元</span>，且每一节只有一个清晰目标。</p>
+
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>示例课表（前 4 节）</th>
+              <th>覆盖章节（Chapters）</th>
+              <th>本节目标（Goal）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>第 1 课</strong></td><td>Ch 1–3（第 1–3 章）</td><td>解释全书核心观点（Explain the core idea）</td></tr>
+            <tr><td><strong>第 2 课</strong></td><td>Ch 4–6（第 4–6 章）</td><td>在现实生活中识别它（Spot it in life）</td></tr>
+            <tr><td><strong>第 3 课</strong></td><td>Ch 7–9（第 7–9 章）</td><td>亲手使用核心方法（Use the main method）</td></tr>
+            <tr><td><strong>第 4 课</strong></td><td>Ch 10–12（第 10–12 章）</td><td>避开常见误区（Avoid common mistakes）</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="move-body">
+        <div>
+          <p class="move-context">在对话中要求它生成课表，然后把回答保存为笔记，这样整个晚上的学习蓝图都会固定在你的笔记本里。</p>
+          <ol class="step-list">
+            <li><span class="step-idx">1</span><div><strong>每课一个目标（One goal per lesson）</strong><span class="desc">每节课结束时，你应该能明确「做到」或「讲清」一件事。</span></div></li>
+            <li><span class="step-idx">2</span><div><strong>保持原书顺序（Keep the book order）</strong><span class="desc">尽量遵循原书章节顺序，除非某个后续概念必须前置理解。</span></div></li>
+            <li><span class="step-idx">3</span><div><strong>点名关键术语（Name the key terms）</strong><span class="desc">为每节课列出 3–5 个必须掌握的核心概念词。</span></div></li>
+            <li><span class="step-idx">4</span><div><strong>保存为笔记（Save it as a note）</strong><span class="desc">保存后的笔记会保留完整表格和可点击跳转的原文引用。</span></div></li>
+          </ol>
+        </div>
+        <div>
+          <div class="prompt-box">
+            <div class="prompt-head">
+              <span class="prompt-label">复制这条提示词</span>
+              <div class="prompt-tabs">
+                <button class="copy-btn" data-copy="p2-en">复制英文</button>
+                <button class="copy-btn" data-copy="p2-zh">复制中文</button>
+              </div>
+            </div>
+            <div class="prompt-zh" id="p2-zh">
+              <span class="prompt-zh-tag">中文参考版</span>
+              把这本书拆解成一门面向初学者的 5 节课程。请为每节课提供：标题、覆盖章节、一个明确的学习目标、3 个关键术语，以及书中一个真实案例，并标注你所引用的原文位置。
+            </div>
+            <pre id="p2-en">Turn this book into a 5-lesson course for a beginner. For each lesson give: a title, the chapters it covers, one learning goal, 3 key terms, and one real example from the book. Cite the parts you used.</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="move-source">来源：Gemini Notebook 帮助文档《Use chat in Gemini Notebook (Save to note)》。</div>
+    </article>
+
+    <!-- Move 3 -->
+    <article class="move-card" id="move-3">
+      <div class="move-header">
+        <div class="move-num">3</div>
+        <div class="move-heading">
+          <h2>把对话切换成私教模式</h2>
+          <div class="move-en">Switch the chat to a private tutor</div>
+        </div>
+        <span class="page-tag">4 / 11</span>
+      </div>
+      <p class="move-lead">在 <strong>Configure Chat（配置对话）</strong> 中开启 <span class="hl">Learning Guide（学习引导模式）</span>。它会反过来向你提问，而不只是直接抛出答案。</p>
+
+      <div class="move-body">
+        <div>
+          <p class="move-context">Google 专门为学习新概念与新技能设计了这个模式。它就像一位耐心的私人老师，一步步检验你的真实理解。</p>
+          <ol class="step-list">
+            <li><span class="step-idx">1</span><div><strong>打开对话配置（Open Configure Chat）</strong><span class="desc">点击对话面板顶部的设置图标。</span></div></li>
+            <li><span class="step-idx">2</span><div><strong>选择 Learning Guide</strong><span class="desc">当你想要「真正学会」而非「快速查资料」时，用它替代 Default（默认）模式。</span></div></li>
+            <li><span class="step-idx">3</span><div><strong>从第 1 课开始（Start with lesson 1）</strong><span class="desc">要求它按照刚才保存的课表，一步步带你过第 1 节课。</span></div></li>
+            <li><span class="step-idx">4</span><div><strong>先作答再看书（Answer before you read）</strong><span class="desc">先打出你自己的回答，再拿它和原书表述做对比纠偏。</span></div></li>
+          </ol>
+        </div>
+        <div>
+          <div class="chat-box">
+            <div class="chat-title">对话示例（Example chat）</div>
+            <div class="bubble user"><span class="speaker">你</span>教我第 1 课。</div>
+            <div class="bubble bot"><span class="speaker">Notebook</span>先用你自己的话告诉我：这本书试图解决的核心问题是什么？</div>
+            <div class="bubble user"><span class="speaker">你</span>如何停止浪费时间？</div>
+            <div class="bubble bot"><span class="speaker">Notebook</span>接近了。作者把它定义为「注意力问题」。见引用 [2]。</div>
+          </div>
+
+          <div class="prompt-box">
+            <div class="prompt-head">
+              <span class="prompt-label">复制这条提示词</span>
+              <div class="prompt-tabs">
+                <button class="copy-btn" data-copy="p3-en">复制英文</button>
+                <button class="copy-btn" data-copy="p3-zh">复制中文</button>
+              </div>
+            </div>
+            <div class="prompt-zh" id="p3-zh">
+              <span class="prompt-zh-tag">中文参考版</span>
+              请按我的课程计划教我第 1 课。每次只问我一个问题，等我回答后，再告诉我哪些答对了、哪些遗漏了，并附上原文引用。
+            </div>
+            <pre id="p3-en">Teach me lesson 1 from my course plan. Ask me one question at a time. Wait for my answer, then tell me what I got right and what I missed, with citations.</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="move-source">来源：Gemini Notebook 帮助文档《Use chat in Gemini Notebook (Default and Learning Guide styles)》。</div>
+    </article>
+
+    <!-- Move 4 -->
+    <article class="move-card" id="move-4">
+      <div class="move-header">
+        <div class="move-num">4</div>
+        <div class="move-heading">
+          <h2>逐条对照原书页面核验答案</h2>
+          <div class="move-en">Check every answer against the page</div>
+        </div>
+        <span class="page-tag">5 / 11</span>
+      </div>
+      <p class="move-lead">AI 的每个回答都带有编号引用。<span class="hl">点击任一编号即可跳到原书的精确段落</span>。</p>
+
+      <div class="move-body">
+        <div>
+          <p class="move-context">AI 依然可能搞错某个细节。引用编号让你在几秒内完成核对，确保你的整个课程建立在作者「真正写过的内容」之上。</p>
+          <ol class="step-list">
+            <li><span class="step-idx">1</span><div><strong>悬停看引文（Hover for the quote）</strong><span class="desc">把鼠标悬停在引用编号上，直接预览完整引文句子。</span></div></li>
+            <li><span class="step-idx">2</span><div><strong>点击看语境（Click for context）</strong><span class="desc">点击编号跳转到来源文件的对应位置，通读上下文防止断章取义。</span></div></li>
+            <li><span class="step-idx">3</span><div><strong>追问出处（Ask where it says so）</strong><span class="desc">如果某句话没有引用标注，直接追问：「书里哪一部分支持这个结论？」</span></div></li>
+            <li><span class="step-idx">4</span><div><strong>只留经核验的内容（Keep what checks out）</strong><span class="desc">用 <code>Save to note</code> 把核对无误的好回答钉住，沉淀成你的课程笔记。</span></div></li>
+          </ol>
+        </div>
+        <div>
+          <div class="cmp-stack">
+            <div class="cmp-card bad">
+              <h4>× 直接轻信（Just trust it）</h4>
+              <ul>
+                <li>只看 AI 给出的第一版回答</li>
+                <li>错过作者原本的语境与含义</li>
+                <li>把一个错误细节当成知识学进脑子</li>
+              </ul>
+            </div>
+            <div class="cmp-card good">
+              <h4>✓ 点击引用核验（Click the citation）</h4>
+              <ul>
+                <li>逐个点开每个引用编号</li>
+                <li>直接阅读原书里的真实段落</li>
+                <li>只保留经过核对确认的结论</li>
+              </ul>
+            </div>
+          </div>
+          <div class="try-box">
+            <h4>今天就可以试（Try this today）</h4>
+            <p>围绕第 1 课提一个问题，把回答里的每一条引用都点开核对，确认 AI 的转述与原文完全一致。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="move-source">来源：Gemini Notebook 帮助文档《Use chat in Gemini Notebook (citations, Save to note)》。</div>
+    </article>
+
+    <!-- Move 5 -->
+    <article class="move-card" id="move-5">
+      <div class="move-header">
+        <div class="move-num">5</div>
+        <div class="move-heading">
+          <h2>把每节课听成 Deep Dive 播客</h2>
+          <div class="move-en">Hear each lesson as a Deep Dive podcast</div>
+        </div>
+        <span class="page-tag">6 / 11</span>
+      </div>
+      <p class="move-lead"><strong>Deep Dive</strong> 是默认的 Audio Overview（音频概览）形式：<span class="hl">两位 AI 主播像电台节目一样对谈你的资料</span>。记得为<strong>每一节课</strong>单独做一期，而不是整本书做一期。</p>
+
+      <div class="diagram-box">
+        <div class="diagram-title">两位主播、一节课、装进口袋</div>
+        <svg viewBox="0 0 640 198" role="img" aria-label="双人 AI 主播为单课生成播客">
+          <!-- Host A -->
+          <circle cx="152" cy="70" r="24" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.4"/>
+          <path d="M114 134 Q152 98 190 134" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/>
+          <text x="152" y="160" text-anchor="middle" font-size="13.5" fill="var(--text)">主播 A</text>
+          <!-- Sound waves left -->
+          <path d="M210 68 Q224 84 210 100" fill="none" stroke="var(--accent-red)" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M226 58 Q246 84 226 110" fill="none" stroke="var(--accent-red)" stroke-width="2.6" stroke-linecap="round"/>
+
+          <!-- Phone -->
+          <rect x="266" y="16" width="108" height="154" rx="14" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.6"/>
+          <text x="320" y="42" text-anchor="middle" font-size="12.5" fill="var(--text-muted)">第 1 课</text>
+          <path d="M282 92 L292 70 L304 106 L316 58 L328 112 L340 76 L352 96 L358 84" fill="none" stroke="var(--accent-red)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="320" cy="138" r="18" fill="var(--accent-red)"/>
+          <polygon points="315,130 330,138 315,146" fill="#fff"/>
+          <text x="320" y="190" text-anchor="middle" font-size="13" fill="var(--text-muted)">通勤 / 散步随时听</text>
+
+          <!-- Sound waves right -->
+          <path d="M430 68 Q416 84 430 100" fill="none" stroke="var(--accent-red)" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M414 58 Q394 84 414 110" fill="none" stroke="var(--accent-red)" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Host B -->
+          <circle cx="488" cy="70" r="24" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.4"/>
+          <path d="M450 134 Q488 98 526 134" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/>
+          <text x="488" y="160" text-anchor="middle" font-size="13.5" fill="var(--text)">主播 B</text>
+        </svg>
+      </div>
+
+      <div class="move-body">
+        <div>
+          <p class="move-context">只勾选「这一节课」对应的来源（或把拆分后的单课笔记设为唯一来源），再打开 Studio 面板的 Audio Overview。短节目更容易在散步或通勤时听完。</p>
+          <ol class="step-list">
+            <li><span class="step-idx">1</span><div><strong>只选一节课（Pick one lesson）</strong><span class="desc">只勾选本节来源，防止两位主播发散跑题。</span></div></li>
+            <li><span class="step-idx">2</span><div><strong>设定时长（Set the length）</strong><span class="desc">生成前先在 Shorter（较短）、Default（默认）、Longer（较长）中选择合适长度。</span></div></li>
+            <li><span class="step-idx">3</span><div><strong>善用 Focus 聚焦框（Use the focus box）</strong><span class="desc">明确告诉主播「听众是谁」以及「必须覆盖什么」。</span></div></li>
+            <li><span class="step-idx">4</span><div><strong>下载离线听（Download it）</strong><span class="desc">下载后的音频可在手机 App 中离线播放。</span></div></li>
+          </ol>
+        </div>
+        <div>
+          <div class="prompt-box">
+            <div class="prompt-head">
+              <span class="prompt-label">Focus 聚焦框提示词</span>
+              <div class="prompt-tabs">
+                <button class="copy-btn" data-copy="p5-en">复制英文</button>
+                <button class="copy-btn" data-copy="p5-zh">复制中文</button>
+              </div>
+            </div>
+            <div class="prompt-zh" id="p5-zh">
+              <span class="prompt-zh-tag">中文参考版</span>
+              聚焦框：我是第一次读这本书的初学者。只讲第 1 课。每个概念都用一个日常生活的例子来解释，并在最后总结我必须记住的 3 件事。
+            </div>
+            <pre id="p5-en">Focus box: I am a beginner reading this book for the first time. Cover only lesson 1. Explain each idea with one everyday example, then end with the 3 things I must remember.</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="move-source">来源：TechRadar（2025 年 9 月）；Googally NotebookLM 播客指南（2026）；NotebookTools 应用指南（2026）。NotebookLM 已于 2026 年 7 月 16 日更名为 Gemini Notebook（Google 官方博客）。</div>
+    </article>
+
+    <!-- Move 6 -->
+    <article class="move-card" id="move-6">
+      <div class="move-header">
+        <div class="move-num">6</div>
+        <div class="move-heading">
+          <h2>用 The Brief 2 分钟速听复习每节课</h2>
+          <div class="move-en">Review each lesson with The Brief</div>
+        </div>
+        <span class="page-tag">7 / 11</span>
+      </div>
+      <p class="move-lead"><strong>The Brief</strong> 是<span class="hl">两分钟以内的单人核心摘要</span>。把它留到第二天早上，用来检验昨晚到底记住了多少。</p>
+
+      <div class="move-body">
+        <div>
+          <p class="move-context"><strong>Deep Dive 用于「学」，The Brief 用于「复习」。</strong>它只讲最关键的要点，足够你在烧开水的那两分钟里快速回放一节课。</p>
+          <ol class="step-list">
+            <li><span class="step-idx">1</span><div><strong>同一个菜单入口（Same menu）</strong><span class="desc">点击 Audio Overview 卡片上的铅笔图标，切换选择 <code>Brief</code>。</span></div></li>
+            <li><span class="step-idx">2</span><div><strong>每课一条（One per lesson）</strong><span class="desc">一共生成 5 条简短的 Brief，对应 5 节课程。</span></div></li>
+            <li><span class="step-idx">3</span><div><strong>先回忆再播放（Recall first）</strong><span class="desc">按下播放键之前，先大声说出这一课的 3 个核心观点。</span></div></li>
+            <li><span class="step-idx">4</span><div><strong>专门补缺口（Fix the gaps）</strong><span class="desc">任何漏掉的观点，直接放到今晚复习清单的最顶部。</span></div></li>
+          </ol>
+        </div>
+        <div>
+          <div class="cmp-stack">
+            <div class="cmp-card bad">
+              <h4>× 重读原文（Reread）</h4>
+              <ul>
+                <li>把同一章再从头读一遍</li>
+                <li>感觉自己很有进步</li>
+                <li>到了周五就忘光了</li>
+              </ul>
+            </div>
+            <div class="cmp-card good">
+              <h4>✓ 先回忆，再听 Brief（Recall, then Brief）</h4>
+              <ul>
+                <li>先凭记忆写下 3 个核心观点</li>
+                <li>再播放 2 分钟的 The Brief</li>
+                <li>逐条勾选你漏掉了哪一点</li>
+              </ul>
+            </div>
+          </div>
+          <div class="try-box">
+            <h4>今天就可以试（Try this today）</h4>
+            <p>为第 1 课生成一条 The Brief。点播放前先凭记忆写下 3 个主旨，再听一遍核对答对了几个。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="move-source">来源：TechRadar 与 Android Authority 关于 Audio Overview 四种格式的报道（2025 年 9 月）；transcript.im NotebookLM 指南（2026）。</div>
+    </article>
+
+    <!-- Move 7 -->
+    <article class="move-card" id="move-7">
+      <div class="move-header">
+        <div class="move-num">7</div>
+        <div class="move-heading">
+          <h2>把课程看成 Video Overview 讲解视频</h2>
+          <div class="move-en">Watch the lesson as a Video Overview</div>
+        </div>
+        <span class="page-tag">8 / 11</span>
+      </div>
+      <p class="move-lead"><strong>Video Overview</strong> 会把你的资料变成<span class="hl">带幻灯片与配图的旁白讲解视频</span>。亲眼看到一个概念被画出来，记忆会牢固得多。</p>
+
+      <div class="diagram-box">
+        <div class="diagram-title">一节课，三种观看方式</div>
+        <svg viewBox="0 0 640 206" role="img" aria-label="Video Overview 三种视频形态：Explainer、Short、Cinematic">
+          <!-- Screen -->
+          <rect x="176" y="18" width="288" height="148" rx="12" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.6"/>
+          <text x="196" y="42" font-size="13" fill="var(--text-muted)">第 3 课</text>
+          <!-- Slide bars -->
+          <line x1="202" y1="74" x2="262" y2="74" stroke="var(--text-muted)" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="202" y1="92" x2="262" y2="92" stroke="var(--text-muted)" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="202" y1="110" x2="250" y2="110" stroke="var(--text-muted)" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- Play button -->
+          <circle cx="320" cy="92" r="24" fill="var(--accent-red)"/>
+          <polygon points="313,81 333,92 313,103" fill="#fff"/>
+          <!-- Chart line -->
+          <polyline points="376,112 396,90 412,102 436,70" fill="none" stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Progress bar -->
+          <line x1="198" y1="146" x2="442" y2="146" stroke="var(--border)" stroke-width="3" stroke-linecap="round"/>
+          <line x1="198" y1="146" x2="310" y2="146" stroke="var(--accent-red)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="310" cy="146" r="5" fill="var(--accent-red)"/>
+          <!-- Laptop base -->
+          <polygon points="154,166 486,166 468,184 172,184" fill="var(--accent-red-soft)" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/>
+          <text x="320" y="201" text-anchor="middle" font-size="12.5" fill="var(--text-muted)">Explainer（深度讲解） · Short（竖屏速览） · Cinematic（电影动画）</text>
+        </svg>
+      </div>
+
+      <div class="move-body">
+        <div>
+          <p class="move-context">生成前先点击 Video Overview 磁贴上的铅笔图标，自由选择<strong>视频格式、视觉风格与聚焦主题</strong>。</p>
+          <ol class="step-list">
+            <li><span class="step-idx">1</span><div><strong>Explainer（深度讲解版）</strong><span class="desc">时长更长、结构完整，适合系统梳理一整节课。</span></div></li>
+            <li><span class="step-idx">2</span><div><strong>Short（竖屏速览版）</strong><span class="desc">约 60 秒竖屏短视频，适合快速回顾核心要点。</span></div></li>
+            <li><span class="step-idx">3</span><div><strong>Cinematic（电影动画版）</strong><span class="desc">动画电影质感视频，目前面向 Google AI Pro 与 Ultra 订阅方案开放。</span></div></li>
+            <li><span class="step-idx">4</span><div><strong>Visual style（视觉风格）</strong><span class="desc">Explainer 视频支持白板（Whiteboard）、水彩（Watercolor）、动漫（Anime）等多种画风。</span></div></li>
+          </ol>
+        </div>
+        <div>
+          <div class="prompt-box">
+            <div class="prompt-head">
+              <span class="prompt-label">复制这条提示词</span>
+              <div class="prompt-tabs">
+                <button class="copy-btn" data-copy="p7-en">复制英文</button>
+                <button class="copy-btn" data-copy="p7-zh">复制中文</button>
+              </div>
+            </div>
+            <div class="prompt-zh" id="p7-zh">
+              <span class="prompt-zh-tag">中文参考版</span>
+              只聚焦第 3 课。用讲给聪明的 15 岁少年听的方式来解释。每个观点都配一幅简单的图画，并在结尾给出一张单页总结幻灯片。
+            </div>
+            <pre id="p7-en">Focus only on lesson 3. Explain it to a smart 15 year old. Show each idea as one simple picture, and end with a one-slide summary.</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="move-source">来源：Google 官方博客《Video Overviews with Nano Banana》（2025）；NotebookTools Video Overview 指南（引自 Google Help，2026）；Fello AI NotebookLM 更新汇总（2026）。</div>
+    </article>
+
+    <!-- Move 8 -->
+    <article class="move-card" id="move-8">
+      <div class="move-header">
+        <div class="move-num">8</div>
+        <div class="move-heading">
+          <h2>用 Flashcards 抽认卡刷熟核心术语</h2>
+          <div class="move-en">Drill the key terms with Flashcards</div>
+        </div>
+        <span class="page-tag">9 / 11</span>
+      </div>
+      <p class="move-lead"><strong>Flashcards（抽认卡）</strong>会从来源中自动提取<span class="hl">关键术语、日期与核心观点</span>。真正让知识留存的，是「从记忆里把答案拽出来」的过程。</p>
+
+      <div class="move-body">
+        <div>
+          <p class="move-context">在 Studio 面板打开 Flashcards，先点击铅笔图标设定<strong>主题范围、难度与卡片数量</strong>。</p>
+          <ol class="step-list">
+            <li><span class="step-idx">1</span><div><strong>逐张标记（Mark each card）</strong><span class="desc">刷卡时随时点击 <code>Got it</code>（记住了）或 <code>Missed it</code>（没记住）。</span></div></li>
+            <li><span class="step-idx">2</span><div><strong>重刷错卡（Redo the misses）</strong><span class="desc">本轮结束后，只针对标记为「没记住」的卡片再来一轮。</span></div></li>
+            <li><span class="step-idx">3</span><div><strong>追问原因（Ask why）</strong><span class="desc">点击 <code>Explain</code> 获取更完整的解释，并附带跳回原书的引用。</span></div></li>
+            <li><span class="step-idx">4</span><div><strong>利用碎片时间（Use spare minutes）</strong><span class="desc">抽认卡支持手机 App，排队等车的几分钟就能完成一轮学习。</span></div></li>
+          </ol>
+        </div>
+        <div>
+          <div class="diagram-box" style="margin-top:0; margin-bottom:14px;">
+            <div class="diagram-title">循环刷卡，直到每张都变绿</div>
+            <svg viewBox="0 0 360 228" role="img" aria-label="抽认卡循环：看术语、说答案、翻面标记、重刷错卡">
+              <defs>
+                <marker id="arr8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                  <path d="M1 1 L9 5 L1 9 Z" fill="var(--accent-red)"/>
+                </marker>
+              </defs>
+              <rect x="24" y="6" width="312" height="34" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+              <text x="42" y="28" font-size="14" font-weight="700" fill="var(--accent-red)">1</text>
+              <text x="64" y="28" font-size="14" fill="var(--text)">看到术语（See the term）</text>
+              <line x1="180" y1="40" x2="180" y2="55" stroke="var(--accent-red)" stroke-width="1.8" marker-end="url(#arr8)"/>
+
+              <rect x="24" y="57" width="312" height="34" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+              <text x="42" y="79" font-size="14" font-weight="700" fill="var(--accent-red)">2</text>
+              <text x="64" y="79" font-size="14" fill="var(--text)">先说出答案（Say the answer）</text>
+              <line x1="180" y1="91" x2="180" y2="106" stroke="var(--accent-red)" stroke-width="1.8" marker-end="url(#arr8)"/>
+
+              <rect x="24" y="108" width="312" height="34" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+              <text x="42" y="130" font-size="14" font-weight="700" fill="var(--accent-red)">3</text>
+              <text x="64" y="130" font-size="14" fill="var(--text)">翻面并标记对错（Flip and mark it）</text>
+              <line x1="180" y1="142" x2="180" y2="157" stroke="var(--accent-red)" stroke-width="1.8" marker-end="url(#arr8)"/>
+
+              <rect x="24" y="159" width="312" height="34" rx="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+              <text x="42" y="181" font-size="14" font-weight="700" fill="var(--accent-red)">4</text>
+              <text x="64" y="181" font-size="14" fill="var(--text)">只重刷错卡（Redo the misses）</text>
+
+              <text x="180" y="216" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent-red)">↺ 循环直到全部标记为 Got it</text>
+            </svg>
+          </div>
+
+          <div class="prompt-box">
+            <div class="prompt-head">
+              <span class="prompt-label">复制这条提示词</span>
+              <div class="prompt-tabs">
+                <button class="copy-btn" data-copy="p8-en">复制英文</button>
+                <button class="copy-btn" data-copy="p8-zh">复制中文</button>
+              </div>
+            </div>
+            <div class="prompt-zh" id="p8-zh">
+              <span class="prompt-zh-tag">中文参考版</span>
+              为第 2 课生成 20 张抽认卡。正面：一个关键术语或人名；背面：一句 15 词以内的通俗定义，外加一个日常生活例子。
+            </div>
+            <pre id="p8-en">Make 20 flashcards for lesson 2. Front: one key term or name. Back: a plain definition in under 15 words plus one everyday example.</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="move-source">来源：Google 官方博客《6 ways to use NotebookLM》（2025）；9to5Google（2025 年 11 月）；Bord NotebookLM 学习指南（2026）。</div>
+    </article>
+
+    <!-- Move 9 -->
+    <article class="move-card" id="move-9">
+      <div class="move-header">
+        <div class="move-num">9</div>
+        <div class="move-heading">
+          <h2>用 Quiz 进行期末考试</h2>
+          <div class="move-en">Take the final exam with a Quiz</div>
+        </div>
+        <span class="page-tag">10 / 11</span>
+      </div>
+      <p class="move-lead">每门课都要以一场考试收尾。在 Studio 面板中，<strong>Quiz（测验）</strong>会把你的书变成<span class="hl">单项选择题</span>，让你在犯真实错误前先找出知识漏洞。</p>
+
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>铅笔图标里的三项设置（Setting）</th>
+              <th>可选项（Options）</th>
+              <th>期末考推荐（For the final）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>题量（Questions）</strong></td><td>Fewer（少） / Standard（标准） / More（多）</td><td><strong>More（多）</strong></td></tr>
+            <tr><td><strong>难度（Difficulty）</strong></td><td>Easy（简单） / Medium（中等） / Hard（困难）</td><td><strong>Hard（困难）</strong></td></tr>
+            <tr><td><strong>主题（Topic）</strong></td><td>自定义提示词（Your own prompt）</td><td><strong>留空（Leave it blank，考全书）</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="move-body">
+        <div>
+          <p class="move-context">开始前先点击铅笔图标设定题量、难度与聚焦主题。期末考一定要选 <strong>Hard（困难）</strong>——简单题让人感觉良好，却几乎教不到东西。</p>
+          <ol class="step-list">
+            <li><span class="step-idx">1</span><div><strong>先测单课（Test one lesson first）</strong><span class="desc">在主题框填入课程名，让测验先集中在这一部分内容。</span></div></li>
+            <li><span class="step-idx">2</span><div><strong>错题必看解释（Tap explain on misses）</strong><span class="desc">它会解释你为什么答错，并直接把你指回原书的对应页。</span></div></li>
+            <li><span class="step-idx">3</span><div><strong>次日重考（Retake it tomorrow）</strong><span class="desc">第二天重新生成一套新题，检查昨天的错题是否已经变成答对题。</span></div></li>
+            <li><span class="step-idx">4</span><div><strong>全书终考（End with the whole book）</strong><span class="desc">清空主题框，题量设为 More，难度设为 Hard，完成一场完整期末考试。</span></div></li>
+          </ol>
+        </div>
+        <div>
+          <div class="try-box" style="margin-top:0;">
+            <h4>今天就可以试（Try this today）</h4>
+            <p>先挑一节课，生成一套 <strong>Hard（困难）</strong> 难度的测验，并在每一道答错的题上点击 <code>Explain</code>（解释），溯源查清错误原因。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="move-source">来源：Google 官方博客（2025 年 9 月 NotebookLM 学习功能）；9to5Google（2025 年 9 月 8 日）；Android Police（2025 年 11 月）。</div>
+    </article>
+
+    <!-- Move 10 -->
+    <article class="move-card" id="move-10">
+      <div class="move-header">
+        <div class="move-num">10</div>
+        <div class="move-heading">
+          <h2>用 The Debate 让两位主播正反辩论</h2>
+          <div class="move-en">Make two hosts argue with The Debate</div>
+        </div>
+        <span class="page-tag">11 / 11</span>
+      </div>
+      <p class="move-lead">读书时顺着作者点头太容易了。<strong>The Debate（辩论）</strong>是一种 Audio Overview 形式：<span class="hl">两位 AI 主播只依据你的来源，针锋相对地辩论正反两面</span>。</p>
+
+      <div class="diagram-box">
+        <div class="diagram-title">一本书、两位主播、两个立场</div>
+        <svg viewBox="0 0 640 218" role="img" aria-label="双主播围绕同一本书展开正反辩论">
+          <!-- For badge -->
+          <rect x="116" y="14" width="116" height="32" rx="16" fill="var(--accent-red)"/>
+          <polygon points="168,45 180,45 174,56" fill="var(--accent-red)"/>
+          <text x="174" y="35" text-anchor="middle" font-size="13.5" font-weight="700" fill="#fff">正方（For）</text>
+          <!-- Mic A -->
+          <rect x="150" y="64" width="48" height="74" rx="24" fill="var(--accent-red-soft)" stroke="var(--ink)" stroke-width="2.6"/>
+          <line x1="162" y1="86" x2="186" y2="86" stroke="var(--ink)" stroke-width="2"/>
+          <line x1="162" y1="100" x2="186" y2="100" stroke="var(--ink)" stroke-width="2"/>
+          <line x1="162" y1="114" x2="186" y2="114" stroke="var(--ink)" stroke-width="2"/>
+          <path d="M138 112 A36 36 0 0 0 210 112" fill="none" stroke="var(--ink)" stroke-width="2.6"/>
+          <line x1="174" y1="148" x2="174" y2="176" stroke="var(--ink)" stroke-width="2.6"/>
+          <line x1="150" y1="176" x2="198" y2="176" stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round"/>
+          <text x="174" y="202" text-anchor="middle" font-size="13.5" fill="var(--text)">主播 A</text>
+
+          <!-- Open Book -->
+          <path d="M250 118 Q285 102 320 118 L320 162 Q285 148 250 162 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.2"/>
+          <path d="M390 118 Q355 102 320 118 L320 162 Q355 148 390 162 Z" fill="var(--surface)" stroke="var(--ink)" stroke-width="2.2"/>
+          <line x1="264" y1="130" x2="306" y2="128" stroke="var(--text-muted)" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="264" y1="142" x2="304" y2="140" stroke="var(--text-muted)" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="334" y1="128" x2="376" y2="130" stroke="var(--text-muted)" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="336" y1="140" x2="376" y2="142" stroke="var(--text-muted)" stroke-width="2.4" stroke-linecap="round"/>
+          <text x="320" y="186" text-anchor="middle" font-size="13" fill="var(--text-muted)">你的书籍来源</text>
+
+          <!-- Against badge -->
+          <rect x="408" y="14" width="124" height="32" rx="16" fill="var(--ink)"/>
+          <polygon points="464,45 476,45 470,56" fill="var(--ink)"/>
+          <text x="470" y="35" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--bg)">反方（Against）</text>
+          <!-- Mic B -->
+          <rect x="446" y="64" width="48" height="74" rx="24" fill="var(--accent-red-soft)" stroke="var(--ink)" stroke-width="2.6"/>
+          <line x1="458" y1="86" x2="482" y2="86" stroke="var(--ink)" stroke-width="2"/>
+          <line x1="458" y1="100" x2="482" y2="100" stroke="var(--ink)" stroke-width="2"/>
+          <line x1="458" y1="114" x2="482" y2="114" stroke="var(--ink)" stroke-width="2"/>
+          <path d="M434 112 A36 36 0 0 0 506 112" fill="none" stroke="var(--ink)" stroke-width="2.6"/>
+          <line x1="470" y1="148" x2="470" y2="176" stroke="var(--ink)" stroke-width="2.6"/>
+          <line x1="446" y1="176" x2="494" y2="176" stroke="var(--ink)" stroke-width="2.8" stroke-linecap="round"/>
+          <text x="470" y="202" text-anchor="middle" font-size="13.5" fill="var(--text)">主播 B</text>
+        </svg>
+      </div>
+
+      <div class="move-body">
+        <div>
+          <p class="move-context">打开 Audio Overview 卡片，点击铅笔图标，选择 <code>Debate</code>。其余三种音频格式分别为 <strong>Deep Dive、Brief、Critique</strong>。另注：Google 已于 2026 年 7 月将 NotebookLM 更名为 Gemini Notebook，原有笔记本自动保留。</p>
+          <ol class="step-list">
+            <li><span class="step-idx">1</span><div><strong>挑一个真争议（Pick a real fight）</strong><span class="desc">选书里聪明人也会有分歧的核心主张，比如某条理财法则或饮食规则。</span></div></li>
+            <li><span class="step-idx">2</span><div><strong>指派正反双方（Name both sides）</strong><span class="desc">在聚焦框里明确指定哪位主播支持它、哪位反驳它。</span></div></li>
+            <li><span class="step-idx">3</span><div><strong>揪出薄弱环节（Find the weak spot）</strong><span class="desc">记下其中一方明显答不上来的那个瞬间。</span></div></li>
+            <li><span class="step-idx">4</span><div><strong>写下你的裁决（Write your verdict）</strong><span class="desc">用一段话总结谁赢了、为什么，作为整门课程的毕业结语。</span></div></li>
+          </ol>
+        </div>
+        <div>
+          <div class="prompt-box">
+            <div class="prompt-head">
+              <span class="prompt-label">复制这条提示词</span>
+              <div class="prompt-tabs">
+                <button class="copy-btn" data-copy="p10-en">复制英文</button>
+                <button class="copy-btn" data-copy="p10-zh">复制中文</button>
+              </div>
+            </div>
+            <div class="prompt-zh" id="p10-zh">
+              <span class="prompt-zh-tag">中文参考版</span>
+              就这本书最大的核心主张展开辩论。一位主播用来源中最强的论据为它辩护；另一位主播用书自身的逻辑缺口与局限性反击它。最后以「这本书仍未解决的一个问题」收尾。
+            </div>
+            <pre id="p10-en">Debate the biggest claim in this book. One host defends it with the strongest points in the sources. The other attacks it using the book's own gaps and limits. End with the one question the book leaves open.</pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="formats-grid">
+        <div class="format-pill">
+          <h4>Deep Dive</h4>
+          <p>默认双人深聊播客，适合第一轮听懂单课内容。</p>
+        </div>
+        <div class="format-pill">
+          <h4>Brief</h4>
+          <p>2 分钟内单人速讲，适合次日早晨主动回忆复习。</p>
+        </div>
+        <div class="format-pill">
+          <h4>Critique</h4>
+          <p>专业评议反馈格式，从旁观者视角审视材料质量。</p>
+        </div>
+        <div class="format-pill">
+          <h4>Debate</h4>
+          <p>双人正反交锋辩论，逼出书中隐含前提与局限性。</p>
+        </div>
+      </div>
+
+      <div class="move-source">来源：Android Authority（2025 年 9 月 Audio Overview 格式报道）；Nerds Chalk（2025 年 9 月）；Google 官方博客（2026 年 7 月 NotebookLM 更名为 Gemini Notebook）。</div>
+    </article>
+
+    <!-- Core Rules Summary -->
+    <section class="summary-card">
+      <h2>核心行动法则速览（10 条）</h2>
+      <ul class="rules-grid">
+        <li><strong>01</strong>先点 Mind Map 生成全局地图，再决定怎么读；单源上限 50 万词，免费版 50 个来源。</li>
+        <li><strong>02</strong>把书拆成 5 节有序短课，每课只定 1 个学习目标与 3–5 个关键术语，并保存为笔记。</li>
+        <li><strong>03</strong>学新东西时把对话切到 Learning Guide，让 AI 先提问、你先作答，再对照原书纠偏。</li>
+        <li><strong>04</strong>绝不直接轻信第一版回答；逐个点击引用编号核对原书上下文，只保留核验过的内容。</li>
+        <li><strong>05</strong>Deep Dive 播客要「一课一期」，而非整本书一期，并用 Focus 框锁定听众与边界。</li>
+        <li><strong>06</strong>次日复习用 The Brief：播放前先凭记忆写出 3 个核心观点，再听 2 分钟核查遗漏。</li>
+        <li><strong>07</strong>用 Video Overview 把抽象概念画出来，按需选 Explainer / Short / Cinematic 与画风。</li>
+        <li><strong>08</strong>抽认卡只刷自己答错的卡片，反复循环直到全部标记为 Got it，善用碎片时间。</li>
+        <li><strong>09</strong>测验先按单课考，再清空主题选 More + Hard 考全书，错题必点 Explain 回查原书页。</li>
+        <li><strong>10</strong>用 The Debate 让双主播互拆台，记下答不上来的瞬间，最后亲手写下你的判决。</li>
+      </ul>
+
+      <div class="related-links">
+        <a href="../59_2027超高速学习法_LearnAnythingFast/2027超高速学习法_读书笔记.html">延伸阅读 #59 · 2027 超高速学习法 →</a>
+        <a href="../60_大脑如何运作_HowTheBrainWorks/大脑如何运作_读书笔记.html">延伸阅读 #60 · 大脑如何运作 →</a>
+        <a href="../62_用AI赢下决策_AIDecisionMaking/用AI赢下决策_读书笔记.html">延伸阅读 #62 · 用 AI 赢下决策 →</a>
+      </div>
+    </section>
+
+    <!-- Collapsible Originals -->
+    <details class="originals">
+      <summary>原始英文图文卡片画廊（11 张 · 2160×2880 原图）</summary>
+      <div class="gallery-grid">
+        <figure><img src="./images/01_HbBTkIwbkAAfSTI.jpg" alt="1/11 封面" loading="lazy"><figcaption>1 / 11 · 封面总览</figcaption></figure>
+        <figure><img src="./images/02_HbBTkaKakAArOHV.jpg" alt="2/11 Mind Map" loading="lazy"><figcaption>2 / 11 · 一键生成课程大纲</figcaption></figure>
+        <figure><img src="./images/03_HbBTkq5aAAEwRSS.jpg" alt="3/11 5 short lessons" loading="lazy"><figcaption>3 / 11 · 拆成 5 节短课</figcaption></figure>
+        <figure><img src="./images/04_HbBTk6nbIAAN3jH.jpg" alt="4/11 Learning Guide" loading="lazy"><figcaption>4 / 11 · Learning Guide 私教模式</figcaption></figure>
+        <figure><img src="./images/05_HbBTlLCasAAgJdo.jpg" alt="5/11 Citations" loading="lazy"><figcaption>5 / 11 · 引用核验</figcaption></figure>
+        <figure><img src="./images/06_HbBTlawb0AA6JRk.jpg" alt="6/11 Deep Dive" loading="lazy"><figcaption>6 / 11 · Deep Dive 双人播客</figcaption></figure>
+        <figure><img src="./images/07_HbBTlp3aoAAP9Cu.jpg" alt="7/11 The Brief" loading="lazy"><figcaption>7 / 11 · The Brief 速听复习</figcaption></figure>
+        <figure><img src="./images/08_HbBTl5BbsAATtFa.jpg" alt="8/11 Video Overview" loading="lazy"><figcaption>8 / 11 · Video Overview 视频讲解</figcaption></figure>
+        <figure><img src="./images/09_HbBTmHWbAAA0NnX.jpg" alt="9/11 Flashcards" loading="lazy"><figcaption>9 / 11 · Flashcards 抽认卡</figcaption></figure>
+        <figure><img src="./images/10_HbBTmWjaQAAtU2o.jpg" alt="10/11 Quiz" loading="lazy"><figcaption>10 / 11 · Quiz 期末测验</figcaption></figure>
+        <figure><img src="./images/11_HbBTmllaUAAWrtI.jpg" alt="11/11 The Debate" loading="lazy"><figcaption>11 / 11 · The Debate 正反辩论</figcaption></figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 @ihteshamali（Ihtesham Ali）· 2027-01-02 · 精选图文读书笔记合集 #65
+    </footer>
+  </div>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-copy');
+        const el = document.getElementById(id);
+        if (!el) return;
+        let text = el.innerText.trim();
+        if (el.classList.contains('prompt-zh')) {
+          text = text.replace(/^中文参考版\s*/, '').trim();
+        }
+        try {
+          await navigator.clipboard.writeText(text);
+          const orig = btn.textContent;
+          btn.textContent = '已复制 ✓';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = orig;
+            btn.classList.remove('copied');
+          }, 1600);
+        } catch (err) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          const orig = btn.textContent;
+          btn.textContent = '已复制 ✓';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = orig;
+            btn.classList.remove('copied');
+          }, 1600);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
