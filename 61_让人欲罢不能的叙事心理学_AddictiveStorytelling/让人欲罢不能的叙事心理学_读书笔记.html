@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>让人欲罢不能的叙事心理学：《The Art of Storytelling》图文笔记</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --bg-dark: #151412;
+      --surface-light: #ffffff;
+      --surface-dark: #1f1d1a;
+      --surface-muted-light: #f4f0e8;
+      --surface-muted-dark: #272420;
+      --text-light: #1e1c1a;
+      --text-dark: #ece8e1;
+      --text-muted-light: #625c53;
+      --text-muted-dark: #a69e92;
+      --border-light: #e2dbd0;
+      --border-dark: #35302a;
+      --accent-red-light: #b92b27;
+      --accent-red-dark: #e86258;
+      --highlight-fill-light: rgba(249, 234, 114, 0.45);
+      --highlight-fill-dark: rgba(242, 214, 75, 0.18);
+      --ink-light: #1e1c1a;
+      --ink-dark: #e8e3db;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --accent-red: var(--accent-red-light);
+      --highlight-fill: var(--highlight-fill-light);
+      --ink: var(--ink-light);
+
+      --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --accent-red: var(--accent-red-dark);
+        --highlight-fill: var(--highlight-fill-dark);
+        --ink: var(--ink-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --accent-red: light-dark(var(--accent-red-light), var(--accent-red-dark));
+        --highlight-fill: light-dark(var(--highlight-fill-light), var(--highlight-fill-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; accent-color: var(--accent-red); }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.78;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 36px 24px 84px;
+    }
+
+    .breadcrumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    .breadcrumb:hover { color: var(--accent-red); text-decoration: underline; }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 175px 1fr;
+      gap: 26px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 5px 22px rgba(0, 0, 0, 0.04);
+    }
+    .hero-cover {
+      width: 175px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    }
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 30px;
+      line-height: 1.28;
+    }
+    .hero-subtitle {
+      margin: 0 0 14px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .hero-meta a { color: var(--accent-red); text-decoration: none; }
+    .hero-meta a:hover { text-decoration: underline; }
+
+    /* TOC */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 26px;
+    }
+    .toc-title {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 12px;
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 6px 14px;
+      font-size: 13.5px;
+    }
+    .toc-list a {
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      gap: 7px;
+      align-items: baseline;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+    .toc-list a:hover { background: var(--surface-muted); color: var(--accent-red); }
+    .toc-list .num {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    /* Part heading */
+    .part-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 34px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--ink);
+      font-family: var(--font-serif);
+      font-size: 20px;
+      scroll-margin-top: 20px;
+    }
+    .part-head .p-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 2px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+    }
+
+    /* Rule Card */
+    section.rule-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.03);
+      scroll-margin-top: 20px;
+    }
+    .rc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    section.rule-card h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      line-height: 1.3;
+    }
+    section.rule-card h3 .num { color: var(--accent-red); margin-right: 6px; font-family: var(--font-mono); font-size: 20px; }
+    .rc-en {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .rc-sub {
+      margin: 4px 0 16px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Fig */
+    .fig {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin: 14px 0 18px;
+    }
+    .fig-cap {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .fig svg { display: block; width: 100%; height: auto; }
+
+    /* Two-column Idea / Method */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-top: 14px;
+    }
+    .col-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent-red);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      border-bottom: 1.5px solid var(--border);
+      padding-bottom: 4px;
+    }
+    .col-idea p {
+      margin: 0 0 10px;
+      font-size: 15px;
+      line-height: 1.75;
+    }
+    .col-idea p:last-child { margin-bottom: 0; }
+    ol.method {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 9px;
+    }
+    ol.method li {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 8px;
+      font-size: 14.8px;
+      line-height: 1.65;
+    }
+    ol.method .step-n {
+      font-family: var(--font-serif);
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--accent-red);
+      line-height: 1.3;
+    }
+
+    /* Test line */
+    .test-bar {
+      margin-top: 18px;
+      padding: 10px 14px;
+      background: var(--highlight-fill);
+      border-left: 3.5px solid var(--accent-red);
+      border-radius: 0 8px 8px 0;
+      font-size: 14.5px;
+    }
+    .test-bar strong {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      color: var(--accent-red);
+      margin-right: 8px;
+      text-transform: uppercase;
+    }
+    .test-bar em { font-family: var(--font-serif); font-size: 15.5px; font-style: italic; }
+
+    /* Worked example table */
+    .worked-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px 28px;
+      margin: 28px 0 24px;
+    }
+    .worked-card h2 {
+      margin: 0 0 6px;
+      font-family: var(--font-serif);
+      font-size: 24px;
+    }
+    .worked-card .wc-sub {
+      margin: 0 0 16px;
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table.worked {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+    table.worked th, table.worked td {
+      border-bottom: 1px solid var(--border);
+      padding: 11px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.worked th {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    table.worked td.zh { font-weight: 600; color: var(--text); }
+    table.worked td.en { font-family: var(--font-serif); font-style: italic; color: var(--text-muted); font-size: 13.5px; }
+    .rule-pill {
+      display: inline-block;
+      white-space: nowrap;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-red);
+    }
+
+    /* Originals */
+    details.originals {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+    details.originals summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.originals summary::-webkit-details-marker { display: none; }
+    details.originals summary::after {
+      content: "点击展开 ▾";
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent-red);
+    }
+    details.originals[open] summary::after { content: "点击收起 ▴"; }
+    .originals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .originals-grid figure {
+      margin: 0;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .originals-grid img { width: 100%; display: block; height: auto; }
+    .originals-grid figcaption {
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-cover { width: 145px; }
+      .two-col { grid-template-columns: 1fr; }
+      section.rule-card, .worked-card { padding: 20px 18px; }
+    }
+
+    @media print {
+      .toc, details.originals { display: none; }
+      section.rule-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <a class="breadcrumb" href="../index.html">← 返回精选图文读书笔记书架</a>
+
+    <header class="hero">
+      <img class="hero-cover" src="./images/01_Ha4OakebgAAx-aW.png" alt="The Art of Storytelling 封面">
+      <div>
+        <div class="hero-kicker">Field Notes · 2027 · #61</div>
+        <h1>让人欲罢不能的叙事心理学</h1>
+        <p class="hero-subtitle">《The Art of Storytelling: The Psychology Behind Stories People Can't Stop Reading》——10 条让读者读到停不下来的底层叙事法则与 1 篇十合一实战拆解。</p>
+        <div class="hero-meta">
+          <span>作者：<strong>Emma Habiba (@P2Pwriter)</strong></span>
+          <span>规模：<strong>4 大部分 · 10 条法则 · 12 张原图</strong></span>
+          <span>发布：2026-12-31</span>
+          <span><a href="https://x.com/P2Pwriter/status/2138662769822232725" target="_blank" rel="noopener">查看 X 原帖 ↗</a></span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="目录导航">
+      <div class="toc-title">快速目录（10 条叙事法则 + 十合一实战拆解 + 原图）</div>
+      <ul class="toc-list">
+        <li><a href="#r1"><span class="num">01</span>直入中段（In Medias Res）</a></li>
+        <li><a href="#r2"><span class="num">02</span>希区柯克的炸弹</a></li>
+        <li><a href="#r3"><span class="num">03</span>但是 / 因此法则</a></li>
+        <li><a href="#r4"><span class="num">04</span>契诃夫的枪</a></li>
+        <li><a href="#r5"><span class="num">05</span>2+2 留白法则</a></li>
+        <li><a href="#r6"><span class="num">06</span>可识别受害者效应</a></li>
+        <li><a href="#r7"><span class="num">07</span>叙事传输</a></li>
+        <li><a href="#r8"><span class="num">08</span>谷底弧线（Man in Hole）</a></li>
+        <li><a href="#r9"><span class="num">09</span>三法则（Rule of Three）</a></li>
+        <li><a href="#r10"><span class="num">10</span>峰终定律</a></li>
+        <li><a href="#worked"><span class="num">★</span>十合一完整实战范例</a></li>
+        <li><a href="#originals"><span class="num">🖼</span>12 张高清原图</a></li>
+      </ul>
+    </nav>
+
+    <!-- PART 1 -->
+    <h2 class="part-head"><span class="p-tag">PART 1</span>钩住注意力（Get Hooked）</h2>
+
+    <section class="rule-card" id="r1">
+      <div class="rc-head">
+        <h3><span class="num">01</span>直入中段（冷开场）</h3>
+        <span class="rc-en">In Medias Res</span>
+      </div>
+      <p class="rc-sub">直接从冲突与行动的半中央开场。</p>
+      <div class="fig">
+        <div class="fig-cap">FIG. 1 · 把开头从 A 点挪到 B 点</div>
+        <svg viewBox="0 0 680 154" role="img" aria-label="直入中段开头迁移图">
+          <line x1="48" y1="20" x2="48" y2="128" stroke="var(--ink)" stroke-width="1.5"/>
+          <line x1="48" y1="128" x2="648" y2="128" stroke="var(--ink)" stroke-width="1.5"/>
+          <path d="M 62 72 L 220 72 C 270 72, 290 112, 326 112 C 390 112, 480 42, 636 32" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+          <path d="M 164 62 Q 250 8 320 100" fill="none" stroke="var(--accent-red)" stroke-width="1.8" marker-end="url(#ar1)"/>
+          <circle cx="158" cy="72" r="6" fill="var(--text-muted)" stroke="var(--ink)"/>
+          <text x="158" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text-muted)">A：我离职了</text>
+          <circle cx="326" cy="112" r="7" fill="var(--accent-red)"/>
+          <text x="415" y="117" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">B：联合创始人发短信退出了</text>
+          <text x="348" y="146" text-anchor="middle" font-size="10.5" fill="var(--text-muted)" font-style="italic">帖子逐行推进 →</text>
+          <defs><marker id="ar1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="var(--accent-red)"/></marker></defs>
+        </svg>
+      </div>
+      <div class="two-col">
+        <div class="col-idea">
+          <div class="col-label">核心理念 · THE IDEA</div>
+          <p>拉丁语意为“直接切入事情中间”。贺拉斯曾用它形容荷马史诗《伊利亚特》——故事开篇直接跳到了特洛伊战争第 10 年。</p>
+          <p>跳过“2021 年，我辞掉了工作。”直接用<strong>“联合创始人发了条短信说他退出了。”</strong>开场。</p>
+        </div>
+        <div>
+          <div class="col-label">操作步骤 · THE METHOD</div>
+          <ol class="method">
+            <li><span class="step-n">1</span><span><strong>找到转折点。</strong>挑出彻底改变你那一整周的那个瞬间。</span></li>
+            <li><span class="step-n">2</span><span><strong>把它放到第 1 行。</strong>带上当时的地点，或对方说的原话。</span></li>
+            <li><span class="step-n">3</span><span><strong>背景留到后面解释。</strong>先让读者跌进现场，再补交代。</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="test-bar"><strong>检验标准 · THE TEST</strong><em>读完第 1 行时，事情必须已经发生了。</em></div>
+    </section>
+
+    <section class="rule-card" id="r2">
+      <div class="rc-head">
+        <h3><span class="num">02</span>希区柯克的炸弹</h3>
+        <span class="rc-en">Hitchcock's Bomb</span>
+      </div>
+      <p class="rc-sub">提前预警：在危险爆炸前先让读者看见它。</p>
+      <div class="fig">
+        <div class="fig-cap">FIG. 2 · 两种炸弹能抓住全场注意力的时长对比（按真实比例 60:1 绘制）</div>
+        <svg viewBox="0 0 680 108" role="img" aria-label="藏起来的炸弹15秒与看得见的炸弹15分钟对比">
+          <text x="16" y="22" font-size="12" font-weight="700" fill="var(--text)">藏起来的炸弹：15 秒惊吓</text>
+          <rect x="16" y="30" width="11" height="20" fill="var(--text-muted)" stroke="var(--ink)"/>
+          <text x="16" y="72" font-size="12" font-weight="700" fill="var(--accent-red)">让读者看见的炸弹：15 分钟悬念</text>
+          <rect x="16" y="80" width="648" height="20" fill="var(--ink)"/>
+        </svg>
+      </div>
+      <div class="two-col">
+        <div class="col-idea">
+          <div class="col-label">核心理念 · THE IDEA</div>
+          <p>希区柯克说：桌子底下藏着一颗读者不知道的炸弹，只能带来 <strong>15 秒惊喜</strong>；提前让读者看见它，却能制造 <strong>15 分钟令人窒息的悬念</strong>。</p>
+          <p>“周四有个销售电话”一眼就会划过；但<strong>“周五发工资，账上只剩 900 美元”</strong>谁也划不过去。</p>
+        </div>
+        <div>
+          <div class="col-label">操作步骤 · THE METHOD</div>
+          <ol class="method">
+            <li><span class="step-n">1</span><span><strong>点明你会失去什么。</strong>直白说清：发不出工资，还是丢掉核心客户。</span></li>
+            <li><span class="step-n">2</span><span><strong>挂上倒计时。</strong>给出还剩几天、几小时，或几块钱。</span></li>
+            <li><span class="step-n">3</span><span><strong>在第 3 行之前抛出来。</strong>然后让读者替你捏把汗。</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="test-bar"><strong>检验标准 · THE TEST</strong><em>读者在麻烦降临之前，就已经看到它迎面扑来了。</em></div>
+    </section>
+
+    <!-- PART 2 -->
+    <h2 class="part-head"><span class="p-tag">PART 2</span>让人一直读（Keep Reading）</h2>
+
+    <section class="rule-card" id="r3">
+      <div class="rc-head">
+        <h3><span class="num">03</span>“但是 / 因此”法则</h3>
+        <span class="rc-en">The But/Therefore Rule</span>
+      </div>
+      <p class="rc-sub">因果链条：让上一行直接引发下一行。</p>
+      <div class="fig">
+        <div class="fig-cap">FIG. 3 · 读一读方框之间的连接词</div>
+        <svg viewBox="0 0 680 120" role="img" aria-label="然后连接与但是因此连接对比">
+          <g font-size="12" font-weight="700" text-anchor="middle">
+            <!-- Top: and then -->
+            <rect x="14" y="12" width="118" height="36" rx="4" fill="var(--surface)" stroke="var(--text-muted)"/><text x="73" y="35" fill="var(--text)">场景 1</text>
+            <line x1="132" y1="30" x2="188" y2="30" stroke="var(--text-muted)" stroke-dasharray="3 3"/><text x="160" y="22" font-size="10.5" fill="var(--text-muted)" font-style="italic">然后</text>
+            <rect x="188" y="12" width="118" height="36" rx="4" fill="var(--surface)" stroke="var(--text-muted)"/><text x="247" y="35" fill="var(--text)">场景 2</text>
+            <line x1="306" y1="30" x2="362" y2="30" stroke="var(--text-muted)" stroke-dasharray="3 3"/><text x="334" y="22" font-size="10.5" fill="var(--text-muted)" font-style="italic">然后</text>
+            <rect x="362" y="12" width="118" height="36" rx="4" fill="var(--surface)" stroke="var(--text-muted)"/><text x="421" y="35" fill="var(--text)">场景 3</text>
+            <line x1="480" y1="30" x2="536" y2="30" stroke="var(--text-muted)" stroke-dasharray="3 3"/><text x="508" y="22" font-size="10.5" fill="var(--text-muted)" font-style="italic">然后</text>
+            <rect x="536" y="12" width="118" height="36" rx="4" fill="var(--surface)" stroke="var(--text-muted)"/><text x="595" y="35" fill="var(--text)">场景 4</text>
+
+            <!-- Bottom: but / so -->
+            <rect x="14" y="72" width="118" height="36" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/><text x="73" y="95" fill="var(--text)">场景 1</text>
+            <line x1="132" y1="90" x2="180" y2="90" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#ar3)"/><text x="160" y="82" font-size="11" fill="var(--accent-red)">但是</text>
+            <rect x="188" y="72" width="118" height="36" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/><text x="247" y="95" fill="var(--text)">场景 2</text>
+            <line x1="306" y1="90" x2="354" y2="90" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#ar3)"/><text x="334" y="82" font-size="11" fill="var(--accent-red)">因此</text>
+            <rect x="362" y="72" width="118" height="36" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/><text x="421" y="95" fill="var(--text)">场景 3</text>
+            <line x1="480" y1="90" x2="528" y2="90" stroke="var(--accent-red)" stroke-width="2" marker-end="url(#ar3)"/><text x="508" y="82" font-size="11" fill="var(--accent-red)">但是</text>
+            <rect x="536" y="72" width="118" height="36" rx="4" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.6"/><text x="595" y="95" fill="var(--text)">场景 4</text>
+          </g>
+          <defs><marker id="ar3" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L6,3 z" fill="var(--accent-red)"/></marker></defs>
+        </svg>
+      </div>
+      <div class="two-col">
+        <div class="col-idea">
+          <div class="col-label">核心理念 · THE IDEA</div>
+          <p>《南方公园》编剧 Parker 与 Stone 的铁律：把大纲里所有的<strong>“然后（and then）”</strong>统统替换成<strong>“但是（but）”</strong>或<strong>“因此（therefore）”</strong>。</p>
+          <p>平淡版：“我们上线了，然后获得了媒体报道。”<br>升级版：<strong>“我们上线了，但登录功能崩了。”</strong></p>
+        </div>
+        <div>
+          <div class="col-label">操作步骤 · THE METHOD</div>
+          <ol class="method">
+            <li><span class="step-n">1</span><span><strong>写下 5 句短句。</strong>每行只放一个事件。</span></li>
+            <li><span class="step-n">2</span><span><strong>尝试串起来。</strong>在两两之间填进“但是”或“所以”。</span></li>
+            <li><span class="step-n">3</span><span><strong>修补“然后”断口。</strong>补上连接它们的真正原因，否则删掉其中一句。</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="test-bar"><strong>检验标准 · THE TEST</strong><em>随便对调任意两行，整个故事就会立刻讲不通。</em></div>
+    </section>
+
+    <section class="rule-card" id="r4">
+      <div class="rc-head">
+        <h3><span class="num">04</span>契诃夫的枪</h3>
+        <span class="rc-en">Chekhov's Gun</span>
+      </div>
+      <p class="rc-sub">大扫除：只要你提到了它，后面就必须用上它。</p>
+      <div class="fig">
+        <div class="fig-cap">FIG. 4 · 划掉那些没有后续弧线的冗余细节</div>
+        <svg viewBox="0 0 680 120" role="img" aria-label="契诃夫的枪伏笔弧线图">
+          <line x1="28" y1="92" x2="652" y2="92" stroke="var(--ink)" stroke-width="1.8"/>
+          <path d="M 96 68 Q 290 -6 490 92" fill="none" stroke="var(--ink)" stroke-width="1.8"/>
+          <path d="M 278 68 Q 440 16 588 92" fill="none" stroke="var(--accent-red)" stroke-width="1.8"/>
+          <circle cx="490" cy="92" r="4.5" fill="var(--ink)"/>
+          <circle cx="588" cy="92" r="4.5" fill="var(--accent-red)"/>
+          <!-- Items -->
+          <g font-size="11.5" text-anchor="middle" fill="var(--text)">
+            <rect x="74" y="54" width="44" height="24" rx="5" fill="var(--surface)" stroke="var(--ink)"/><text x="96" y="70">钥匙</text>
+            <rect x="166" y="54" width="44" height="24" rx="5" fill="var(--surface)" stroke="var(--text-muted)"/><text x="188" y="70" fill="var(--text-muted)">戒指</text>
+            <line x1="168" y1="52" x2="208" y2="80" stroke="var(--accent-red)" stroke-width="2"/><line x1="208" y1="52" x2="168" y2="80" stroke="var(--accent-red)" stroke-width="2"/>
+            <rect x="256" y="54" width="44" height="24" rx="5" fill="var(--surface)" stroke="var(--accent-red)"/><text x="278" y="70">手机</text>
+            <rect x="348" y="54" width="44" height="24" rx="5" fill="var(--surface)" stroke="var(--text-muted)"/><text x="370" y="70" fill="var(--text-muted)">机票</text>
+            <line x1="350" y1="52" x2="390" y2="80" stroke="var(--accent-red)" stroke-width="2"/><line x1="390" y1="52" x2="350" y2="80" stroke="var(--accent-red)" stroke-width="2"/>
+          </g>
+          <text x="28" y="110" font-size="10.5" fill="var(--text-muted)" font-style="italic">文章开头</text>
+          <text x="652" y="110" text-anchor="end" font-size="10.5" fill="var(--text-muted)" font-style="italic">文章结尾</text>
+        </svg>
+      </div>
+      <div class="two-col">
+        <div class="col-idea">
+          <div class="col-label">核心理念 · THE IDEA</div>
+          <p>契诃夫说过：如果没人会开枪，就别把上膛的枪留在舞台上。他把每一个细节都视作一份<strong>对读者的承诺</strong>。</p>
+          <p>“丹在参加一场婚礼时打来电话。”——如果这场婚礼后文再也不出现，直接删掉它。</p>
+        </div>
+        <div>
+          <div class="col-label">操作步骤 · THE METHOD</div>
+          <ol class="method">
+            <li><span class="step-n">1</span><span><strong>圈出所有细节。</strong>标出人名、地名、日期与具体物件。</span></li>
+            <li><span class="step-n">2</span><span><strong>追问它的作用。</strong>它要么在后文回来呼应，要么支撑当前画面。</span></li>
+            <li><span class="step-n">3</span><span><strong>删掉或复用。</strong>毫不留情地砍掉多余细节。</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="test-bar"><strong>检验标准 · THE TEST</strong><em>拿掉任何一个细节，故事都会明显变差。</em></div>
+    </section>
+
+    <section class="rule-card" id="r5">
+      <div class="rc-head">
+        <h3><span class="num">05</span>2+2 留白法则</h3>
+        <span class="rc-en">The 2+2 Rule</span>
+      </div>
+      <p class="rc-sub">留出缺口：让读者自己完成加法。</p>
+      <div class="fig">
+        <div class="fig-cap">FIG. 5 · 把空白方框留给读者去填</div>
+        <svg viewBox="0 0 680 96" role="img" aria-label="2+2留白法则图解">
+          <rect x="16" y="12" width="196" height="72" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="114" y="44" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">我的银行卡刷爆拒付了</text>
+          <text x="114" y="64" text-anchor="middle" font-size="11" fill="var(--text-muted)">(My card got declined)</text>
+          <text x="234" y="54" text-anchor="middle" font-size="22" font-weight="700" fill="var(--accent-red)">+</text>
+          <rect x="256" y="12" width="218" height="72" rx="6" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/>
+          <text x="365" y="44" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--text)">我说另一张卡忘在车里了</text>
+          <text x="365" y="64" text-anchor="middle" font-size="11" fill="var(--text-muted)">(other one was in the car)</text>
+          <text x="498" y="54" text-anchor="middle" font-size="22" font-weight="700" fill="var(--accent-red)">=</text>
+          <rect x="522" y="12" width="136" height="72" rx="6" fill="var(--surface)" stroke="var(--accent-red)" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="590" y="58" text-anchor="middle" font-size="30" font-weight="700" fill="var(--accent-red)">?</text>
+        </svg>
+      </div>
+      <div class="two-col">
+        <div class="col-idea">
+          <div class="col-label">核心理念 · THE IDEA</div>
+          <p>皮克斯导演 Andrew Stanton 告诫写作者：<strong>给读者“2 + 2”，把“4”藏起来</strong>。人天生喜欢自己把答案拼出来。</p>
+          <p>“我破产了”替读者算完了加法；“吃午饭时我的卡被拒付了”则留住了呼吸与张力。</p>
+        </div>
+        <div>
+          <div class="col-label">操作步骤 · THE METHOD</div>
+          <ol class="method">
+            <li><span class="step-n">1</span><span><strong>画出所有情绪词。</strong>寻找“害怕”“自豪”“崩溃”“尴尬”。</span></li>
+            <li><span class="step-n">2</span><span><strong>各换成 2 个事实。</strong>只写那一刻你做了什么、说了什么。</span></li>
+            <li><span class="step-n">3</span><span><strong>删掉解释句。</strong>它通常就是紧跟着的下一句。</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="test-bar"><strong>检验标准 · THE TEST</strong><em>朋友读完能准确说出那份情绪，但原文里根本没出现那个词。</em></div>
+    </section>
+
+    <!-- PART 3 -->
+    <h2 class="part-head"><span class="p-tag">PART 3</span>产生共情（Feel It）</h2>
+
+    <section class="rule-card" id="r6">
+      <div class="rc-head">
+        <h3><span class="num">06</span>可识别受害者效应</h3>
+        <span class="rc-en">The Identifiable Victim Effect</span>
+      </div>
+      <p class="rc-sub">一张具体的脸：从 1,000 人里挑出那 1 个人。</p>
+      <div class="fig">
+        <div class="fig-cap">FIG. 6 · 5 美元预算下三组受试者平均捐款（Small, Loewenstein &amp; Slovic, 2007）</div>
+        <svg viewBox="0 0 640 156" role="img" aria-label="可识别受害者效应捐款实验柱状图">
+          <line x1="40" y1="126" x2="600" y2="126" stroke="var(--ink)" stroke-width="1.5"/>
+          <!-- Bar 1: 2.38 -->
+          <rect x="86" y="34" width="110" height="92" fill="var(--ink)"/>
+          <text x="141" y="26" text-anchor="middle" font-size="14" font-weight="800" fill="var(--accent-red)" font-family="var(--font-mono)">$2.38</text>
+          <text x="141" y="146" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">一个小女孩的故事</text>
+          <!-- Bar 2: 1.43 -->
+          <rect x="265" y="71" width="110" height="55" fill="#9a9389"/>
+          <text x="320" y="63" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text)" font-family="var(--font-mono)">$1.43</text>
+          <text x="320" y="146" text-anchor="middle" font-size="12" fill="var(--text-muted)">故事 + 统计数字</text>
+          <!-- Bar 3: 1.14 -->
+          <rect x="444" y="82" width="110" height="44" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.4"/>
+          <text x="499" y="74" text-anchor="middle" font-size="14" font-weight="700" fill="var(--text-muted)" font-family="var(--font-mono)">$1.14</text>
+          <text x="499" y="146" text-anchor="middle" font-size="12" fill="var(--text-muted)">只有统计数字</text>
+        </svg>
+      </div>
+      <div class="two-col">
+        <div class="col-idea">
+          <div class="col-label">核心理念 · THE IDEA</div>
+          <p>2007 年实验中，读到女孩 Rokia 故事的人平均从 5 美元中捐出 <strong>$2.38</strong>；只看统计数字的人只捐了 <strong>$1.14</strong>。</p>
+          <p>“我们帮助了 4,000 家小企业”模糊无感；<strong>“玛丽亚开着一家面包店”</strong>立刻在脑海里成形。</p>
+        </div>
+        <div>
+          <div class="col-label">操作步骤 · THE METHOD</div>
+          <ol class="method">
+            <li><span class="step-n">1</span><span><strong>只选一位客户。</strong>挑一个你真和他说过话的人。</span></li>
+            <li><span class="step-n">2</span><span><strong>加 2 个细节。</strong>写清他每天做什么、痛点砸在了哪里。</span></li>
+            <li><span class="step-n">3</span><span><strong>把大数字藏远点。</strong>统计数字一叠加，捐款直接掉回 $1.43。</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="test-bar"><strong>检验标准 · THE TEST</strong><em>你写进文章里的那个人，是你此刻真能拨通电话联系到的。</em></div>
+    </section>
+
+    <section class="rule-card" id="r7">
+      <div class="rc-head">
+        <h3><span class="num">07</span>叙事传输</h3>
+        <span class="rc-en">Narrative Transportation</span>
+      </div>
+      <p class="rc-sub">敞开大门：把读者直接放进那个房间里。</p>
+      <div class="fig">
+        <div class="fig-cap">FIG. 7 · 找到让读者“出戏”的那一行</div>
+        <svg viewBox="0 0 680 144" role="img" aria-label="叙事沉浸度变化曲线">
+          <line x1="42" y1="16" x2="42" y2="118" stroke="var(--ink)" stroke-width="1.5"/>
+          <line x1="42" y1="118" x2="652" y2="118" stroke="var(--ink)" stroke-width="1.5"/>
+          <path d="M 52 104 C 130 92, 160 54, 240 46 C 320 38, 390 28, 430 34 C 460 40, 470 96, 510 106 L 642 110" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+          <circle cx="212" cy="51" r="5" fill="var(--ink)"/><text x="155" y="37" font-size="11.5" font-weight="700" fill="var(--text)">“他合上了笔记本电脑”</text>
+          <circle cx="352" cy="34" r="5" fill="var(--ink)"/><text x="352" y="20" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">“我的 PPT 才讲到第 3 页”</text>
+          <circle cx="468" cy="76" r="6" fill="var(--accent-red)"/><text x="560" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">“如今回看，我学会了韧性。”</text>
+          <text x="560" y="84" text-anchor="middle" font-size="10.5" fill="var(--accent-red)">↑ 瞬间出戏</text>
+          <text x="348" y="136" text-anchor="middle" font-size="10.5" fill="var(--text-muted)" font-style="italic">逐行推进示意图</text>
+        </svg>
+      </div>
+      <div class="two-col">
+        <div class="col-idea">
+          <div class="col-label">核心理念 · THE IDEA</div>
+          <p>Green 与 Brock 研究了沉浸于故事中的读者：他们<strong>陷得越深，就越认同故事传达的观点</strong>。</p>
+          <p>“谈崩了”一片空白；<strong>“他合上了笔记本电脑”</strong>直接把你拽进了会议室。</p>
+        </div>
+        <div>
+          <div class="col-label">操作步骤 · THE METHOD</div>
+          <ol class="method">
+            <li><span class="step-n">1</span><span><strong>只选一个场景。</strong>稳稳停留在同一个地点。</span></li>
+            <li><span class="step-n">2</span><span><strong>加一个画面或声音。</strong>用一件物品、一声响动或某人说的一句话。</span></li>
+            <li><span class="step-n">3</span><span><strong>删掉事后评论。</strong>一句“如今回看”立刻把读者拽出房间。</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="test-bar"><strong>检验标准 · THE TEST</strong><em>别人光凭你的文字，就能把这个场景画成一幅素描。</em></div>
+    </section>
+
+    <section class="rule-card" id="r8">
+      <div class="rc-head">
+        <h3><span class="num">08</span>谷底弧线</h3>
+        <span class="rc-en">Man in Hole</span>
+      </div>
+      <p class="rc-sub">那个下沉：真实展示事情曾糟到什么地步。</p>
+      <div class="fig">
+        <div class="fig-cap">FIG. 8 · 标出你故事里最低谷的那一天</div>
+        <svg viewBox="0 0 680 138" role="img" aria-label="谷底弧线曲线图">
+          <line x1="42" y1="16" x2="42" y2="114" stroke="var(--ink)" stroke-width="1.5"/>
+          <line x1="42" y1="114" x2="652" y2="114" stroke="var(--ink)" stroke-width="1.5"/>
+          <path d="M 60 54 C 150 56, 210 104, 290 104 C 390 104, 490 30, 636 24" fill="none" stroke="var(--ink)" stroke-width="2.6"/>
+          <circle cx="290" cy="104" r="6" fill="var(--accent-red)"/>
+          <text x="290" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">最低谷的那一天</text>
+          <text x="34" y="34" text-anchor="end" font-size="10" fill="var(--text-muted)">好运</text>
+          <text x="34" y="108" text-anchor="end" font-size="10" fill="var(--text-muted)">霉运</text>
+          <text x="64" y="130" font-size="10.5" fill="var(--text-muted)" font-style="italic">起点</text>
+          <text x="640" y="130" text-anchor="end" font-size="10.5" fill="var(--text-muted)" font-style="italic">终点</text>
+        </svg>
+      </div>
+      <div class="two-col">
+        <div class="col-idea">
+          <div class="col-label">核心理念 · THE IDEA</div>
+          <p>作家冯内古特曾把故事画成折线。在“人掉坑里（Man in Hole）”结构中，主角跌入麻烦，再<strong>爬得比出发点更高</strong>。</p>
+          <p>“营收做到 100 万美元”跳过了那个坑；<strong>“一度跌到只剩 2 个客户”</strong>没有。</p>
+        </div>
+        <div>
+          <div class="col-label">操作步骤 · THE METHOD</div>
+          <ol class="method">
+            <li><span class="step-n">1</span><span><strong>锁定最低谷那一天。</strong>选定具体日期，例如工资代发退票的那个早晨。</span></li>
+            <li><span class="step-n">2</span><span><strong>说清到底有多惨。</strong>数一数还剩什么：客户、现金、团队。</span></li>
+            <li><span class="step-n">3</span><span><strong>交代怎么爬出来的。</strong>点出真正扭转局面的那个动作。</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="test-bar"><strong>检验标准 · THE TEST</strong><em>你能用手指精准点出“事情最糟的那一行”。</em></div>
+    </section>
+
+    <!-- PART 4 -->
+    <h2 class="part-head"><span class="p-tag">PART 4</span>牢牢记住（Remember It）</h2>
+
+    <section class="rule-card" id="r9">
+      <div class="rc-head">
+        <h3><span class="num">09</span>三法则</h3>
+        <span class="rc-en">The Rule of Three</span>
+      </div>
+      <p class="rc-sub">硬性截断：把你的清单停在第 3 条。</p>
+      <div class="fig">
+        <div class="fig-cap">FIG. 9 · 一路往后数，直到好感曲线掉头往下（Carlson &amp; Shu, 2014 示意图）</div>
+        <svg viewBox="0 0 680 132" role="img" aria-label="三法则好感度曲线图">
+          <line x1="60" y1="106" x2="620" y2="106" stroke="var(--ink)" stroke-width="1.5"/>
+          <path d="M 100 96 Q 190 60 280 34 Q 360 36 420 68 T 580 94" fill="none" stroke="var(--ink)" stroke-width="2.4"/>
+          <g fill="var(--surface)" stroke="var(--ink)" stroke-width="2">
+            <circle cx="100" cy="96" r="5"/>
+            <circle cx="190" cy="58" r="5"/>
+            <circle cx="280" cy="34" r="7" fill="var(--accent-red)" stroke="var(--accent-red)"/>
+            <circle cx="380" cy="56" r="5"/>
+            <circle cx="480" cy="78" r="5"/>
+            <circle cx="580" cy="94" r="5"/>
+          </g>
+          <text x="280" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="var(--accent-red)">停在这里！</text>
+          <g font-size="11.5" font-family="var(--font-mono)" fill="var(--text-muted)" text-anchor="middle">
+            <text x="100" y="124">1</text><text x="190" y="124">2</text><text x="280" y="124" fill="var(--accent-red)" font-weight="700">3</text>
+            <text x="380" y="124">4</text><text x="480" y="124">5</text><text x="580" y="124">6</text>
+          </g>
+        </svg>
+      </div>
+      <div class="two-col">
+        <div class="col-idea">
+          <div class="col-label">核心理念 · THE IDEA</div>
+          <p>Carlson 与 Shu 测试了包含 1 至 6 个卖点的广告：<strong>前 3 条越多越讨喜，一到第 4 条读者就开始起疑</strong>。</p>
+          <p>三个损失敲在心口；再多添两个，听起来就像在苦苦哀求。</p>
+        </div>
+        <div>
+          <div class="col-label">操作步骤 · THE METHOD</div>
+          <ol class="method">
+            <li><span class="step-n">1</span><span><strong>先列完整清单。</strong>把所有损失、成果或教训统统倒出来。</span></li>
+            <li><span class="step-n">2</span><span><strong>只留最强的 3 条。</strong>其余留着下次另写一篇。</span></li>
+            <li><span class="step-n">3</span><span><strong>按分量从小到大排。</strong>最重磅的压在最后。</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="test-bar"><strong>检验标准 · THE TEST</strong><em>朋友不看屏幕就能把你这三条复述出来。</em></div>
+    </section>
+
+    <section class="rule-card" id="r10">
+      <div class="rc-head">
+        <h3><span class="num">10</span>峰终定律</h3>
+        <span class="rc-en">The Peak-End Rule</span>
+      </div>
+      <p class="rc-sub">最后一行：读者只会记住最精彩的那一瞬和结尾。</p>
+      <div class="fig">
+        <div class="fig-cap">FIG. 10 · 圈出读者真正会带走的 2 个记忆锚点</div>
+        <svg viewBox="0 0 680 132" role="img" aria-label="峰终定律曲线图">
+          <line x1="42" y1="106" x2="642" y2="106" stroke="var(--ink)" stroke-width="1.5"/>
+          <path d="M 56 84 C 100 62, 136 58, 174 74 C 214 90, 268 48, 342 36 C 416 26, 446 78, 504 72 C 556 66, 588 86, 626 68" fill="none" stroke="var(--text-muted)" stroke-width="2.4"/>
+          <circle cx="342" cy="36" r="13" fill="none" stroke="var(--accent-red)" stroke-width="2"/><circle cx="342" cy="36" r="5" fill="var(--accent-red)"/>
+          <text x="342" y="16" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent-red)">峰值（the peak）</text>
+          <circle cx="626" cy="68" r="13" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="626" cy="68" r="5" fill="var(--ink)"/>
+          <text x="580" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--text)">结尾（the end）</text>
+          <text x="56" y="124" font-size="10.5" fill="var(--text-muted)" font-style="italic">文章开头</text>
+          <text x="626" y="124" text-anchor="end" font-size="10.5" fill="var(--text-muted)" font-style="italic">文章结尾</text>
+        </svg>
+      </div>
+      <div class="two-col">
+        <div class="col-idea">
+          <div class="col-label">核心理念 · THE IDEA</div>
+          <p>1993 年，丹尼尔·卡尼曼让受试者把手浸入冷水：大多数人宁愿选择<strong>时间更长、但结束时水温回暖</strong>的那一轮。</p>
+          <p>别用“你们怎么看？”草草收尾；<strong>收在你开出第一张发票的瞬间</strong>。</p>
+        </div>
+        <div>
+          <div class="col-label">操作步骤 · THE METHOD</div>
+          <ol class="method">
+            <li><span class="step-n">1</span><span><strong>标出你写得最好的一行。</strong>找那句你最想念给朋友听的话。</span></li>
+            <li><span class="step-n">2</span><span><strong>给它留白。</strong>在它上下各空出一行呼吸空间。</span></li>
+            <li><span class="step-n">3</span><span><strong>收在一个画面里。</strong>用某个人的动作或一句话压轴。</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="test-bar"><strong>检验标准 · THE TEST</strong><em>只看最后一行，读者依然渴望点开读完整篇故事。</em></div>
+    </section>
+
+    <!-- WORKED EXAMPLE -->
+    <section class="worked-card" id="worked">
+      <h2>十合一实战拆解：All 10 in 1 Post</h2>
+      <p class="wc-sub">一篇虚构的 10 行短故事，逐句标注所嵌入的全部 10 条叙事法则。</p>
+      <div class="table-wrap">
+        <table class="worked">
+          <thead>
+            <tr>
+              <th style="width:38%">中文精译</th>
+              <th style="width:38%">英文原句</th>
+              <th style="width:24%">运用法则</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="zh">在超市里：“我们要取消合作了。”</td><td class="en">At the supermarket: “We’re cancelling.”</td><td><span class="rule-pill">01 直入中段</span></td></tr>
+            <tr><td class="zh">他们付了我们 70% 的账单。账上现金只够撑 19 天。</td><td class="en">They paid 70% of our bills. 19 days of cash.</td><td><span class="rule-pill">02 希区柯克的炸弹</span></td></tr>
+            <tr><td class="zh">降价挽留？可他们为什么走？所以我打了个电话。</td><td class="en">A discount? But why leave? So I called.</td><td><span class="rule-pill">03 但是/因此法则</span></td></tr>
+            <tr><td class="zh">普莉娅接起了电话。她负责管他们家的夜班仓库。</td><td class="en">Priya joined. She runs their night warehouse.</td><td><span class="rule-pill">06 可识别受害者效应</span></td></tr>
+            <tr><td class="zh">凌晨 2 点。麦片、我们的 App、她手边放着一本笔记本。</td><td class="en">2am. Cereal, our app, a notebook beside her.</td><td><span class="rule-pill">07 叙事传输</span></td></tr>
+            <tr><td class="zh">笔记本第一页的日期，正是他们签约的那一周。</td><td class="en">Its first page was dated the week they signed.</td><td><span class="rule-pill">05 2+2 留白法则</span></td></tr>
+            <tr><td class="zh">到周五又有 2 家客户退订了。我躲着不敢去银行。</td><td class="en">By Friday 2 more left. I avoided the bank.</td><td><span class="rule-pill">08 谷底弧线</span></td></tr>
+            <tr><td class="zh">我们修好了 3 件事：登录、报表和库存。</td><td class="en">We fixed 3 things: login, report and stock.</td><td><span class="rule-pill">09 三法则</span></td></tr>
+            <tr><td class="zh">第 17 天，她的老板重新签了约。</td><td class="en">On day 17 her boss signed again.</td><td><span class="rule-pill">04 契诃夫的枪</span></td></tr>
+            <tr><td class="zh">上个月她把那本子寄给了我。后面 40 页，全都是空白。</td><td class="en">She mailed it last month. 40 pages are blank.</td><td><span class="rule-pill">10 峰终定律</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="test-bar" style="margin-top:16px;"><strong>立刻行动 · DO THIS NEXT</strong><em>把你上一篇写过的故事帖拿出来，用这 10 条法则逐条过一遍。</em></div>
+    </section>
+
+    <!-- Originals -->
+    <details class="originals" id="originals">
+      <summary>原帖高清英文原图（12 张 PNG，已本地保存）</summary>
+      <div class="originals-grid">
+        <figure><img src="./images/01_Ha4OakebgAAx-aW.png" alt="Page 1 Cover" loading="lazy"><figcaption>第 1 页：封面《The Art of Storytelling》</figcaption></figure>
+        <figure><img src="./images/02_Ha4Oa2jb0AAsk4m.png" alt="Page 2 In Medias Res" loading="lazy"><figcaption>第 2 页：01 In Medias Res（Fig. 1）</figcaption></figure>
+        <figure><img src="./images/03_Ha4ObE8aoAAMMZa.png" alt="Page 3 Hitchcock's Bomb" loading="lazy"><figcaption>第 3 页：02 Hitchcock's Bomb（Fig. 2）</figcaption></figure>
+        <figure><img src="./images/04_Ha4ObS6bcAABp0x.png" alt="Page 4 But/Therefore" loading="lazy"><figcaption>第 4 页：03 The But/Therefore Rule（Fig. 3）</figcaption></figure>
+        <figure><img src="./images/05_Ha4ObiGacAArrFV.png" alt="Page 5 Chekhov's Gun" loading="lazy"><figcaption>第 5 页：04 Chekhov's Gun（Fig. 4）</figcaption></figure>
+        <figure><img src="./images/06_Ha4ObwAbwAABS1Y.png" alt="Page 6 2+2 Rule" loading="lazy"><figcaption>第 6 页：05 The 2+2 Rule（Fig. 5）</figcaption></figure>
+        <figure><img src="./images/07_Ha4Ob_4b0AEJluO.png" alt="Page 7 Identifiable Victim" loading="lazy"><figcaption>第 7 页：06 Identifiable Victim Effect（Fig. 6）</figcaption></figure>
+        <figure><img src="./images/08_Ha4OcOvbEAAYxpu.png" alt="Page 8 Narrative Transportation" loading="lazy"><figcaption>第 8 页：07 Narrative Transportation（Fig. 7）</figcaption></figure>
+        <figure><img src="./images/09_Ha4OccIakAAT1n7.png" alt="Page 9 Man in Hole" loading="lazy"><figcaption>第 9 页：08 Man in Hole（Fig. 8）</figcaption></figure>
+        <figure><img src="./images/10_Ha4OcqqbEAAlQXi.png" alt="Page 10 Rule of Three" loading="lazy"><figcaption>第 10 页：09 The Rule of Three（Fig. 9）</figcaption></figure>
+        <figure><img src="./images/11_Ha4Oc5fbkAIbWwl.png" alt="Page 11 Peak-End Rule" loading="lazy"><figcaption>第 11 页：10 The Peak-End Rule（Fig. 10）</figcaption></figure>
+        <figure><img src="./images/12_Ha4OdHpbkAEMYJg.png" alt="Page 12 Worked Example" loading="lazy"><figcaption>第 12 页：All 10 in 1 Post 完整拆解范例</figcaption></figure>
+      </div>
+    </details>
+
+    <footer>
+      整理自 Emma Habiba（@P2Pwriter）《The Art of Storytelling》（Field Notes, 2027）12 页图文笔记 · 本地离线可阅
+    </footer>
+  </main>
+</body>
+</html>
